@@ -3,386 +3,428 @@
 | | |
 |---|---|
 | **Id** | `shabda-sagara` (permanent; folder name) |
-| **Status** | built v1.0.0 (beta until the game-local Sanskrit in `REVIEW.md` is signed by a human reviewer) |
+| **Status** | built v2.2.0 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
 | **Kind / inspired by** | daily — after *Krillion* (krillion.io): seven open prompts, one typed answer each, the rarer the answer the deeper you sink |
-| **Skills / levels** | shabdakosha (primary), vibhakti, kriyapada, krdanta, sankhya, samasa · L1–L5 |
-| **Modes** | daily · practice · endless |
+| **Skills / levels** | shabdakosha (primary), kriyapada, vibhakti, krdanta, samasa · L1–L5 |
+| **Modes** | daily · endless · practice |
 | **Session** | 4–6 minutes, 7 prompts |
 | **Build size** | L |
 
-Reading of the request: "Crillion" is taken to be **Krillion**, the daily rare-answer word game, not the 1988
-ball game *Crillion* (which Samskuru already has as `varna-gola`). Everything the owner listed — spelling
-tolerance, fuzzy autocorrect, "comprehensive enough" answer lists — belongs to Krillion.
+Version 2 re-cuts the prompts after the owner played version 1: prompts are one sentence and Krillion-sized
+("Name a word for water", not "a number 1–10" and not "people"), and any attested word that fits scores. The
+inputs to this document are `/home/claude/notes/v2-spec.md` (the shared spec), `krillion-r2.md` (why),
+`kosha-research.md` (the word pack), `ui2-report.md` (title screen, animation, copy) and `glide-report.md`
+(swipe typing). Version 2.1 (code round 3, 16 Dec) applies the fix list `/home/claude/notes/v2-fixlist.md`
+(decisions D1–D8, code fixes 1–12) after the UX review `review-ux-v2.md`; what changed and how it was verified is
+in `/home/claude/notes/code-round3.md`. The word pack is described in `kosha/README.md`.
 
 ## Learning objective
 
-After 20 dives a Praveśa–Paricaya learner (a SAFL graduate, or a teenager in year 2–3) recalls Sanskrit words and
-forms **from nothing but a category or a grammatical description**, spells them on an akṣara keyboard under mild
-time pressure, and has started to reach past the first word that comes to mind: खगः instead of पक्षी, the dual
-instead of the singular, लङ् instead of लट्. Free recall with self-chosen difficulty is the skill between
-recognising a word in a list and using it in speech.
+Recall Sanskrit words by meaning, class, world and shape, and reach past the first word that comes to mind.
+A learner who knows जलम् is paid to remember उदकम्, and is shown that सलिलम् exists. Rarity is the lesson:
+the scoring makes the second and third synonym worth more than the first.
 
 ## Why people come back
 
-- **One shared daily dive** per level, with a spoiler-free share card (seven tier emoji and the depth).
-- **Self-set difficulty.** The same prompt is safe for a beginner (गजः) and a puzzle for an advanced player
-  (what is the rarest animal I can spell?). No level select is needed to make it harder.
-- **The reveal.** After each answer: the tier, how far it sank you, and how many answers sit in each tier.
-  After the dive: what the jewel was. "One more dive" comes from wanting the jewel next time.
-- **A destination.** Depth is counted in yojanas through the seven lower worlds; a perfect dive (seven jewels,
-  70,000 yojanas) reaches the floor of Pātāla. Personal best: deepest dive.
-
-## What Krillion does, and what is kept
-
-Researched from krillion.io and its FAQ, four independent how-to-play guides and the MIT-licensed OpenKrillion
-re-implementation (no code or data was copied).
-
-| Krillion | Here |
-|---|---|
-| 7 open prompts per dive; daily set shared by everyone | Same; the daily set is shared per level |
-| 3-second prompt preview, then a 25-second clock | 3-second preview; clock by level: 60 · 45 · 35 · 30 · 25 s (L1 → L5). Practice has no clock |
-| Type one answer; a refused answer does not end the round, the clock keeps running | Same. A refusal costs only time |
-| When the clock runs out, whatever is in the box is submitted | Same |
-| Six fixed tiers: Plankton 10 · Too Clever 15 · Schooler 30 · Rare 60 · Deep Cut 85 · One in a Krillion 100 | Same six values: फेनः 10 · शुक्तिः 15 · मत्स्यः 30 · प्रवालः 60 · मुक्ता 85 · रत्नम् 100 |
-| Tiers are editorial estimates of familiarity, not live player counts; at least one top-tier answer per prompt | Tiers are computed from the verified packs' own teaching levels and form frequency (see *Rarity*); at least one रत्नम् per prompt |
-| Depth = points × 10 m; perfect dive 700 points = 7,000 m; named depth zones, the last named for Hades | Depth = points × 100 yojanas; perfect dive = 70,000 yojanas; seven lower worlds, the last is पातालम् |
-| Normalises case, accents, articles, plurals; aliases; autocorrects a guess one letter from an alias | Normalises anusvāra / class nasal and final म्; accepts stem or citation form. A near-miss is **never accepted silently**: the game asks "Did you mean …?" and a yes counts one tier lower (see *Spelling tolerance* — in Sanskrit one letter is often another word or another case) |
-| After each answer: tier, points, the prompt's bank composition. After the dive: every prompt, your answer, the accepted answers | Same, as the in-game dive log before the shell's result screen |
-| Modes: Daily dive, Unlimited, Zen (no clock, Pass), themed packs, archive, party | daily · endless (Unlimited, clock) · practice (Zen, no clock) · four themed packs in endless/practice. No archive, no party mode |
-| Tier bands: a handful of Plankton, most of a bank Rare or deeper | The most familiar 14 % of a bank is फेनः, the next 10 % शुक्तिः; three quarters of every bank is मत्स्यः or deeper |
-
-### Why the lower worlds
-
-The Bhāgavata Purāṇa places seven worlds below the earth — अतलम्, वितलम्, सुतलम्, तलातलम्, महातलम्, रसातलम्,
-पातालम् — each ten thousand yojanas below the last (5.24.7; the Viṣṇu Purāṇa, 2.5, gives the same interval, a total
-of seventy thousand, and a slightly different list of names). A रत्नम् answer is worth 100 points = 10,000
-yojanas, so **each jewel sinks the diver exactly one world**, and seven jewels reach the floor of Pātāla, where the
-jewels on the nāgas' hoods are what drives out the darkness (Bhāgavata 5.24.31). Tradition derives सागरः from King
-Sagara: in the Rāmāyaṇa (Bāla-kāṇḍa 39–40) his sixty thousand sons dig through the earth down to Rasātala in
-search of the sacrificial horse, and the Purāṇas (Viṣṇu Purāṇa 4.4; cf. Bhāgavata 9.8.4) say the ocean they dug
-is called sāgara after him. The structure is Krillion's (7 × 100, a named floor); the story is Sanskrit's own.
-शब्दसागरः, "sea of words", is an attested word and the name of a lexicon.
+One dive a day that is the same for everyone, a depth to beat, a seven-emoji card to share, and one jewel per
+prompt that the dive log keeps hidden until asked for.
 
 ## Core loop
 
-1. **Preview (3 s).** The prompt is shown ("पशवः · Animals — name any one word on this topic") with the six tiers
-   and their points; the clock waits. A tap or any key starts at once. A player's very first prompt does not start
-   by itself.
-2. **Answer.** The clock runs. The player types one Sanskrit word on the akṣara keyboard (or a physical
-   keyboard: Devanagari keys, or Roman letters that are transliterated as they are typed) and presses ⏎.
-3. **Accepted** → the round ends. The reveal card shows the word with its meaning, the tier and its points, how
-   many answers lay deeper, the number of answers in each tier of this prompt, and the ladder of the lower
-   worlds (with a banner when a new world is reached). *Next prompt* (or Enter) moves on.
-4. **One slip from an answer** → "Did you mean X (meaning)? It would count one tier lower." Enter or *Yes*
-   takes it; any other key goes on typing.
-5. **Refused** → the entry shakes and is struck through, one line says why, and the player tries again while
-   time remains (the next key starts a new word; ⌫ edits the old one; ✕ clears):
-   - *not in our lists* — the word may be perfectly good Sanskrit; the verified lists are closed;
-   - *known, but not for this card* — on a topic card: "गजः (elephant) is filed under “Animals” here, so it does
-     not score on this card"; on a form, shape or gender card: "… is Sanskrit we know, but this card cannot count
-     it", followed by the card's own small print ("Only the 199 roots that have tables here count …");
-   - *in this list, but not with this ending* — another case, number or gender of an answer (the answer itself is
-     not named: on the form and gender prompts the ending is the answer). On word cards the line is gentler —
-     "our list has this word with another ending; yours may be right too" (चटका beside चटकः is a good word);
-   - *already used in this dive* — a word scores once per dive;
-   - *one slip from more than one answer* — "check the spelling" (nothing is revealed);
-   - *not a complete word*.
-6. **Pass** (two taps) ends the round with nothing. **Hint** (L1 3 · L2 2 · L3–L4 1 · L5 0 per dive) names the
-   meaning of an easy unused answer; a second tap on the same hint adds its first akṣara and length.
-7. **Time up** → the entry is submitted as it stands (a pending or possible suggestion is taken, one tier
-   lower); if it is refused the round ends with nothing.
-8. After the seventh prompt the **dive log** shows the total depth, the world reached, and for each prompt: the
-   player's answer and tier, a button that shows the jewel (or keeps it for next time), and sample answers from
-   every tier. *Finish* hands the result to the shell (stars, XP, share).
+1. **Title screen.** The sea at its surface, one line of rules, **Dive**. The word lists load behind it. A first
+   visit opens here, never under a help sheet (manifest `titleScreen`); How to play is behind the bar's **?**.
+2. **Prompt** (×7). One sentence ("Name a musical instrument") and, where the catalogue gives one, a Sanskrit
+   chip. A three-second preview, then the clock (none in practice).
+3. **Answer.** One word, typed on the akṣara keyboard, swiped over it, or typed in Roman letters on a physical
+   keyboard. ⏎ submits.
+   - An answer of the prompt (its nominative or its bare stem) is **accepted** and ends the round.
+   - A word one named slip from exactly one answer earns a **question** ("Did you mean …?"); yes scores one tier lower.
+   - Anything else is **refused** and the round stays open: only time is lost. A real word that belongs to
+     another card is told where ("Filed under Trees.").
+   - Hint (meaning, then first akṣara and length) and pass (two taps) are on the status row.
+4. **Reveal.** Tier, word, points, and the diver sinks by 100 yojanas per point. The word's meaning is printed
+   only when it is the word's own (a member whose gloss is the prompt's own gloss is printed alone). A kośa-only
+   word carries a small "kośa" mark, followed by its source only when a reader can look it up: a numbered locus
+   ("Amarakośa 2.5.1") or the epic it is attested in ("Rāmāyaṇa"); "dictionary", "corpus (DCS)", "curated list"
+   and "course vocabulary" are never shown (`locusOf` in `content.ts`). No tier remarks ("Everyone knows this one.").
+5. **Dive log.** Depth, world, the seven rows, each prompt's jewel on request, share, finish.
 
-A dive always completes: outcome `won` at two stars or more, `completed` otherwise, `lost` only if nothing was
-accepted.
+A word scores once per dive. The seven worlds below the sea are 10,000 yojanas apart (Bhāgavata Purāṇa 5.24.7);
+seven jewels reach Pātāla.
 
 ## Sanskrit rules
 
-- **Closed world.** A word is accepted only if it is in a prompt's bank, and every bank item is a display or
-  accepted form taken from `@content/vocab`, `@content/shabda`, `@content/dhatu`, `@content/samasa` or
-  `cardinal()` / `cardinalVariants()` of `@sanskrit`. Nothing is generated, declined or joined by the game.
-  The price is honesty in the UI: a refusal says "not in our lists", never "wrong".
-  Three more packs (`sentences`, `subhashita`, `sandhi`) are read only to recognise a typed word as a word
-  (see *Spelling tolerance*); nothing from them is an answer.
-- **Sanskrit's openness vs. a fixed answer list.** English Krillion can enumerate "a fruit". Sanskrit can say the
-  same thing as a stem, any of 24 case forms, a compound or a sandhied string. The game answers this in three ways:
-  1. *The prompt fixes the shape.* Vocabulary prompts ask for a word (citation form); form prompts ask for a
-     form and describe it. No prompt needs sandhi or a sentence.
-  2. *Each answer has aliases.* For a lemma the citation form **and** the bare stem are accepted (वृक्षः or
-     वृक्ष, फलम् or फल, पिता or पितृ, राजा or राजन्). Vikalpa forms from the packs' `Forms` arrays are separate
-     answers (मत्यै and मतये both score).
-  3. *Form prompts are answered by any matching cell of any verified paradigm.* "Any तृतीया form" accepts
-     every instrumental of all 173 paradigms in the śabda pack; a homograph (रामाभ्याम् 3/4/5 dual) is accepted
-     wherever one of its readings fits and is described with all of them.
-- **Playable unit:** the whole word; typed text is compared by `spellingKey` (फलं = फलम्, गंगा = गङ्गा,
-  संस्कृतम् unchanged). Lengths and first letters are counted in akṣaras (`splitAksharas`, `aksharaParts`).
-- **The game never** splits by code point, derives a form by suffixing, shows a word outside the packs, or
-  accepts a word the player did not type: a near-miss is a question, not a correction (see below).
-- Engine functions: `spellingKey`, `normalizeDeva`, `validateDeva`, `splitAksharas`, `aksharaParts`,
-  `devaToSlp1`, `transliterate`, `cardinal`, `cardinalVariants`, `toDevaDigits`.
+### Two layers of answers
+
+| | Head | Tail |
+|---|---|---|
+| What | words and forms of the platform packs (`@content/vocab`, `shabda`, `dhatu`, `samasa`) | the game-local kośa pack, `kosha/pack.json` + `kosha/catalog.json` |
+| Evidence | the packs' own verification | attested in at least two independent source families, nominative confirmed twice, category given by a source (Amarakośa ontology or synonym group, DCS sense tree, a Monier-Williams gloss pattern measured at ≥ 95 %, or a hand-keyed lore list whose every item is machine-confirmed as a headword) |
+| In the catalogue | `rarity` 0–299; a platform item id (`headId`) where one stands behind the word | `rarity` 300–999, `headId` null |
+| Accepted on | exact spelling: nominative or bare stem | the same |
+| Hints | yes (any member with rarity under 300) | never |
+| Mastery events | only where the catalogue gives a `headId` | never |
+| Reveal | word, meaning, the tier's remark | word, meaning, a "kośa" mark and the source (`AK 1.10.3`) |
+
+- **Closed world, kept.** Every accepted string is a pack form or a row of the kośa pack. No online judge, no
+  model at answer time, nothing generated or derived by the game. The game never changes a row; a malformed
+  file stops the load with an error that names the row.
+- **Members of 100–299 without a `headId`** (lore heads such as Rāma and the nakṣatras, and a reviewed table of
+  best-known synonyms) are taught words for tiering and hints, but give no mastery event.
+- **Verb prompts** take the present "he / she" form; a root is not an answer and no stem is derived for a verb row.
+- **Homographs.** A typed spelling is accepted if any entry under it is a member of the prompt. Where two
+  entries share a stem, the stem belongs to the better-scoring one. (The catalogue lists one spelling at most
+  once per prompt, so two entries never compete for a nominative; if they did, the better-scoring is kept.)
+- **Secondary senses are real.** वनम् is a word for water (Amarakośa). Such answers are rare by `rarity`, and
+  the reveal's gloss and source say why they counted.
+- **Not reviewed by a human.** The kośa pack is machine-verified only. `kosha/REVIEW.md` lists what a Sanskrit
+  reviewer must sign. Treat every tail word as release-candidate.
+
+### Licences (read before shipping anything commercial)
+
+- Digital Corpus of Sanskrit: CC BY 4.0. Clean.
+- Amarakośa knowledge net (University of Hyderabad): in a GPL-2 code repository with no data licence of its own.
+  Shipping its class columns plausibly makes the data file GPL. An explicit data licence should be asked for.
+- Monier-Williams, Apte, Śabdakalpadruma (Cologne): CC BY-NC-SA 3.0. They are used for lookup only: the pack
+  stores the fact (this word is attested, with this gender, in this class), never dictionary text. Glosses are
+  our own wording, an Amarakośa head word, or a platform gloss. Whether a membership list derived from those
+  glosses is itself an adaptation is an open legal question; it matters if Samskuru or a spin-off is ever commercial.
 
 ### Spelling tolerance: a question, never a silent correction
 
-Sanskrit spelling is harder for a learner than English spelling is for a native, and Krillion itself forgives a
-letter. But Sanskrit is far larger than the packs, and its grammar lives exactly where an edit distance is
-cheap: गजाः is not a misspelling of गजः, बाला is not बालः, हरः is not हारः. So:
+Unchanged from version 1 except rule 2d.
 
-1. **Only an exact answer (or its bare stem) is accepted outright.**
+1. Only an exact answer or its bare stem is accepted outright.
 2. A typed word that matches nothing is compared, sound by sound (SLP1), with the accepted spellings of the
-   current prompt. It earns a **suggestion** ("Did you mean …?") only if all of these hold:
-   - the first sound is the answer's own (one exception: ज्ञ typed as ग्य);
-   - the **ending is the answer's own** — everything from the last vowel on (the one exception: a
-     consonant-final answer typed without its virāma, फलम for फलम्);
-   - the rest differs only by *named slips*, within a budget:
-
-   | Named slip | Cost |
-   |---|---|
-   | vowel length (अ/आ, इ/ई, उ/ऊ, ऋ/ॠ), ए/ऐ, ओ/औ | 0.5 |
-   | ऋ written रि, रु or र (ह्रदयम्), ज्ञ written ग्य | 0.5 |
-   | aspiration (क/ख, ग/घ, च/छ, ज/झ, ट/ठ, ड/ढ, त/थ, द/ध, प/फ, ब/भ) | 0.5 |
-   | dental ↔ retroflex (त/ट, थ/ठ, द/ड, ध/ढ, न/ण) | 0.5 |
-   | sibilants (श/ष/स), any nasal or anusvāra for another, ब/व | 0.5 |
-   | a doubled consonant written single or the reverse (पत्रम् / पत्त्रम्, गछति / गच्छति) | 0.5 |
-   | a missing virāma on a final consonant | 0.5 |
-   | two neighbouring sounds swapped | 1 |
-
-   No other change counts: no letter may be swapped for an unrelated one, added or dropped.
-   Budget by the length of the accepted spelling: up to 3 sounds — none; 4–5 — 0.5; 6–9 — 1; 10 or more — 1.5
-   (capped at 1 for L4 and 0.5 for L5);
-   - **exactly one** answer of the prompt is that close (two or more → "check the spelling"; an answer too short
-     to be suggested itself still counts as a second one: माम is माम् without its virāma or मम with a long vowel).
-3. It is **never** suggested when the typed text is itself something the packs know — a word, a form, a stem, a
-   root, a sentence word, a verse word, a part of a sandhi example, a compound member, an ordinal, a topic name,
-   or one of the game's own names. That word
-   is refused with what it is.
-4. A word that shares everything but its ending with an answer is refused as *in this list, but not with this
-   ending*: the ending is the grammar, and on the gender prompts it is the answer — so the answer is not named.
-5. A suggestion that the player takes scores **one tier lower** than the word's own tier (a रत्नम् word spelt
-   with help is a मुक्ता), the reveal says "You typed … ; counted as …", and its mastery event is recorded as
-   *not yet correct*.
-6. A Roman typist's final `h` (गजह्) is read as a visarga when the word is not otherwise known.
+   prompt. It earns a suggestion only if:
+   a. the first sound is the answer's own (one exception: ज्ञ typed as ग्य);
+   b. the ending, from the last vowel on, is the answer's own (one exception: a missing final virāma);
+   c. the rest differs only by named slips within a budget: vowel length, ए/ऐ, ओ/औ, ऋ as रि/रु/र, ज्ञ as ग्य,
+      aspiration, dental/retroflex, sibilants, nasals and anusvāra, ब/व, a doubled consonant (0.5 each); two
+      neighbouring sounds swapped (1). Budget by length: up to 3 sounds none; 4–5 0.5; 6–9 1; 10 or more 1.5
+      (1 at L4, 0.5 at L5);
+   d. **one answer is meant.** A single close answer with no rival is suggested. Among several, a taught word
+      (rarity under 300) is suggested when every other close answer is a kośa-only word that is no closer: a
+      rare tail word never crowds out a familiar one and is never offered in its place. Two taught words, or a
+      tail word strictly closer, give "Check the spelling."
+3. A typed text that is itself known (a pack word, form, stem or root; a sentence, verse or sandhi word; a
+   compound member; a number word; any kośa word or its stem; one of the game's own names) is never a slip:
+   it is refused as known elsewhere, and never offered as the target of another word's suggestion.
+4. A word that shares everything but its ending with an answer is refused as "Another ending."
+5. A suggestion taken scores one tier lower, and its mastery event is recorded as not yet correct.
+6. A Roman typist's final `h` is read as a visarga when the word is not otherwise known.
 
 ### Roman typing
 
-Physical-keyboard players without a Devanagari layout can type Harvard-Kyoto letters (`gacchati`, `rAmaH`), with
-the usual ITRANS conveniences `aa ii uu ee oo`, `sh`/`Sh`, `w`, `x`, and `:` for the visarga. Every keystroke is transliterated by
-`transliterate(…, 'hk', 'deva')` on the whole word, so the entry always shows well-formed Devanagari. This is an
-input aid only; nothing Roman is stored or compared.
+Harvard-Kyoto letters on a physical keyboard (`gacchati`, `rAmaH`), with `aa ii uu ee oo`, `sh`/`Sh`, `w`, `x`
+and `:`. Each key is transliterated on the whole word, so the entry always holds well-formed Devanagari.
+
+### Glide (swipe) typing
+
+- **Input.** A finger or mouse drawn over the keys of a word enters the whole word. A press that never leaves
+  its key is a tap and types that key, exactly as before. The strip above the keys shows up to three candidates;
+  tapping one swaps the word. ⌫ straight after a swipe removes the whole word. A swipe only fills the entry.
+- **Dictionary.** One list for every prompt: all kośa words (weight = a quarter of the word's lowest rarity in
+  any prompt) and all platform spellings (weight = their rank in the lexicon). The keyboard cannot see the
+  current prompt, so the strip cannot give answers away.
+- **Thresholds** (key units = the median letter-key width): less than 0.4 of travel is a tap; a flick under
+  60 ms that stays within 0.8 is a tap; anything starting on ⌫ or ⏎ is never a swipe; first and last key within
+  0.75; a best candidate farther than 0.70 from the path is offered but not inserted, farther than 1.15 nothing
+  is offered; a runner-up within 1.0 of the best cost marks the strip as ambiguous.
+- **Off switch.** "Swipe typing" (a switch) on the title screen, kept in the game's store (`glide`). Off: the plain keyboard, no strip.
+- **Known weakness.** Words one neighbouring key apart: -थः/-तः, -थाम्/-ताम्, इ/ई, ए/ऐ, final -म् against -ः.
+  The right word is nearly always in the strip, but the first guess between such twins is decided by
+  familiarity. The accuracy figures in `glide-report.md` come from simulated swipes, not from people; only
+  Chromium was driven.
 
 ## Content
 
-### Prompts (all derived at load time in `content.ts`; no hand-typed answer lists)
+### Six kinds of prompt (mutually exclusive: a prompt has one kind; a word may answer many prompts)
 
-"Dictionary-form words" below means: every single-word entry of the vocab pack, the citation form of every
-śabda paradigm, the present "he / she" form of every dhātu, and the pack's prefixed verbs.
-
-| Family | Prompt | Bank | From level |
+| Kind | Held constant | Example | Source |
 |---|---|---|---|
-| `cat` | a word on one vocabulary topic (26 topics). People also takes family and professions, Food takes fruits and vegetables, Animals takes birds, Time takes days and months, House takes the kitchen. Words the pack files under one topic but which plainly belong to another are cross-listed by id (`CROSS`, `CROSS_TABLES` in `content.ts`: अद्य and प्रातः under Time, शिक्षकः under Professions, विद्यालयः under Places, चक्षुः under Body …), and Question words takes every form of किम् and कति. Three topics are parts of speech and take every such word: indeclinables, adjectives (with the paradigm adjectives), verbs (with every root and prefixed verb) | vocab pack (+ śabda / dhātu citation forms as stated) | 1 |
-| `adi` | a word that begins with a given sound (every sound with ≥ 8 words) | dictionary-form words and one-word compounds | 1 |
-| `linga` | a noun of a given gender; from L2 also of a given gender and vowel stem ending, where the packs have at least 30 such nouns (free recall from a smaller set refuses too many good words) | vocab nouns and the paradigm nouns | 1 / 2 |
-| `aksharas` | a word of one akṣara; of exactly four; of five or more; a word with a conjunct consonant | dictionary-form words and one-word compounds | 2 |
-| `sankhya` | a number in words: 1–10 (1–4 in any gender); 11–19; a multiple of ten; 21–99 | `cardinal`, `cardinalVariants`, the śabda pack's nominatives of 1–4 | 1 / 2 / 3 |
-| `vibhakti` | any form in a given case (2nd, 3rd, 6th, 7th from L2; 4th, 5th from L3) · any dual form · any pronoun form (the pronominal एक included) | every cell of every śabda paradigm; for the 2nd case also every neuter vocab noun's citation form, which is its accusative | 2 / 3 |
-| `shabda` | any form of one given word (157 paradigms with ≥ 8 distinct forms) | the paradigm's cells | paradigm level + 1 |
-| `lakara` | any form in a given lakāra · any first-person / second-person form | every cell of every dhātu; for लट् also the prefixed verbs and the vocab verbs | 2 / 3 |
-| `dhatu` | any finite form of one given root (roots of level ≤ 2), in the five lakāras of the pack | the dhātu's cells | 3 |
-| `krt` | a क्त्वा form · a तुमुन् form · a क्त participle (unprefixed) | the dhātu pack's kṛdantas | 3 |
-| `upasarga` | a verb with a given upasarga (those with ≥ 8 verbs; a verb with two is filed under the first) · any prefixed verb (upasarga or gati) | the pack's prefixed verbs | 3 |
-| `samasa` | a compound of a given type (8 types) | the samāsa pack | 4 |
+| `syn` | one referent, many words | Name a word for water · Name a name of Viṣṇu | kośa catalogue |
+| `kind` | one class, many things | Name a bird · Name a part of the body | kośa catalogue |
+| `lore` | one world, many named individuals | Name a character of the Rāmāyaṇa | kośa catalogue |
+| `shape` | one word shape, any meaning | Name a word ending in -कः | kośa catalogue |
+| `verb` | one kind of action, many verbs | Name a verb of motion (he/she form) | kośa catalogue |
+| grammar | one grammatical slot, many forms | Name any instrumental form | platform packs, as in version 1 |
 
-- The dual cells of एक are left out everywhere ("one" has no dual; its plural is glossed "some").
-- A prompt is offered at level L only if at least 6 of its answers have a content level ≤ L. Every bank has at
-  least 8 answers. Exact counts are asserted in `content.test.ts`.
-- An answer that is printed on the prompt's own chip (शरीरम् on Body, the stem राम as the vocative, तत्पुरुषः on its
-  own prompt) is always the most familiar answer of its prompt: copying the card earns a फेनः, and a hint never
-  points at it.
+The five open kinds are **data**: `content.ts` reads `id`, `kind`, `title`, `chip`, `label`, `daily`, `members`
+and `jewels` from `kosha/catalog.json`. Adding a prompt there needs no code change. Version 1's `cat`, `adi`,
+`aksharas` and `sankhya` families are retired with everything only they used.
 
-A dive is 7 distinct prompts drawn by the seeded rng with per-family weights for the level and at most two
-prompts of a family (four at L1, which has only four families; packs lift the cap). The first prompt is always
-a `cat` prompt (a warm-up).
-Themed packs for endless and practice: **Mixed** (as daily) · **शब्दकोशः** words (`cat`, `adi`, `linga`,
-`aksharas`, `sankhya`) · **विभक्तिः** noun forms (`vibhakti`, `shabda`) · **क्रियापदम्** verbs (`lakara`, `dhatu`,
-`krt`, `upasarga`).
+The grammar pack keeps eight version 1 families (`linga`, `vibhakti`, `shabda`, `lakara`, `dhatu`, `krt`,
+`upasarga`, `samasa`) with their banks, ranking and level gates unchanged. Their titles are now one sentence
+("Name any instrumental form", chip तृतीया) and the old instruction and small print sit behind the card's "?".
+The grammar pack is offered from level 2 and is never in the daily.
 
-### Rarity (how tiers are assigned)
+### Pack files (owned by the data build; never edited by hand)
 
-Krillion's tiers are an editorial estimate of familiarity. Here the estimate is mechanical and reproducible; it
-uses only what the packs already assert:
+`kosha/pack.json`: `{ version: 1, built, words: [[nominative, stem, gender, frequency]], refs: [string], glosses: [string] }`.
+`kosha/catalog.json`: `[{ id, kind, title, chip|null, label?, gloss, daily, members: [[word, rarity, ref, gloss|-1, headId|null]], jewels: [word] }]`.
+`kosha.ts` imports both as lazy chunks, checks every row for shape, and keeps them as they are. As built on
+2026-12-16 (second build of that day): 154 prompts (syn 74, kind 42, lore 15, shape 16, verb 7), 19,752 words, 31,480 memberships, a `label` on every prompt.
 
-- **Words:** teaching level (dominant), then whether the word has a picture emoji (picture-book words are the
-  ones everyone knows), how often the pack found it in the epics (`corpus:dcs(n)`), its place in the topic's
-  teaching order, and its length in akṣaras. A short editorial list (`FAMILIAR` in `content.ts`) moves a few
-  words one level down (मृत्युः, निशा, ऋषिः …) and pins the grammar terms the game prints on its own chips.
-- **Noun forms:** paradigm level and number together (singular < plural < dual; the dual of an easy word is as
-  rare as the plural of a harder one, so that रामाभ्याम् is never a फेनः), then case (prathamā < dvitīyā < ṣaṣṭhī <
-  saptamī < tṛtīyā < sambodhana < caturthī < pañcamī), pronouns a little more familiar, and a small premium
-  for the second form of a vikalpa cell.
-- **Verb forms:** dhātu level, lakāra (laṭ < loṭ < laṅ < lṛṭ < vidhiliṅ), person (prathama < uttama < madhyama),
-  number (dual rarest), ātmanepada. Optional spellings of the same cell get almost no premium.
-- **Kṛdantas:** dhātu level, length, and a premium when the form no longer begins like its root (उषित्वा of वस्).
-- **Numbers:** 1–10 by counting order, the masculine and feminine forms of 1–4 above the counting forms; the
-  tens by a small table (दश, शतम्, विंशतिः familiar; सप्ततिः, अशीतिः, नवतिः rare); the एकोन- variants rarest.
-- **Compounds:** pack level, then length, then the pack's teaching order within the type (no two compounds of a
-  type share a score).
+### Tiers
 
-Within a prompt the answers are ranked by this score; equal scores are ordered by the packs' own teaching order
-(never by chance). The ranking is then cut into tiers:
+| Tier | Points | Open prompts (n = answers that are not jewels) |
+|---|---|---|
+| फेनः foam | 10 | the first clamp(round(2 + n / 80), 3, 8) by rarity |
+| शुक्तिः shell | 15 | the next clamp(round(n / 60), 2, 8) |
+| मत्स्यः fish | 30 | the next clamp(round(n × 0.10), 4, 40) |
+| प्रवालः coral | 60 | the next 35 % of what remains |
+| मुक्ता pearl | 85 | the rest |
+| रत्नम् jewel | 100 | the catalogue's `jewels` (the rarest word if it gives none) |
 
-- **रत्नम्**: about the rarest 1.2 % (at least one answer). The cut is moved to the edge of a score class, so that
-  equally rare answers are jewels together: all 31 duals of the level-4 stems among the instrumental forms, for
-  example — a jewel a player can describe and aim for. A class is taken whole only if it is no larger than 40
-  and no more than 15 % of the bank (at least three are always allowed); otherwise the cut falls inside it, by
-  the packs' teaching order.
-- Of the rest, the most familiar 14 % are फेनः, the next 10 % शुक्तिः, 28 % मत्स्यः, 28 % प्रवालः and 20 % मुक्ता;
-  each cut moves to a nearby change of score when there is one. Every tier is non-empty.
+Ties in rarity keep the catalogue's order. A bank under 30 scales the first three sizes by n / 30, and every
+tier that can have an answer has one, the easy tiers first. Grammar prompts keep version 1's `rankAndTier`
+(fractions 14 / 24 / 52 / 80 % and about 1.2 % jewels, cuts moved to score classes).
 
-Tiers are a property of the prompt, the same for every player and level.
-
-The tier lines on the reveal speak about the card, never about Sanskrit ("one of the best-known answers on
-this card", "in the rarer half of this card"): दश is not an uncommon word, it is only less often the first
-answer to "a number from one to ten".
-
-`शुक्तिः` keeps Krillion's joke about "Too Clever": the shell taken for silver (śukti-rajata) is the standard
-example of a mistaken perception in Indian philosophy — the answer that felt clever and was not.
-
-### Game-local Sanskrit (not from a pack; listed in `REVIEW.md` for a human reviewer)
+### Game-local Sanskrit (not from a pack; listed in `REVIEW.md`)
 
 | String | Use | Source |
 |---|---|---|
-| शब्दसागरः | title | MW s.v. *śabda-sāgara* m. "sea of words"; title of Jīvānanda Vidyāsāgara's lexicon (1900); शब्द and सागर are both in the vocab pack |
-| फेनः, शुक्तिः, प्रवालः, मुक्ता | tier names | Monier-Williams / Apte headwords *phena* m. "foam", *śukti* f. "pearl-oyster, oyster shell", *pravāla* m. n. "coral" (Amarakośa 2.9.93 प्रवालं पुन्नपुंसकम्; also "sprout", so the gloss always says coral), *muktā* f. "pearl" |
-| मत्स्यः, रत्नम्, समुद्रः | tier names, the first zone | vocab pack (`matsya`, `ratna`, `samudra`) |
-| अतलम्, वितलम्, सुतलम्, तलातलम्, महातलम्, रसातलम्, पातालम् | depth zones | Bhāgavata Purāṇa 5.24.7 (names, order, nominative forms); MW headwords for तलातल, रसातल, पाताल |
-| क्त्वा, तुमुन्, क्त | names of the three kṛt suffixes | Aṣṭādhyāyī 3.4.21, 3.3.10, 3.2.102 (with 1.1.26) |
+| शब्दसागरः | title | MW s.v. *śabda-sāgara*; title of Jīvānanda Vidyāsāgara's lexicon (1900) |
+| फेनः, शुक्तिः, प्रवालः, मुक्ता | tier names | Monier-Williams / Apte headwords; Amarakośa 2.9.93 for प्रवाल |
+| मत्स्यः, रत्नम्, समुद्रः | tier names, the first zone | vocab pack |
+| अतलम्, वितलम्, सुतलम्, तलातलम्, महातलम्, रसातलम्, पातालम् | depth zones | Bhāgavata Purāṇa 5.24.7 |
+| क्त्वा, तुमुन्, क्त | names of the three kṛt suffixes | Aṣṭādhyāyī 3.4.21, 3.3.10, 3.2.102 |
 
-Every other Sanskrit string on screen (category names, case, number, person, gender, lakāra and samāsa names,
-stem-ending labels such as अकारान्तः, pack names) is read from the packs or `@sdk` at run time.
-
-### Minimum content
-
-≥ 300 prompts in total (369 today); ≥ 40 available at L1 (50) and ≥ 80 at L2 (91); a 7-prompt daily does not repeat a prompt within a
-week at L2+ on average (asserted as: 30 consecutive daily seeds use ≥ 60 distinct prompts at L2 and ≥ 35 at L1).
+Titles, chips and labels of the open prompts are catalogue data. Every other Sanskrit string on screen is read
+from the packs or `@sdk`.
 
 ## Modes, levels, scoring
 
-- **Levels.** L1 Śibira: `cat`, `adi`, gender; 60 s. L2 Praveśa: + endings, akṣara counts, numbers, case
-  forms, laṭ/loṭ; 45 s. L3 Paricaya: + single-word paradigms, all lakāras, roots, kṛdantas, upasargas; 35 s.
-  L4 Śikṣā: + compounds, consonant stems; 30 s; typo budget ≤ 1. L5 Kovida: everything; 25 s (Krillion's own
-  clock); typo budget ≤ 0.5; no hints.
-- **Modes.** `daily`: seed from the shell, the mixed pack, state saved under `ctx.store` (`daily:<level>`) so a reload
-  resumes the same prompt with the time that was left; once finished and recorded, the dive log is shown again
-  read-only (it is never submitted twice). `endless`: a new dive each time, with the clock and a pack picker. `practice`:
-  no clock, pack picker.
-- **Score** = points (0–700). **Depth** = points × 100 yojanas. Zones: समुद्रः below 10,000; then one lower
-  world per 10,000; पातालम् at 70,000.
-- **Stars:** 1 ★ for at least 4 accepted answers or 60 points; 2 ★ / 3 ★ (by points alone) at 140 / 220 points (L1),
-  240 / 380 (L2), 280 / 440 (L3), 300 / 460 (L4), 310 / 480 (L5) — set from bots: a learner who answers with any word
-  of their level lands near 2 ★, one who picks the rarest of three near 3 ★.
-- **Personal best:** `{ label: 'Deepest dive (yojanas)', value: depth }`.
-- **Mastery ids:** `vocab:<id>`, `shabda:<paradigm>:<vibhakti>.<vacana>`, `dhatu:<id>:<lakara>.<pada>.<purusha>.<vacana>`,
-  `dhatu:<id>:krt.<suffix>`, `dhatu:prefixed:<id>`, `sankhya:<n>`, `samasa:<id>`; `correct` is false for an
-  answer reached through a suggestion.
-- **Share card:** seven emoji, one per prompt in order — 🫧 🐚 🐟 🪸 🦪 💎, ✖️ for nothing — then the level
-  ("· L2", because the daily differs by level), and the summary line "34,500 yojanas · Sutalam" (Roman: the shell
-  prints it as plain text). No words, so no spoilers.
-- **Kept on the device:** deepest dive per level; the set of prompts whose jewel has been found ("Jewels found: 12
-  of 372"); today's dive per level.
+### One daily for everyone
+
+The daily's seven prompts depend on the date's seed only, never on the level. The level sets the clock and the hints.
+
+| Level | Clock per prompt | Hints per dive |
+|---|---|---|
+| 1 | 60 s | 3 |
+| 2 | 45 s | 2 |
+| 3 | 35 s | 1 |
+| 4 | 30 s | 1 |
+| 5 | 25 s | 0 |
+
+The mix: an opening `kind` prompt with a large bank and an easy head (at least 8 first-year words where a
+`kind` prompt has that many), then 2 `syn`, 1 `kind`, 1 `lore`, 1 `shape` and one of `verb` / `syn` / `kind`,
+in shuffled order. The daily draws only prompts the catalogue marks `daily`. Rules, relaxed in this order when
+a pool cannot meet them: at most one bank under 60; every prompt brings a jewel no earlier prompt has (seven
+jewels stay possible, because a word scores once); no two prompts whose banks share more than half of the
+smaller one (sun-words and names of the Sun); **variety** (relaxed first): no prompt of the previous
+`RECENT_DAYS` = 6 dailies; and, relaxed last, at most `MAX_HARD_DAILY` = 2 prompts with no
+member under rarity 100 (decision D6: a first-year learner can answer at least five of the seven). Over 1,000
+seeds on the 169-prompt pack of 16 Dec 05:42: 0 dives over the cap, 0 that differ by level (2 hard prompts in
+83 % of dives, 1 in 15 %, 0 in 1 %).
+
+**Variety, exactly and cheaply.** The previous six dailies are drawn again, in order, from the last anchor day
+(every `ANCHOR_DAYS` = 14 days counted from the manifest's `firstDay`; the six days before an anchor count as
+drawn without exclusion): `dailyHistorySteps(seeds, before)` in `logic.ts`, at most 20 draws, one per slice,
+fed with the shell's `dailySeed` of those dates by `Game.tsx` (logic stays pure). Over 150 days (from 15 Dec):
+30-day windows hold 115–130 distinct prompts (median 120; without the rule 104–116, median 111), and 6 % of
+prompts repeat one of the previous six days — almost all at anchor boundaries; inside a period a repeat happens
+only when no free prompt of the needed kind satisfies the other daily rules (twice in 150 days, both
+lore:ramayana-character, because few lore prompts have a first-year word). A daily begun before this rule is still
+restored: `restoreDaily` falls back to the dive as drawn without the exclusion.
+
+### Packs (endless and practice)
+
+Mixed · Synonyms · Kinds · Epics · Shapes · Verbs · Grammar. A pack of one kind is offered when the catalogue
+has at least `MIN_PACK` = 5 prompts of it; when it has fewer than seven (Verbs has six after D3), the dive takes
+all of them and is topped up to seven from the whole open catalogue under the same rules. Grammar from level 2.
+Mixed is the daily's recipe over every open prompt. Endless has the level's clock; practice has none.
+
+### Stars
+
+Three stars and two stars by points, per level; one star for four accepted answers or 60 points (level 1: two
+answers or 20 points, because of the prompts a beginner must pass).
+
+| Level | 2★ | 3★ |
+|---|---|---|
+| 1 | 75 | 90 |
+| 2 | 125 | 210 |
+| 3 | 160 | 250 |
+| 4 | 160 | 250 |
+| 5 | 160 | 255 |
+
+Set with bots on daily seeds (`.e2e/v2-bots.ts`; level 1 also `.e2e/cr4-bots.ts`, 400 seeds). Levels 2–5
+unchanged and in brief (foam-only 1★ in every dive; random known word 2★ or more in 76–80 %; rarest of three 3★
+in 61–64 %; jewel 700). **Level 1 is 75 / 90** (round 4, owner's brief: foam-only must be 1★): the foam-only bot
+scores at most 70 (in 7 % of dailies, when no prompt is hard), so 2★ at 75 keeps it at 1★ in 100 %. The cost:
+the random-known-word bot has a median of 70 and reaches 2★ in 34 % of level-1 dailies (rarest of three: 2★+ in
+66 %, 3★ in 39 %). No line satisfies both "foam-only 1★" and "random median 2★" at level 1 on this pack: a
+first-year learner's random word is mostly a foam or shell word. More first-year heads in the catalogue would
+separate them. Re-run the bots whenever the pack changes.
+
+### Persistence and share
+
+The daily is stored as an event log (`v: 2`) and replayed through the rules on reload; a version 1 record is
+ignored, never replayed. Today's dive is one record (`daily`) whatever the level, resumed at the level it was
+begun at. The share card is the seven emoji with no level suffix; its number is the title screen's: both count
+from the manifest's `firstDay` (2026-12-15 = Dive #1) through `dailyNumber` in `@sdk`. A finished daily reopens
+as a read-only log whose **Back** goes to the title screen (it used to leave the game).
+
+### Standalone site (single-game build)
+
+`SAMSKURU_GAME=shabda-sagara node tools/vercel-build.mjs` writes `dist/` as the game's own site: it opens on
+the title screen, the tab title and the installed app's name are "शब्दसागरः · Śabdasāgaraḥ" (web manifest
+`name`, `short_name`, `description` rewritten), the bar has no ✕ (nothing to go back to), the share link is the
+site's own address, and the shell's result screen says **Back** (it restarts the game) instead of "Back to games".
+In the Samskuru app nothing of this changes except that ✕ on the title screen leaves without asking and the
+help sheet does not open by itself (both from the manifest's `titleScreen`). Platform edits are listed in
+`PLATFORM-BUG-from-shabda-sagara-qa.md` (§6).
 
 ## UX notes
 
-Portrait phone first (360 × 640 minimum). Top to bottom: the dive strip (seven tier slots and the depth),
-the prompt card with a per-prompt time bar, the status line, the entry line, Hint and Pass, the akṣara
-keyboard. The reveal card and the dive log replace the keyboard area. The keyboard never leaves the screen: on
-a phone up to 720 px tall the prompt's small print is shown during the preview only, and if a card still does
-not fit it gives way and scrolls while its time bar stays in sight; the reveal drops the ladder of worlds there. The stage's background deepens with the
-depth reached (tokens and `color-mix` only). From `@ui`: `AksharaKeyboard`, `Button`, `IconButton`, `Pill`,
-`ProgressBar`, `SaText`, `FitText`, `useCountdown`, `useKeydown`. Shell top bar: progress (prompt n of 7), the
-clock, the depth as score. Feedback moments: tap sounds; `correct` for फेनः–मत्स्यः, `levelup` for प्रवालः and
-मुक्ता, `win` for रत्नम्; shake and `wrong` haptic on a refusal; `tick` in the last five seconds. Everything is
-reachable by keyboard (type, Enter, Tab to Hint / Pass); screen readers get each verdict through
-`ctx.announce`. Reduced motion: no bubbles, no count-up.
+- The title screen renders before the word lists arrive. Dive pressed early goes in when they are there. If
+  they cannot be had (a chunk that does not arrive, a pack that fails `installKosha`'s checks, or a dive that
+  cannot be set up from it), the title screen says "The word lists did not load." with a **Reload** button, Dive is
+  off and dimmed, and the error goes to the console; a daily that was being resumed shows the same screen, never
+  an empty sea or the crash screen. Reload resumes the stored dive once the lists can be had.
+- **Words shown unasked** (decision of round 3, after the Sanskrit reviews): the dive log's per-tier samples and
+  the result list's example for a missed prompt are taught words only (rarity under 300); the jewel tier shows the
+  prompt's jewel only. A kośa-only (tail) word is shown only when the player typed it. Hints already point only at
+  taught words. The swipe strip offers only words that some prompt holds (a pack row the data build withdrew from
+  every prompt is never offered); tail words stay in its dictionary, so a rare answer can still be swiped.
+- **A prompt without a gloss** (`gloss: -1` in the catalogue) is accepted: its members without a gloss of their
+  own show no meaning (the hint then falls back to the platform sense behind the word, if any).
+- Banks, near-miss tables and the word list are built in steps of a few milliseconds between frames while the
+  title screen is idle; a caller that cannot wait finishes the same steps at once.
+- The suggestion strip keeps 38 px above the keys. Worst case at 360 × 640: ⏎ ends at 622 px (`.e2e/ui2-fit.mjs`).
+- Small phones (height ≤ 700 px): the title is 18 px and its chip runs on after the title's last word, so a
+  two-line title, its chip and a two-line hint fit the card; a hint just shown is scrolled into view in the card.
+- Phones held sideways (`orientation: landscape` and height ≤ 500 px): two columns. Play: depth, card, status and
+  entry on the left, the keyboard on the right (keys 40 px high at ≤ 400 px); reveal and Next on the right.
+  Title screen: a 112 px sky, Dive and the points on the left, mode, level, swipe and packs on the right.
+- Arming: Next ignores input for `ARM_MS` = 900 ms after a verdict (a second tap on ⏎ lands where Next appears),
+  and Start does the same after Next (a double tap on Next lands on Start). Both show `aria-disabled` meanwhile.
+- Swipe tip: "Swipe across letters to type a word" with ✕, in the status slot of the first prompt answered with
+  swipe typing on; gone for good once a word is entered, it is dismissed or the prompt ends (store `swipeTip`).
+- The title-screen switch reads "Swipe typing" (a switch, `role="switch"`), the level "Level 2"; under Dive only
+  the daily's number and the best depth (the mode is named once, in the mode switch).
+- Seven packs are one row that scrolls sideways, with the picked pack brought into view.
+- Help sheet (the shell's, opened by **?**): description and three steps, 27 words, no level or mode pills.
+- Contrast: the refusal text and "Pass?" in the dark theme 7.4:1 (was 3.1); the placeholder 4.2 light / 5.2 dark
+  (was 2.5 / 3.3). The dive log's Share / Finish bar has its own backing.
+- Motion: the sky, sun, clouds and waves stop once the dive has begun (11 running animations while answering, none
+  off screen; was 19 with 9 on the sky). Under a shell sheet everything pauses except the title screen's one-shot
+  entrance, so the title is never left at its empty first frame.
+
+## Performance (version 2.2, code round 4; measurements in `/home/claude/notes/code-round4.md`)
+
+- **Two chunks.** The title screen's chunk (`Game.tsx` with `light.ts`, `Home`, `Scene`, the keyboard, `kosha.ts`)
+  carries no platform pack: 59 KB raw. The rules and banks (`engine.ts` → `logic`, `content`, `match`, with
+  dhatu, vocab, sentences, sandhi, shabda, subhashita, samasa) load with `import()` next to the two word-list
+  files, after the title is up. `light.ts` holds tiers, worlds, the dive's constants and the pure helpers the title
+  and frame need (`content.ts` and `logic.ts` re-export them; tests may import from either).
+- **After the lists arrive**, set-up runs in slices of ≤ 5 ms between frames (`prepare`: prompt infos via
+  `infoSteps()`, then the variety set via `dailyHistorySteps`), then the dive is set up, then the swipe index
+  starts building (`prebuildGlide`) — ready before the first prompt instead of seconds into it. The lexicon's
+  vocabulary passes yield every 250 entries.
+- **Typing** re-renders only the entry, the status line and the keyboard wrapper: the key grid (`Keys` in
+  `GlideKeyboard.tsx`) renders once per look and reads taps in a capture handler against the current text;
+  `Dive`, `PromptCard`, `Top`, `Gauge`, `Scene`, `Drift` are memoised; the hint view is computed per state.
+- **Clock**: `Clock` (one per prompt) is the only part that updates ten times a second; the ring steps once a
+  second with no transition; the bar's pill and the e2e snapshot are fed once a second; today's dive is saved on
+  every event and on `pagehide` / hidden, not every second. `StartButton` holds the preview's three-second count.
+- **Focus** on Start / Next moves after the new screen has painted (no `autoFocus` layout in the commit).
+- **Dive before the lists are in**: the title stays; the button shows three waiting dots (`aria-busy`) and the
+  descent starts when the dive is set up.
 
 ## Acceptance tests
 
-- `content.test.ts`: every bank item traces to a pack entry or engine call (ids resolve; surfaces are members of
-  the cited `Forms`); every surface passes `validateDeva`; ≥ 300 prompts; every bank ≥ 8; every prompt offered
-  at level L has ≥ 6 answers of level ≤ L; counts per level meet *Minimum content*; the lazy families' level
-  rule equals the built prompt's level.
-- `content.test.ts`: banks say what the prompts say — the part-of-speech topics hold every such pack word; the
-  first-sound, length and conjunct prompts hold every dictionary-form word of that shape; `num:1-10` takes 1–4
-  in three genders; the second-case prompt takes neuter citation forms; लट् takes prefixed verbs; the pronoun
-  prompt takes एक; no bank holds a dual of एक; a two-prefix verb is under its first prefix.
-- `content.test.ts`: cross-lists — every id in `CROSS_LISTS` resolves to a pack entry and each cross-listed word
-  is an answer of its topic; `topicOf` names the topic a vocab word is filed under.
-- `content.test.ts`: tiers — every prompt has all six tiers non-empty; tier order is monotone in (score, pack
-  order); no jewel cut separates equal scores unless the class is larger than 40 or than 15 % of the bank; the shares of the five lower
-  tiers are near 14 / 10 / 28 / 28 / 20 %; pinned sanity cases (गजः is फेनः among animals; a dual is rarer than
-  its singular; लट् prathama-puruṣa singular of a level-1 root is फेनः; शतम् is not the jewel of the tens; the
-  chip word is फेनः); tiers do not depend on level, seed or build order.
-- `content.test.ts`: game-local Sanskrit — the strings in the table above are exactly `LOCAL_SANSKRIT`, each is
-  valid NFC Devanagari, and no other Devanagari word literal exists in the game's non-test source.
-- `match.test.ts`: `spellingKey` equivalences are accepted; stem and citation both resolve; every accepted
-  spelling of every prompt resolves to its own item exactly, at every level.
-- `match.test.ts`: suggestions — each row of the slip table earns a suggestion within budget and none over it;
-  nothing is ever *accepted* that is not an exact spelling or stem; no suggestion when the first sound or the
-  ending differs (the tables of real-word cases from the Sanskrit review are pinned: गजाः, बाला, हरिणी, फलः,
-  पूर्वा, द्वादशः, गच्छन्ती, पठितम् → `ending` or `elsewhere`; द्रष्ट्वा-type cross-root cases → no suggestion of
-  another root); a word the packs know in any way is never suggested away; two answers within budget →
-  `near`; short answers are exact-only but still make a near-miss ambiguous; budgets by level and length;
-  property test: for 2,000 seeded single named slips of bank answers the verdict is a suggestion of the
-  original answer or a refusal, never an acceptance and never another answer.
-- `input.test.ts`: Roman typing — a table of words typed key by key gives the expected Devanagari; Backspace;
-  mixing on-screen keys and Roman keys keeps the text well-formed.
-- `logic.test.ts`: determinism (same seed, level, mode, pack → same dive); 7 distinct prompts, first is `cat`,
-  family cap, all offered at the level; daily over 30 seeds uses ≥ 60 distinct prompts at L2 and ≥ 35 at L1; no
-  prompt is in every dive of a level.
-- `logic.test.ts`: transitions — preview → answering → reveal → next … → log; refusals and suggestions keep the
-  round open and cost nothing; a suggestion is taken only by `acceptSuggestion` (or at the bell) and scores one
-  tier lower, never below फेनः; reuse within a dive is refused; pass, timeout with accepted text, with a
-  suggestable text, with refused text, with empty text; hints (counts per level, two stages, target is unused,
-  of the player's level, not the topic's own name, not a one-akṣara word when there is another); no transition
-  after the log.
-- `logic.test.ts`: simulation — for every level × 25 seeds: a jewel bot scores ≥ 650 and 3 ★ (700 and पातालम्
-  unless two prompts share their jewel); a foam bot scores ≥ 70 and 1 ★; a "learner" bot (answers only words of
-  its level) finishes with 1–3 ★; a random bot (garbage, passes, timeouts, hints, suggestions taken and ignored)
-  always terminates in ≤ 200 steps with invariants intact (points = sum of the scored tiers, depth = points ×
-  100, used keys unique).
-- `logic.test.ts`: result — outcome and stars per the table; the share line is exactly seven tier emoji and the
-  level; review has seven rows and no Devanagari outside `sa`; mastery ids match the documented patterns and
-  resolve to pack items, `correct: false` for a suggested answer; save → restore round-trips at every step
-  (suggestions included) and rejects another day, seed, level or a tampered record.
-- `e2e.spec.ts` (390 px): a full daily dive typed on the akṣara keyboard to the result screen (a jewel on each
-  prompt → 700, 3 ★, seven 💎 in the share); refusal path (unknown word, known word that does not fit, a
-  suggestion taken, a new word typed over a refused one, clear, pass in two taps, timeout); reload resumes the
-  daily, a finished daily shows its log read-only and is not submitted twice; the dive log opens at its top and
-  shows a jewel only on request; practice has no clock and shows the pack picker; Roman typing on a physical
-  keyboard, Enter submits even when a tool button has the focus; IAST script; 360 × 640 fits without
-  horizontal overflow with all keyboard rows visible; no console errors.
+What each test file must assert in version 2.1. Every file that touches a prompt starts with
+`await loadKosha()`. Tests pick prompts by kind and size from the catalogue, never by a hard-coded id. Items
+marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the e2e items are).
+
+**`kosha.test.ts`** (new)
+1. Before `loadKosha()`, `koshaReady()` is false and `kosha()` throws; after it, both files are in memory and a second call returns at once.
+2. `installKosha` rejects, with an error naming the row: a wrong `version`; a word row that is not `[string, string, gender, number]`; a duplicate id; an id that does not start with its kind; a member whose word, ref or gloss index is out of range or whose rarity is outside 0–999; a jewel that is not a word index; a `label` that is not a non-empty string.
+3. The shipped files pass, and `python3 -I kosha/build/validate.py` agrees.
+3a. **(2.1)** A word row whose frequency is not a non-negative integer (−1, 2.5, NaN) is rejected with an error naming the row.
+3b. **(2.1)** A catalogue entry with `gloss: -1` is accepted (`prompt.gloss` is ''); any other value outside the glosses is rejected.
+
+**`content.test.ts`**
+4. `LOCAL_SANSKRIT` is exactly the documented list and every string passes `validateDeva`.
+5. `FAMILIES` is the five open kinds plus the eight grammar families; no `cat`, `adi`, `aksharas`, `sankhya` prompt id exists.
+6. Every catalogue entry gives a prompt with the same id, kind, title, chip and `daily`; adding an entry to a fixture catalogue yields a prompt with no code change.
+7. For every open prompt: answer keys are unique; `tier` never falls along `answers`; `tierCounts` equals the counted tiers and, for the non-jewel part, `koshaTierSizes(n)`; the jewels are the catalogue's; `tail` ⇔ rarity ≥ 300; `senses` is non-empty ⇔ the member has a `headId`; every answer has a `gloss` and a `ref`; no stem equals another answer's key; no stem is owned twice; verb rows have no stems.
+8. `koshaTierSizes`: the formula at n = 30, 60, 150, 1,000, 5,000; sums to n; every tier non-empty from n = 5; the first n tiers one each below 5.
+9. `headProblems()` is empty for the shipped pack; a fixture member whose `headId` names nothing makes `getPrompt` throw outside production.
+10. Grammar prompts: version 1's assertions for the eight kept families (banks, level floors, `MIN_BANK`, `MIN_REACHABLE`, `rankAndTier`, chips floated), plus: `grammar` is true, `daily` false, the title begins "Name ", no answer is `tail`, `ref` is `pack:<name>`.
+11. `lexicon()` holds every accepted spelling of every prompt, every kośa nominative, every kośa stem of a non-verb row, the number words and the game's names; `lexiconSteps()` run to its end gives the same map as `lexicon()`, and `promptSteps(id)` the same bank as `getPrompt(id)`, also when one is interrupted by the other.
+12. `filedUnder`: a word of one open prompt typed on another returns that prompt's label; never a `shape` prompt's; never `notId`; undefined for a platform-only word. `promptLabel` on the catalogue's title patterns.
+13. `bankOverlap` is symmetric, 1 for a prompt with itself, 0 with a grammar prompt, and above 0.5 for a synonym set inside its class.
+14. `swipeWords()` yields every kośa nominative and every platform spelling, weights within 0–250, and never depends on a prompt.
+15. Sanskrit accuracy: every pack word, chip and title run passes `validateDeva`; no answer of an open prompt comes from anywhere but a pack row.
+15a. **(2.1)** An open prompt's `gloss` is the catalogue's prompt gloss; grammar prompts have none. A member without a gloss of its own has `gloss === prompt.gloss`.
+15b. **(2.1)** `locusOf`: "Amarakośa 2.5.1" → itself; "AK 2.6.56" → "Amarakośa 2.6.56"; "Rāmāyaṇa (corpus)" → "Rāmāyaṇa"; "Mahābhārata (corpus)" → "Mahābhārata"; "dictionary", "corpus (DCS)", "curated list", "course vocabulary", "Amarakośa" (no verse), "Śabdakalpadruma" → null.
+
+**`match.test.ts`**
+16. Version 1's verdict tests, on banks taken from the catalogue: exact, stem, visarga-h, malformed, elsewhere, ending, near, unknown; the slip table and budgets.
+17. A tail word's stem is accepted like its nominative (`via: 'stem'`).
+18. A kośa word of another prompt is `elsewhere`, never `unknown`, and a slip of a word whose misspelling is itself a kośa word is not suggested.
+19. Head preference: one taught word and one or more tail words equally close → the taught word is suggested; two taught words → `near`; a tail word strictly closer → `near`; a lone tail word → suggested. A jewel-tier tail word is never suggested when a taught word is as close.
+20. `answerByKey` returns the answer for its own key and null for a stem.
+21. `check()` p95 under 5 ms on the largest bank over 4,000 mixed inputs; `warmSteps(ids)` run to its end leaves verdicts identical to a cold `check`.
+
+**`logic.test.ts`**
+22. `pickPrompts(seed, level, 'all', true)` is the same for levels 1–5 over ≥ 200 seeds; seven distinct ids; the first is a `kind` prompt; counts per kind are 2–3 `syn`, 2–3 `kind`, 1 `lore`, 1 `shape`, 0–1 `verb`; only `daily` prompts; at most one bank under 60; no pair with `bankOverlap` above 0.5; a jewel bot scores 700 on every seed.
+22a. **(2.1, D6)** Over ≥ 1,000 seeds no daily holds more than `MAX_HARD_DAILY` (2) prompts whose `easy` is 0.
+23. Packs: `packsFor(1)` has no `grammar`; `packsFor(2)` has it; `grammar` gives only grammar families and respects `minLevel`; an unoffered pack falls back to `all`.
+23a. **(2.1, D9)** A pack of one kind is offered iff the catalogue has ≥ `MIN_PACK` (5) prompts of it; its dive holds every prompt of that kind when there are fewer than seven, is topped up to seven distinct open prompts, and holds only that kind when there are seven or more.
+24. Hints point only at answers with rarity under 300; `canHint` is false when none is left or no hints remain; `hintView` shows the answer's `gloss`.
+25. `toResult`: mastery events only for answers with `senses` (a `headId`), none for a tail word, `correct: false` for a corrected spelling; review notes use the prompt's `label` (an unanswered prompt: "<label> · missed", with a taught word or else the jewel as its example, never a tail word); a review `en` is empty when the answer's gloss is the prompt's own; `share` is seven emoji with no level suffix.
+25a. **(2.1, round 3)** `logRows(...).samples`: over ≥ 300 dives no sample outside tier 5 is a tail word; tier 5 holds at most the prompt's first jewel; a tier whose answers are all tails has an empty sample list (its count is still given).
+25b. **(2.1)** `hintView` stage 1 shows the answer's gloss, or its first sense's gloss when the answer has none.
+25c. **(2.1)** `swipeWords()` yields no pack word that no catalogue member holds.
+26. Stars: the bot table of this document holds within a tolerance (foam-only 1★ in every dive at every level; at levels 2–5 random known word median 2★ and rarest of three 3★ in 40–70 % of dives; at level 1 random known word 2★ or more in ≥ 25 % and rarest of three in ≥ 50 %; jewel bot 700 and 3★).
+27. Daily persistence: save, restore and replay as in version 1; a record with `v: 1` restores to null; `idle()` needs no pack.
+28. Simulation: full sessions for levels 1–5 over ≥ 25 seeds in each mode and pack (win, lose, pass, timeout, suggestion taken).
+29. `probe(state, typable)` returns a jewel, a foam word, a `tailWord` that is a non-jewel tail answer, an `elsewhere` word that is not an answer, and a typo that earns a suggestion.
+
+**`glide.test.ts`** (owned by the swipe engineer) — unchanged; its dictionary fixture should be regenerated from `swipeWords()`.
+
+**`e2e.spec.ts`** (done; 21 tests)
+30. Daily: seven jewels on the akṣara keyboard reach the log, 700 points, 3 stars, a seven-emoji share with no suffix; the first prompt is a `kind` prompt; every card is one sentence beginning "Name"; the dive log's share text carries the title screen's dive number (one number).
+31. Refusals cost nothing: unknown; known elsewhere ("Filed under …" or "Not on this card."); reuse; a slip earns a question and a yes scores one tier lower; hint in two stages; pass in two taps; the jewel is shown only on request.
+32. Time up submits the entry; an empty entry scores nothing.
+33. A reload resumes the prompt and its clock; a finished dive is read-only, its Back goes to the title screen, and Dive there shows the log again.
+34. Two sessions get the same seven ids; level 1 and level 5 get the same seven ids, with 60 s / 25 s clocks and 3 / 0 hints.
+35. A kośa word is accepted and the reveal shows the kośa mark, then a locus only if there is one, never "dictionary"/"corpus"; the reveal does not print the prompt's own gloss; a well-known word has no such line.
+36. Practice offers seven packs, has no clock, and the grammar pack gives only grammar prompts; level 1 has no grammar pack; the synonyms pack gives seven `syn` prompts.
+37. Physical keyboard, IAST script, title-screen links, and the 360 × 640 fit, as in version 1.
+38. A word swiped with real touch events lands in the entry, the strip marks it, ⏎ is still on screen; with Swipe off a path types nothing, taps still type, and the choice survives a reload.
+39. First visit in the app (no `e2e`): the title screen with Dive drawn (opacity 1), no help sheet; ✕ on the title screen leaves without "Leave this game?".
+40. Single-game build (`window.__SAMSKURU_GAME__` set, storage empty): title screen, no help sheet, no ✕, **?** present.
+41. 640 × 360 and 844 × 390: Dive, a mode link, the level step and the swipe switch on screen; while answering the card, entry, hint, pass, a key of each of the five rows, ⌫ and ⏎ on screen; the reveal and Next on screen; no sideways scroll.
+42. 360 × 640: on a prompt whose title wraps to two lines, a hint (both stages) lies wholly inside the card and the title is still in view.
+43. A forced tap on Next and an Enter right after a verdict leave the reveal up; a forced tap on Start right after Next leaves the preview up; both work once armed.
+44. The swipe tip shows on the first prompt, takes no height (⏎ ≤ 640 at 360 × 640), goes when a word is typed, does not come back after clearing or a reload.
+45. Word-list chunks aborted on a reload in the middle of a daily: the title screen with "did not load", a Reload button, Dive disabled, no crash screen; with the chunks back, Reload resumes the daily at its second prompt.
+46. **(2.2)** Rules and word-list chunks held back: Dive tapped → the title stays, the button is `aria-busy` with the waiting dots; released → the preview.
+
+**Logic additions (2.2), for `logic.test.ts`** — 22b. `pickPrompts(..., true, avoid)` never returns an id in `avoid` when the pool allows (relaxation order: avoid first, then small bank, jewel, overlap, hard cap); without `avoid` the result is unchanged. 22c. `dailyHistorySteps(seeds, before)` run to its end equals `dailyHistory`; its result is the union of the last `RECENT_DAYS` draws; deterministic. 22d. Over 150 consecutive days drawn as `Game.tsx` draws them (anchor every `ANCHOR_DAYS` from `firstDay`), every 30-day window holds ≥ 110 distinct prompts. 22e. `restoreDaily(raw, …, avoid)` restores a dive saved without the exclusion. 15c. `infoSteps()` run to its end makes `koshaInfos()`/`grammarInfos()` equal to a cold call.
+
+**Platform (`src/sdk/share.test.ts`, owned by the platform; recommended)** — `dailyNumber` counts from `firstDay` when given (#1 on that day, never below 1) and equals `puzzleNumber` without it; `shareText` ends with the app link unless `standaloneGame()` names the game, then with the page's own address; `validateManifest` rejects a `firstDay` that is not YYYY-MM-DD.
 
 ## Out of scope / later
 
-- **Synonym prompts** ("another word for water") — the most Sanskrit prompt there is, but it needs an
-  Amarakośa-style synonym pack; the vocab pack has only 49 small groups.
-- Declining the 842 vocabulary nouns that carry a `paradigm` link (गजेन for "any तृतीया form"). The link is
-  documented as safe for stem substitution, but no game does it yet and it deserves its own engine function
-  with tests. Until then the case prompts accept the ≈170 paradigm words only, and their note says so with examples.
-  This is the largest fairness gap left: गृहे and ग्रामात् are refused as "not in our lists".
-- Perfects, aorists, passives and causatives; prefixed forms outside लट्; feminine and neuter forms of adjectives
-  and participles. The packs do not have them, so they are honestly refused.
-- A descent animation between prompts, sound of its own, a "how you compared" readout (needs other players).
-- Live rarity from real players (needs a server), archive of past dailies, party mode, audio.
-- An editorial override table for tiers once a teacher has played the prompts.
+- An online judge, or any model deciding whether a word fits.
+- A review queue for unknown words (needs a backend and a privacy note).
+- Adjectives, indeclinables and plural-only words in the kośa pack.
+- The phone's own keyboard as an input option (evaluated in `glide-report.md` §10; not built).
+- Player-frequency rarity; an archive of past dives.
 
 ## Open questions
 
-1. **Reviewer:** the game-local strings above; whether the seven lower worlds should follow the Bhāgavata
-   order (used) or the Viṣṇu Purāṇa's (atala, vitala, nitala, gabhastimat, mahātala, sutala, pātāla); whether प्रवालः
-   (m.) or प्रवालम् (n.) is the better display form for "coral".
-2. **Owner:** clocks per level are a first guess from bot timing, not from players — watch where testers time
-   out. A spelling suggestion costs one tier (Krillion's own autocorrect costs nothing): keep, or make it free for
-   the two lowest tiers?
-3. **Owner:** the daily differs by level so that every player gets answerable prompts; a single daily for all
-   levels would make share cards comparable across levels but would have to be vocabulary-only.
+1. **Licences** (above): a data licence for the Amarakośa net, and whether the project will ever be commercial.
+2. **Level 1.** 53 of the 165 daily-marked prompts have no first-year word (pack of 16 Dec 07:19). D6 caps them at
+   two per daily, so a beginner passes at most two of seven; the cap bound in 83 % of dives on the 05:42 pack.
+   More first-year heads in the catalogue would let the rule relax.
+3. **Human review** of the kośa pack: the head of each prompt, the hand-keyed lore lists, the jewels.
+4. **Standalone after a finished daily:** the result screen's Back restarts the game, which opens today's
+   read-only log (its Back then goes to the title screen). Opening a finished daily on the title screen instead
+   would change the reload behaviour that e2e item 33 pins.

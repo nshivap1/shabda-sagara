@@ -3,14 +3,25 @@ import assert from 'node:assert/strict';
 import { type GameSession, expectNoOverflow, gameSuite } from '../../../tests/e2e/harness';
 
 interface Snap {
-  phase: 'pick' | 'preview' | 'answer' | 'reveal' | 'log';
+  phase: 'home' | 'preview' | 'answer' | 'reveal' | 'log';
   mode: string;
   level: number;
   pack: string;
   packs: string[];
   index: number;
   promptId: string | null;
+  /** The seven prompt ids of the dive (empty before a pack is chosen). */
+  promptIds: string[];
+  /** The prompt's kind: syn · kind · lore · shape · verb, or a grammar family. */
   family: string | null;
+  /** The prompt is an open (kośa) prompt, not one of the grammar pack. */
+  kosha: boolean;
+  /** Swipe typing is on. */
+  glide: boolean;
+  /** The catalogue's gloss of the prompt itself (open prompts): a member without its own gloss carries it, and the reveal leaves it out. */
+  promptGloss: string | null;
+  /** The once-only swipe tip is on screen. */
+  tip: boolean;
   text: string;
   timed: boolean;
   leftMs: number;
@@ -29,6 +40,8 @@ interface Snap {
   jewelsFound: number;
   jewel: string | null;
   foam: string | null;
+  /** A rare kośa-only answer of the prompt that is not its jewel. */
+  tailWord: string | null;
   elsewhere: string | null;
   typo: { typed: string; answer: string } | null;
   recorded: boolean;
@@ -41,6 +54,9 @@ const snap = (g: GameSession): Promise<Snap> => g.state<Snap>();
 const JEWEL = '💎';
 const FOAM = '🫧';
 const MISS = '✖️';
+const OPEN_KINDS = ['syn', 'kind', 'lore', 'shape', 'verb'];
+const GRAMMAR_FAMILIES = ['linga', 'vibhakti', 'shabda', 'lakara', 'dhatu', 'krt', 'upasarga', 'samasa'];
+const DEVANAGARI = /[ऀ-ॿ]/;
 
 async function typeWord(g: GameSession, word: string): Promise<void> {
   for (const k of keysOf(word)) await g.tap(`key-${k}`);
@@ -49,10 +65,45 @@ async function typeWord(g: GameSession, word: string): Promise<void> {
 async function clearEntry(g: GameSession): Promise<void> {
   for (let i = 0; i < 40 && (await snap(g)).text !== ''; i++) await g.tap('key-backspace');
 }
-/** Preview → answering. */
+/**
+ * Draws a word over the keyboard with one finger: real touch events through the centres of its keys (the keys a
+ * typist would tap, a doubled key visited once), about 12 px apart.
+ */
+async function swipeWord(g: GameSession, word: string): Promise<void> {
+  const cdp = await g.page.context().newCDPSession(g.page);
+  const keys = keysOf(word).filter((k, i, all) => i === 0 || k !== all[i - 1]);
+  const centres: { x: number; y: number }[] = [];
+  for (const k of keys) {
+    const b = await g.page.locator(`[data-testid="key-${k}"]`).boundingBox();
+    assert.ok(b, `key ${k} is on screen`);
+    centres.push({ x: b.x + b.width / 2, y: b.y + b.height / 2 });
+  }
+  const path = [centres[0] as { x: number; y: number }];
+  for (let i = 1; i < centres.length; i++) {
+    const a = centres[i - 1] as { x: number; y: number };
+    const b = centres[i] as { x: number; y: number };
+    const steps = Math.max(2, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 12));
+    for (let k = 1; k <= steps; k++) path.push({ x: a.x + ((b.x - a.x) * k) / steps, y: a.y + ((b.y - a.y) * k) / steps });
+  }
+  const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', at?: { x: number; y: number }): Promise<unknown> =>
+    cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at ? [{ x: Math.round(at.x * 10) / 10, y: Math.round(at.y * 10) / 10, id: 1 }] : [] });
+  await touch('touchStart', path[0]);
+  for (const at of path.slice(1)) await touch('touchMove', at);
+  await touch('touchEnd');
+  await cdp.detach();
+}
+/** Title screen → the first prompt's preview (the descent is instant under reduced motion, which the harness sets). */
+async function dive(g: GameSession): Promise<void> {
+  await g.waitForState("s => s.phase === 'home'");
+  await g.tap('begin');
+  await g.waitForState("s => s.phase === 'preview'");
+}
+/** (Title screen →) preview → answering. */
 async function start(g: GameSession): Promise<Snap> {
-  await g.waitForState("s => s.phase === 'preview' || s.phase === 'answer'");
-  if ((await snap(g)).phase === 'preview') await g.tap('start');
+  await g.waitForState("s => s.phase === 'home' || s.phase === 'preview' || s.phase === 'answer'");
+  if ((await snap(g)).phase === 'home') await dive(g);
+  // Start ignores taps for a moment after Next (a double tap on Next must not skip the preview)
+  if ((await snap(g)).phase === 'preview') await g.page.locator('[data-testid="start"][aria-disabled="false"]').click();
   await g.waitForState("s => s.phase === 'answer'");
   return snap(g);
 }
@@ -68,12 +119,19 @@ async function cont(g: GameSession): Promise<void> {
   await g.waitForState("s => s.phase !== 'reveal'");
 }
 
-gameSuite('shabda-sagara', ({ open }) => {
+gameSuite('shabda-sagara', ({ open, openRoute }) => {
   test('daily: seven jewels typed on the akṣara keyboard reach the dive log, 3 stars and a seven-emoji share', async () => {
     const g = await open({ mode: 'daily', level: 2, seed: 42 });
+    // the title screen is up at once; the snapshot appears when the word lists are in memory
+    await g.waitForState("s => s.phase === 'home'");
+    const diveNo = Number(/^Dive #(\d+)/.exec(await g.page.locator('[data-testid="dive-no"]').innerText())?.[1]);
+    assert.ok(diveNo >= 1, 'the title screen numbers the daily');
     let first = await snap(g);
-    assert.equal(first.phase, 'preview');
-    assert.equal(first.family, 'cat', 'the first prompt is a vocabulary topic');
+    assert.equal(first.phase, 'home', 'a new dive opens on the title screen');
+    assert.equal(first.family, 'kind', 'the first prompt names a kind of thing');
+    assert.equal(first.promptIds.length, 7);
+    assert.ok(first.promptIds.every((id) => OPEN_KINDS.includes(id.split(':')[0] as string)), `the daily has open prompts only: ${first.promptIds.join(' ')}`);
+    for (const kind of ['syn', 'kind', 'lore', 'shape']) assert.ok(first.promptIds.some((id) => id.startsWith(`${kind}:`)), `the daily has a ${kind} prompt`);
     const seen = new Set<string>();
     for (let i = 0; i < 7; i++) {
       const s = await start(g);
@@ -81,13 +139,16 @@ gameSuite('shabda-sagara', ({ open }) => {
       assert.ok(s.timed && s.leftMs > 0 && s.leftMs <= 45000, 'level 2 has a 45 s clock');
       assert.ok(s.promptId && !seen.has(s.promptId), 'seven different prompts');
       seen.add(s.promptId as string);
+      // the card is one sentence that begins "Name"
+      assert.match(await g.page.locator('[data-testid="title"]').innerText(), /^Name \S/);
       const after = await answer(g, s.jewel as string);
       assert.equal(after.last, 'accepted');
       assert.equal(after.tiers[i], 5);
       assert.equal(await g.page.locator('[data-testid="reveal"]').getAttribute('data-tier'), '5');
       assert.equal((await g.page.locator('[data-testid="reveal-points"]').innerText()).trim(), '+100');
-      const cells = await g.page.locator('[data-testid="bank"] [data-testid^="bank-"]').count();
-      assert.equal(cells, 6, 'the reveal shows how many answers each tier holds');
+      // every jewel is a whole world: the reveal says which one was reached, and the gauge is at the new depth
+      assert.equal(await g.page.locator('[data-testid="crossed"]').count(), 1, 'the new world is announced');
+      assert.equal(await g.page.locator('[data-testid="gauge"]').getAttribute('data-depth'), String(after.depth));
       await cont(g);
     }
     first = await snap(g);
@@ -99,10 +160,27 @@ gameSuite('shabda-sagara', ({ open }) => {
     const depthBox = await g.page.locator('[data-testid="final-depth"]').boundingBox();
     assert.ok(depthBox && depthBox.y >= 56 && depthBox.y < 400, `final depth at y=${depthBox?.y}`);
     assert.equal(await g.page.locator('[data-testid^="log-"]').count(), 7);
-    assert.match(await g.page.locator('[data-testid="jewel-0"]').innerText(), /You found/);
+    assert.equal(await g.page.locator('[data-testid="jewel-0"]').getAttribute('data-found'), 'true', 'the row says the jewel was found');
     assert.equal(await g.page.locator('[data-testid^="show-jewel-"]').count(), 0, 'nothing to reveal when every jewel was found');
+    // how the card's answers split over the six tiers is behind the row's button, closed until asked for
+    assert.equal(await g.page.locator('[data-testid="samples-0"]').count(), 0);
     await g.tap('more-0');
     assert.ok((await g.page.locator('[data-testid="samples-0"] li').count()) === 6, 'sample answers for all six tiers');
+    const counts = await g.page.locator('[data-testid^="count-0-"]').allInnerTexts();
+    assert.equal(counts.length, 6, 'the row shows how many answers each tier holds');
+    assert.ok(counts.every((c) => /^\d+$/.test(c.trim())) && Number(counts[5]) >= 1, `tier counts ${counts.join(' ')}`);
+    assert.ok(await g.page.locator('[data-testid="share"]').isVisible());
+    // one number everywhere: the share card numbers the dive as the title screen did
+    await g.page.evaluate(() => {
+      (navigator as unknown as { share: (d: { text: string }) => Promise<void> }).share = async (d) => {
+        (window as unknown as { __shared: string }).__shared = d.text;
+      };
+    });
+    await g.tap('share');
+    await g.page.waitForFunction(() => typeof (window as unknown as { __shared?: string }).__shared === 'string');
+    const shared = await g.page.evaluate(() => (window as unknown as { __shared: string }).__shared);
+    assert.match(shared, new RegExp(`^\\S+ #${diveNo} · `), `title screen Dive #${diveNo}, share card "${shared.split('\n')[0]}"`);
+    assert.match(shared, /\/#\/play\/shabda-sagara$/, 'the card ends with the link to the game');
     await expectNoOverflow(g);
     await g.tap('finish');
     const rec = await g.expectResult();
@@ -110,7 +188,7 @@ gameSuite('shabda-sagara', ({ open }) => {
     assert.equal(rec.result.score, 700);
     assert.equal(rec.result.correct, 7);
     assert.equal(rec.stars, 3);
-    assert.equal(rec.result.share, `${JEWEL.repeat(7)} · L2`);
+    assert.equal(rec.result.share, JEWEL.repeat(7), 'seven emoji and no level: the daily is the same at every level');
     await expectNoOverflow(g);
     g.expectClean();
     await g.close();
@@ -129,7 +207,7 @@ gameSuite('shabda-sagara', ({ open }) => {
     assert.equal(s.reason, 'unknown');
     assert.equal(s.phase, 'answer');
     assert.equal(s.points, 0);
-    assert.match(await status.innerText(), /not in our lists/);
+    assert.match(await status.innerText(), /^Not on the list\.$/);
     assert.equal(s.text, 'ककक', 'the refused word stays in the entry to be fixed');
     assert.equal(s.stale, true);
     // ⌫ edits the refused word; any other key starts a new one; ✕ clears
@@ -147,7 +225,7 @@ gameSuite('shabda-sagara', ({ open }) => {
     await typeWord(g, s.elsewhere as string);
     await g.tap('key-enter');
     await g.waitForState("s => s.last === 'refused' && s.reason === 'elsewhere'");
-    assert.match(await status.innerText(), /does not score on this card|not on this card|cannot count it/);
+    assert.match(await status.innerText(), /^(Filed under .+[.…]|Not on this card\.)$/);
     await clearEntry(g);
 
     // hint: meaning first, then first akṣara and length; only the first tap costs a hint
@@ -157,7 +235,7 @@ gameSuite('shabda-sagara', ({ open }) => {
     assert.equal(await g.page.locator('[data-testid="hint-text"]').getAttribute('data-stage'), '1');
     await g.tap('hint');
     await g.waitForState('s => s.hintStage === 2 && s.hintsLeft === 1');
-    assert.match(await g.page.locator('[data-testid="hint-text"]').innerText(), /begins with/);
+    assert.match(await g.page.locator('[data-testid="hint-text"]').innerText(), /… · \d+ akṣaras|1 akṣara/);
     assert.ok(await g.page.locator('[data-testid="hint"]').isDisabled());
 
     // a misspelling one slip from an answer is not accepted: the game asks, and a yes counts one tier lower
@@ -170,7 +248,7 @@ gameSuite('shabda-sagara', ({ open }) => {
     s = await snap(g);
     assert.equal(s.phase, 'answer', 'a suggestion does not end the round');
     assert.equal(s.points, 0);
-    assert.match(await status.innerText(), /Did you mean/);
+    assert.match(await status.innerText(), /^Did you mean .+\?\s*Yes$/i);
     // typing on withdraws the question
     await g.tap('key-क');
     await g.waitForState('s => s.suggest === null');
@@ -196,7 +274,7 @@ gameSuite('shabda-sagara', ({ open }) => {
     assert.ok(s.reason === 'used' || s.reason === 'elsewhere', `reason ${s.reason}`);
     await clearEntry(g);
 
-    // pass takes two taps: nothing scored, the reveal says so and still shows the bank
+    // pass takes two taps: nothing scored, and the reveal says so
     const before = s.points;
     await g.tap('pass');
     await g.page.waitForTimeout(150);
@@ -207,7 +285,8 @@ gameSuite('shabda-sagara', ({ open }) => {
     assert.equal(s.points, before);
     assert.equal(s.tiers[1], null);
     assert.equal(await g.page.locator('[data-testid="reveal"]').getAttribute('data-tier'), 'miss');
-    assert.equal(await g.page.locator('[data-testid="bank"] [data-testid^="bank-"]').count(), 6);
+    assert.equal(await g.page.locator('[data-testid="reveal-points"]').count(), 0);
+    assert.match(await g.page.locator('[data-testid="reveal"]').innerText(), /Passed/);
     await cont(g);
 
     // finish the dive with the easiest answers
@@ -220,10 +299,10 @@ gameSuite('shabda-sagara', ({ open }) => {
     assert.equal(s.phase, 'log');
     assert.equal(s.accepted, 6);
     // the jewel of a prompt is shown only on request
-    const jewelRow = g.page.locator('[data-testid="jewel-1"]');
-    assert.ok(!/The jewel|A jewel \(/.test(await jewelRow.innerText()), 'the jewel is not spoiled');
+    assert.equal(await g.page.locator('[data-testid="jewel-1"]').getAttribute('data-found'), 'false');
+    assert.equal(await g.page.locator('[data-testid="jewel-word-1"]').count(), 0, 'the jewel is not spoiled');
     await g.tap('show-jewel-1');
-    assert.match(await jewelRow.innerText(), /jewel/i);
+    assert.match(await g.page.locator('[data-testid="jewel-word-1"]').innerText(), /[ऀ-ॿ]/, 'the jewel is shown on request');
     assert.equal(await g.page.locator('[data-testid="show-jewel-1"]').count(), 0);
     await g.tap('finish');
     const rec = await g.expectResult();
@@ -292,46 +371,97 @@ gameSuite('shabda-sagara', ({ open }) => {
     assert.equal(s.recorded, true);
     assert.equal(s.accepted, 7);
     assert.equal(await g.page.locator('[data-testid^="log-"]').count(), 7);
-    // a recorded dive is read-only: its button leaves, it is not submitted a second time
+    // a recorded dive is read-only: its Back goes to the title screen, it is not submitted a second time
     const plays = (): Promise<number> => g.page.evaluate(() => JSON.stringify(window.localStorage).split('"plays').length);
     const before = await plays();
     await g.tap('finish');
-    await g.page.waitForSelector('[data-testid="game-host"]', { state: 'detached' });
+    await g.waitForState("s => s.phase === 'home'");
     assert.equal(await g.page.locator('[data-testid="result"]').count(), 0);
     assert.equal(await plays(), before);
+    // and Dive from there shows today's log again
+    await g.tap('begin');
+    await g.waitForState("s => s.phase === 'log' && s.recorded");
     g.expectClean();
     await g.close();
   });
 
-  test('daily: everyone at a level gets the same seven prompts today', async () => {
+  test('daily: everyone gets the same seven prompts today, at every level', async () => {
     const a = await open({ mode: 'daily', level: 2 });
     const b = await open({ mode: 'daily', level: 2 });
+    await a.waitForState("s => s.phase === 'home'");
+    await b.waitForState("s => s.phase === 'home'");
     const sa = await snap(a);
     const sb = await snap(b);
-    assert.ok(sa.promptId);
-    assert.equal(sa.promptId, sb.promptId);
-    assert.equal(sa.jewel, sb.jewel);
+    assert.equal(sa.promptIds.length, 7);
+    assert.deepEqual(sa.promptIds, sb.promptIds);
     await a.close();
     await b.close();
+    // level 1 and level 5 differ in clock and hints only
+    const low = await open({ mode: 'daily', level: 1, seed: 21 });
+    const high = await open({ mode: 'daily', level: 5, seed: 21 });
+    await low.waitForState("s => s.phase === 'home'");
+    await high.waitForState("s => s.phase === 'home'");
+    const s1 = await snap(low);
+    const s5 = await snap(high);
+    assert.equal(s1.promptIds.length, 7);
+    assert.deepEqual(s1.promptIds, s5.promptIds, 'the seven prompt ids are the same at level 1 and level 5');
+    assert.match(await low.page.locator('[data-testid="rule"]').innerText(), /· 60 s each ·/);
+    assert.match(await high.page.locator('[data-testid="rule"]').innerText(), /· 25 s each ·/);
+    assert.equal((await start(low)).hintsLeft, 3);
+    assert.equal((await start(high)).hintsLeft, 0);
+    await low.close();
+    await high.close();
   });
 
-  test('practice: pack picker, no clock, and the chosen pack decides the prompts', async () => {
+  test('a kośa word: a rare attested word that fits is accepted, and the reveal says where it comes from', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 42 });
+    const s = await start(g);
+    assert.ok(s.tailWord, 'the snapshot offers a rare kośa-only answer');
+    const after = await answer(g, s.tailWord as string);
+    assert.equal(after.last, 'accepted');
+    assert.equal(after.corrected, false);
+    assert.ok((after.tiers[0] as number) >= 2 && (after.tiers[0] as number) <= 4, `a rare word that is not the jewel scores fish, coral or pearl: ${after.tiers[0]}`);
+    const reason = g.page.locator('[data-testid="reveal-reason"]');
+    assert.equal(await reason.count(), 1, 'the reveal has the kośa line');
+    const line = (await reason.innerText()).trim();
+    // the source is named only when a reader can look it up (a numbered locus or an epic), never "dictionary" or "corpus"
+    assert.match(line, /^kośa( · \S.*)?$/i, `the kośa mark, then a locus if any: ${line}`);
+    assert.doesNotMatch(line, /dictionary|corpus|curated|course/i, `no boilerplate source: ${line}`);
+    assert.match((await reason.getAttribute('aria-label')) ?? '', /^From the kośa(: \S.*)?$/);
+    const word = (await g.page.locator('[data-testid="reveal-word"]').innerText()).replace(/\s+/g, ' ').trim();
+    assert.ok(word.includes(s.tailWord as string), `the word: ${word}`);
+    // a meaning that only repeats the prompt is left out
+    if (after.promptGloss) assert.notEqual(word, `${s.tailWord} ${after.promptGloss}`, `the reveal repeats the prompt: ${word}`);
+    await cont(g);
+    // a well-known word has no such line
+    const next = await start(g);
+    await answer(g, next.foam as string);
+    assert.equal(await g.page.locator('[data-testid="reveal-reason"]').count(), 0);
+    await expectNoOverflow(g);
+    g.expectClean();
+    await g.close();
+  });
+
+  test('practice: seven packs, no clock, and the chosen pack decides the prompts (grammar)', async () => {
     const g = await open({ mode: 'practice', level: 3, seed: 5 });
+    await g.waitForState("s => s.phase === 'home'");
     let s = await snap(g);
-    assert.equal(s.phase, 'pick');
-    assert.deepEqual(s.packs, ['all', 'words', 'nouns', 'verbs']);
-    await g.tap('pack-verbs');
-    assert.equal(await g.page.locator('[data-testid="pack-verbs"]').getAttribute('aria-checked'), 'true');
-    await g.tap('dive');
-    await g.waitForState("s => s.phase === 'preview'");
+    assert.deepEqual(s.packs, ['all', 'syn', 'kind', 'lore', 'shape', 'verb', 'grammar']);
+    assert.match(await g.page.locator('[data-testid="rule"]').innerText(), /^7 prompts · no clock · rarer words sink deeper$/);
+    await g.tap('pack-grammar');
+    assert.equal(await g.page.locator('[data-testid="pack-grammar"]').getAttribute('aria-checked'), 'true');
+    await expectNoOverflow(g);
+    await dive(g);
     s = await snap(g);
-    assert.equal(s.pack, 'verbs');
+    assert.equal(s.pack, 'grammar');
     assert.equal(s.timed, false);
     assert.equal(await g.page.locator('[data-testid="hud-time"]').count(), 0, 'no clock in practice');
     for (let i = 0; i < 7; i++) {
       s = await start(g);
-      assert.ok(['lakara', 'dhatu', 'krt', 'upasarga'].includes(s.family as string), `verbs pack gave ${s.family}`);
+      assert.ok(GRAMMAR_FAMILIES.includes(s.family as string) && !s.kosha, `the grammar pack gave ${s.promptId}`);
+      assert.match(await g.page.locator('[data-testid="title"]').innerText(), /^Name \S/);
       await answer(g, s.foam as string);
+      assert.equal(await g.page.locator('[data-testid="reveal-reason"]').count(), 0, 'a form from the tables is not a kośa word');
       await cont(g);
     }
     await g.tap('finish');
@@ -341,19 +471,27 @@ gameSuite('shabda-sagara', ({ open }) => {
     await g.close();
   });
 
-  test('level 1 offers only the mixed and the words pack', async () => {
+  test('packs by level: no grammar pack at level 1; a pack of one kind gives only that kind', async () => {
     const g = await open({ mode: 'endless', level: 1, seed: 3 });
-    const s = await snap(g);
-    assert.equal(s.phase, 'pick');
-    assert.deepEqual(s.packs, ['all', 'words']);
-    await g.tap('dive');
-    await g.waitForState("s => s.phase === 'preview'");
-    assert.equal((await snap(g)).timed, true);
+    await g.waitForState("s => s.phase === 'home'");
+    let s = await snap(g);
+    assert.ok(s.packs.includes('all') && s.packs.includes('syn') && s.packs.includes('kind'), `packs ${s.packs.join(' ')}`);
+    assert.ok(!s.packs.includes('grammar'), 'the grammar pack starts at level 2');
+    assert.equal(await g.page.locator('[data-testid="level-down"]').count(), 0, 'level 1 is the lowest');
+    await g.tap('pack-syn');
+    await dive(g);
+    s = await snap(g);
+    assert.equal(s.timed, true);
+    assert.equal(s.pack, 'syn');
+    assert.ok(s.promptIds.length === 7 && s.promptIds.every((id) => id.startsWith('syn:')), `the synonyms pack gave ${s.promptIds.join(' ')}`);
     await g.close();
   });
 
   test('physical keyboard: Roman letters become Devanagari, Enter submits and continues', async () => {
     const g = await open({ mode: 'daily', level: 2, seed: 42, viewport: { width: 1280, height: 800 } });
+    // the title screen's button has the focus: Enter dives
+    await g.waitForState("s => s.phase === 'home'");
+    await g.page.keyboard.press('Enter');
     await g.waitForState("s => s.phase === 'preview'");
     // typing starts the clock and keeps the key
     await g.page.keyboard.type('gaj');
@@ -392,8 +530,11 @@ gameSuite('shabda-sagara', ({ open }) => {
     await g.page.keyboard.up('Enter');
     await g.page.waitForTimeout(600);
     assert.equal((await snap(g)).phase, 'reveal');
+    // once Next is armed (a moment after the verdict), Enter goes on; Start arms the same way after Next
+    await g.page.locator('[data-testid="continue"][aria-disabled="false"]').waitFor();
     await g.page.keyboard.press('Enter');
     await g.waitForState("s => s.phase === 'preview' && s.index === 1");
+    await g.page.locator('[data-testid="start"][aria-disabled="false"]').waitFor();
     await g.page.keyboard.press('Enter');
     await g.waitForState("s => s.phase === 'answer'");
     await expectNoOverflow(g);
@@ -403,9 +544,12 @@ gameSuite('shabda-sagara', ({ open }) => {
 
   test('IAST script: prompts and answers are romanised, the keyboard stays Devanagari', async () => {
     const g = await open({ mode: 'daily', level: 2, seed: 42, script: 'iast' });
+    await g.waitForState("s => s.phase === 'home'");
+    const title = await g.page.locator('[data-testid="home"] h1').innerText();
+    assert.ok(title.trim() !== '' && !/[ऀ-ॿ]/.test(title), `the title should be romanised, got ${title}`);
     const s = await start(g);
-    const chip = await g.page.locator('[data-testid="prompt"] .g-shabda-sagara__chip').first().innerText();
-    assert.ok(!/[ऀ-ॿ]/.test(chip), `prompt chip should be romanised, got ${chip}`);
+    const card = await g.page.locator('[data-testid="prompt"]').innerText();
+    assert.ok(card.trim() !== '' && !DEVANAGARI.test(card), `the prompt's sentence and chip should be romanised, got ${card}`);
     assert.equal(await g.page.locator('[data-testid="key-क"]').innerText(), 'क');
     await typeWord(g, s.foam as string);
     const entry = await g.page.locator('[data-testid="entry"]').innerText();
@@ -419,9 +563,48 @@ gameSuite('shabda-sagara', ({ open }) => {
     await g.close();
   });
 
+  test('title screen: one line of rules, the dive number, and mode and level links that keep the test query', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 42 });
+    await g.waitForState("s => s.phase === 'home'");
+    const rule = g.page.locator('[data-testid="rule"]');
+    assert.match(await rule.innerText(), /^7 prompts · 45 s each · rarer words sink deeper$/);
+    assert.match(await g.page.locator('[data-testid="dive-no"]').innerText(), /^Dive #[1-9]\d*$/);
+    assert.equal(await g.page.locator('[data-testid="hud-time"]').count(), 0, 'no clock in the bar before the dive');
+    assert.equal(await g.page.locator('[data-testid^="pack-"]').count(), 0, 'the daily has no packs');
+    // a level up: same mode, the level's own clock, still the title screen, and the test hooks survive
+    await g.tap('level-up');
+    await g.waitForState("s => s.phase === 'home' && s.level === 3 && s.mode === 'daily'");
+    assert.match(await rule.innerText(), /· 35 s each ·/);
+    let hash = await g.page.evaluate(() => window.location.hash);
+    assert.ok(hash.startsWith('#/play/shabda-sagara?') && /[?&]mode=daily(&|$)/.test(hash) && /[?&]level=3(&|$)/.test(hash) && /[?&]e2e=1(&|$)/.test(hash) && /[?&]seed=42(&|$)/.test(hash), `route ${hash}`);
+    await g.tap('level-down');
+    await g.waitForState("s => s.phase === 'home' && s.level === 2");
+    // another mode: practice has no clock and offers the packs
+    await g.tap('mode-practice');
+    await g.waitForState("s => s.phase === 'home' && s.mode === 'practice' && s.level === 2");
+    assert.match(await rule.innerText(), /· no clock ·/);
+    assert.equal(await g.page.locator('[data-testid="mode-practice"]').getAttribute('aria-current'), 'page');
+    const offered = (await snap(g)).packs;
+    assert.ok(offered.length >= 2, 'practice offers packs');
+    assert.equal(await g.page.locator('[data-testid^="pack-"]').count(), offered.length);
+    hash = await g.page.evaluate(() => window.location.hash);
+    assert.ok(/[?&]mode=practice(&|$)/.test(hash) && /[?&]seed=42(&|$)/.test(hash), `route ${hash}`);
+    await dive(g);
+    const s = await snap(g);
+    assert.equal(s.timed, false);
+    assert.equal(s.index, 0);
+    await expectNoOverflow(g);
+    g.expectClean();
+    await g.close();
+  });
+
   test('360 × 640: prompt, entry and all five keyboard rows fit without scrolling sideways', async () => {
     for (const level of [2, 4]) {
       const g = await open({ mode: 'daily', level, seed: 11, viewport: { width: 360, height: 640 } });
+      await g.waitForState("s => s.phase === 'home'");
+      await expectNoOverflow(g);
+      const stepper = await g.page.locator('[data-testid="level"]').boundingBox();
+      assert.ok(stepper && stepper.y + stepper.height <= 640, 'the whole title screen fits: the level stepper is on screen');
       for (let i = 0; i < 3; i++) {
         const s = await start(g);
         await expectNoOverflow(g);
@@ -435,7 +618,7 @@ gameSuite('shabda-sagara', ({ open }) => {
         assert.ok(depth && depth.x + depth.width <= 360, 'the depth read-out stays inside the strip');
         if (i === 0) {
           // the worst case for height: a hint and a refusal on screen together
-          await g.tap('hint');
+          if (await g.page.locator('[data-testid="hint"]').isEnabled()) await g.tap('hint');
           await typeWord(g, 'ककक');
           await g.tap('key-enter');
           await g.waitForState("s => s.last === 'refused'");
@@ -451,5 +634,232 @@ gameSuite('shabda-sagara', ({ open }) => {
       g.expectClean();
       await g.close();
     }
+  });
+
+  test('swipe typing: a word drawn over the keys with a finger lands in the entry; taps still type; the strip offers words', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 42, viewport: { width: 360, height: 640 } });
+    await start(g);
+    const board = g.page.locator('[data-testid="glide-keyboard"]');
+    await g.page.waitForSelector('[data-testid="glide-keyboard"][data-glide="ready"]', { timeout: 30000 });
+    assert.equal(await g.page.locator('[data-testid="glide-strip"]').count(), 1);
+    const word = 'पुस्तकम्';
+    await swipeWord(g, word);
+    await g.waitForState(`s => s.text === ${JSON.stringify(word)}`);
+    assert.equal(await g.page.locator('[data-testid="glide-word-0"]').getAttribute('aria-pressed'), 'true', 'the strip marks the word that was entered');
+    assert.equal((await snap(g)).phase, 'answer', 'a swipe only fills the entry: nothing is submitted');
+    // the keyboard's five rows and ⏎ are still on screen with the strip showing
+    const enter = await g.page.locator('[data-testid="key-enter"]').boundingBox();
+    assert.ok(enter && enter.y + enter.height <= 640 + 0.5, `the ⏎ key ends at ${enter ? enter.y + enter.height : '?'} px`);
+    await expectNoOverflow(g);
+    // ⌫ straight after a swipe takes the whole word back; then taps type as before
+    await g.tap('key-backspace');
+    await g.waitForState("s => s.text === ''");
+    await typeWord(g, 'गजः');
+    assert.equal(await board.getAttribute('data-glide'), 'ready');
+    g.expectClean();
+    await g.close();
+  });
+
+  test('swipe typing can be turned off on the title screen: a drawn path types nothing, taps still do, and the choice is kept', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 42, viewport: { width: 360, height: 640 } });
+    await g.waitForState("s => s.phase === 'home'");
+    assert.equal((await snap(g)).glide, true, 'on by default');
+    await g.tap('glide-toggle');
+    await g.waitForState('s => s.glide === false');
+    assert.equal(await g.page.locator('[data-testid="glide-toggle"]').getAttribute('aria-checked'), 'false');
+    await start(g);
+    assert.equal(await g.page.locator('[data-testid="glide-keyboard"]').getAttribute('data-glide'), 'off');
+    assert.equal(await g.page.locator('[data-testid="glide-strip"]').count(), 0, 'no suggestion strip');
+    await swipeWord(g, 'पुस्तकम्');
+    await g.page.waitForTimeout(300);
+    assert.equal((await snap(g)).text, '', 'a path over the keys is not a word when swipe typing is off');
+    await typeWord(g, 'गजः');
+    const enter = await g.page.locator('[data-testid="key-enter"]').boundingBox();
+    assert.ok(enter && enter.y + enter.height <= 640 + 0.5);
+    // the setting is the player's: it is still off after a reload
+    await g.page.reload();
+    await g.page.waitForSelector('[data-testid="game-host"][data-game="shabda-sagara"]');
+    await g.waitForState("s => s.phase === 'answer' || s.phase === 'home' || s.phase === 'preview'");
+    assert.equal((await snap(g)).glide, false);
+    g.expectClean();
+    await g.close();
+  });
+
+  test('first visit: the title screen opens with Dive in view and no help sheet; ✕ there leaves without asking', async () => {
+    const g = await openRoute('#/play/shabda-sagara?mode=daily&level=2', { width: 390, height: 844 });
+    await g.page.waitForSelector('[data-testid="home"]');
+    await g.page.waitForTimeout(400);
+    assert.equal(await g.page.locator('[data-testid="help-sheet"]').isVisible(), false, 'no help sheet over a game that has its own title screen');
+    const dive = g.page.locator('[data-testid="begin"]');
+    assert.ok(await dive.isVisible(), 'Dive is drawn');
+    assert.equal(await dive.evaluate((e) => getComputedStyle(e).opacity), '1');
+    const title = await g.page.locator('.g-shabda-sagara__home-title').evaluate((e) => getComputedStyle(e).opacity);
+    assert.equal(title, '1', 'the title is drawn');
+    // nothing can be lost on the title screen: ✕ leaves at once, with no "Leave this game?"
+    await g.tap('game-close');
+    await g.page.waitForFunction(() => window.location.hash.startsWith('#/games'));
+    g.expectClean();
+    await g.close();
+  });
+
+  test('single-game build: the first visit opens on the title screen, no help sheet and no ✕ back to Samskuru', async () => {
+    const g = await openRoute('#/play/shabda-sagara', { width: 390, height: 844 });
+    // what tools/vercel-build.mjs puts in index.html when SAMSKURU_GAME is set; then a first visit (nothing stored)
+    await g.page.addInitScript(() => {
+      (window as unknown as { __SAMSKURU_GAME__: string }).__SAMSKURU_GAME__ = 'shabda-sagara';
+    });
+    await g.page.evaluate(() => {
+      for (const k of Object.keys(window.localStorage)) if (!k.endsWith('onboarded')) window.localStorage.removeItem(k);
+    });
+    await g.page.reload();
+    await g.page.waitForSelector('[data-testid="home"]');
+    await g.page.waitForTimeout(400);
+    assert.equal(await g.page.locator('[data-testid="help-sheet"]').isVisible(), false, 'no help sheet');
+    assert.ok(await g.page.locator('[data-testid="begin"]').isVisible(), 'Dive is in view');
+    assert.equal(await g.page.locator('[data-testid="game-close"]').count(), 0, 'no ✕: the site is the game');
+    assert.ok(await g.page.locator('[data-testid="game-help"]').isVisible(), 'help is still one tap away');
+    g.expectClean();
+    await g.close();
+  });
+
+  test('phones held sideways (640 × 360, 844 × 390): title screen, all five keyboard rows, ⏎ and the reveal are on screen', async () => {
+    for (const viewport of [
+      { width: 640, height: 360 },
+      { width: 844, height: 390 },
+    ]) {
+      const g = await open({ mode: 'daily', level: 2, seed: 13, viewport });
+      const onScreen = async (sel: string): Promise<void> => {
+        const b = await g.page.locator(sel).first().boundingBox();
+        assert.ok(b && b.y >= 0 && b.x >= 0 && b.y + b.height <= viewport.height + 0.5 && b.x + b.width <= viewport.width + 0.5, `${sel} on screen at ${viewport.width} × ${viewport.height}: ${JSON.stringify(b)}`);
+      };
+      await g.waitForState("s => s.phase === 'home'");
+      for (const id of ['begin', 'mode-practice', 'level-up', 'glide-toggle']) await onScreen(`[data-testid="${id}"]`);
+      const s = await start(g);
+      await g.page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
+      for (const id of ['prompt', 'entry', 'hint', 'pass', 'key-अ', 'key-क', 'key-ट', 'key-प', 'key-श', 'key-backspace', 'key-enter']) await onScreen(`[data-testid="${id}"]`);
+      await expectNoOverflow(g);
+      await answer(g, s.foam as string);
+      for (const id of ['reveal', 'continue']) await onScreen(`[data-testid="${id}"]`);
+      g.expectClean();
+      await g.close();
+    }
+  });
+
+  test('360 × 640: a hint under a prompt title that wraps to two lines is shown whole', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 11, viewport: { width: 360, height: 640 } });
+    let checked = 0;
+    for (let i = 0; i < 7 && checked === 0; i++) {
+      await start(g);
+      const title = await g.page.locator('[data-testid="title"]').boundingBox();
+      if (title && title.height > 30 && (await g.page.locator('[data-testid="hint"]').isEnabled())) {
+        await g.tap('hint');
+        await g.waitForState('s => s.hintStage === 1');
+        if (await g.page.locator('[data-testid="hint"]').isEnabled()) {
+          await g.tap('hint');
+          await g.waitForState('s => s.hintStage === 2');
+        }
+        await g.page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
+        const card = await g.page.locator('[data-testid="prompt"]').boundingBox();
+        const hint = await g.page.locator('[data-testid="hint-text"]').boundingBox();
+        const top = await g.page.locator('[data-testid="title"]').boundingBox();
+        assert.ok(card && hint && top, 'card, hint and title are drawn');
+        assert.ok(hint.y >= card.y && hint.y + hint.height <= card.y + card.height + 0.5, `the hint (${hint.y}–${hint.y + hint.height}) is inside the card (${card.y}–${card.y + card.height})`);
+        assert.ok(top.y >= card.y - 0.5, 'the title is still in view above it');
+        checked += 1;
+      }
+      await g.tap('pass');
+      await g.tap('pass');
+      await g.waitForState("s => s.phase === 'reveal'");
+      await cont(g);
+    }
+    assert.ok(checked > 0, 'a dive with a two-line title and a hint was found');
+    g.expectClean();
+    await g.close();
+  });
+
+  test('a double tap cannot skip the reveal (second ⏎ lands on Next) or the next preview (second Next lands on Start)', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 12 });
+    const s = await start(g);
+    await typeWord(g, s.foam as string);
+    await g.tap('key-enter');
+    await g.waitForState("s => s.phase === 'reveal'");
+    // force: a finger does not wait for the button to look enabled (Playwright would)
+    await g.page.locator('[data-testid="continue"]').click({ force: true });
+    await g.page.keyboard.press('Enter');
+    await g.page.waitForTimeout(250);
+    assert.equal((await snap(g)).phase, 'reveal', 'the reveal stays up');
+    await cont(g);
+    await g.waitForState("s => s.phase === 'preview'");
+    await g.page.locator('[data-testid="start"]').click({ force: true });
+    await g.page.waitForTimeout(150);
+    assert.equal((await snap(g)).phase, 'preview', 'the preview stays up');
+    await g.page.locator('[data-testid="start"][aria-disabled="false"]').click();
+    await g.waitForState("s => s.phase === 'answer'");
+    g.expectClean();
+    await g.close();
+  });
+
+  test('swipe tip: one dismissable line on the first prompt, gone once a word is entered, never shown again', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 42, viewport: { width: 360, height: 640 } });
+    await start(g);
+    await g.waitForState('s => s.tip === true');
+    assert.match(await g.page.locator('[data-testid="swipe-tip"]').innerText(), /^Swipe across letters to type a word/);
+    const enter = await g.page.locator('[data-testid="key-enter"]').boundingBox();
+    assert.ok(enter && enter.y + enter.height <= 640 + 0.5, 'the tip takes no height');
+    await typeWord(g, 'गजः');
+    await g.waitForState('s => s.tip === false');
+    await clearEntry(g);
+    await g.page.waitForTimeout(100);
+    assert.equal(await g.page.locator('[data-testid="swipe-tip"]').count(), 0, 'it does not come back');
+    await g.page.reload();
+    await g.page.waitForSelector('[data-testid="game-host"][data-game="shabda-sagara"]');
+    await start(g);
+    await g.page.waitForTimeout(200);
+    assert.equal(await g.page.locator('[data-testid="swipe-tip"]').count(), 0, 'once ever');
+    g.expectClean();
+    await g.close();
+  });
+
+  test('word lists that do not load: the title screen says so with Reload, also when a daily was being resumed', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 42 });
+    const s = await start(g);
+    await answer(g, s.foam as string);
+    await cont(g);
+    // a pack chunk that cannot be had (the same path as a pack that fails the loader's checks: loadKosha rejects)
+    await g.page.route(/\/chunks\/(pack|catalog)-[^/]+\.js$/, (r) => r.abort());
+    await g.page.reload();
+    await g.page.waitForSelector('[data-testid="load-failed"]', { timeout: 15000 });
+    assert.ok(await g.page.locator('[data-testid="home"]').isVisible(), 'the title screen, not an empty sea');
+    assert.ok(await g.page.locator('[data-testid="reload"]').isVisible(), 'a Reload button');
+    assert.ok(await g.page.locator('[data-testid="begin"]').isDisabled(), 'Dive is off');
+    assert.equal(await g.page.locator('[data-testid="game-error"]').count(), 0, 'no crash screen');
+    // once the lists can be had again, Reload resumes the stored dive where it was
+    await g.page.unroute(/\/chunks\/(pack|catalog)-[^/]+\.js$/);
+    await g.tap('reload');
+    await g.waitForState("s => s.phase === 'preview' || s.phase === 'answer'");
+    assert.equal((await snap(g)).index, 1, 'the daily resumes at its second prompt');
+    await g.close();
+  });
+
+  test('Dive pressed before the word lists are in: the title stays, the button waits, and the dive starts when they arrive', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 42 });
+    await g.waitForState("s => s.phase === 'home'");
+    let release: () => void = () => undefined;
+    const gate = new Promise<void>((done) => (release = done));
+    await g.page.route(/\/chunks\/(engine|pack|catalog)-[^/]+\.js$/, async (r) => {
+      await gate;
+      await r.continue();
+    });
+    await g.page.reload();
+    await g.page.waitForSelector('[data-testid="begin"]');
+    await g.tap('begin');
+    await g.page.waitForSelector('[data-testid="begin"][aria-busy="true"]');
+    assert.ok(await g.page.locator('[data-testid="home"]').isVisible(), 'the title screen stays while waiting');
+    assert.ok(await g.page.locator('.g-shabda-sagara__wait').isVisible(), 'the button shows that it waits');
+    release();
+    await g.waitForState("s => s.phase === 'preview'", 15000);
+    await g.page.unroute(/\/chunks\/(engine|pack|catalog)-[^/]+\.js$/);
+    g.expectClean();
+    await g.close();
   });
 });

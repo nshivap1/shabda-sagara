@@ -1,0 +1,4943 @@
+{
+ "note": "Precision gate (rule R6): per prompt id, words that must be REFUSED for that prompt. Sources: the three Sanskrit reviews (head errors, wrong members, wrong jewels) and the reviewers' \"plausible wrong\" probes (kept as regression guards). The reason names the word's real meaning. A word refused here may be right for another prompt (शकुनः is a bird; तुलसी a herb). Sensitive words (sensitive.json) are refused everywhere and are not repeated. \"member_now\": the word is a member of that prompt in the 05:52 catalogue (i.e. the bug is live); \"in_pack\": the nominative is in pack.json. Not listed: real but lexicographer-only senses that reviewers asked to move deeper (rarity >= 800) rather than drop; those are R3/R4 rules, not gates. Keys are the catalogue ids of 16 Dec 06:13. \"id_aliases\" maps the halves the curator wrote against (05:52 ids) to the merged id now in use; if the build splits a union again, split the list by the alias (each entry keeps \"half\").",
+ "prompts": {
+  "kind:animal": [
+   {
+    "sa": "गोपालः",
+    "reason": "not a mammal",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "दिवौकाः",
+    "reason": "\"a god\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "धूसरः",
+    "reason": "adjective \"grey\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पक्षी",
+    "reason": "not a mammal",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मत्स्यः",
+    "reason": "not a mammal",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सर्पः",
+    "reason": "not a mammal",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:bird": [
+   {
+    "sa": "अण्डम्",
+    "reason": "not a bird",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "क्रव्यादः",
+    "reason": "\"flesh-eater, demon\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दीपकः",
+    "reason": "absurd side sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "नीडम्",
+    "reason": "\"nest\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पक्षः",
+    "reason": "\"wing\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भैषजम्",
+    "reason": "n. \"medicine\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भ्रमरः",
+    "reason": "not a bird",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मशकः",
+    "reason": "not a bird",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वटः",
+    "reason": "absurd side sense",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:body-part": [
+   {
+    "sa": "उपनेत्रम्",
+    "reason": "not a body part",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कङ्कणम्",
+    "reason": "not a body part",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "प्रकृतिः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मुकुटम्",
+    "reason": "not a body part",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "लिङ्गम्",
+    "reason": "genital sense; sensitive in a body prompt (the word stays for gender/Śiva-liṅga)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वृजिनः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शय्या",
+    "reason": "not a body part",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शरीरम्",
+    "reason": "the whole body, not a part",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:building": [
+   {
+    "sa": "आवापः",
+    "reason": "not a building (AK verse neighbour)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कन्दरः",
+    "reason": "\"cave\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नदी",
+    "reason": "not a building",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "नौका",
+    "reason": "not a building",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पर्वतः",
+    "reason": "not a building",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वक्रः",
+    "reason": "not a building (AK verse neighbour)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वनम्",
+    "reason": "not a building",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वेशन्तः",
+    "reason": "not a building (AK verse neighbour)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "स्थली",
+    "reason": "not a building (AK verse neighbour)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:celestial-being": [
+   {
+    "sa": "अङ्गना",
+    "reason": "female diggaja; \"woman\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अनिरुद्धः",
+    "reason": "named humans",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "आनकदुन्दुभिः",
+    "reason": "named humans",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "उषापतिः",
+    "reason": "named humans",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गरुडाग्रजः",
+    "reason": "Aruṇa, proper name",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दारुकः",
+    "reason": "named humans",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "बलाहकः",
+    "reason": "Viṣṇu's horses (proper)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मेघपुष्पम्",
+    "reason": "Viṣṇu's horses (proper)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वसुदेवः",
+    "reason": "named humans",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुग्रीवः",
+    "reason": "Viṣṇu's horse / the vānara king",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:clothing": [
+   {
+    "sa": "अन्तरम्",
+    "reason": "absurd side sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "आसनम्",
+    "reason": "not clothing",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "उपनेत्रम्",
+    "reason": "\"spectacles\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कञ्चुकी",
+    "reason": "\"chamberlain\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "नेत्रम्",
+    "reason": "absurd side sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "रजतम्",
+    "reason": "gold/silver",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "स्वर्णम्",
+    "reason": "gold/silver",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:colour": [
+   {
+    "sa": "प्रकाशः",
+    "reason": "not a colour",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मलिनः",
+    "reason": "not a colour",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "रूपम्",
+    "reason": "\"form, beauty\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वर्णमाला",
+    "reason": "not a colour",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "सूर्यः",
+    "reason": "not a colour",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:feeling": [
+   {
+    "sa": "आरोग्यम्",
+    "reason": "\"health\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "जीवनम्",
+    "reason": "\"life\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ज्ञानम्",
+    "reason": "not a feeling",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "ज्वरः",
+    "reason": "\"fever\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "धनम्",
+    "reason": "not a feeling",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "बलम्",
+    "reason": "\"strength\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "बुद्धिः",
+    "reason": "mind/intellect, not a feeling",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मनः",
+    "reason": "mind/intellect, not a feeling",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शरीरम्",
+    "reason": "not a feeling",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शिष्टाचारः",
+    "reason": "not a feeling",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शुभाशयः",
+    "reason": "not a feeling",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सत्यम्",
+    "reason": "\"truth\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:fire-or-light": [
+   {
+    "sa": "आकल्पः",
+    "reason": "toilette words (AK 2.6.99)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ऐश्वर्यम्",
+    "reason": "not fire or light",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "छाया",
+    "reason": "\"shade\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "धूमः",
+    "reason": "\"smoke\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नेपथ्यम्",
+    "reason": "toilette words (AK 2.6.99)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पातालम्",
+    "reason": "the netherworld",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रतिकर्म",
+    "reason": "toilette words (AK 2.6.99)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रभावः",
+    "reason": "not fire or light",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रसाधनम्",
+    "reason": "toilette words (AK 2.6.99)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वेषः",
+    "reason": "not fire or light",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हायनः",
+    "reason": "\"year\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:flower-or-creeper": [
+   {
+    "sa": "आम्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "तृणम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "फलम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वृक्षः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:food-or-drink": [
+   {
+    "sa": "क्षुधा",
+    "reason": "\"hunger\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "जीवनौषधम्",
+    "reason": "\"medicine\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पाकः",
+    "reason": "pot / cooking",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पिपासा",
+    "reason": "\"thirst\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भेषजम्",
+    "reason": "\"medicine\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सरलद्रवः",
+    "reason": "\"pine resin\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "स्थालिका",
+    "reason": "pot / cooking",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:fragrance": [
+   {
+    "sa": "दुर्गन्धः",
+    "reason": "\"bad smell\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "लोहम्",
+    "reason": "\"iron\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:gem-or-metal": [
+   {
+    "sa": "अश्मा",
+    "reason": "not a gem or metal",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मुकुटम्",
+    "reason": "not a gem or metal",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रत्नाकरः",
+    "reason": "not a gem or metal",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "लवणम्",
+    "reason": "not a gem or metal",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शिला",
+    "reason": "not a gem or metal",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:group": [
+   {
+    "sa": "आक्रीडः",
+    "reason": "\"garden\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "उपवनम्",
+    "reason": "\"garden\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गृहारामः",
+    "reason": "\"garden\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पण्यवीथिका",
+    "reason": "\"market\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पार्श्वम्",
+    "reason": "\"side\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भागिनेयः",
+    "reason": "\"nephew\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भूमिस्पृक्",
+    "reason": "caste words (AK 2.8.1/2.9.1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मण्डली",
+    "reason": "not a herd or flock (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मूर्धाभिषिक्तः",
+    "reason": "caste words (AK 2.8.1/2.9.1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वृक्षवाटिका",
+    "reason": "\"orchard\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सभा",
+    "reason": "not a herd or flock (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:herb-or-grass": [
+   {
+    "sa": "गोपुरम्",
+    "reason": "absurd side sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पवित्रम्",
+    "reason": "absurd side sense",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:household": [
+   {
+    "sa": "उद्यानम्",
+    "reason": "\"garden\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गृहम्",
+    "reason": "not a household object",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "भोजनम्",
+    "reason": "not a household object",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शौचालयः",
+    "reason": "\"toilet\", a room",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सोपानम्",
+    "reason": "\"stairs\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:instrument": [
+   {
+    "sa": "गदा",
+    "reason": "\"mace\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गायकः",
+    "reason": "not an instrument",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गीतम्",
+    "reason": "not an instrument",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "नृत्यम्",
+    "reason": "not an instrument",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "स्वरः",
+    "reason": "not an instrument",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:land": [
+   {
+    "sa": "अश्मा",
+    "reason": "\"stone\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कुट्टिमः",
+    "reason": "\"paved floor\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "जगत्",
+    "reason": "\"world\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "निषधः",
+    "reason": "a named mountain",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पाषाणः",
+    "reason": "\"stone\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "माल्यवान्",
+    "reason": "a named mountain",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "लोकः",
+    "reason": "\"world\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वल्मीकः",
+    "reason": "\"ant-hill\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हिमवान्",
+    "reason": "a named mountain",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हेमकूटः",
+    "reason": "a named mountain",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:measure": [
+   {
+    "sa": "ह्रस्वम्",
+    "reason": "adjective \"short\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:ornament": [
+   {
+    "sa": "केशः",
+    "reason": "not an ornament",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "केशपाशी",
+    "reason": "\"top-knot\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दर्पणः",
+    "reason": "not an ornament",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पाशः",
+    "reason": "-पाश of कचपाश \"mass of hair\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पुष्पम्",
+    "reason": "not an ornament",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वस्त्रम्",
+    "reason": "not an ornament",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:plant-part": [
+   {
+    "sa": "गन्धफली",
+    "reason": "a plant, not a part",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "फेनिलः",
+    "reason": "a plant, not a part",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "लामज्जकम्",
+    "reason": "a plant, not a part",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हरीतकी",
+    "reason": "a plant, not a part",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:priest-or-scholar": [
+   {
+    "sa": "अतिथिः",
+    "reason": "\"guest\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कुलसम्भवः",
+    "reason": "not a priest",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "क्षतव्रतः",
+    "reason": "a lapsed or outcast person (AK 2.7.53-54)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "चर्या",
+    "reason": "\"conduct\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "छात्रः",
+    "reason": "\"student\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दान्तः",
+    "reason": "not a priest",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "नष्टाग्निः",
+    "reason": "a lapsed or outcast person (AK 2.7.53-54)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "नारदः",
+    "reason": "proper name (answer of lore:sage)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्राघूर्णिकः",
+    "reason": "\"guest\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "राजवंश्यः",
+    "reason": "not a priest",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "विश्वामित्रः",
+    "reason": "proper name (answer of lore:sage)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वीरहा",
+    "reason": "a lapsed or outcast person (AK 2.7.53-54)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "व्रात्यः",
+    "reason": "a lapsed or outcast person (AK 2.7.53-54)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "संस्कारहीनः",
+    "reason": "a lapsed or outcast person (AK 2.7.53-54)",
+    "in_pack": false,
+    "member_now": false
+   }
+  ],
+  "kind:produce": [
+   {
+    "sa": "ओदनम्",
+    "reason": "cooked rice (a dish), not produce",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:relative": [
+   {
+    "sa": "कुटुम्बम्",
+    "reason": "\"the family\" (a group)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गुरुः",
+    "reason": "not a relative",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गोलकः",
+    "reason": "\"son of a widow\" sense (sensitive); the word stays as \"ball\"",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "तल्पः",
+    "reason": "absurd side sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रियः",
+    "reason": "absurd side sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मित्रम्",
+    "reason": "not a relative",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शिष्यः",
+    "reason": "not a relative",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "सखा",
+    "reason": "not a relative",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:reptile-or-insect": [
+   {
+    "sa": "गरुडः",
+    "reason": "not a reptile or insect",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पक्षी",
+    "reason": "not a reptile or insect",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मूषकः",
+    "reason": "not a reptile or insect",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "हरिः",
+    "reason": "side sense; Viṣṇu/lion/monkey",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:ruler-or-officer": [
+   {
+    "sa": "मित्रम्",
+    "reason": "\"friend\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शत्रुः",
+    "reason": "\"enemy\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:sky-thing": [
+   {
+    "sa": "अपानः",
+    "reason": "vital breaths (AK 1.1.63)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पर्वतः",
+    "reason": "not in the sky",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पृथिवी",
+    "reason": "not in the sky",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वृक्षः",
+    "reason": "not in the sky",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "व्यानः",
+    "reason": "vital breaths (AK 1.1.63)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "समानः",
+    "reason": "vital breaths (AK 1.1.63)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:time": [
+   {
+    "sa": "उत्सवः",
+    "reason": "\"festival\", \"birthday\": events, not words of time",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "चन्द्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जन्मदिनम्",
+    "reason": "\"festival\", \"birthday\": events, not words of time",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सूर्यः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:trade-or-craft": [
+   {
+    "sa": "अनृतम्",
+    "reason": "a livelihood, not a worker",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "अमृतम्",
+    "reason": "a livelihood, not a worker",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "आजीवः",
+    "reason": "a livelihood, not a worker",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "उग्रः",
+    "reason": "adjective \"fierce\"/caste",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "उद्योगः",
+    "reason": "a livelihood, not a worker",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ऋतम्",
+    "reason": "a livelihood, not a worker",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "किरातः",
+    "reason": "a people, not a trade",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कुठारः",
+    "reason": "not a worker in a trade",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कृषिः",
+    "reason": "a livelihood, not a worker",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "क्रेता",
+    "reason": "\"buyer\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "जीवनम्",
+    "reason": "a livelihood, not a worker",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जीविका",
+    "reason": "a livelihood, not a worker",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "दक्षः",
+    "reason": "adjective \"skilful\" (AK 2.10.19)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "दासः",
+    "reason": "\"servant, slave\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "निषादः",
+    "reason": "a people, not a trade",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पटुः",
+    "reason": "adjective \"skilful\" (AK 2.10.19)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पेशलः",
+    "reason": "adjective \"skilful\" (AK 2.10.19)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "बालकः",
+    "reason": "not a worker in a trade",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "राजा",
+    "reason": "not a worker in a trade",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वार्ता",
+    "reason": "a livelihood, not a worker",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "विद्यालयः",
+    "reason": "not a worker in a trade",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वृत्तिः",
+    "reason": "a livelihood, not a worker",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सरमा",
+    "reason": "Indra's dog",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "kind:tree": [
+   {
+    "sa": "कच्छः",
+    "reason": "absurd side sense (MW L.)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कमलम्",
+    "reason": "creeper/flower, not a tree",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जटी",
+    "reason": "absurd side sense (MW L.)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "तुलसी",
+    "reason": "a herb (Ocimum), not a tree",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पुरुषः",
+    "reason": "absurd side sense (MW L.)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मल्लिका",
+    "reason": "creeper/flower, not a tree",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "महारजनम्",
+    "reason": "creeper/herb, not a tree",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "लता",
+    "reason": "creeper/flower, not a tree",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "लवली",
+    "reason": "creeper/herb, not a tree",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शल्यः",
+    "reason": "absurd side sense (MW L.)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुमना",
+    "reason": "creeper/herb, not a tree",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:vehicle": [
+   {
+    "sa": "चक्रम्",
+    "reason": "\"wheel\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "तूलः",
+    "reason": "\"cotton\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पत्रम्",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भारः",
+    "reason": "\"load\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मार्गः",
+    "reason": "\"road\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वेगः",
+    "reason": "\"speed\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वेसरः",
+    "reason": "\"mule\", an animal",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "स्रोतः",
+    "reason": "\"stream\" (AK 1.10.11)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:water-creature-or-plant": [
+   {
+    "sa": "अण्डजः",
+    "reason": "side sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अलिः",
+    "reason": "scorpion, not a water creature",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नौका",
+    "reason": "\"boat\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वृश्चिकः",
+    "reason": "scorpion, not a water creature",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हरिः",
+    "reason": "side sense",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "kind:weapon": [
+   {
+    "sa": "अयः",
+    "reason": "side sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अश्वः",
+    "reason": "not a weapon",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "तूणीरः",
+    "reason": "\"quiver\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "भवती",
+    "reason": "side sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "युद्धम्",
+    "reason": "not a weapon",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रथः",
+    "reason": "not a weapon",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सुपर्वा",
+    "reason": "\"a god\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सैनिकः",
+    "reason": "not a weapon",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "lore:astra": [
+   {
+    "sa": "कवचम्",
+    "reason": "generic, not a named divine weapon",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गदा",
+    "reason": "generic, not a named divine weapon",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "देवदत्तः",
+    "reason": "a conch",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "धनुः",
+    "reason": "generic, not a named divine weapon",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पाञ्चजन्यः",
+    "reason": "a conch",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "रथः",
+    "reason": "generic, not a named divine weapon",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "lore:deity": [
+   {
+    "sa": "नारदः",
+    "reason": "a sage",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "महिषासुरः",
+    "reason": "a demon",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "रावणः",
+    "reason": "a demon",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वाल्मीकिः",
+    "reason": "a sage",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "lore:epic-place": [
+   {
+    "sa": "अश्वत्थः",
+    "reason": "a tree",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ऋचीकः",
+    "reason": "a sage",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कीचकः",
+    "reason": "a person",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "द्रुह्युः",
+    "reason": "a person",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "धन्वा",
+    "reason": "\"desert\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नालन्दा",
+    "reason": "not a place of the epics",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "पाटलिपुत्रम्",
+    "reason": "not a place of the epics",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "वडबामुखः",
+    "reason": "the submarine fire",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "lore:heaven-hell-world": [
+   {
+    "sa": "आकाशः",
+    "reason": "not a world",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "करतोया",
+    "reason": "a river (AK 1.1.49, 1.10.33)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "घनवातः",
+    "reason": "Jain support layers, not worlds",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "घनोदधिः",
+    "reason": "Jain support layers, not worlds",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "चैत्ररथम्",
+    "reason": "a garden",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "तनुवातः",
+    "reason": "Jain support layers, not worlds",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "तमप्रभः",
+    "reason": "malformed (Jain hell is तमःप्रभा)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "देवसभा",
+    "reason": "an assembly hall",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "नन्दनम्",
+    "reason": "a garden",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "बाहुदा",
+    "reason": "a river (AK 1.1.49, 1.10.33)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मन्दाकिनी",
+    "reason": "a river (AK 1.1.49, 1.10.33)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वनम्",
+    "reason": "not a world",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वियद्गङ्गा",
+    "reason": "a river (AK 1.1.49, 1.10.33)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वैजयन्तः",
+    "reason": "Indra's palace",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "संहारः",
+    "reason": "\"destruction\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सदानीरा",
+    "reason": "a river (AK 1.1.49, 1.10.33)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "समुद्रः",
+    "reason": "not a world",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सुधर्मा",
+    "reason": "an assembly hall",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सुरदीर्घिका",
+    "reason": "a river (AK 1.1.49, 1.10.33)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सैतवाहिनी",
+    "reason": "a river (AK 1.1.49, 1.10.33)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "स्वर्णदी",
+    "reason": "a river (AK 1.1.49, 1.10.33)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "lore:mahabharata-character": [
+   {
+    "sa": "कालिदासः",
+    "reason": "not in the Mahābhārata",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "चाणक्यः",
+    "reason": "not in the Mahābhārata",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "चेदिपः",
+    "reason": "a title",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नरवाहनः",
+    "reason": "Kubera's epithet",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पुलिन्दः",
+    "reason": "a people",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "विक्रमादित्यः",
+    "reason": "not in the Mahābhārata",
+    "in_pack": false,
+    "member_now": false
+   }
+  ],
+  "lore:month-or-season": [
+   {
+    "sa": "ऋतुः",
+    "reason": "generic time word",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "दिनम्",
+    "reason": "generic time word",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वर्षम्",
+    "reason": "generic time word",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वैजननः",
+    "reason": "\"month of delivery\" (AK 2.6.39), not a calendar month",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "संवत्सरः",
+    "reason": "generic time word",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सप्ताहः",
+    "reason": "generic time word",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सूतिमासः",
+    "reason": "\"month of delivery\" (AK 2.6.39), not a calendar month",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "lore:mountain": [
+   {
+    "sa": "अब्दः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "उत्तरः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कपिलः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "करीषः",
+    "reason": "\"dried dung\"",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "गिरिः",
+    "reason": "generic word, not a named mountain",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जठरः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दर्पणः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नाटकः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पर्यङ्कः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पर्वतः",
+    "reason": "generic word, not a named mountain",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पुष्पः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "भिल्लः",
+    "reason": "the Bhil people",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "भूधरः",
+    "reason": "generic word, not a named mountain",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मधुः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "महानसः",
+    "reason": "\"kitchen\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "महिषः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मुकुन्दः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "रजतम्",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "लौहित्यः",
+    "reason": "a river",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वङ्गः",
+    "reason": "a people",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "विशालः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शिखरम्",
+    "reason": "generic word, not a named mountain",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शिशिरः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सिंहः",
+    "reason": "common word whose mountain sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "lore:naga": [
+   {
+    "sa": "अव्ययः",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "अहल्या",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "इन्द्रसेनः",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "उपेन्द्रः",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गन्धर्वः",
+    "reason": "not a nāga",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गरुडः",
+    "reason": "not a nāga",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "चित्रसेनः",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "चित्राङ्गदा",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जटायुः",
+    "reason": "not a nāga",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "दधिमुखः",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नहुषः",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पराशरः",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "महोदरः",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विष्णुः",
+    "reason": "not a nāga",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सुबाहुः",
+    "reason": "namesake: the famous bearer is not a nāga",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "lore:nakshatra-or-rashi": [
+   {
+    "sa": "चन्द्रः",
+    "reason": "a planet, not a nakṣatra or rāśi",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मङ्गलः",
+    "reason": "a planet, not a nakṣatra or rāśi",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शनिः",
+    "reason": "a planet, not a nakṣatra or rāśi",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सूर्यः",
+    "reason": "a planet, not a nakṣatra or rāśi",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "lore:pandava-or-kaurava": [
+   {
+    "sa": "कृष्णः",
+    "reason": "not a son of Pāṇḍu or of Dhṛtarāṣṭra",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जयद्रथः",
+    "reason": "not a son of Pāṇḍu or of Dhṛtarāṣṭra",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "द्रोणः",
+    "reason": "not a son of Pāṇḍu or of Dhṛtarāṣṭra",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शकुनिः",
+    "reason": "not a son of Pāṇḍu or of Dhṛtarāṣṭra",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "lore:ramayana-character": [
+   {
+    "sa": "अर्जुनः",
+    "reason": "Mahābhārata, not Rāmāyaṇa",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कृष्णः",
+    "reason": "Mahābhārata, not Rāmāyaṇa",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कैटभः",
+    "reason": "Viṣṇu's asura, named only in epithets",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दूषणम्",
+    "reason": "n. \"defilement\"; the rākṣasa is दूषणः",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "देवराजः",
+    "reason": "Indra's epithet",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "द्रौपदी",
+    "reason": "Mahābhārata, not Rāmāyaṇa",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पयोदः",
+    "reason": "\"cloud\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भीमः",
+    "reason": "Mahābhārata, not Rāmāyaṇa",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रुद्रः",
+    "reason": "only mentioned (Śiva)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शङ्करः",
+    "reason": "only mentioned (Śiva)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "हरः",
+    "reason": "only mentioned (Śiva)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "lore:river": [
+   {
+    "sa": "अभयः",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अमोघः",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "अवनिः",
+    "reason": "\"earth\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अवनी",
+    "reason": "\"earth\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गया",
+    "reason": "a city",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "तडागः",
+    "reason": "not a named river",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "तामसी",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नदः",
+    "reason": "generic \"big river\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नदी",
+    "reason": "not a named river",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पञ्चमी",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "भारती",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मनोरमा",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "मालिका",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "विद्याधरी",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शतावरी",
+    "reason": "a plant",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शिवा",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "श्यामा",
+    "reason": "common word whose river sense is a minor MW sense",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "समुद्रः",
+    "reason": "not a named river",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सम्भेदः",
+    "reason": "\"confluence\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सरः",
+    "reason": "not a named river",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सागरः",
+    "reason": "not a named river",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सिन्धुसङ्गमः",
+    "reason": "\"confluence\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "स्रोतस्वती",
+    "reason": "generic \"river\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "lore:sacred-text": [
+   {
+    "sa": "अभिज्ञानशाकुन्तलम्",
+    "reason": "secular literature, not a sacred text",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "अमरकोशः",
+    "reason": "secular literature, not a sacred text",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "पञ्चतन्त्रम्",
+    "reason": "secular literature, not a sacred text",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "मेघदूतम्",
+    "reason": "secular literature, not a sacred text",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "रघुवंशम्",
+    "reason": "secular literature, not a sacred text",
+    "in_pack": false,
+    "member_now": false
+   }
+  ],
+  "lore:sage": [
+   {
+    "sa": "गोशृङ्गः",
+    "reason": "a mountain/people",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "चाणक्यः",
+    "reason": "a statesman",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "तनुः",
+    "reason": "namesake, common word",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "त्रिशङ्कुः",
+    "reason": "kings",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "देवराजः",
+    "reason": "Indra",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "भीष्मः",
+    "reason": "not a sage",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मेकलः",
+    "reason": "a mountain/people",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "राजा",
+    "reason": "not a sage",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रावणः",
+    "reason": "not a sage",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "विदूरथः",
+    "reason": "the epic Vidūratha is a king",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शकुनिः",
+    "reason": "not a sage",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सर्वः",
+    "reason": "namesake, common word",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सुमतिः",
+    "reason": "namesake, common word",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सोमकः",
+    "reason": "kings",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "lore:vanara-or-rakshasa": [
+   {
+    "sa": "कंसः",
+    "reason": "asuras, not rākṣasas of the epics",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "केशिनी",
+    "reason": "Sagara's wife in Vālmīki",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गरुडः",
+    "reason": "birds",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जटायुः",
+    "reason": "birds",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "प्रतर्दनः",
+    "reason": "king of Kāśī",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "भीमरथः",
+    "reason": "namesake",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "महिषासुरः",
+    "reason": "asuras, not rākṣasas of the epics",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "वलीमुखः",
+    "reason": "generic \"monkey\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हयग्रीवः",
+    "reason": "a dānava",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "हरः",
+    "reason": "Śiva",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "shape:one-akshara": [
+   {
+    "sa": "खः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "घः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ङः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "चः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "छः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "जः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "झः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ञः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "टः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ठः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "डः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ढः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "णः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "थः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "धः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "फः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "बः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "रः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "लः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "षः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हः",
+    "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:anger-or-fear": [
+   {
+    "sa": "उत्सवः",
+    "reason": "\"festival\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "द्वेषः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:arjuna": [
+   {
+    "sa": "कार्तवीर्यः",
+    "reason": "Kārtavīrya Arjuna, a different person",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "रागच्छन्नः",
+    "reason": "Kāma",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सहस्रबाहुः",
+    "reason": "Kārtavīrya Arjuna, a different person",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हैहेयः",
+    "reason": "Kārtavīrya Arjuna, a different person",
+    "in_pack": false,
+    "member_now": false
+   }
+  ],
+  "syn:arrow": [
+   {
+    "sa": "खड्गः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गदा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "चापः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "धनुः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:bee": [
+   {
+    "sa": "कीटः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गन्धमादनः",
+    "reason": "the mountain",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पतङ्गः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मक्षिका",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मधु",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मधुसूदनः",
+    "reason": "Viṣṇu",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:bird": [
+   {
+    "sa": "काकः",
+    "reason": "a species: answer of kind:bird",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कुररः",
+    "reason": "a species: answer of kind:bird",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नीडम्",
+    "reason": "\"nest\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पक्षः",
+    "reason": "\"wing\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "भैषजम्",
+    "reason": "n. \"medicine\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शुकः",
+    "reason": "a species: answer of kind:bird",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "हंसः",
+    "reason": "a species: answer of kind:bird",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:boar-or-buffalo": [
+   {
+    "sa": "अनूपः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गण्डकः",
+    "reason": "rhinoceros",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रक्ताक्षः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:body": [
+   {
+    "sa": "प्राणः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मूर्तिमान्",
+    "reason": "adjective \"embodied\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शिरः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "स्वर्गलोकेशः",
+    "reason": "\"lord of heaven\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हस्तः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:bow": [
+   {
+    "sa": "बाणः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:brahma": [
+   {
+    "sa": "द्रुघणः",
+    "reason": "\"mallet\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "नारदः",
+    "reason": "Brahman (n.) / Nārada, not Brahmā",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "निधनम्",
+    "reason": "n. \"death\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ब्रह्म",
+    "reason": "Brahman (n.) / Nārada, not Brahmā",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वृकोदरः",
+    "reason": "Bhīma",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हरिः",
+    "reason": "Viṣṇu",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:buddha": [
+   {
+    "sa": "चैत्यः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "त्रिमूर्तिः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दशार्हः",
+    "reason": "proper names of others",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "महावीरः",
+    "reason": "the Jina",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "विराटः",
+    "reason": "proper names of others",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "श्वेतकेतुः",
+    "reason": "proper names of others",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:child": [
+   {
+    "sa": "बालिशः",
+    "reason": "\"fool\"",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "युवा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   }
+  ],
+  "syn:cloud": [
+   {
+    "sa": "कन्दः",
+    "reason": "\"bulb\"; no cloud sense in MW",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विद्युत्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वृष्टिः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   }
+  ],
+  "syn:cow-or-bull": [
+   {
+    "sa": "महिषः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शारीरम्",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:crow-or-owl": [
+   {
+    "sa": "करटकः",
+    "reason": "the Pañcatantra jackal",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शुकः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:cuckoo": [
+   {
+    "sa": "मार्जारकः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "हंसः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:darkness-or-day": [
+   {
+    "sa": "रात्रिः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वृत्रः",
+    "reason": "the demon Vṛtra",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:death-or-killing": [
+   {
+    "sa": "अभावः",
+    "reason": "\"non-existence\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "यमः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:demon": [
+   {
+    "sa": "रावणः",
+    "reason": "proper name; belongs to a lore prompt, not a word-for prompt",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:desire": [
+   {
+    "sa": "एषा",
+    "reason": "reads as the pronoun \"this\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रेम",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वशः",
+    "reason": "\"control\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:dog-or-jackal": [
+   {
+    "sa": "क्रोष्टुः",
+    "reason": "wrong nominative; क्रोष्टा is right",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वृकः",
+    "reason": "wolf",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:ear": [
+   {
+    "sa": "नासा",
+    "reason": "\"nose\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "राधासुतः",
+    "reason": "Karṇa (a pun), not the ear",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:earth": [
+   {
+    "sa": "अवलुण्ठनम्",
+    "reason": "\"rolling on the ground\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "केलिः",
+    "reason": "\"play\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "देशः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पर्वतः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पृथवी",
+    "reason": "misspelling of पृथिवी",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मृत्तिका",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "लोकः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:elephant": [
+   {
+    "sa": "अञ्जनः",
+    "reason": "proper name; belongs to a lore prompt, not a word-for prompt (named diggaja)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अश्वत्थामा",
+    "reason": "Aśvatthāman (and the elephant of that name), proper name",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "उष्ट्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "ऐरावतः",
+    "reason": "proper name; belongs to a lore prompt, not a word-for prompt (named diggaja)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गणेशः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सुप्रतीकः",
+    "reason": "proper name; belongs to a lore prompt, not a word-for prompt (named diggaja)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:epic-hero": [
+   {
+    "sa": "अर्जुनः",
+    "reason": "a name, not an epithet (answer of lore prompts)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रामः",
+    "reason": "a name, not an epithet (answer of lore prompts)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रावणः",
+    "reason": "a name, not an epithet (answer of lore prompts)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सीता",
+    "reason": "a name, not an epithet (answer of lore prompts)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:eye": [
+   {
+    "sa": "दर्पणम्",
+    "reason": "\"mirror\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नासा",
+    "reason": "\"nose\"",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:fire": [
+   {
+    "sa": "उपमातिः",
+    "reason": "Sāyaṇa's gloss of a Vedic hapax",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "तेजः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "दीपः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "धूमः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मातरिश्वा",
+    "reason": "the wind",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मृडः",
+    "reason": "a name of Śiva",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सूर्यः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:fish-or-frog": [
+   {
+    "sa": "कच्छपः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मूकः",
+    "reason": "\"dumb\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:forest-or-garden": [
+   {
+    "sa": "वृक्षः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:friend-or-enemy": [
+   {
+    "sa": "अतिथिः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कैरवः",
+    "reason": "\"white lotus\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दासः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "भ्राता",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सृणिः",
+    "reason": "\"goad\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:ganesha": [
+   {
+    "sa": "नन्दी",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शिवः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "हनुमान्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:ganga": [
+   {
+    "sa": "यमुना",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शतद्रुः",
+    "reason": "the Sutlej",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:garuda": [
+   {
+    "sa": "जटायुः",
+    "reason": "another bird",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "महावीरः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विनायकः",
+    "reason": "Gaṇeśa",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:god": [
+   {
+    "sa": "ठक्कुरः",
+    "reason": "a title \"lord, Thākur\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मनुष्यः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:gold": [
+   {
+    "sa": "अवष्टम्भः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "आग्नेयम्",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कुसुम्भम्",
+    "reason": "\"safflower\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ताम्रम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "धनम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "लोहम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:heaven-or-hell": [
+   {
+    "sa": "पृथिवी",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:horse": [
+   {
+    "sa": "अश्वतरः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "उष्ट्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गर्दभः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रथः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वातायनः",
+    "reason": "\"window\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:house": [
+   {
+    "sa": "कक्षः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "ग्रामः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "घरः",
+    "reason": "Hindi, not Sanskrit",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "नगरम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "प्रासादः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:indra": [
+   {
+    "sa": "उलूकः",
+    "reason": "\"owl\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ऐरावतः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जयन्तः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "प्रयागः",
+    "reason": "a place",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "युयुधानः",
+    "reason": "Sātyaki",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वज्रम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सूत्रधारः",
+    "reason": "\"carpenter, stage-manager\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "हयः",
+    "reason": "\"horse\"",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:joy-or-sorrow": [
+   {
+    "sa": "क्वाथः",
+    "reason": "\"decoction\" (MW L.)",
+    "in_pack": true,
+    "member_now": false,
+    "half": "syn:sorrow"
+   },
+   {
+    "sa": "प्रेम",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false,
+    "half": "syn:joy"
+   }
+  ],
+  "syn:kama": [
+   {
+    "sa": "नमुचिः",
+    "reason": "a demon",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "प्रेम",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मृत्युः",
+    "reason": "\"death\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रतिः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वसन्तः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:kartikeya": [
+   {
+    "sa": "अम्बरीषः",
+    "reason": "a king",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "नन्दी",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "प्रमथाधिपः",
+    "reason": "Śiva",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शङ्करः",
+    "reason": "Śiva",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शिवः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "हनुमान्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "हरिहयः",
+    "reason": "Indra",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:king": [
+   {
+    "sa": "प्रजा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "मन्त्री",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सेनापतिः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:krishna": [
+   {
+    "sa": "अर्जुनः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "आनकदुन्दुभिः",
+    "reason": "Vasudeva",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "राधा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वसुदेवः",
+    "reason": "his father",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सव्यसाची",
+    "reason": "Arjuna",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:kubera-or-varuna": [
+   {
+    "sa": "अग्निः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "इन्द्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:lakshmi": [
+   {
+    "sa": "कालकर्णी",
+    "reason": "misfortune (Alakṣmī)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पादुका",
+    "reason": "\"sandal\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पार्वती",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:lightning-or-thunderbolt": [
+   {
+    "sa": "मेघः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वीणा",
+    "reason": "\"lute\" (MW L.)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:lion": [
+   {
+    "sa": "चित्रकः",
+    "reason": "tiger/leopard, not lion",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "द्वीपी",
+    "reason": "tiger/leopard, not lion",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "व्याघ्रः",
+    "reason": "tiger/leopard, not lion",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शार्दूलः",
+    "reason": "tiger/leopard, not lion",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:lotus": [
+   {
+    "sa": "कुसुमम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पत्रम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पुष्पम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मृणालम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:mind": [
+   {
+    "sa": "यद्वा",
+    "reason": "\"or else\", indeclinable",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:monkey": [
+   {
+    "sa": "ऋक्षः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "भल्लूकः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मार्जारः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वनरः",
+    "reason": "misspelling of वानरः",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "व्याघ्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:moon": [
+   {
+    "sa": "गौरः",
+    "reason": "\"white\", adjective",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "तारा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "नक्षत्रम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रात्रिः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सारसः",
+    "reason": "the crane",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सूर्यः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:mountain": [
+   {
+    "sa": "जीमूतः",
+    "reason": "\"cloud\" (nānārtha)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मरुः",
+    "reason": "\"desert\" (nānārtha)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शिखरम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शिला",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:multitude": [
+   {
+    "sa": "पौरुषेयः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सभा",
+    "reason": "\"assembly hall\"",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:night": [
+   {
+    "sa": "अन्धकारः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कलापिनी",
+    "reason": "\"peahen\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "चन्द्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "तन्यतुः",
+    "reason": "\"thunder\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दिनम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सन्ध्या",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:ocean": [
+   {
+    "sa": "तडागः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "तिमिः",
+    "reason": "a whale",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नदी",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सरः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:parvati": [
+   {
+    "sa": "इन्द्राणी",
+    "reason": "Śacī",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गङ्गा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पादुका",
+    "reason": "\"sandal\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पौत्री",
+    "reason": "\"granddaughter\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "यमस्वसा",
+    "reason": "Yamunā",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "लक्ष्मीः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सरस्वती",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:path": [
+   {
+    "sa": "सेतुः",
+    "reason": "\"bridge\"",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:peacock": [
+   {
+    "sa": "हंसः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:person": [
+   {
+    "sa": "अर्थवान्",
+    "reason": "\"wealthy\", adjective",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "देवः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पशुः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:rama": [
+   {
+    "sa": "लक्ष्मणः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:ray-or-light": [
+   {
+    "sa": "अस्रम्",
+    "reason": "n. \"tear, blood\"; the verse word is उस्रः m.",
+    "in_pack": true,
+    "member_now": false,
+    "half": "syn:ray"
+   },
+   {
+    "sa": "काञ्चनम्",
+    "reason": "\"gold\"; no light sense in MW",
+    "in_pack": true,
+    "member_now": false,
+    "half": "syn:brightness"
+   },
+   {
+    "sa": "दीपः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false,
+    "half": "syn:ray"
+   }
+  ],
+  "syn:river": [
+   {
+    "sa": "गङ्गा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जलम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शैलादिः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "समुद्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सम्भेदः",
+    "reason": "\"confluence\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सरोवरः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:sacrifice": [
+   {
+    "sa": "अग्निः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "अतिसर्गः",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "उत्सर्जनम्",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "त्यागः",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दानम्",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रतिपादनम्",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रादेशनम्",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मन्युः",
+    "reason": "\"anger\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वितरणम्",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विश्राणनम्",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विसर्जनम्",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सोमपः",
+    "reason": "\"soma-drinker\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "स्पर्शनम्",
+    "reason": "a word for giving (AK 2.7.29-30), not sacrifice",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:sarasvati": [
+   {
+    "sa": "पार्वती",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:servant-or-thief": [
+   {
+    "sa": "दाशः",
+    "reason": "\"fisherman\"",
+    "in_pack": true,
+    "member_now": false,
+    "half": "syn:servant"
+   },
+   {
+    "sa": "वणिक्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false,
+    "half": "syn:servant"
+   }
+  ],
+  "syn:shiva": [
+   {
+    "sa": "अण्डम्",
+    "reason": "\"egg\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गणेशः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "घस्रः",
+    "reason": "\"day\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नन्दी",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पार्वती",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "विष्णुः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शर्वरीपतिः",
+    "reason": "the moon",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:sky": [
+   {
+    "sa": "कीलालम्",
+    "reason": "= water/blood",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "तारा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "तूलम्",
+    "reason": "\"cotton\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दुष्करम्",
+    "reason": "\"difficult\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "बहुलम्",
+    "reason": "\"abundant\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भ्राष्ट्रम्",
+    "reason": "\"frying pan\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मेघः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शकुनः",
+    "reason": "= bird (AK 1.2.3 विहायाः शकुने पुंसि)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "स्वर्गः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:snake": [
+   {
+    "sa": "कीटः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वासुकिः",
+    "reason": "proper name; belongs to a lore prompt, not a word-for prompt",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वृश्चिकः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शेषः",
+    "reason": "proper name; belongs to a lore prompt, not a word-for prompt",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:sound": [
+   {
+    "sa": "नासा",
+    "reason": "\"nose\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वाक्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "ह्रासः",
+    "reason": "\"decrease\"",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:sun": [
+   {
+    "sa": "अग्निः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "अविः",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "उक्षा",
+    "reason": "lexicographer-only or wrong sense; no such sense in MW (review)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ग्रहः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "चन्द्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "तारा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पद्मगर्भः",
+    "reason": "a name of Brahmā/Viṣṇu",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "भूतेशः",
+    "reason": "a name of Śiva",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:sword": [
+   {
+    "sa": "करवीरः",
+    "reason": "\"oleander\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "बाणः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:town": [
+   {
+    "sa": "गृहम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "देशः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "राष्ट्रम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "रोमकम्",
+    "reason": "Rome, proper name",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:tree": [
+   {
+    "sa": "अश्वत्थः",
+    "reason": "a species: answer of kind:tree; this prompt asks for a word meaning \"tree\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "आम्रः",
+    "reason": "a species: answer of kind:tree; this prompt asks for a word meaning \"tree\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कङ्कतः",
+    "reason": "\"comb\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कुठारः",
+    "reason": "\"axe\" (MW kuṭhāra \"a tree, L.\")",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "छत्रा",
+    "reason": "herb or creeper, not a word for tree",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "लवली",
+    "reason": "herb or creeper, not a word for tree",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वटः",
+    "reason": "a species: answer of kind:tree; this prompt asks for a word meaning \"tree\"",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "शङ्खपुष्पी",
+    "reason": "herb or creeper, not a word for tree",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:vishnu": [
+   {
+    "sa": "आनकदुन्दुभिः",
+    "reason": "Vasudeva, Kṛṣṇa's father",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "पावकिः",
+    "reason": "Skanda",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ब्रह्मा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मारुतः",
+    "reason": "\"wind\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "रन्तिदेवः",
+    "reason": "kings",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विरिञ्चः",
+    "reason": "Brahmā",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शशबिन्दुः",
+    "reason": "kings",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शिवः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:war": [
+   {
+    "sa": "चक्ररक्षः",
+    "reason": "\"wheel-guard\", a warrior",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सेना",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:water": [
+   {
+    "sa": "अपस्नानम्",
+    "reason": "an action (washing, sprinkling, raining), not water",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अभिवर्षणम्",
+    "reason": "an action (washing, sprinkling, raining), not water",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "अवसेचनम्",
+    "reason": "an action (washing, sprinkling, raining), not water",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कर्दमः",
+    "reason": "mud (DCS sense-tree route)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कर्दमम्",
+    "reason": "mud (DCS sense-tree route)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कोशः",
+    "reason": "DCS sense-tree error",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कोशम्",
+    "reason": "DCS sense-tree error",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नदी",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "प्रक्षालनम्",
+    "reason": "an action (washing, sprinkling, raining), not water",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वर्षा",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "सङ्क्षालनम्",
+    "reason": "an action (washing, sprinkling, raining), not water",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "समुद्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "सामुद्रम्",
+    "reason": "DCS sense-tree error",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "हिमम्",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:wealth": [
+   {
+    "sa": "सुवर्णम्",
+    "reason": "a kind of wealth, not a word for wealth (answer of kind:wealth-kind)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:wife-or-husband": [
+   {
+    "sa": "तल्पः",
+    "reason": "\"bed\"",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "syn:wind": [
+   {
+    "sa": "अनवस्थानः",
+    "reason": "\"instability\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "आकाशः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "मेघः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "वहतिः",
+    "reason": "reads as a verb",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वृष्टिः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "श्वासः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "समिरः",
+    "reason": "misspelling of समीरः",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सरयुः",
+    "reason": "the river Sarayū",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "syn:wise-person": [
+   {
+    "sa": "मूर्खः",
+    "reason": "\"fool\", the opposite",
+    "in_pack": false,
+    "member_now": false
+   }
+  ],
+  "syn:yama": [
+   {
+    "sa": "अग्निः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "इन्द्रः",
+    "reason": "neighbouring word, not this prompt's meaning (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "कर्मकरः",
+    "reason": "\"servant\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "रामः",
+    "reason": "MW \"dictionary\" namesakes",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "विजयः",
+    "reason": "MW \"dictionary\" namesakes",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "ह्रस्वः",
+    "reason": "\"short\"",
+    "in_pack": false,
+    "member_now": false
+   }
+  ],
+  "verb:eating": [
+   {
+    "sa": "भुनक्ति",
+    "reason": "\"protects\" (P. 1.3.66: eat = भुङ्क्ते)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "verb:feeling": [
+   {
+    "sa": "कम्पते",
+    "reason": "\"trembles\": motion",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "क्रन्दति",
+    "reason": "\"cries out\": sound",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "खादति",
+    "reason": "not feeling (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गच्छति",
+    "reason": "not feeling (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "जानाति",
+    "reason": "not feeling (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "तर्पयति",
+    "reason": "causative \"satisfies (someone)\"",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पठति",
+    "reason": "not feeling (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "verb:giving": [
+   {
+    "sa": "करोति",
+    "reason": "not giving or taking (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "खादति",
+    "reason": "not giving or taking (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "गच्छति",
+    "reason": "not giving or taking (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "ददते",
+    "reason": "every learner reads it as 3pl Ā of दा; ambiguous",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पिबति",
+    "reason": "not giving or taking (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ],
+  "verb:knowing": [
+   {
+    "sa": "पठति",
+    "reason": "\"reads\"; not a verb of knowing (review-sa-kind P1-6)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "लिखति",
+    "reason": "not perceiving (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "वदति",
+    "reason": "not perceiving (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "विन्दति",
+    "reason": "विद्लृ लाभे \"finds\": giving/taking only",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विन्दते",
+    "reason": "विद्लृ लाभे \"finds\": giving/taking only",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "verb:motion": [
+   {
+    "sa": "उपविशति",
+    "reason": "stays/dwells/lies/sits: not motion (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "तिष्ठति",
+    "reason": "stays/dwells/lies/sits: not motion (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "वसति",
+    "reason": "stays/dwells/lies/sits: not motion (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "शेते",
+    "reason": "stays/dwells/lies/sits: not motion (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   }
+  ],
+  "verb:speaking": [
+   {
+    "sa": "पश्यति",
+    "reason": "not speaking or sound (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "लिखति",
+    "reason": "not speaking or sound (reviewer probe)",
+    "in_pack": false,
+    "member_now": false
+   },
+   {
+    "sa": "शृणोति",
+    "reason": "not speaking or sound (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   },
+   {
+    "sa": "हसति",
+    "reason": "not speaking or sound (reviewer probe)",
+    "in_pack": true,
+    "member_now": false
+   }
+  ]
+ },
+ "id_aliases": {
+  "syn:ray": "syn:ray-or-light",
+  "syn:brightness": "syn:ray-or-light",
+  "syn:joy": "syn:joy-or-sorrow",
+  "syn:sorrow": "syn:joy-or-sorrow",
+  "syn:servant": "syn:servant-or-thief",
+  "syn:thief": "syn:servant-or-thief",
+  "kind:plant": "(retired at 06:21; its rows: रजनी, कुमारी, ओषधीपतिः must not lead any plant prompt)"
+ }
+}

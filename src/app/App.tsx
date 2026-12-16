@@ -1,6 +1,7 @@
 import { type ReactElement, useCallback, useEffect, useMemo, useState } from 'react';
 import { type KV, type Profile, ROOT_PREFIX, type Settings, browserKV, loadProfile, saveProfile, toDateKey } from '@sdk';
 import { SaText, SettingsContext, cx } from '@ui';
+import { primeAudio } from './audio';
 import { GameHost } from './GameHost';
 import { Onboarding } from './Onboarding';
 import { GAMES } from './registry.gen';
@@ -40,6 +41,18 @@ export function App({ kv: injected }: { kv?: KV }): ReactElement {
   const setSettings = useCallback((patch: Partial<Settings>) => update({ ...profile, settings: { ...profile.settings, ...patch } }), [profile, update]);
 
   useEffect(() => applyTheme(profile.settings), [profile.settings]);
+
+  // the audio context is made in idle time after start, not inside the first tap that plays a sound
+  useEffect(() => {
+    if (!profile.settings.sound) return;
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(primeAudio, { timeout: 4000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = setTimeout(primeAudio, 2000);
+    return () => clearTimeout(t);
+  }, [profile.settings.sound]);
 
   // e2e/debug overrides via query (?script=iast&labs=1) — applied once, never persisted implicitly elsewhere.
   useEffect(() => {

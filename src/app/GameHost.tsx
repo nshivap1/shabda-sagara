@@ -19,6 +19,7 @@ import {
   resolveLevel,
   share,
   shareText,
+  standaloneGame,
   toDateKey,
 } from '@sdk';
 import { Button, Hearts, IconButton, PauseContext, Pill, ProgressBar, SaText, Sheet, cx } from '@ui';
@@ -94,6 +95,10 @@ export function GameHost({ entry, query, profile, kv, onProfile }: HostProps): R
   const pausedRef = useRef(paused);
   pausedRef.current = paused;
   const store = useMemo(() => gameStore(kv, manifest.id), [kv, manifest.id]);
+  // A game with its own title screen (manifest opt-in) carries its rules and options there; a single-game build
+  // (tools/vercel-build.mjs with SAMSKURU_GAME) is that game's own site, with no Samskuru around it.
+  const ownTitle = manifest.titleScreen === true;
+  const single = standaloneGame() === manifest.id;
 
   const seed = useMemo(() => {
     if (query['seed'] !== undefined && /^\d+$/.test(query['seed'])) return (Number(query['seed']) + session) >>> 0;
@@ -121,12 +126,12 @@ export function GameHost({ entry, query, profile, kv, onProfile }: HostProps): R
 
   // First visit: show how-to-play once.
   useEffect(() => {
-    if (e2e) return;
+    if (e2e || ownTitle) return;
     if (!store.get('seenHelp', false)) {
       setHelp(true);
       store.set('seenHelp', true);
     }
-  }, [store, e2e]);
+  }, [store, e2e, ownTitle]);
 
   useEffect(() => {
     if (!toast) return;
@@ -134,7 +139,20 @@ export function GameHost({ entry, query, profile, kv, onProfile }: HostProps): R
     return () => clearTimeout(t);
   }, [toast]);
 
-  const exit = useCallback(() => navigate(['games']), []);
+  // In a single-game build there is no catalogue to go back to: leaving starts the game afresh at its own start.
+  const exit = useCallback(() => {
+    if (!single) {
+      navigate(['games']);
+      return;
+    }
+    setOutcome(null);
+    setHud({});
+    setConfirmExit(false);
+    setSession((s) => s + 1);
+    navigate(['play', manifest.id]);
+  }, [single, manifest.id]);
+  // Nothing can be lost on a game's own title screen (it reports no progress there), so ✕ does not ask.
+  const askBeforeLeaving = !ownTitle || hud.progress !== undefined;
 
   const ctx: GameContext = useMemo(() => {
     finishedRef.current = false;
@@ -199,9 +217,11 @@ export function GameHost({ entry, query, profile, kv, onProfile }: HostProps): R
   return (
     <div className={cx('app-game', `hue-${manifest.hue}`)} data-testid="game-host" data-game={manifest.id} data-mode={mode} data-level={level}>
       <header className="app-game__bar">
-        <IconButton label="Close" onClick={() => (inPlay ? setConfirmExit(true) : exit())} data-testid="game-close">
-          ✕
-        </IconButton>
+        {single && ownTitle ? null : (
+          <IconButton label="Close" onClick={() => (inPlay && askBeforeLeaving ? setConfirmExit(true) : exit())} data-testid="game-close">
+            ✕
+          </IconButton>
+        )}
         {hud.progress !== undefined ? (
           <ProgressBar value={hud.progress} />
         ) : (
@@ -243,7 +263,7 @@ export function GameHost({ entry, query, profile, kv, onProfile }: HostProps): R
             </PauseContext.Provider>
           </GameErrorBoundary>
         ) : (
-          <ResultScreen manifestTitle={manifest.title.sa} outcome={outcome} daily={mode === 'daily'} canShare={mode === 'daily' || outcome.result.share !== undefined} onShare={doShare} onAgain={playAgain} onExit={exit} practiceAvailable={mode === 'daily' && manifest.modes.some((m) => m !== 'daily')} onPractice={() => navigate(['play', manifest.id], { mode: manifest.modes.find((m) => m !== 'daily'), level })} />
+          <ResultScreen manifestTitle={manifest.title.sa} outcome={outcome} daily={mode === 'daily'} canShare={mode === 'daily' || outcome.result.share !== undefined} onShare={doShare} onAgain={playAgain} onExit={exit} practiceAvailable={mode === 'daily' && manifest.modes.some((m) => m !== 'daily')} onPractice={() => navigate(['play', manifest.id], { mode: manifest.modes.find((m) => m !== 'daily'), level })} exitLabel={single ? 'Back' : 'Back to games'} />
         )}
       </main>
 
@@ -263,12 +283,14 @@ export function GameHost({ entry, query, profile, kv, onProfile }: HostProps): R
               <li key={i}>{step}</li>
             ))}
           </ol>
-          <div className="sk-row sk-row--wrap">
-            <Pill tone="accent">{LEVELS.find((l) => l.level === level)?.iast ?? ''}</Pill>
-            <Pill>{mode}</Pill>
-            {manifest.inspiredBy && profile.settings.labs ? <Pill>after {manifest.inspiredBy}</Pill> : null}
-          </div>
-          {already ? <p className="sk-muted sk-small">You have already played today's puzzle — replays earn practice XP only.</p> : null}
+          {ownTitle ? null : (
+            <div className="sk-row sk-row--wrap">
+              <Pill tone="accent">{LEVELS.find((l) => l.level === level)?.iast ?? ''}</Pill>
+              <Pill>{mode}</Pill>
+              {manifest.inspiredBy && profile.settings.labs ? <Pill>after {manifest.inspiredBy}</Pill> : null}
+            </div>
+          )}
+          {already && !ownTitle ? <p className="sk-muted sk-small">You have already played today's puzzle — replays earn practice XP only.</p> : null}
           <Button full onClick={() => setHelp(false)} data-testid="help-start">
             Play
           </Button>
@@ -302,9 +324,10 @@ interface ResultProps {
   onAgain: () => void;
   onPractice: () => void;
   onExit: () => void;
+  exitLabel: string;
 }
 
-function ResultScreen({ manifestTitle, outcome, daily, canShare, practiceAvailable, onShare, onAgain, onPractice, onExit }: ResultProps): ReactElement {
+function ResultScreen({ manifestTitle, outcome, daily, canShare, practiceAvailable, onShare, onAgain, onPractice, onExit, exitLabel }: ResultProps): ReactElement {
   const { result, rec } = outcome;
   const head = HEADLINES[result.outcome];
   const review = result.review ?? [];
@@ -386,7 +409,7 @@ function ResultScreen({ manifestTitle, outcome, daily, canShare, practiceAvailab
           </Button>
         )}
         <Button full variant="ghost" onClick={onExit} data-testid="result-exit">
-          Back to games
+          {exitLabel}
         </Button>
       </div>
     </div>

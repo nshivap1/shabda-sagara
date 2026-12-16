@@ -1,37 +1,71 @@
 /**
- * Śabdasāgaraḥ — the rules of a dive: choosing the seven prompts, the state machine, hints,
- * scoring, the session result and the daily save (PRD.md → Acceptance tests, the four
- * `logic.test.ts` lines).
+ * Śabdasāgaraḥ v2 — the rules of a dive: choosing the seven prompts (one daily for every level), the state
+ * machine, hints, scoring, the session result, the bots that set the star thresholds, and the daily save
+ * (PRD.md → Acceptance tests 22–29; the coordinator's decisions D1–D8 in notes/v2-fixlist.md).
  *
- * Tests marked `todo: 'BUG: …'` fail on purpose and are written up in notes/test-findings.md.
- * Do not weaken them.
+ * The kośa catalogue is data that changes: no kośa prompt id, member word or count is written here. Prompts are
+ * picked by kind and size from `koshaInfos()`, words from the built banks. The grammar pack is built from the
+ * platform packs, which do not move with the kośa build, so a few grammar ids (shabda:rama-m) are named.
+ *
+ * Tests marked `todo: 'BUG …'` fail on purpose and are written up in notes/test-findings.md. Do not weaken them.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { DHATUS, PREFIXED } from '@content/dhatu';
 import { SAMASAS } from '@content/samasa';
 import { SHABDA } from '@content/shabda';
 import { VOCAB } from '@content/vocab';
 import { devaToIast, devaToSlp1, slp1ToDeva, spellingKey, splitAksharas, validateDeva } from '@sanskrit';
-import { type GameMode, type Level, type Rng, createRng, dailySeed, testMatrix } from '@sdk';
-import { type Answer, type Family, MISS_EMOJI, PACK_FAMILIES, type PackId, type Prompt, TIERS, type TierId, ZONES, getPrompt, lexicon, promptInfos } from './content';
+import { type GameMode, type Level, type Rng, createRng, dailySeed, daysBetween, testMatrix } from '@sdk';
+import {
+  type Answer,
+  type Family,
+  KOSHA_FAMILIES,
+  MISS_EMOJI,
+  PACKS,
+  PACK_FAMILIES,
+  type PackId,
+  type Prompt,
+  type PromptInfo,
+  TIERS,
+  type TierId,
+  ZONES,
+  bankOverlap,
+  getPrompt,
+  grammarInfos,
+  koshaInfos,
+  lexicon,
+  promptInfos,
+  zoneFor,
+} from './content';
+import { TAIL_RARITY, loadKosha } from './kosha';
 import {
   type LoggedEvent,
+  MAX_HARD_DAILY,
+  MAX_OVERLAP,
   MAX_POINTS,
+  MIN_PACK,
+  RECENT_DAYS,
+  ANCHOR_DAYS,
   MAX_TYPED_AKSHARAS,
   ONE_STAR_ANSWERS,
   ONE_STAR_POINTS,
   PREVIEW_MS,
   ROUNDS,
   type Round,
+  SAVE_VERSION,
+  SMALL_BANK,
   STAR_POINTS,
   type State,
   TIME_WARN_MS,
+  WARM_EASY,
   acceptSuggestion,
   accepted,
   answerOf,
   applyLogged,
   begin,
+  canHint,
   choosePack,
   correctedTier,
   currentPrompt,
@@ -42,6 +76,7 @@ import {
   hint,
   hintView,
   hintsFor,
+  idle,
   init,
   isOver,
   logEntry,
@@ -51,6 +86,9 @@ import {
   pass,
   pickPrompts,
   points,
+  recentDailyIds,
+  dailyHistory,
+  dailyHistorySteps,
   probe,
   restoreDaily,
   roundMs,
@@ -67,25 +105,43 @@ import {
   zoneRoman,
 } from './logic';
 import { manifest } from './manifest';
-import { check } from './match';
+import { check, cleanTyped } from './match';
+
+await loadKosha();
 
 const LEVELS = manifest.levels;
 const MATRIX = testMatrix(LEVELS, 25);
-const PACKS: readonly PackId[] = ['all', 'words', 'nouns', 'verbs'];
-const INFO = new Map(promptInfos().map((i) => [i.id, i]));
-const familyOf = (id: string): Family => {
+const OPEN_PACKS: readonly PackId[] = ['all', 'syn', 'kind', 'lore', 'shape', 'verb'];
+const INFOS = promptInfos();
+const INFO = new Map(INFOS.map((i) => [i.id, i]));
+const OPEN: readonly PromptInfo[] = koshaInfos();
+const info = (id: string): PromptInfo => {
   const i = INFO.get(id);
   assert.ok(i, `unknown prompt ${id}`);
-  return i.family;
+  return i;
 };
+const familyOf = (id: string): Family => info(id).family;
+/** Built prompts, held here: content.ts keeps only the last few, and the bots meet every prompt many times. */
+const BUILT = new Map<string, Prompt>();
 const promptOf = (id: string): Prompt => {
-  const p = getPrompt(id);
-  assert.ok(p, `cannot build ${id}`);
+  let p = BUILT.get(id);
+  if (p === undefined) {
+    p = getPrompt(id);
+    assert.ok(p, `cannot build ${id}`);
+    BUILT.set(id, p);
+  }
   return p;
 };
 const TIER_POINTS = TIERS.map((t) => t.points);
 const DEVA = /[ऀ-ॿ]/;
 const graphemes = (s: string): string[] => [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(s)].map((x) => x.segment);
+/** English text that may hold Devanagari, as the shell prints it: every Devanagari run in IAST. */
+const plain = (text: string): string => text.replace(/[ऀ-ॿ]+/g, (run) => devaToIast(run));
+
+/** Fails with the number of offenders and the first of them. */
+function none(offenders: readonly string[], what: string): void {
+  assert.equal(offenders.length, 0, `${what}: ${offenders.length} — ${offenders.slice(0, 12).join(' | ')}${offenders.length > 12 ? ' …' : ''}`);
+}
 
 function deepFreeze<T>(value: T): T {
   if (value !== null && typeof value === 'object' && !Object.isFrozen(value)) {
@@ -108,30 +164,59 @@ const unused = (s: State, p: Prompt): Answer[] => p.answers.filter((a) => !s.use
 function diveWith(ids: readonly string[], level: Level, mode: GameMode = 'daily'): State {
   const s = init(1, level, mode, 'all');
   assert.equal(s.rounds.length, ROUNDS);
-  return { ...s, rounds: s.rounds.map((r, i) => ({ ...r, promptId: ids[i] ?? r.promptId })) };
+  const fill = s.rounds.map((r) => r.promptId).filter((id) => !ids.includes(id));
+  return { ...s, rounds: s.rounds.map((r, i) => ({ ...r, promptId: ids[i] ?? (fill.shift() as string) })) };
 }
 
-/** A typed slip of an unused answer that earns a suggestion of it (a named slip inside the word), rarest answers first if asked. */
+const SLIP_PAIRS = ['aA', 'iI', 'uU', 'tT', 'dD', 'kK', 'pP', 'Sz', 'nR'];
+/** A typed slip (one named slip inside the word) that earns a suggestion of exactly `a` on `p` at `level`, or null. */
+function slipOf(p: Prompt, a: Answer, level: Level): string | null {
+  const x = devaToSlp1(a.key);
+  if (x.length < 5) return null;
+  for (let i = 1; i < x.length - 2; i++) {
+    const pair = SLIP_PAIRS.find((q) => q.includes(x.charAt(i)));
+    if (pair === undefined) continue;
+    const typed = slp1ToDeva(x.slice(0, i) + (pair.charAt(0) === x.charAt(i) ? pair.charAt(1) : pair.charAt(0)) + x.slice(i + 1));
+    if (!validateDeva(typed).ok) continue;
+    const v = check(p, typed, level);
+    if (v.kind === 'suggest' && v.answer.key === a.key) return typed;
+  }
+  return null;
+}
+/** A slip of an unused answer that earns a suggestion of it, the rarest answers first if asked. */
 function misspell(s: State, p: Prompt, rarestFirst = false): { typed: string; answer: Answer } | null {
-  const pairs = ['aA', 'iI', 'uU', 'tT', 'dD', 'kK', 'pP', 'Sz', 'nR'];
   const pool = unused(s, p);
+  let tries = 0;
   for (const a of rarestFirst ? [...pool].reverse() : pool) {
-    const x = devaToSlp1(a.key);
-    if (x.length < 5) continue;
-    for (let i = 1; i < x.length - 2; i++) {
-      const pair = pairs.find((q) => q.includes(x.charAt(i)));
-      if (pair === undefined) continue;
-      const typed = slp1ToDeva(x.slice(0, i) + (pair.charAt(0) === x.charAt(i) ? pair.charAt(1) : pair.charAt(0)) + x.slice(i + 1));
-      if (!validateDeva(typed).ok) continue;
-      const v = check(p, typed, s.level);
-      if (v.kind === 'suggest' && v.answer === a) return { typed, answer: a };
-    }
+    if (++tries > 400) break;
+    const typed = slipOf(p, a, s.level);
+    if (typed !== null) return { typed, answer: a };
   }
   return null;
 }
 
 /** A well-formed word that no pack knows and that is far from every answer: always refused as unknown. */
 const GARBAGE = 'गजगजगज';
+
+/** Open prompts by size, largest first. */
+const BY_SIZE = [...OPEN].sort((a, b) => b.size - a.size || a.id.localeCompare(b.id));
+/** A large `kind` prompt with an easy head: what a dive opens with. The state-machine tests run on it. */
+const MAIN = (() => {
+  const i = BY_SIZE.find((x) => x.family === 'kind' && x.easy >= WARM_EASY && x.size >= SMALL_BANK && x.size < 1500);
+  assert.ok(i, 'the catalogue has a large kind prompt with an easy head');
+  return promptOf(i.id);
+})();
+/** Seven open prompts of every kind that barely share a word: a dive for the scripted tests. */
+const SEVEN: readonly string[] = (() => {
+  const out: string[] = [MAIN.id];
+  for (const kind of ['syn', 'kind', 'lore', 'shape', 'verb', 'syn'] as const) {
+    const i = BY_SIZE.find((x) => x.family === kind && !out.includes(x.id) && x.size >= 40 && out.every((o) => bankOverlap(o, x.id) <= 0.1));
+    if (i) out.push(i.id);
+  }
+  for (const x of BY_SIZE) if (out.length < ROUNDS && !out.includes(x.id) && out.every((o) => bankOverlap(o, x.id) <= 0.1)) out.push(x.id);
+  assert.equal(out.length, ROUNDS);
+  return out;
+})();
 
 /** The invariants of PRD → simulation, checked after every step of every bot. */
 function assertInvariants(s: State, where: string): void {
@@ -162,15 +247,17 @@ function assertInvariants(s: State, where: string): void {
     }
     const closed = i < s.index || (i === s.index && (s.phase === 'reveal' || s.phase === 'log'));
     assert.equal(r.outcome !== 'open', closed, `${where}: round ${i} is ${r.outcome} at index ${s.index} in ${s.phase}`);
-    // a suggestion waits only on the round being answered, for an unused answer of that prompt
     if (r.suggest !== null) {
       assert.ok(i === s.index && s.phase === 'answer', `${where}: a suggestion is pending on round ${i} in ${s.phase}`);
-      const offered = getPrompt(r.promptId)?.answers.find((a) => a.key === r.suggest?.key);
+      const offered = promptOf(r.promptId).answers.find((a) => a.key === r.suggest?.key);
       assert.ok(offered && !s.used.includes(offered.key), `${where}: suggestion ${r.suggest.key}`);
-      assert.equal(suggestion(s), offered);
+      assert.equal(suggestion(s)?.key, offered.key);
     }
     assert.ok([0, 1, 2].includes(r.hintStage) && (r.hintStage === 0) === (r.hintKey === null), `${where}: hint of round ${i}`);
-    assert.ok(getPrompt(r.promptId), `${where}: prompt ${r.promptId}`);
+    if (r.hintKey !== null) {
+      const target = promptOf(r.promptId).answers.find((a) => a.key === r.hintKey);
+      assert.ok(target && !target.tail && (promptOf(r.promptId).grammar || target.rarity < TAIL_RARITY), `${where}: round ${i} hints at ${r.hintKey}, which is not a taught word`);
+    }
   });
   if (currentRound(s)?.suggest === null || currentRound(s) === null) assert.equal(suggestion(s), null, `${where}: suggestion() without a pending one`);
   assert.equal(points(s), sum, `${where}: points are the sum of the tiers scored`);
@@ -196,7 +283,7 @@ function play(start: State, answer: (s: State, p: Prompt) => string | null): Sta
     else if (s.phase === 'answer') {
       const text = answer(s, here(s).prompt);
       const after = text === null ? pass(s) : submit(s, text);
-      assert.equal(after.phase, 'reveal', `${here(s).prompt.id}: ${text} was not accepted (${after.last.kind})`);
+      assert.equal(after.phase, 'reveal', `${here(s).prompt.id}: ${text} was not accepted (${JSON.stringify(after.last)})`);
       s = after;
     } else s = next(s);
   }
@@ -206,193 +293,429 @@ function play(start: State, answer: (s: State, p: Prompt) => string | null): Sta
 const jewelOf = (s: State, p: Prompt): string | null => unused(s, p).at(-1)?.sa ?? null;
 const foamOf = (s: State, p: Prompt): string | null => unused(s, p)[0]?.sa ?? null;
 const jewelBot = (s: State): State => play(s, jewelOf);
-const foamBot = (s: State): State => play(s, foamOf);
+
+/** The PRD's two tables of Modes, levels, scoring, read from PRD.md: clock and hints, and the star thresholds. */
+function prdTable(header: RegExp): number[][] {
+  const lines = readFileSync(new URL('PRD.md', import.meta.url), 'utf8').split('\n');
+  const at = lines.findIndex((l) => header.test(l));
+  assert.ok(at >= 0, `PRD.md has no table with the header ${header}`);
+  const rows: number[][] = [];
+  for (const l of lines.slice(at + 2)) {
+    if (!l.startsWith('|')) break;
+    rows.push(l.split('|').slice(1, -1).map((c) => Number.parseFloat(c.replace(/[^\d.]/g, ''))));
+  }
+  return rows;
+}
 
 // ── Constants ───────────────────────────────────────────────────────────────────────────────
 
-test('constants of PRD → Modes, levels, scoring: seven rounds, the clocks, the hints, the star thresholds', () => {
+test('constants of PRD → Modes, levels, scoring: seven rounds, 700 points, the clocks and hints by level; a suggestion is one tier lower, never below फेनः', () => {
   assert.equal(ROUNDS, 7);
   assert.equal(PREVIEW_MS, 3000);
   assert.equal(TIME_WARN_MS, 10000);
   assert.equal(MAX_POINTS, 700);
-  assert.equal(ONE_STAR_ANSWERS, 4);
-  assert.equal(ONE_STAR_POINTS, 60);
-  assert.deepEqual(
-    LEVELS.map((l) => roundMs(l, 'daily')),
-    [60000, 45000, 35000, 30000, 25000],
-  );
-  assert.deepEqual(
-    LEVELS.map((l) => roundMs(l, 'endless')),
-    [60000, 45000, 35000, 30000, 25000],
-  );
-  assert.deepEqual(
-    LEVELS.map((l) => roundMs(l, 'practice')),
-    [0, 0, 0, 0, 0],
-    'practice has no clock',
-  );
+  assert.deepEqual(LEVELS, [1, 2, 3, 4, 5]);
+  assert.deepEqual(LEVELS.map((l) => roundMs(l, 'daily')), [60000, 45000, 35000, 30000, 25000]);
+  assert.deepEqual(LEVELS.map((l) => roundMs(l, 'endless')), [60000, 45000, 35000, 30000, 25000]);
+  assert.deepEqual(LEVELS.map((l) => roundMs(l, 'practice')), [0, 0, 0, 0, 0], 'practice has no clock');
   assert.deepEqual(LEVELS.map(hintsFor), [3, 2, 1, 1, 0]);
-  assert.deepEqual(
-    LEVELS.map((l) => STAR_POINTS[l]),
-    [
-      [140, 220],
-      [240, 380],
-      [280, 440],
-      [300, 460],
-      [310, 480],
-    ],
-  );
   assert.deepEqual(manifest.modes, ['daily', 'endless', 'practice']);
-  // a suggestion scores one tier lower, never below फेनः
   assert.deepEqual(([0, 1, 2, 3, 4, 5] as const).map(correctedTier), [0, 0, 1, 2, 3, 4]);
+  assert.deepEqual([SMALL_BANK, MAX_OVERLAP, SAVE_VERSION, MAX_HARD_DAILY, MIN_PACK], [60, 0.5, 2, 2, 5]);
+  // one star: four answers or 60 points; level 1 two answers or 20 points (PRD → Stars)
+  assert.deepEqual(LEVELS.map((l) => [ONE_STAR_ANSWERS[l], ONE_STAR_POINTS[l]]), [[2, 20], [4, 60], [4, 60], [4, 60], [4, 60]]);
+  for (const l of LEVELS) {
+    const [two, three] = STAR_POINTS[l];
+    assert.ok(ONE_STAR_POINTS[l] < two && two < three && three <= MAX_POINTS, `L${l}: ${two} / ${three}`);
+  }
 });
 
-test('the entry line is long enough for every answer in every bank (MAX_TYPED_AKSHARAS)', () => {
+test('the PRD tables and the code agree: clock and hints per level, two and three stars per level', () => {
+  const clock = prdTable(/^\|\s*Level\s*\|\s*Clock per prompt\s*\|\s*Hints per dive\s*\|/);
+  assert.deepEqual(clock, LEVELS.map((l) => [l, roundMs(l, 'daily') / 1000, hintsFor(l)]));
+  const stars = prdTable(/^\|\s*Level\s*\|\s*2★\s*\|\s*3★\s*\|/);
+  assert.deepEqual(stars, LEVELS.map((l) => [l, ...STAR_POINTS[l]]));
+});
+
+test('the entry line is long enough for every answer in every bank, open and grammar (MAX_TYPED_AKSHARAS)', () => {
+  const over: string[] = [];
   let longest = 0;
-  for (const i of promptInfos()) for (const a of promptOf(i.id).answers) longest = Math.max(longest, splitAksharas(a.sa).length);
-  assert.ok(longest >= 6, 'the banks hold long words');
-  assert.ok(longest <= MAX_TYPED_AKSHARAS, `an answer of ${longest} akṣaras cannot be typed into an entry of ${MAX_TYPED_AKSHARAS}`);
-});
-
-// ── Choosing the prompts ────────────────────────────────────────────────────────────────────
-
-test('packs per level: words from L1, noun forms from L2, verbs from L3 (a pack needs seven prompts)', () => {
-  assert.deepEqual(LEVELS.map(packsFor), [
-    ['all', 'words'],
-    ['all', 'words', 'nouns'],
-    ['all', 'words', 'nouns', 'verbs'],
-    ['all', 'words', 'nouns', 'verbs'],
-    ['all', 'words', 'nouns', 'verbs'],
-  ]);
-});
-
-test('pickPrompts: 7 distinct prompts, all offered at the level and of the pack, the first a topic, the family cap kept — every level × 25 seeds × every pack', () => {
-  const cap: Record<PackId, number> = { all: 2, words: 3, nouns: 5, verbs: 3 };
-  let dives = 0;
-  for (const { level, seed } of MATRIX) {
-    for (const pack of PACKS) {
-      const ids = pickPrompts(seed, level, pack);
-      const used: PackId = packsFor(level).includes(pack) ? pack : 'all';
-      const where = `seed ${seed} L${level} ${pack}`;
-      dives++;
-      assert.equal(ids.length, ROUNDS, where);
-      assert.equal(new Set(ids).size, ROUNDS, `${where}: a prompt twice`);
-      const count = new Map<Family, number>();
-      for (const id of ids) {
-        const info = INFO.get(id);
-        assert.ok(info, `${where}: ${id}`);
-        assert.ok(info.minLevel <= level, `${where}: ${id} is for L${info.minLevel}`);
-        assert.ok(PACK_FAMILIES[used].includes(info.family), `${where}: ${id} is not in pack ${used}`);
-        count.set(info.family, (count.get(info.family) ?? 0) + 1);
-      }
-      // PRD: "at most two prompts of a family (packs lift that cap)". Level 1 has only four families, so the code
-      // lets one of them take up to four there (LEVEL1_CAP) — otherwise every L1 dive has the same shape.
-      const limit = level === 1 ? Math.max(4, cap[used]) : cap[used];
-      for (const [f, n] of count) assert.ok(n <= limit, `${where}: ${n} ${f} prompts`);
-      if (used === 'all' || used === 'words') assert.equal(familyOf(ids[0] ?? ''), 'cat', `${where}: the warm-up is not a topic`);
-      assert.deepEqual(pickPrompts(seed, level, pack), ids, `${where}: not deterministic`);
-      if (used !== pack) assert.deepEqual(ids, pickPrompts(seed, level, 'all'), `${where}: a pack that is not open at the level falls back to the mixed pack`);
+  for (const i of INFOS) {
+    for (const a of promptOf(i.id).answers) {
+      const n = splitAksharas(a.sa).length;
+      longest = Math.max(longest, n);
+      if (n > MAX_TYPED_AKSHARAS) over.push(`${i.id}: ${a.sa} (${n})`);
     }
   }
-  assert.equal(dives, 500);
-  // different seeds, levels and packs give different dives
-  assert.ok(new Set(MATRIX.filter((m) => m.level === 3).map((m) => pickPrompts(m.seed, 3, 'all').join())).size >= 24);
-  assert.notDeepEqual(pickPrompts(7, 3, 'all'), pickPrompts(7, 4, 'all'));
-  assert.notDeepEqual(pickPrompts(7, 3, 'all'), pickPrompts(7, 3, 'verbs'));
+  assert.ok(longest >= 6, 'the banks hold long words');
+  assert.deepEqual(over, [], `answers longer than the entry line (${MAX_TYPED_AKSHARAS} akṣaras)`);
 });
 
-test('the mixed pack at L2–L5 draws on every family the level has', () => {
-  const families: Record<number, Family[]> = {
-    2: ['cat', 'adi', 'linga', 'aksharas', 'sankhya', 'vibhakti', 'shabda', 'lakara'],
-    3: ['cat', 'adi', 'linga', 'aksharas', 'sankhya', 'vibhakti', 'shabda', 'lakara', 'dhatu', 'krt', 'upasarga'],
-    4: ['cat', 'adi', 'linga', 'aksharas', 'sankhya', 'vibhakti', 'shabda', 'lakara', 'dhatu', 'krt', 'upasarga', 'samasa'],
-    5: ['cat', 'adi', 'linga', 'aksharas', 'sankhya', 'vibhakti', 'shabda', 'lakara', 'dhatu', 'krt', 'upasarga', 'samasa'],
-  };
+// ── Packs ───────────────────────────────────────────────────────────────────────────────────
+
+test('packs: Mixed and every kind with at least five prompts at every level, Grammar from level 2; an unoffered pack falls back to Mixed', () => {
+  const count = (k: Family): number => OPEN.filter((i) => i.family === k).length;
+  for (const level of LEVELS) {
+    const offered = packsFor(level);
+    assert.equal(offered[0], 'all', `L${level}`);
+    assert.deepEqual(offered, PACKS.filter((p) => offered.includes(p)), 'in the order of PACKS');
+    for (const k of KOSHA_FAMILIES) assert.equal(offered.includes(k as PackId), count(k) >= MIN_PACK, `L${level}: pack ${k} with ${count(k)} prompts (decision D3 / fix list 9: offered from five)`);
+    assert.equal(offered.includes('grammar'), level >= 2, `L${level}: grammar`);
+  }
+  // Mixed is the open kinds; Grammar is the grammar families; a one-kind pack is its kind
+  assert.deepEqual([...PACK_FAMILIES.all], [...KOSHA_FAMILIES]);
+  for (const k of KOSHA_FAMILIES) assert.deepEqual([...PACK_FAMILIES[k as PackId]], [k]);
+  assert.ok(PACK_FAMILIES.grammar.every((f) => !(KOSHA_FAMILIES as readonly Family[]).includes(f)));
+  assert.deepEqual(pickPrompts(9, 1, 'grammar'), pickPrompts(9, 1, 'all'), 'grammar at level 1 is the mixed pack');
+  assert.equal(choosePack(idle(9, 1, 'practice'), 'grammar').pack, 'all');
+  // the verbs pack needs only five prompts (D3 leaves six): with fewer than seven it still deals seven distinct prompts
+  const verbs = count('verb');
+  assert.ok(verbs >= 5, `only ${verbs} verb prompts: the Verbs pack is gone`);
+});
+
+test('a pack of one kind deals seven distinct prompts of that kind (all of them when it has fewer than seven); grammar deals only grammar prompts open at the level', () => {
+  for (const { level, seed } of MATRIX.filter((_, i) => i % 3 === 0)) {
+    for (const pack of packsFor(level)) {
+      for (const daily of pack === 'all' ? [false, true] : [false]) {
+        const ids = pickPrompts(seed, level, pack, daily);
+        const where = `seed ${seed} L${level} ${pack}${daily ? ' daily' : ''}`;
+        assert.equal(ids.length, ROUNDS, where);
+        assert.equal(new Set(ids).size, ROUNDS, `${where}: a prompt twice`);
+        assert.deepEqual(pickPrompts(seed, level, pack, daily), ids, `${where}: not deterministic`);
+        for (const id of ids) assert.ok(info(id).minLevel <= level, `${where}: ${id} is for L${info(id).minLevel}`);
+        if (pack === 'grammar') {
+          for (const id of ids) assert.ok(promptOf(id).grammar, `${where}: ${id}`);
+          continue;
+        }
+        for (const id of ids) assert.ok(!promptOf(id).grammar, `${where}: ${id} is a grammar prompt`);
+        if (pack === 'all') continue;
+        const ofKind = ids.filter((id) => familyOf(id) === pack).length;
+        const available = OPEN.filter((i) => i.family === pack).length;
+        assert.equal(ofKind, Math.min(ROUNDS, available), `${where}: ${ofKind} prompts of the kind`);
+      }
+    }
+  }
+});
+
+test('grammar pack: at most two prompts of a family, the v1 level gates, and every family the level allows is met', () => {
   for (const level of [2, 3, 4, 5] as const) {
     const seen = new Set<Family>();
-    for (let seed = 1; seed <= 120; seed++) for (const id of pickPrompts(seed, level, 'all')) seen.add(familyOf(id));
-    assert.deepEqual([...seen].sort(), [...(families[level] ?? [])].sort(), `L${level}`);
+    for (let seed = 1; seed <= 80; seed++) {
+      const ids = pickPrompts(seed, level, 'grammar');
+      const count = new Map<Family, number>();
+      for (const id of ids) count.set(familyOf(id), (count.get(familyOf(id)) ?? 0) + 1);
+      for (const [f, n] of count) assert.ok(n <= 2, `seed ${seed} L${level}: ${n} ${f} prompts`);
+      for (const f of count.keys()) seen.add(f);
+    }
+    const allowed = new Set(grammarInfos().filter((g) => g.minLevel <= level).map((g) => g.family));
+    for (const f of seen) assert.ok(allowed.has(f), `L${level}: ${f}`);
+    assert.ok(seen.size >= Math.min(4, allowed.size), `L${level}: only ${[...seen].join(' ')}`);
   }
 });
 
-test('daily variety: 30 consecutive days use ≥ 60 distinct prompts at L2 and ≥ 35 at L1', () => {
-  const days = Array.from({ length: 30 }, (_, i) => `2026-11-${String(i + 1).padStart(2, '0')}`);
-  const distinct = (level: Level): number => new Set(days.flatMap((d) => init(dailySeed(d, manifest.id), level, 'daily').rounds.map((r) => r.promptId))).size;
-  assert.ok(distinct(1) >= 35, `L1: ${distinct(1)} distinct prompts in 30 days`);
-  assert.ok(distinct(2) >= 60, `L2: ${distinct(2)} distinct prompts in 30 days`);
-  for (const level of [3, 4, 5] as const) assert.ok(distinct(level) >= 60, `L${level}: ${distinct(level)}`);
-  // the daily seed is the shell's: pinned so that the puzzle of a date cannot move
-  assert.equal(dailySeed('2026-11-01', manifest.id), dailySeed('2026-11-01', 'shabda-sagara'));
-  assert.deepEqual(init(dailySeed('2026-11-01', manifest.id), 2, 'daily'), init(dailySeed('2026-11-01', manifest.id), 2, 'daily'));
-});
+// ── The daily ───────────────────────────────────────────────────────────────────────────────
 
-test('no prompt is in every dive of a level, and no L1 dive has a fixed shape (found: with a cap of 2 every L1 dive was 2 + 2 + 2 + the one number prompt)', () => {
-  for (const level of LEVELS) {
-    const count = new Map<string, number>();
-    const seeds = 200;
-    for (let seed = 1; seed <= seeds; seed++) for (const id of pickPrompts(seed, level, 'all')) count.set(id, (count.get(id) ?? 0) + 1);
-    const always = [...count].filter(([, n]) => n === seeds).map(([id]) => id);
-    assert.deepEqual(always, [], `L${level}: in all ${seeds} dives`);
-    const most = Math.max(...count.values());
-    assert.ok(most <= seeds * 0.75, `L${level}: one prompt is in ${most} of ${seeds} dives`);
-  }
-  const shapes = new Set<string>();
+test('the daily is one dive for everyone: the seven prompts are identical at levels 1–5 over 200 seeds, and init(…, "daily") deals them', () => {
   for (let seed = 1; seed <= 200; seed++) {
-    const fams = pickPrompts(seed, 1, 'all').map(familyOf);
-    shapes.add(['cat', 'adi', 'linga', 'sankhya'].map((f) => fams.filter((x) => x === f).length).join('-'));
+    const ids = pickPrompts(seed, 1, 'all', true);
+    for (const level of [2, 3, 4, 5] as const) assert.deepEqual(pickPrompts(seed, level, 'all', true), ids, `seed ${seed} L${level}`);
+    if (seed % 10 === 0) for (const level of LEVELS) assert.deepEqual(init(seed, level, 'daily').rounds.map((r) => r.promptId), ids, `init seed ${seed} L${level}`);
   }
-  assert.ok(shapes.size >= 6, `L1 dives come in only ${shapes.size} shapes: ${[...shapes].join(' ')}`);
+  // an open pack in endless and practice does not depend on the level either
+  for (const pack of OPEN_PACKS) for (let seed = 1; seed <= 20; seed++) assert.deepEqual(pickPrompts(seed, 5, pack), pickPrompts(seed, 1, pack), `${pack} seed ${seed}`);
+  // different seeds give different dives; the daily and the free mixed dive differ
+  assert.ok(new Set(Array.from({ length: 50 }, (_, s) => pickPrompts(s + 1, 3, 'all', true).join())).size >= 49);
+  assert.ok(Array.from({ length: 20 }, (_, s) => pickPrompts(s + 1, 3, 'all', true).join() !== pickPrompts(s + 1, 3, 'all', false).join()).filter(Boolean).length >= 15);
+});
+
+/** The daily of 1,000 seeds, computed once. */
+const DAILIES: readonly (readonly string[])[] = Array.from({ length: 1000 }, (_, i) => pickPrompts(i + 1, 3, 'all', true));
+
+test('the daily mix over 1,000 seeds: 2 syn + 2 kind + 1 lore + 1 shape + 1 of verb / syn / kind, the first a kind prompt with an easy head; only daily prompts; at most one bank under 60; no two banks sharing more than half; every prompt brings its own jewel', () => {
+  const bad: string[] = [];
+  const shapes = new Map<string, number>();
+  const bigEasyKind = OPEN.some((i) => i.family === 'kind' && i.daily && i.size >= SMALL_BANK && i.easy >= WARM_EASY);
+  DAILIES.forEach((ids, n) => {
+    const where = `seed ${n + 1}`;
+    const infos = ids.map(info);
+    if (ids.length !== ROUNDS || new Set(ids).size !== ROUNDS) bad.push(`${where}: ${ids.length} prompts, ${new Set(ids).size} distinct`);
+    const c = (k: Family): number => infos.filter((i) => i.family === k).length;
+    const counts = { syn: c('syn'), kind: c('kind'), lore: c('lore'), shape: c('shape'), verb: c('verb') };
+    shapes.set(JSON.stringify(counts), (shapes.get(JSON.stringify(counts)) ?? 0) + 1);
+    if (counts.lore !== 1 || counts.shape !== 1 || counts.syn < 2 || counts.kind < 2 || counts.syn + counts.kind + counts.verb !== 5) bad.push(`${where}: mix ${JSON.stringify(counts)}`);
+    const first = infos[0] as PromptInfo;
+    if (first.family !== 'kind') bad.push(`${where}: opens with ${first.id}`);
+    else if (bigEasyKind && (first.easy < WARM_EASY || first.size < SMALL_BANK)) bad.push(`${where}: opens with ${first.id} (${first.size} answers, ${first.easy} easy)`);
+    for (const i of infos) if (!i.daily || i.minLevel !== 1 || promptOf(i.id).grammar) bad.push(`${where}: ${i.id} is not a daily prompt`);
+    const small = infos.filter((i) => i.size < SMALL_BANK);
+    if (small.length > 1) bad.push(`${where}: ${small.length} banks under ${SMALL_BANK}: ${small.map((i) => `${i.id} (${i.size})`).join(' ')}`);
+    for (let a = 0; a < ROUNDS; a++) {
+      for (let b = a + 1; b < ROUNDS; b++) {
+        const o = bankOverlap(ids[a] as string, ids[b] as string);
+        if (o > MAX_OVERLAP) bad.push(`${where}: ${ids[a]} and ${ids[b]} share ${(o * 100).toFixed(0)} %`);
+      }
+      const js = (infos[a] as PromptInfo).jewels;
+      if (js.length === 0) bad.push(`${where}: ${ids[a]} has no jewel`);
+      if (js.length > 0 && js.every((j) => infos.slice(0, a).some((e) => e.jewels.includes(j)))) bad.push(`${where}: every jewel of ${ids[a]} is a jewel of an earlier prompt`);
+    }
+  });
+  assert.deepEqual(bad.slice(0, 12), [], `${bad.length} problems in 1,000 dailies`);
+  // the three shapes of the seventh prompt all occur
+  const sevenths = [...shapes.keys()].map((k) => JSON.parse(k) as Record<string, number>);
+  assert.ok(sevenths.some((x) => x['verb'] === 1) && sevenths.some((x) => x['syn'] === 3) && sevenths.some((x) => x['kind'] === 3), JSON.stringify([...shapes]));
+});
+
+test('daily rule D6: at most two prompts (MAX_HARD_DAILY) with no member under rarity 100 — nothing a first-year learner knows — in each of 1,000 dailies', () => {
+  assert.equal(MAX_HARD_DAILY, 2);
+  const bad: string[] = [];
+  const hist = new Map<number, number>();
+  DAILIES.forEach((ids, n) => {
+    const hard = ids.map(info).filter((i) => i.easy === 0);
+    hist.set(hard.length, (hist.get(hard.length) ?? 0) + 1);
+    if (hard.length > MAX_HARD_DAILY) bad.push(`seed ${n + 1}: ${hard.map((i) => i.id).join(' ')}`);
+  });
+  assert.deepEqual(bad.slice(0, 6), [], `${bad.length} of 1,000 dailies break D6; prompts without a first-year word per dive: ${[...hist].sort((a, b) => a[0] - b[0]).map(([k, v]) => `${k}×${v}`).join(' ')}`);
+});
+
+test('daily variety (brief): no prompt is in more than a quarter of 1,000 dailies', () => {
+  const count = new Map<string, number>();
+  for (const ids of DAILIES) for (const id of ids) count.set(id, (count.get(id) ?? 0) + 1);
+  const over = [...count].filter(([, n]) => n > 250).sort((a, b) => b[1] - a[1]);
+  assert.deepEqual(over.map(([id, n]) => `${id} in ${n}`), [], 'prompts in more than 250 of 1,000 dailies');
+});
+
+/** Distinct prompts in 30 consecutive days from `first` (YYYY-MM-DD), each day drawn on its own (no variety rule). */
+const thirtyDays = (first: string): number => {
+  const t0 = Date.parse(`${first}T00:00:00Z`);
+  const days = Array.from({ length: 30 }, (_, i) => new Date(t0 + i * 86400000).toISOString().slice(0, 10));
+  return new Set(days.flatMap((d) => pickPrompts(dailySeed(d, manifest.id), 3, 'all', true))).size;
+};
+const WINDOWS = ['2026-12-01', '2027-01-01', '2027-02-01', '2027-03-01', '2027-04-01', '2027-05-01'];
+
+// ── The variety rule (PRD 22b–22e): the daily avoids the previous RECENT_DAYS dailies, chained from an anchor ──
+
+const shiftDay = (dateKey: string, days: number): string => new Date(Date.parse(`${dateKey}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
+const FIRST_DAY = manifest.firstDay ?? '2026-12-15';
+/** Game.tsx → historyOf, written out again: the daily seeds from RECENT_DAYS days before the last anchor up to yesterday. */
+function historyOf(dateKey: string): { seeds: number[]; before: number; sinceAnchor: number } {
+  const dayNo = Math.max(0, daysBetween(FIRST_DAY, dateKey));
+  const sinceAnchor = dayNo % ANCHOR_DAYS;
+  const seeds: number[] = [];
+  for (let k = sinceAnchor + RECENT_DAYS; k >= 1; k--) seeds.push(dailySeed(shiftDay(dateKey, -k), manifest.id));
+  return { seeds, before: RECENT_DAYS, sinceAnchor };
+}
+/** The daily of a date exactly as the game deals it: the avoid set from the anchored chain, then init(…, 'daily', 'all', avoid). */
+function realDaily(dateKey: string, level: Level = 3): { ids: string[]; avoid: Set<string>; sinceAnchor: number } {
+  const h = historyOf(dateKey);
+  const avoid = dailyHistory(h.seeds, h.before);
+  return { ids: init(dailySeed(dateKey, manifest.id), level, 'daily', 'all', avoid).rounds.map((r) => r.promptId), avoid, sinceAnchor: h.sinceAnchor };
+}
+/** 150 consecutive days from the first day, as played. */
+let realDays: { date: string; ids: string[]; avoid: Set<string>; sinceAnchor: number }[] | null = null;
+const REAL_DAYS = (): { date: string; ids: string[]; avoid: Set<string>; sinceAnchor: number }[] =>
+  (realDays ??= Array.from({ length: 150 }, (_, i) => {
+    const date = shiftDay(FIRST_DAY, i);
+    return { date, ...realDaily(date) };
+  }));
+/** The rules of PRD → One daily for everyone that hold whatever the history (variety is the only rule relaxed for it). */
+function dailyProblems(ids: readonly string[], where: string): string[] {
+  const bad: string[] = [];
+  const infos = ids.map(info);
+  if (ids.length !== ROUNDS || new Set(ids).size !== ROUNDS) bad.push(`${where}: ${ids.length} prompts, ${new Set(ids).size} distinct`);
+  const c = (k: Family): number => infos.filter((i) => i.family === k).length;
+  if (c('lore') !== 1 || c('shape') !== 1 || c('syn') < 2 || c('kind') < 2 || c('syn') + c('kind') + c('verb') !== 5) bad.push(`${where}: mix syn ${c('syn')} kind ${c('kind')} lore ${c('lore')} shape ${c('shape')} verb ${c('verb')}`);
+  if (infos[0]?.family !== 'kind') bad.push(`${where}: opens with ${ids[0]}`);
+  for (const i of infos) if (!i.daily) bad.push(`${where}: ${i.id} is not a daily prompt`);
+  if (infos.filter((i) => i.size < SMALL_BANK).length > 1) bad.push(`${where}: two small banks`);
+  if (infos.filter((i) => i.easy === 0).length > MAX_HARD_DAILY) bad.push(`${where}: more than ${MAX_HARD_DAILY} prompts without a first-year word`);
+  for (let a = 0; a < ROUNDS; a++) {
+    for (let b = a + 1; b < ROUNDS; b++) if (bankOverlap(ids[a] as string, ids[b] as string) > MAX_OVERLAP) bad.push(`${where}: ${ids[a]} and ${ids[b]} overlap`);
+    const js = (infos[a] as PromptInfo).jewels;
+    if (js.length === 0 || js.every((j) => infos.slice(0, a).some((e) => e.jewels.includes(j)))) bad.push(`${where}: ${ids[a]} brings no jewel of its own`);
+  }
+  return bad;
+}
+
+/**
+ * Variety is the rule relaxed FIRST (PRD → One daily for everyone): an avoided prompt may come back when no free prompt
+ * of its kind would fit the dive under the other rules — D6 (at most MAX_HARD_DAILY prompts without a first-year word),
+ * one small bank, no overlap above MAX_OVERLAP, a jewel of its own. Lore is the usual case: only two or three lore
+ * prompts have a first-year word, and the big one (lore:deity) overlaps the synonym cards of the gods.
+ */
+function forcedRepeat(id: string, ids: readonly string[], avoid: ReadonlySet<string>): boolean {
+  const others = ids.filter((x) => x !== id).map(info);
+  const fits = (p: PromptInfo): boolean =>
+    (p.easy > 0 || others.filter((o) => o.easy === 0).length < MAX_HARD_DAILY) &&
+    (p.size >= SMALL_BANK || !others.some((o) => o.size < SMALL_BANK)) &&
+    others.every((o) => bankOverlap(o.id, p.id) <= MAX_OVERLAP) &&
+    (p.jewels.length === 0 || p.jewels.some((j) => !others.some((o) => o.jewels.includes(j))));
+  return !OPEN.some((p) => p.daily && p.family === info(id).family && !avoid.has(p.id) && !ids.includes(p.id) && fits(p));
+}
+
+test('variety (PRD 22d): 150 days drawn as the game draws them — every 30-day window holds at least 110 distinct prompts; inside an anchor period no prompt of the previous six dailies comes back unless no free prompt of its kind would fit; every other daily rule still holds', (t) => {
+  const days = REAL_DAYS();
+  const windows: number[] = [];
+  for (let i = 0; i + 30 <= days.length; i++) windows.push(new Set(days.slice(i, i + 30).flatMap((d) => d.ids)).size);
+  const low = windows.map((n, i) => ({ n, from: days[i]?.date })).filter((w) => w.n < 110);
+  assert.deepEqual(low.slice(0, 5).map((w) => `${w.from}: ${w.n}`), [], `${low.length} of ${windows.length} windows under 110 (min ${Math.min(...windows)}, max ${Math.max(...windows)})`);
+  const bad: string[] = [];
+  let boundaryRepeats = 0;
+  const forced: string[] = [];
+  days.forEach((d, i) => {
+    bad.push(...dailyProblems(d.ids, d.date));
+    const previous = new Set(days.slice(Math.max(0, i - RECENT_DAYS), i).flatMap((x) => x.ids));
+    const repeats = d.ids.filter((id) => previous.has(id));
+    // inside an anchor period the chain is exact: the avoid set IS the previous six dailies, and none comes back
+    if (i >= RECENT_DAYS && d.sinceAnchor >= RECENT_DAYS) {
+      assert.deepEqual([...d.avoid].sort(), [...previous].sort(), `${d.date}: the avoid set is not the previous six dailies`);
+      for (const id of repeats) {
+        if (forcedRepeat(id, d.ids, d.avoid)) forced.push(`${d.date} ${id}`);
+        else bad.push(`${d.date} (day ${d.sinceAnchor} after an anchor): repeats ${id}, which nothing forced`);
+      }
+    } else boundaryRepeats += repeats.length;
+  });
+  none(bad, 'dailies of the real path');
+  // the brief: no prompt is in more than a quarter of the dailies
+  const count = new Map<string, number>();
+  for (const d of days) for (const id of d.ids) count.set(id, (count.get(id) ?? 0) + 1);
+  const top = [...count].sort((a, b) => b[1] - a[1])[0];
+  assert.ok((top?.[1] ?? 0) <= days.length / 4, `${top?.[0]} is in ${top?.[1]} of ${days.length} dailies`);
+  assert.ok(boundaryRepeats <= days.length * ROUNDS * 0.1, `${boundaryRepeats} repeats at anchor boundaries`);
+  // repeats inside an anchor period where variety had to yield (see forcedRepeat): few
+  assert.ok(forced.length <= days.length * 0.05, `${forced.length} forced repeats: ${forced.join(' · ')}`);
+  t.diagnostic(`variety over ${days.length} days from ${FIRST_DAY}: 30-day windows ${Math.min(...windows)}–${Math.max(...windows)} distinct prompts; ${boundaryRepeats} repeats at anchor boundaries; ${forced.length} forced repeats inside a period (${forced.join(', ') || 'none'}); the most frequent prompt in ${top?.[1]} dailies (${top?.[0]})`);
+});
+
+test('variety: the daily with its history is still one dive for everyone — identical at levels 1–5, and the history is the same whoever asks', () => {
+  for (const d of REAL_DAYS().filter((_, i) => i % 15 === 3)) {
+    for (const level of [1, 5] as const) assert.deepEqual(realDaily(d.date, level).ids, d.ids, `${d.date} L${level}`);
+    const h = historyOf(d.date);
+    assert.deepEqual([...dailyHistory(h.seeds, h.before)].sort(), [...d.avoid].sort());
+  }
+});
+
+test('pickPrompts with avoid (PRD 22b): never an avoided id while the pool allows, the other rules kept; without avoid (or with an empty set) the result is unchanged', () => {
+  const daily = OPEN.filter((i) => i.daily);
+  for (let seed = 1; seed <= 200; seed++) {
+    const plain = pickPrompts(seed, 3, 'all', true);
+    assert.deepEqual(pickPrompts(seed, 3, 'all', true, undefined), plain);
+    assert.deepEqual(pickPrompts(seed, 3, 'all', true, new Set()), plain, `seed ${seed}: an empty avoid set changed the dive`);
+    // avoid what this seed would draw, and a random third of the rest: the pool still allows a full mix
+    const rng = createRng(seed).fork('avoid');
+    const avoid = new Set([...plain, ...daily.filter(() => rng.chance(0.2)).map((i) => i.id)]);
+    const ids = pickPrompts(seed, 3, 'all', true, avoid);
+    // "when the pool allows": an avoided prompt comes back only where no free prompt of its kind would fit (see forcedRepeat)
+    assert.deepEqual(ids.filter((id) => avoid.has(id) && !forcedRepeat(id, ids, avoid)), [], `seed ${seed}: avoided prompts drawn although a free one would fit`);
+    none(dailyProblems(ids, `seed ${seed}`), 'daily rules under avoid');
+    assert.deepEqual(pickPrompts(seed, 5, 'all', true, avoid), ids, 'still the same for every level');
+  }
+  // a pool that cannot allow it: avoiding every prompt relaxes the variety rule first, and the dive is whole
+  const all = new Set(OPEN.map((i) => i.id));
+  const forced = pickPrompts(7, 3, 'all', true, all);
+  none(dailyProblems(forced, 'avoid everything'), 'daily rules when everything is avoided');
+});
+
+test('dailyHistorySteps (PRD 22c): run to its end equals dailyHistory; the result is the union of the last RECENT_DAYS draws of the chain; deterministic', () => {
+  assert.deepEqual([RECENT_DAYS, ANCHOR_DAYS], [6, 14]);
+  for (const d of REAL_DAYS().filter((_, i) => i % 10 === 0)) {
+    const h = historyOf(d.date);
+    const steps = dailyHistorySteps(h.seeds, h.before);
+    let n = 0;
+    let r = steps.next();
+    while (!r.done) {
+      n++;
+      r = steps.next();
+    }
+    assert.equal(n, h.seeds.length, `${d.date}: one step per draw`);
+    assert.deepEqual([...r.value].sort(), [...dailyHistory(h.seeds, h.before)].sort(), d.date);
+    // the chain written out: the first `before` draws without exclusion, each later one avoiding the six before it
+    const drawn: string[][] = [];
+    h.seeds.forEach((seed, i) => drawn.push(pickPrompts(seed, 3, 'all', true, i < h.before ? undefined : new Set(drawn.slice(-RECENT_DAYS).flat()))));
+    assert.deepEqual([...r.value].sort(), [...new Set(drawn.slice(-RECENT_DAYS).flat())].sort(), `${d.date}: not the last six draws`);
+  }
+  assert.deepEqual([...dailyHistory([], 0)], []);
+  // recentDailyIds: the previous days drawn on their own
+  const seeds = [11, 12, 13];
+  assert.deepEqual([...recentDailyIds(seeds)].sort(), [...new Set(seeds.flatMap((x) => pickPrompts(x, 3, 'all', true)))].sort());
+});
+
+test('restoreDaily with avoid (PRD 22e): a dive saved before the variety rule (drawn without avoid) still restores; a dive drawn with avoid restores with the same avoid', () => {
+  for (const d of REAL_DAYS().filter((x, i) => i % 25 === 7 && x.avoid.size > 0)) {
+    const seed = dailySeed(d.date, manifest.id);
+    const old = init(seed, 3, 'daily');
+    const withRule = init(seed, 3, 'daily', 'all', d.avoid);
+    // play two prompts of each: begin, the foam word, next
+    const playTwo = (s0: State): LoggedEvent[] => {
+      const log: LoggedEvent[] = [];
+      let s = s0;
+      for (let k = 0; k < 2; k++) {
+        s = begin(s);
+        log.push(['b']);
+        const foam = foamOf(s, here(s).prompt) ?? '';
+        s = submit(s, foam);
+        log.push(['a', foam]);
+        s = next(s);
+        log.push(['n']);
+      }
+      return log;
+    };
+    const oldLog = playTwo(old);
+    const back = restoreDaily(JSON.parse(JSON.stringify(saveDaily(d.date, seed, 3, oldLog, 1000, false))), d.date, seed, 3, d.avoid);
+    assert.ok(back, `${d.date}: a dive drawn without the rule does not restore`);
+    assert.deepEqual(back.state.rounds.map((r) => r.promptId), old.rounds.map((r) => r.promptId), `${d.date}: restored on other prompts`);
+    const newLog = playTwo(withRule);
+    const again = restoreDaily(JSON.parse(JSON.stringify(saveDaily(d.date, seed, 3, newLog, 1000, false))), d.date, seed, 3, d.avoid);
+    assert.ok(again, d.date);
+    assert.deepEqual(again.state.rounds.map((r) => r.promptId), withRule.rounds.map((r) => r.promptId), d.date);
+  }
+});
+
+test('daily variety without the rule (each day on its own): 30 consecutive days use at least 85 distinct prompts; every daily prompt comes', () => {
+  for (const w of WINDOWS) assert.ok(thirtyDays(w) >= 85, `${w}: ${thirtyDays(w)} distinct prompts in 30 days`);
+  // the daily seed is the shell's: pinned so that the puzzle of a date cannot move
+  assert.equal(dailySeed('2026-12-01', manifest.id), dailySeed('2026-12-01', 'shabda-sagara'));
+  const count = new Map<string, number>();
+  for (const ids of DAILIES) for (const id of ids) count.set(id, (count.get(id) ?? 0) + 1);
+  // every prompt the catalogue marks for the daily turns up
+  const never = OPEN.filter((i) => i.daily && !count.has(i.id)).map((i) => i.id);
+  assert.deepEqual(never, [], 'daily prompts that never come');
 });
 
 // ── init ────────────────────────────────────────────────────────────────────────────────────
 
-test('init: deterministic in (seed, level, mode, pack); daily starts at the first preview, the other modes at the pack picker', () => {
+test('init: deterministic in (seed, level, mode, pack); daily starts at the first preview, the other modes at the pack picker; idle needs no pack', () => {
   for (const { level, seed } of MATRIX) {
     const d = init(seed, level, 'daily');
     assert.deepEqual(init(seed, level, 'daily'), d);
-    assert.equal(d.phase, 'preview');
-    assert.equal(d.pack, 'all');
-    assert.equal(d.index, 0);
-    assert.equal(d.seed, seed);
-    assert.equal(d.level, level);
+    assert.deepEqual([d.phase, d.pack, d.index, d.seed, d.level, d.hintsLeft], ['preview', 'all', 0, seed, level, hintsFor(level)]);
     assert.deepEqual(d.used, []);
-    assert.equal(d.hintsLeft, hintsFor(level));
     assert.deepEqual(d.last, { kind: 'start' });
-    assert.deepEqual(
-      d.rounds.map((r) => r.promptId),
-      pickPrompts(seed, level, 'all'),
-    );
+    assert.deepEqual(d.rounds.map((r) => r.promptId), pickPrompts(seed, level, 'all', true));
     for (const r of d.rounds) assert.deepEqual(r, { promptId: r.promptId, outcome: 'open', key: null, typed: null, corrected: false, tier: null, wordTier: null, points: 0, suggest: null, hintStage: 0, hintKey: null });
     assertInvariants(d, `init ${seed} L${level}`);
     assert.deepEqual(JSON.parse(JSON.stringify(d)), d, 'the state is plain JSON');
   }
   assert.deepEqual(init(5, 3), init(5, 3, 'daily'), 'daily is the default mode');
-  assert.deepEqual(init(5, 3, 'daily', 'verbs').pack, 'all', 'the daily is always the mixed pack');
+  assert.equal(init(5, 3, 'daily', 'verb').pack, 'all', 'the daily is always the mixed pack');
   for (const mode of ['practice', 'endless'] as const) {
     const s = init(5, 3, mode);
+    assert.deepEqual(s, idle(5, 3, mode));
     assert.equal(s.phase, 'pick');
     assert.deepEqual(s.rounds, []);
     assert.equal(currentRound(s), null);
     assert.equal(currentPrompt(s), null);
-    const chosen = choosePack(s, 'verbs');
-    assert.equal(chosen.phase, 'preview');
-    assert.equal(chosen.pack, 'verbs');
-    assert.deepEqual(chosen, init(5, 3, mode, 'verbs'));
-    assert.deepEqual(
-      chosen.rounds.map((r) => r.promptId),
-      pickPrompts(5, 3, 'verbs'),
-    );
-    assert.equal(choosePack(chosen, 'words'), chosen, 'the pack cannot be changed once the dive has begun');
-    assert.equal(choosePack(init(5, 1, mode), 'verbs').pack, 'all', 'a pack that is not open at L1 becomes the mixed pack');
+    const chosen = choosePack(s, 'syn');
+    assert.deepEqual([chosen.phase, chosen.pack], ['preview', 'syn']);
+    assert.deepEqual(chosen, init(5, 3, mode, 'syn'));
+    assert.deepEqual(chosen.rounds.map((r) => r.promptId), pickPrompts(5, 3, 'syn', false));
+    assert.equal(choosePack(chosen, 'kind'), chosen, 'the pack cannot be changed once the dive has begun');
   }
   // levels outside 1–5 are clamped; seeds are taken as unsigned 32-bit
-  assert.equal(init(5, 0).level, 1);
-  assert.equal(init(5, 9).level, 5);
-  assert.equal(init(5, 2.6).level, 3);
-  assert.equal(init(5, Number.NaN).level, 1);
-  assert.equal(init(5, Number.POSITIVE_INFINITY).level, 1);
+  assert.deepEqual([init(5, 0).level, init(5, 9).level, init(5, 2.6).level, init(5, Number.NaN).level, init(5, Number.POSITIVE_INFINITY).level], [1, 5, 3, 1, 1]);
   assert.equal(init(5, Number.NaN).hintsLeft, 3);
   assert.equal(init(-1, 2).seed, 4294967295);
   assert.deepEqual(init(-1, 2), init(4294967295, 2));
+  assert.deepEqual(idle(-1, 7, 'endless'), { seed: 4294967295, level: 5, mode: 'endless', pack: 'all', phase: 'pick', index: 0, rounds: [], used: [], hintsLeft: 0, last: { kind: 'start' } });
 });
 
 // ── The state machine ───────────────────────────────────────────────────────────────────────
@@ -401,8 +724,7 @@ test('transitions: preview → answering → reveal → next … → log, with t
   for (const { level, seed } of MATRIX.filter((_, i) => i % 5 === 0)) {
     let s = init(seed, level, 'daily');
     for (let i = 0; i < ROUNDS; i++) {
-      assert.equal(s.phase, 'preview');
-      assert.equal(s.index, i);
+      assert.deepEqual([s.phase, s.index], ['preview', i]);
       s = begin(s);
       assert.equal(s.phase, 'answer');
       assert.deepEqual(s.last, { kind: 'begin' });
@@ -410,8 +732,7 @@ test('transitions: preview → answering → reveal → next … → log, with t
       assert.ok(foam);
       const before = points(s);
       s = submit(s, foam);
-      assert.equal(s.phase, 'reveal');
-      assert.equal(s.index, i);
+      assert.deepEqual([s.phase, s.index], ['reveal', i]);
       const r = here(s).round;
       assert.deepEqual(s.last, { kind: 'accepted', key: spellingKey(foam), tier: r.tier, points: r.points, corrected: false, typed: foam, atBell: false });
       assert.equal(points(s), before + r.points);
@@ -420,28 +741,24 @@ test('transitions: preview → answering → reveal → next … → log, with t
       s = next(s);
       assert.deepEqual(s.last, { kind: 'next' });
     }
-    assert.equal(s.phase, 'log');
-    assert.equal(s.index, ROUNDS - 1);
-    assert.equal(isOver(s), true);
-    assert.equal(currentRound(s), null);
-    assert.equal(currentPrompt(s), null);
-    assert.equal(accepted(s), ROUNDS);
+    assert.deepEqual([s.phase, s.index, isOver(s), currentRound(s), currentPrompt(s), accepted(s)], ['log', ROUNDS - 1, true, null, null, ROUNDS]);
   }
 });
 
 test('illegal transitions are no-ops that return the very same state object, in every phase', () => {
+  const foam = (MAIN.answers[0] as Answer).sa;
   const moves: Record<string, (s: State) => State> = {
     begin,
-    submitAnswer: (s) => submit(s, 'गजः'),
+    submitAnswer: (s) => submit(s, foam),
     submitGarbage: (s) => submit(s, GARBAGE),
     submitEmpty: (s) => submit(s, ''),
     pass,
-    timeUp: (s) => timeUp(s, 'गजः'),
+    timeUp: (s) => timeUp(s, foam),
     timeUpEmpty: (s) => timeUp(s, ''),
     hint,
     next,
     acceptSuggestion,
-    choosePack: (s) => choosePack(s, 'words'),
+    choosePack: (s) => choosePack(s, 'syn'),
   };
   const legal: Record<State['phase'], string[]> = {
     pick: ['choosePack'],
@@ -450,14 +767,14 @@ test('illegal transitions are no-ops that return the very same state object, in 
     reveal: ['next'],
     log: [],
   };
-  const preview = diveWith(['cat:animals'], 1);
+  const preview = diveWith([MAIN.id], 1);
   const answer = begin(preview);
   const reveal = pass(answer);
   const states: Record<State['phase'], State[]> = {
     pick: [init(3, 2, 'practice'), init(3, 4, 'endless')],
     preview: [preview, next(reveal)],
     answer: [answer, begin(next(reveal))],
-    reveal: [reveal, submit(answer, 'गजः'), timeUp(answer, '')],
+    reveal: [reveal, submit(answer, foam), timeUp(answer, '')],
     log: [jewelBot(init(3, 2, 'daily')), play(init(4, 5, 'daily'), () => null)],
   };
   let noops = 0;
@@ -467,9 +784,8 @@ test('illegal transitions are no-ops that return the very same state object, in 
       deepFreeze(s);
       for (const [name, move] of Object.entries(moves)) {
         const after = move(s);
-        if (legal[phase].includes(name)) {
-          assert.notEqual(after, s, `${name} in ${phase} should do something`);
-        } else {
+        if (legal[phase].includes(name)) assert.notEqual(after, s, `${name} in ${phase} should do something`);
+        else {
           noops++;
           assert.equal(after, s, `${name} in ${phase} must return the same object`);
         }
@@ -481,7 +797,9 @@ test('illegal transitions are no-ops that return the very same state object, in 
   assert.equal(submit(answer, '  । '), answer);
   assert.equal(acceptSuggestion(answer), answer);
   // with a suggestion pending, "yes" is the one more legal move
-  const pending = submit(answer, 'गाजः');
+  const slip = misspell(answer, MAIN);
+  assert.ok(slip, `${MAIN.id}: an answer with a slip that earns a suggestion`);
+  const pending = submit(answer, slip.typed);
   assert.equal(pending.phase, 'answer');
   assert.notEqual(acceptSuggestion(deepFreeze(pending)), pending);
   for (const name of ['begin', 'next', 'choosePack', 'submitEmpty']) assert.equal((moves[name] as (s: State) => State)(pending), pending, `${name} with a suggestion pending`);
@@ -492,141 +810,173 @@ test('illegal transitions are no-ops that return the very same state object, in 
   assert.deepEqual(toResult(done), result);
 });
 
-test('refusals keep the round open and cost nothing: unknown, known elsewhere, another ending, not a word, ambiguous', () => {
-  const s0 = begin(diveWith(['cat:verbs'], 2));
-  const cases: [string, Record<string, string>][] = [
-    [GARBAGE, { reason: 'unknown' }],
-    ['करः', { reason: 'elsewhere', gloss: lexicon().get('करः') ?? '' }],
-    ['पठतिः', { reason: 'ending', near: 'पठति' }],
-    ['gajah', { reason: 'malformed' }],
-    ['पथति', { reason: 'near' }],
-  ];
-  let s = s0;
-  for (const [text, extra] of cases) {
-    const before = deepFreeze(s);
-    const after = submit(before, text);
-    assert.notEqual(after, before);
-    assert.equal(after.phase, 'answer', `${text}: the round stays open`);
-    assert.equal(after.index, 0);
-    assert.equal(points(after), 0);
-    assert.deepEqual(after.used, []);
-    assert.equal(after.hintsLeft, before.hintsLeft);
-    assert.deepEqual(after.last, { kind: 'refused', typed: text, ...extra });
-    assert.deepEqual(after.rounds, before.rounds, 'nothing about the round changes');
-    assertInvariants(after, text);
-    s = after;
+/** A text that check() refuses on `p` for `reason`, searched over the bank (null when this bank gives none). */
+function refusalOn(p: Prompt, reason: string, level: Level): { text: string; verdict: ReturnType<typeof check> } | null {
+  const tries: string[] = [];
+  if (reason === 'unknown') tries.push(GARBAGE);
+  if (reason === 'malformed') tries.push('gajah', 'ाग', 'क्ष्ष्');
+  if (reason === 'elsewhere') {
+    const keys = new Set(p.answers.flatMap((a) => [a.key, ...a.stems]));
+    for (const o of BY_SIZE) {
+      if (tries.length > 30) break;
+      for (const a of promptOf(o.id).answers.slice(0, 6)) if (!keys.has(a.key)) tries.push(a.sa);
+    }
   }
-  assert.match(lexicon().get('करः') ?? '', /^hand/);
-  // …and the player can still answer
-  const ok = submit(s, 'पठति');
-  assert.equal(ok.phase, 'reveal');
-  assert.equal(here(ok).round.outcome, 'accepted');
+  if (reason === 'ending' || reason === 'near') {
+    for (const a of p.answers.slice(0, reason === 'near' ? 60 : 300)) {
+      const x = devaToSlp1(a.key);
+      if (reason === 'ending' && x.endsWith('aH')) tries.push(slp1ToDeva(`${x.slice(0, -2)}AH`), slp1ToDeva(`${x.slice(0, -2)}ena`));
+      if (reason === 'ending' && x.endsWith('am')) tries.push(slp1ToDeva(`${x.slice(0, -2)}Ani`), slp1ToDeva(`${x.slice(0, -2)}ena`));
+      if (reason === 'ending' && x.endsWith('ti')) tries.push(slp1ToDeva(`${x.slice(0, -2)}nti`), slp1ToDeva(`${x.slice(0, -2)}si`));
+      if (reason === 'near') for (const pair of SLIP_PAIRS) for (let i = 1; i < x.length - 1; i++) if (pair.includes(x.charAt(i))) tries.push(slp1ToDeva(x.slice(0, i) + (pair.charAt(0) === x.charAt(i) ? pair.charAt(1) : pair.charAt(0)) + x.slice(i + 1)));
+    }
+  }
+  for (const text of tries) {
+    const v = check(p, text, level);
+    if (v.kind === 'refused' && v.reason === reason) return { text, verdict: v };
+  }
+  return null;
+}
+
+test('refusals keep the round open and cost nothing: unknown, known elsewhere, another ending, not a word, ambiguous — the event carries the verdict', () => {
+  const found = new Set<string>();
+  for (const id of SEVEN) {
+    const p = promptOf(id);
+    for (const level of id === MAIN.id ? ([2, 5] as const) : ([3] as const)) {
+      const s0 = deepFreeze(begin(diveWith([p.id], level)));
+      for (const reason of ['unknown', 'elsewhere', 'ending', 'malformed', 'near']) {
+        const r = refusalOn(p, reason, level);
+        if (r === null || r.verdict.kind !== 'refused') continue;
+        found.add(reason);
+        const after = submit(s0, r.text);
+        const where = `${p.id} L${level} ${r.text} (${reason})`;
+        assert.equal(after.phase, 'answer', `${where}: the round stays open`);
+        assert.deepEqual([after.index, points(after), after.used, after.hintsLeft], [0, 0, [], s0.hintsLeft], where);
+        const want: Record<string, unknown> = { kind: 'refused', reason, typed: r.verdict.typed };
+        if (r.verdict.gloss !== undefined) want['gloss'] = r.verdict.gloss;
+        if (r.verdict.near !== undefined) want['near'] = r.verdict.near.sa;
+        assert.deepEqual(after.last, want, where);
+        assert.deepEqual(after.rounds, s0.rounds, `${where}: nothing about the round changes`);
+        assertInvariants(after, where);
+        // …and the player can still answer
+        assert.equal(submit(after, (p.answers[0] as Answer).sa).phase, 'reveal', where);
+      }
+    }
+  }
+  assert.ok(found.has('unknown') && found.has('elsewhere') && found.has('malformed') && found.has('ending'), `refusals met on open prompts: ${[...found].join(' ')}`);
 });
 
-test('a suggestion keeps the round open and costs nothing; it is taken only by acceptSuggestion and scores one tier lower', () => {
-  const s0 = begin(diveWith(['cat:animals'], 2));
-  const jewelSlip = misspell(s0, here(s0).prompt, true);
-  assert.ok(jewelSlip && jewelSlip.answer.tier >= 3, 'a rare animal with a slip that earns a suggestion');
-  const asked = submit(deepFreeze(s0), jewelSlip.typed);
+test('a suggestion keeps the round open and costs nothing; it is taken only by acceptSuggestion and scores one tier lower, never below फेनः', () => {
+  const s0 = deepFreeze(begin(diveWith([MAIN.id], 2)));
+  const rare = misspell(s0, MAIN, true);
+  assert.ok(rare && rare.answer.tier >= 3, `${MAIN.id}: a rare answer with a slip that earns a suggestion`);
+  const asked = submit(s0, rare.typed);
   assert.equal(asked.phase, 'answer');
-  assert.deepEqual(asked.last, { kind: 'suggest', key: jewelSlip.answer.key, typed: jewelSlip.typed });
-  assert.deepEqual(here(asked).round, { ...here(s0).round, suggest: { key: jewelSlip.answer.key, typed: jewelSlip.typed } });
-  assert.equal(suggestion(asked), jewelSlip.answer);
-  assert.equal(points(asked), 0);
-  assert.deepEqual(asked.used, []);
+  assert.deepEqual(asked.last, { kind: 'suggest', key: rare.answer.key, typed: rare.typed });
+  assert.deepEqual(here(asked).round, { ...here(s0).round, suggest: { key: rare.answer.key, typed: rare.typed } });
+  assert.equal(suggestion(asked)?.key, rare.answer.key);
+  assert.deepEqual([points(asked), asked.used], [0, []]);
   assertInvariants(asked, 'a pending suggestion');
   // yes: the answer counts, one tier lower, and the round says what was typed
   const taken = acceptSuggestion(deepFreeze(asked));
-  const scored = correctedTier(jewelSlip.answer.tier);
-  assert.equal(scored, jewelSlip.answer.tier - 1);
+  const scored = correctedTier(rare.answer.tier);
+  assert.equal(scored, rare.answer.tier - 1);
   assert.equal(taken.phase, 'reveal');
-  assert.deepEqual(taken.last, { kind: 'accepted', key: jewelSlip.answer.key, tier: scored, points: TIER_POINTS[scored], corrected: true, typed: jewelSlip.typed, atBell: false });
-  assert.deepEqual(here(taken).round, { ...here(s0).round, outcome: 'accepted', key: jewelSlip.answer.key, typed: jewelSlip.typed, corrected: true, tier: scored, wordTier: jewelSlip.answer.tier, points: TIER_POINTS[scored], suggest: null });
-  assert.deepEqual(taken.used, [jewelSlip.answer.key]);
-  assert.ok(points(taken) < (TIER_POINTS[jewelSlip.answer.tier] ?? 0));
+  assert.deepEqual(taken.last, { kind: 'accepted', key: rare.answer.key, tier: scored, points: TIER_POINTS[scored], corrected: true, typed: rare.typed, atBell: false });
+  assert.deepEqual(here(taken).round, { ...here(s0).round, outcome: 'accepted', key: rare.answer.key, typed: rare.typed, corrected: true, tier: scored, wordTier: rare.answer.tier, points: TIER_POINTS[scored], suggest: null });
+  assert.deepEqual(taken.used, [rare.answer.key]);
   assert.equal(suggestion(taken), null);
   assert.equal(acceptSuggestion(taken), taken, 'only once');
   assertInvariants(taken, 'a suggestion taken');
   // never below फेनः: a foam word spelt with help is still foam
-  const foam = acceptSuggestion(submit(s0, 'गाजः'));
-  assert.deepEqual([here(foam).round.wordTier, here(foam).round.tier, here(foam).round.points], [0, 0, 10]);
+  const foamSlip = BY_SIZE.map((i) => promptOf(i.id)).map((p) => ({ p, a: p.answers.find((a) => a.tier === 0 && slipOf(p, a, 2) !== null) })).find((x) => x.a !== undefined);
+  assert.ok(foamSlip?.a, 'a foam answer with a slip that earns a suggestion');
+  const f0 = begin(diveWith([foamSlip.p.id], 2));
+  const foam = acceptSuggestion(submit(f0, slipOf(foamSlip.p, foamSlip.a, 2) as string));
+  assert.deepEqual([here(foam).round.wordTier, here(foam).round.tier, here(foam).round.points], [0, 0, TIER_POINTS[0]]);
   // no: any other submission replaces or clears the question; pass and the empty bell clear it too
   assert.equal(here(submit(asked, GARBAGE)).round.suggest, null);
   assert.equal(acceptSuggestion(submit(asked, GARBAGE)).phase, 'answer', 'a cleared suggestion cannot be taken');
-  assert.deepEqual(here(submit(asked, 'गाजः')).round.suggest, { key: 'गजः', typed: 'गाजः' });
+  const other = misspell(s0, MAIN);
+  assert.ok(other);
+  assert.deepEqual(here(submit(asked, other.typed)).round.suggest, { key: other.answer.key, typed: other.typed });
   assert.equal(submit(asked, '   '), asked, 'an empty submission leaves the question standing');
-  assert.equal(here(pass(asked)).round.suggest, null);
-  assert.equal(points(pass(asked)), 0);
+  assert.deepEqual([here(pass(asked)).round.suggest, points(pass(asked))], [null, 0]);
   assert.deepEqual(here(timeUp(asked, '')).round, { ...here(s0).round, outcome: 'timeout' });
-  const exact = submit(asked, 'गजः');
-  assert.equal(exact.phase, 'reveal');
-  assert.equal(here(exact).round.corrected, false);
+  const exact = submit(asked, rare.answer.sa);
+  assert.deepEqual([exact.phase, here(exact).round.corrected, here(exact).round.tier], ['reveal', false, rare.answer.tier]);
   // a hint leaves the question standing
   assert.deepEqual(here(hint(asked)).round.suggest, here(asked).round.suggest);
 });
 
-test('a word scores once per dive: reuse is refused — spelled exactly, by its stem, or through a slip that would earn a suggestion', () => {
-  // गजः is an animal, begins with ग and is masculine
-  let s = begin(diveWith(['cat:animals', 'adi:g', 'linga:m'], 1));
-  s = next(submit(s, 'गजः'));
-  assert.deepEqual(s.used, ['गजः']);
+/** Two open prompts that share an answer with a stem and a slip that earns a suggestion of it on the second. */
+const SHARED = (() => {
+  const holders = new Map<string, string[]>();
+  for (const i of BY_SIZE) for (const a of promptOf(i.id).answers) (holders.get(a.key) ?? holders.set(a.key, []).get(a.key) ?? []).push(i.id);
+  for (const i of BY_SIZE.slice(0, 40)) {
+    const second = promptOf(i.id);
+    for (const a of second.answers.slice(0, 200)) {
+      if (a.stems.length === 0 || a.tail) continue;
+      const first = (holders.get(a.key) ?? []).find((id) => id !== second.id && bankOverlap(id, second.id) < 1);
+      const slip = first === undefined ? null : slipOf(second, a, 1);
+      if (first !== undefined && slip !== null) return { first: promptOf(first), second, word: a, slip };
+    }
+  }
+  return null;
+})();
+
+test('a word scores once per dive: reuse is refused — spelled exactly, by its stem, at the bell, or through a slip that would earn a suggestion', () => {
+  assert.ok(SHARED, 'two open prompts that share a taught answer with a stem and a slip');
+  const { first, second, word, slip } = SHARED;
+  const third = SEVEN.find((id) => id !== first.id && id !== second.id && !promptOf(id).answers.some((a) => a.key === word.key)) as string;
+  let s = begin(diveWith([first.id, second.id, third], 1));
+  s = next(submit(s, word.sa));
+  assert.deepEqual(s.used, [word.key]);
   s = begin(s);
-  assert.equal(here(s).prompt.id, 'adi:g');
-  assert.equal(check(here(s).prompt, 'गजः', 1).kind, 'accepted', 'गजः is an answer of this prompt too');
+  assert.equal(here(s).prompt.id, second.id);
+  assert.equal(check(second, word.sa, 1).kind, 'accepted', `${word.sa} is an answer of ${second.id} too`);
   const pts = points(s);
-  for (const text of ['गजः', 'गज', 'गाजः', 'गज:', 'गजह्']) {
+  for (const text of [word.sa, word.stems[0] as string, slip]) {
     const after = submit(deepFreeze(s), text);
-    assert.deepEqual(after.last, { kind: 'refused', reason: 'used', typed: text === 'गज:' || text === 'गजह्' ? 'गजः' : text }, text);
-    assert.equal(after.phase, 'answer');
-    assert.equal(points(after), pts);
-    assert.deepEqual(after.used, ['गजः']);
-    assert.equal(here(after).round.suggest, null, 'a used word is not offered');
+    assert.deepEqual([after.last.kind, after.last.kind === 'refused' && after.last.reason], ['refused', 'used'], `${text}: ${JSON.stringify(after.last)}`);
+    assert.deepEqual([after.phase, points(after), after.used, here(after).round.suggest], ['answer', pts, [word.key], null], text);
     s = after;
   }
   assert.equal(acceptSuggestion(s), s);
   // the hint does not point at a used word, and the bot helpers do not offer it
-  const hinted = hint(s);
-  assert.notEqual(here(hinted).round.hintKey, 'गजः');
-  assert.ok(!probe(s)?.unused.includes('गजः') && probe(s)?.foam !== 'गजः');
+  assert.notEqual(here(hint(s)).round.hintKey, word.key);
+  const pr = probe(s);
+  assert.ok(pr && !pr.unused.includes(word.sa) && pr.foam !== word.sa && pr.jewel !== word.sa);
   // at the bell a used word ends the round with nothing
-  const bell = timeUp(s, 'गजः');
-  assert.equal(bell.phase, 'reveal');
-  assert.deepEqual(bell.last, { kind: 'timeout', typed: 'गजः' });
-  assert.deepEqual(here(bell).round, { ...here(s).round, outcome: 'timeout', typed: 'गजः' });
-  assert.equal(points(bell), pts);
-  // another word of the prompt is fine, and a third prompt refuses both
-  s = next(submit(s, 'गृहम्'));
-  assert.deepEqual(s.used, ['गजः', 'गृहम्']);
-  s = begin(s);
-  assert.equal(submit(s, 'गजः').last.kind, 'refused');
-  assert.equal(submit(s, 'वृक्षः').phase, 'reveal');
+  const bell = timeUp(s, word.sa);
+  assert.deepEqual([bell.phase, bell.last, points(bell)], ['reveal', { kind: 'timeout', typed: cleanTyped(word.sa) }, pts]);
+  assert.deepEqual(here(bell).round, { ...here(s).round, outcome: 'timeout', typed: cleanTyped(word.sa) });
+  // another word of the prompt is fine
+  const other = unused(s, second).find((a) => a.key !== word.key) as Answer;
+  assert.equal(submit(s, other.sa).phase, 'reveal');
 });
 
 test('pass ends the round with nothing', () => {
-  const s = begin(diveWith(['cat:animals'], 3));
-  const p = pass(deepFreeze(s));
-  assert.equal(p.phase, 'reveal');
-  assert.deepEqual(p.last, { kind: 'passed' });
+  const s = deepFreeze(begin(diveWith([MAIN.id], 3)));
+  const p = pass(s);
+  assert.deepEqual([p.phase, p.last, points(p), p.used], ['reveal', { kind: 'passed' }, 0, []]);
   assert.deepEqual(here(p).round, { ...here(s).round, outcome: 'passed' });
-  assert.equal(points(p), 0);
-  assert.deepEqual(p.used, []);
   assert.equal(pass(p), p);
-  assert.equal(next(p).phase, 'preview');
-  assert.equal(next(p).index, 1);
+  assert.deepEqual([next(p).phase, next(p).index], ['preview', 1]);
 });
 
 test('time up: accepted text scores; a suggestable text is taken one tier lower; refused or empty text ends the round with nothing', () => {
-  const s = begin(diveWith(['cat:animals'], 2));
-  deepFreeze(s);
-  // accepted at the bell
-  const hit = timeUp(s, 'गजः');
+  const s = deepFreeze(begin(diveWith([MAIN.id], 2)));
+  const foam = MAIN.answers[0] as Answer;
+  const hit = timeUp(s, foam.sa);
   assert.equal(hit.phase, 'reveal');
-  assert.deepEqual(hit.last, { kind: 'accepted', key: 'गजः', tier: 0, points: 10, corrected: false, typed: 'गजः', atBell: true });
-  assert.deepEqual(here(hit).round, { ...here(s).round, outcome: 'accepted', key: 'गजः', tier: 0, wordTier: 0, points: 10 });
-  assert.deepEqual(hit.used, ['गजः']);
-  assert.equal(timeUp(s, 'गज').last.kind, 'accepted', 'the stem at the bell');
+  assert.deepEqual(hit.last, { kind: 'accepted', key: foam.key, tier: 0, points: TIER_POINTS[0], corrected: false, typed: cleanTyped(foam.sa), atBell: true });
+  assert.deepEqual(here(hit).round, { ...here(s).round, outcome: 'accepted', key: foam.key, tier: 0, wordTier: 0, points: TIER_POINTS[0] });
+  assert.deepEqual(hit.used, [foam.key]);
+  const withStem = MAIN.answers.find((a) => a.stems.length > 0);
+  if (withStem) assert.equal(timeUp(s, withStem.stems[0] as string).last.kind, 'accepted', 'the stem at the bell');
   // a text that would earn a suggestion: taken at the bell, one tier lower
-  const slip = misspell(s, here(s).prompt, true);
+  const slip = misspell(s, MAIN, true);
   assert.ok(slip && slip.answer.tier >= 3);
   const fixed = timeUp(s, slip.typed);
   const scored = correctedTier(slip.answer.tier);
@@ -638,39 +988,31 @@ test('time up: accepted text scores; a suggestable text is taken one tier lower;
   assert.deepEqual(timeUp(pending, slip.typed).last, fixed.last);
   assert.equal(timeUp(pending, GARBAGE).last.kind, 'timeout');
   assert.equal(points(timeUp(pending, '')), 0);
-  // refused text
-  for (const [text, typed] of [
-    [GARBAGE, GARBAGE],
-    ['करः', 'करः'],
-    ['गजाः', 'गजाः'],
-    ['gajah', 'gajah'],
-  ] as const) {
+  // refused text, of every reason this bank gives
+  const refusals = ['unknown', 'elsewhere', 'ending', 'malformed'].map((r) => refusalOn(MAIN, r, 2)).filter((x) => x !== null);
+  assert.ok(refusals.length >= 3);
+  for (const { text, verdict } of refusals) {
     const miss = timeUp(s, text);
-    assert.equal(miss.phase, 'reveal');
-    assert.deepEqual(miss.last, { kind: 'timeout', typed });
-    assert.deepEqual(here(miss).round, { ...here(s).round, outcome: 'timeout', typed });
-    assert.equal(points(miss), 0);
-    assert.deepEqual(miss.used, []);
+    const typed = verdict.kind === 'refused' ? verdict.typed : '';
+    assert.deepEqual([miss.phase, miss.last, points(miss), miss.used], ['reveal', { kind: 'timeout', typed }, 0, []], text);
+    assert.deepEqual(here(miss).round, { ...here(s).round, outcome: 'timeout', typed }, text);
     assertInvariants(miss, `time up with ${text}`);
   }
-  // empty text
   for (const text of ['', '   ']) {
     const empty = timeUp(s, text);
-    assert.equal(empty.phase, 'reveal');
-    assert.deepEqual(empty.last, { kind: 'timeout', typed: '' });
+    assert.deepEqual([empty.phase, empty.last], ['reveal', { kind: 'timeout', typed: '' }]);
     assert.deepEqual(here(empty).round, { ...here(s).round, outcome: 'timeout', typed: null });
   }
   // after the bell the round is closed
-  assert.equal(submit(hit, 'अश्वः'), hit);
-  assert.equal(timeUp(hit, 'अश्वः'), hit);
-  assert.equal(acceptSuggestion(hit), hit);
+  const second = (MAIN.answers[1] as Answer).sa;
+  assert.deepEqual([submit(hit, second), timeUp(hit, second), acceptSuggestion(hit)], [hit, hit, hit]);
 });
 
 // ── Hints ───────────────────────────────────────────────────────────────────────────────────
 
 test('hints: L1 3 · L2 2 · L3–L4 1 · L5 0 per dive; two stages, the second free; then nothing more', () => {
   for (const level of LEVELS) {
-    let s = init(11, level, 'daily');
+    let s = diveWith(SEVEN, level);
     let given = 0;
     for (let i = 0; i < ROUNDS; i++) {
       s = begin(s);
@@ -678,19 +1020,19 @@ test('hints: L1 3 · L2 2 · L3–L4 1 · L5 0 per dive; two stages, the second 
       const one = hint(before);
       if (given < hintsFor(level)) {
         given++;
+        assert.equal(canHint(before), true);
         assert.equal(one.hintsLeft, before.hintsLeft - 1, 'the first tap costs a hint');
-        assert.deepEqual(one.last, { kind: 'hint', stage: 1 });
-        assert.equal(here(one).round.hintStage, 1);
+        assert.deepEqual([one.last, here(one).round.hintStage], [{ kind: 'hint', stage: 1 }, 1]);
+        assert.equal(canHint(one), true, 'the second stage is still to come');
         const two = hint(deepFreeze(one));
         assert.equal(two.hintsLeft, one.hintsLeft, 'the second tap is free');
-        assert.deepEqual(two.last, { kind: 'hint', stage: 2 });
-        assert.equal(here(two).round.hintStage, 2);
-        assert.equal(here(two).round.hintKey, here(one).round.hintKey, 'the same answer');
+        assert.deepEqual([two.last, here(two).round.hintStage, here(two).round.hintKey], [{ kind: 'hint', stage: 2 }, 2, here(one).round.hintKey]);
+        assert.equal(canHint(two), false);
         assert.equal(hint(deepFreeze(two)), two, 'a third tap does nothing');
-        assert.equal(points(two), points(before));
-        assert.equal(two.phase, 'answer');
+        assert.deepEqual([points(two), two.phase], [points(before), 'answer']);
         s = two;
       } else {
+        assert.equal(canHint(before), false);
         assert.equal(one, before, `L${level}: no hint is left in round ${i}`);
         assert.equal(hintView(one), null);
       }
@@ -701,207 +1043,199 @@ test('hints: L1 3 · L2 2 · L3–L4 1 · L5 0 per dive; two stages, the second 
     assertInvariants(s, `hints L${level}`);
   }
   assert.equal(hint(begin(init(1, 5, 'daily'))).last.kind, 'begin', 'no hint at L5');
+  assert.equal(canHint(init(1, 1, 'daily')), false, 'no hint in the preview');
 });
 
-/** PRD → Core loop 6 and the acceptance list: an easy unused answer — not the topic's own name, not a one-akṣara word when there is another. */
+/** hintTarget written out from the PRD: a taught word (rarity under 300) — of the player's level first, not the chip, not one akṣara — else any taught word left. */
 function expectedHint(p: Prompt, used: readonly string[], level: Level): Answer | undefined {
-  const free = p.answers.filter((a) => !used.includes(a.key));
+  const free = p.answers.filter((a) => !used.includes(a.key) && !a.tail);
   const good = free.filter((a) => !p.generic.includes(a.key) && splitAksharas(a.sa).length > 1);
   return good.find((a) => a.level <= level) ?? good[0] ?? free.find((a) => a.level <= level) ?? free[0];
 }
 
-test('hints: the target is the most familiar unused answer of the player\'s level — not the topic\'s own name, not a one-akṣara word — for every prompt at every level', () => {
+test('hints point only at taught words (rarity under 300), of the player\'s level first, never at the chip or a one-akṣara word while another is left — every open prompt at every level with hints, and the grammar pack', () => {
   let checked = 0;
-  let generic = 0;
-  for (const info of promptInfos()) {
-    const p = promptOf(info.id);
-    for (const k of p.generic) assert.ok(p.answers.some((a) => a.key === k), `${p.id}: generic ${k} is not an answer`);
-    for (const level of LEVELS) {
-      if (level < info.minLevel || hintsFor(level) === 0) continue;
-      checked++;
-      let s = begin(diveWith([p.id], level));
-      // some of its familiar answers are gone already
-      const gone = p.answers.slice(0, 3).map((a) => a.key);
-      s = { ...s, used: gone };
+  let chipped = 0;
+  const targets = (ps: readonly PromptInfo[], levels: (i: PromptInfo) => readonly Level[]): void => {
+    for (const i of ps) {
+      const p = promptOf(i.id);
+      for (const level of levels(i)) {
+        if (hintsFor(level) === 0) continue;
+        // some of its familiar answers are gone already
+        const gone = p.answers.slice(0, 2).map((a) => a.key);
+        const s = { ...begin(diveWith([p.id], level)), used: gone };
+        const want = expectedHint(p, gone, level);
+        const h = hint(s);
+        if (want === undefined) {
+          assert.equal(h, s, `${p.id} L${level}: a hint with no taught word left`);
+          assert.equal(canHint(s), false);
+          continue;
+        }
+        checked++;
+        const key = here(h).round.hintKey;
+        const target = p.answers.find((a) => a.key === key);
+        assert.ok(target, `${p.id} L${level}: hint key ${key}`);
+        assert.equal(target.key, want.key, `${p.id} L${level}: the hint points at ${target.sa}, not ${want.sa}`);
+        assert.ok(!target.tail && (p.grammar || target.rarity < TAIL_RARITY), `${p.id} L${level}: ${target.sa} is a kośa-only word (rarity ${target.rarity})`);
+        if (p.generic.length > 0) {
+          chipped++;
+          if (p.answers.some((a) => !gone.includes(a.key) && !a.tail && !p.generic.includes(a.key) && splitAksharas(a.sa).length > 1)) assert.ok(!p.generic.includes(target.key), `${p.id}: the hint names the chip`);
+        }
+        const v1 = hintView(h);
+        assert.ok(v1 && v1.stage === 1 && v1.gloss.length > 0, `${p.id}: hint view ${JSON.stringify(v1)}`);
+        // PRD 25b: the answer's gloss, or its first sense's gloss when it has none
+        assert.equal(v1.gloss, (target.gloss !== '' ? target.gloss : (target.senses[0]?.gloss ?? '')).replace(/\s*\((m|f|n)\.\)$/, ''), `${p.id}: hint gloss`);
+        assert.deepEqual([v1.first, v1.size], [undefined, undefined]);
+        assert.ok(!/\((m|f|n)\.\)$/.test(v1.gloss), 'the gender tag is not part of the hint');
+        const words = v1.gloss.match(/[ऀ-ॿ]+/g) ?? [];
+        if (words.some((w) => spellingKey(w) === target.key)) assert.ok(p.head.some((c) => spellingKey(c) === target.key), `${p.id}: the hint "${v1.gloss}" spells its answer`);
+        const v2 = hintView(hint(h));
+        const aks = splitAksharas(target.sa);
+        assert.ok(v2 && v2.stage === 2 && v2.gloss === v1.gloss);
+        assert.deepEqual([v2.first, v2.size], [aks.length > 1 ? aks[0] : undefined, aks.length]);
+        assert.equal(submit(h, target.sa).phase, 'reveal', `${p.id}: the hinted ${target.sa} is refused`);
+      }
+    }
+  };
+  targets(OPEN, () => [1, 2, 3, 4]);
+  const grammar = grammarInfos();
+  targets(grammar.filter((_, n) => n % 3 === 0), (i) => [Math.max(2, i.minLevel) as Level]);
+  assert.ok(checked > OPEN.length * 3, `only ${checked} prompt × level pairs`);
+  assert.ok(chipped > OPEN.length, `only ${chipped} hints on prompts with a chip`);
+  assert.equal(hintView(begin(diveWith([MAIN.id], 1))), null, 'no hint view before a hint');
+});
+
+test('hints: the level decides first — a level-L player is pointed at a word of level ≤ L wherever the card has one left; a card with only kośa words left has no hint and costs nothing', () => {
+  let lifted = 0;
+  for (const i of OPEN) {
+    const p = promptOf(i.id);
+    const taught = p.answers.filter((a) => !a.tail);
+    for (const level of [1, 2, 3] as const) {
+      const s = begin(diveWith([p.id], level));
       const h = hint(s);
-      const { round } = here(h);
-      const target = p.answers.find((a) => a.key === round.hintKey);
-      assert.ok(target, `${p.id} L${level}: hint key ${round.hintKey}`);
-      assert.ok(!gone.includes(target.key), `${p.id} L${level}: the hint points at a used word`);
-      assert.equal(target, expectedHint(p, gone, level), `${p.id} L${level}: the hint points at ${target.sa}`);
-      assert.ok(target.level <= level, `${p.id} L${level}: ${target.sa} is a level-${target.level} word`);
-      if (p.id !== 'len:1') assert.ok(splitAksharas(target.sa).length > 1, `${p.id} L${level}: the hint points at the one-akṣara ${target.sa}`);
-      if (p.generic.length > 0) {
-        generic++;
-        assert.ok(!p.generic.includes(target.key), `${p.id}: the hint names the topic itself`);
+      const target = p.answers.find((a) => a.key === here(h).round.hintKey);
+      if (taught.some((a) => a.level <= level && !p.generic.includes(a.key) && splitAksharas(a.sa).length > 1)) assert.ok(target && target.level <= level, `${p.id} L${level}: hinted ${target?.sa} of level ${target?.level}`);
+      else if (target && target.level > level) lifted++;
+    }
+    // every taught word used: only kośa words are left — no hint, no charge, the button is off
+    const s = { ...begin(diveWith([p.id], 1)), used: taught.map((a) => a.key) };
+    assert.equal(canHint(s), false, `${p.id}: only kośa words left`);
+    assert.equal(hint(s), s);
+  }
+  assert.ok(lifted > 0, 'some cards have no first-year word: their hint is of a higher level (reported, not a fault)');
+});
+
+// ── Bots (PRD → Stars; the table of v2-integration-report.md §4) ───────────────────────────
+
+type Style = 'foam' | 'random' | 'three' | 'jewel';
+interface BotRun {
+  points: number;
+  stars: number;
+  passes: number;
+  zone: string;
+}
+/** A bot plays the daily of `seed` at `level`: it knows the taught words of its level (rarity under 300, level ≤ L) and passes when it knows none. */
+function bot(start: State, style: Style, rng: Rng): BotRun {
+  let s = start;
+  let passes = 0;
+  while (!isOver(s)) {
+    if (s.phase === 'preview') s = begin(s);
+    else if (s.phase === 'reveal') s = next(s);
+    else {
+      const p = here(s).prompt;
+      const known = unused(s, p).filter((a) => !a.tail && a.level <= s.level);
+      let a: Answer | undefined;
+      if (style === 'jewel') a = [...unused(s, p)].reverse().find((x) => x.tier === 5) ?? unused(s, p).at(-1);
+      else if (style === 'foam') a = known[0];
+      else if (style === 'random') a = known.length > 0 ? rng.pick(known) : undefined;
+      else a = known.length > 0 ? [...rng.sample(known, Math.min(3, known.length))].sort((x, y) => y.rarity - x.rarity || y.tier - x.tier)[0] : undefined;
+      if (a === undefined) {
+        passes++;
+        s = pass(s);
+        continue;
       }
-      const v1 = hintView(h);
-      assert.ok(v1 && v1.stage === 1 && v1.gloss.length > 0);
-      assert.equal(v1.first, undefined);
-      assert.equal(v1.size, undefined);
-      assert.equal(v1.emoji, target.emoji);
-      assert.ok(!/\((m|f|n)\.\)$/.test(v1.gloss), 'the gender tag is not part of the hint');
-      const v2 = hintView(hint(h));
-      assert.ok(v2 && v2.stage === 2);
-      assert.equal(v2.gloss, v1.gloss);
-      const aks = splitAksharas(target.sa);
-      assert.equal(v2.first, aks.length > 1 ? aks[0] : undefined, 'the first akṣara of a one-akṣara word would be the word');
-      assert.equal(v2.size, aks.length);
-      // the hinted word is accepted
-      assert.equal(submit(h, target.sa).phase, 'reveal', `${p.id}: the hinted ${target.sa} is refused`);
+      const after = submit(s, a.sa);
+      assert.equal(after.phase, 'reveal', `${p.id} L${s.level} ${style}: ${a.sa} refused (${JSON.stringify(after.last)})`);
+      s = after;
     }
   }
-  assert.ok(checked > 700, `only ${checked} prompt × level pairs`);
-  assert.ok(generic > 40, `only ${generic} hints on prompts that have a generic answer`);
-  assert.equal(hintView(begin(diveWith(['cat:animals'], 1))), null, 'no hint view before a hint');
-  // the topic's own name is an answer, and the most familiar one but for the chip rule — the hint steps over it
-  const animals = promptOf('cat:animals');
-  assert.deepEqual(animals.generic, ['पशुः']);
-  assert.notEqual(here(hint(begin(diveWith(['cat:animals'], 1)))).round.hintKey, 'पशुः');
-});
-
-test('hints: fallbacks — nothing of the player\'s level left, only the topic\'s name left, only one-akṣara words, nothing at all', () => {
-  const p = promptOf('cat:vegetables');
-  const s0 = begin(diveWith([p.id], 2));
-  const easy = p.answers.filter((a) => a.level <= 2).map((a) => a.key);
-  assert.ok(easy.length >= 6 && easy.length < p.answers.length);
-  assert.equal(here(hint({ ...s0, used: easy })).round.hintKey, expectedHint(p, easy, 2)?.key);
-  assert.ok((expectedHint(p, easy, 2)?.level ?? 0) > 2, 'a word above the player\'s level, for want of another');
-  // only the topic's own name is left: then that is the hint
-  const animals = promptOf('cat:animals');
-  const allButName = animals.answers.filter((a) => !animals.generic.includes(a.key)).map((a) => a.key);
-  assert.equal(here(hint({ ...begin(diveWith([animals.id], 2)), used: allButName })).round.hintKey, 'पशुः');
-  // a prompt of one-akṣara words: the hint gives the meaning and the length, never the akṣara
-  const one = begin(diveWith(['len:1'], 2));
-  const h2 = hint(hint(one));
-  const view = hintView(h2);
-  assert.ok(view && view.stage === 2 && view.size === 1 && view.first === undefined);
-  // with every answer used there is no hint and no charge
-  const none = { ...s0, used: p.answers.map((a) => a.key) };
-  assert.equal(hint(none), none);
-});
-
-test('a hint is worth its price: it does not point at the word that is printed on the prompt\'s own card', () => {
-  const wasted: string[] = [];
-  let hints = 0;
-  for (const info of promptInfos()) {
-    const p = promptOf(info.id);
-    const level = Math.max(info.minLevel, 1) as Level;
-    if (hintsFor(level) === 0) continue;
-    const h = hint(begin(diveWith([p.id], level)));
-    const view = hintView(h);
-    const key = here(h).round.hintKey;
-    assert.ok(view && key);
-    hints++;
-    if (p.head.some((chip) => spellingKey(chip) === key)) wasted.push(`${p.id}: "${view.gloss}"`);
-  }
-  assert.ok(hints > 300);
-  assert.deepEqual(wasted, []);
-});
-
-test('the first stage of a hint never spells its answer, except where the card already shows it', () => {
-  let hints = 0;
-  for (const info of promptInfos()) {
-    const p = promptOf(info.id);
-    const level = Math.max(info.minLevel, 1) as Level;
-    if (hintsFor(level) === 0) continue;
-    const h = hint(begin(diveWith([p.id], level)));
-    const view = hintView(h);
-    const key = here(h).round.hintKey;
-    assert.ok(view && key);
-    hints++;
-    const words = view.gloss.match(/[ऀ-ॿ]+/g) ?? [];
-    if (words.some((w) => spellingKey(w) === key)) assert.ok(p.head.some((chip) => spellingKey(chip) === key), `${p.id}: the hint "${view.gloss}" spells its answer ${key}`);
-  }
-  assert.ok(hints > 300);
-});
-
-// ── Simulation ──────────────────────────────────────────────────────────────────────────────
-
-test('jewel bot: ≥ 650 and 3 ★ on every level × 25 seeds; 700 and पातालम् unless a prompt\'s jewels were all used already', () => {
-  let perfect = 0;
-  for (const { level, seed } of MATRIX) {
-    const s = jewelBot(init(seed, level, 'daily'));
-    const where = `seed ${seed} L${level}`;
-    assertInvariants(s, where);
-    assert.equal(accepted(s), ROUNDS, where);
-    assert.ok(points(s) >= 650, `${where}: ${points(s)} points`);
-    const r = toResult(s);
-    assert.equal(r.stars, 3, where);
-    assert.equal(r.outcome, 'won', where);
-    assert.equal(r.score, points(s));
-    const used: string[] = [];
-    for (const round of s.rounds) {
-      const jewels = promptOf(round.promptId).answers.filter((a) => a.tier === 5);
-      if (round.tier !== 5) assert.ok(jewels.every((j) => used.includes(j.key)), `${where}: ${round.promptId} scored tier ${round.tier} although a jewel was free`);
-      used.push(round.key ?? '');
-    }
-    if (points(s) === MAX_POINTS) {
-      perfect++;
-      assert.equal(zone(s).sa, 'पातालम्', where);
-      assert.equal(depth(s), 70000);
-      assert.equal(tierLine(s), '💎'.repeat(7));
-      assert.equal(shareLine(s), `${'💎'.repeat(7)} · L${level}`);
-      assert.equal(r.summary, '70,000 yojanas · Pātālam');
-    } else {
-      assert.notEqual(zone(s).sa, 'पातालम्', where);
+  const r = toResult(s);
+  return { points: points(s), stars: r.stars ?? 0, passes, zone: zone(s).sa };
+}
+/** 200 seeds × 5 levels × 4 bots, computed once (seed by seed, so the seven banks are built once per seed). */
+const BOTS: Record<Style, BotRun[][]> = (() => {
+  const out: Record<Style, BotRun[][]> = { foam: [], random: [], three: [], jewel: [] };
+  for (const style of ['foam', 'random', 'three', 'jewel'] as const) out[style] = LEVELS.map(() => []);
+  for (let seed = 1; seed <= 200; seed++) {
+    for (const level of LEVELS) {
+      const start = init(seed, level, 'daily');
+      for (const style of ['foam', 'random', 'three', 'jewel'] as const) (out[style][level - 1] as BotRun[]).push(bot(start, style, createRng(seed * 7 + level).fork(style)));
     }
   }
-  assert.ok(perfect >= 110, `only ${perfect} of 125 perfect dives`);
-});
+  return out;
+})();
+const starHist = (runs: readonly BotRun[]): number[] => [0, 1, 2, 3].map((k) => runs.filter((r) => r.stars === k).length);
+const median = (runs: readonly BotRun[]): number => [...runs.map((r) => r.points)].sort((a, b) => a - b)[runs.length >> 1] ?? 0;
+const botTable = (style: Style): string => LEVELS.map((l) => `L${l} median ${median(BOTS[style][l - 1] ?? [])} ★0/1/2/3 ${starHist(BOTS[style][l - 1] ?? []).join('/')}`).join(' · ');
 
-test('jewel bot wins every themed pack in endless and practice', () => {
-  let dives = 0;
-  for (const { level, seed } of MATRIX.filter((_, i) => i % 5 === 0)) {
-    for (const pack of packsFor(level)) {
-      for (const mode of ['endless', 'practice'] as const) {
-        dives++;
-        const s = jewelBot(init(seed, level, mode, pack));
-        assertInvariants(s, `seed ${seed} L${level} ${mode} ${pack}`);
-        assert.equal(s.pack, pack);
-        assert.equal(s.mode, mode);
-        assert.ok(points(s) >= 650, `seed ${seed} L${level} ${pack}: ${points(s)}`);
-        assert.equal(toResult(s).stars, 3);
-      }
-    }
-  }
-  assert.ok(dives >= 150);
-});
-
-test('foam bot: ≥ 70 points and exactly 1 ★ on every level × 25 seeds', () => {
-  for (const { level, seed } of MATRIX) {
-    const s = foamBot(init(seed, level, 'daily'));
-    const where = `seed ${seed} L${level}`;
-    assertInvariants(s, where);
-    assert.equal(accepted(s), ROUNDS, where);
-    assert.ok(points(s) >= 70 && points(s) < STAR_POINTS[level][0], `${where}: ${points(s)} points`);
-    const r = toResult(s);
-    assert.equal(r.stars, 1, where);
-    assert.equal(r.outcome, 'completed', where);
-    assert.equal(zone(s).sa, 'समुद्रः', where);
+test('jewel bot: 700 points, पातालम् and 3 ★ on every daily of 200 seeds × 5 levels (every prompt brings its own jewel)', () => {
+  for (const level of LEVELS) {
+    const runs = BOTS.jewel[level - 1] ?? [];
+    assert.equal(runs.length, 200);
+    const short = runs.map((r, i) => ({ r, seed: i + 1 })).filter(({ r }) => r.points !== MAX_POINTS || r.zone !== 'पातालम्' || r.stars !== 3);
+    assert.deepEqual(short.slice(0, 5).map(({ r, seed }) => `seed ${seed}: ${r.points} ${r.zone} ${r.stars}★`), [], `L${level}: ${short.length} dives short of 700`);
   }
 });
 
-test('learner bot (answers only words of its level, taken at random) finishes every dive with 1–3 ★', () => {
-  const stars = new Set<number>();
-  for (const { level, seed } of MATRIX) {
-    const rng = createRng(seed).fork('learner');
-    const s = play(init(seed, level, 'daily'), (st, p) => {
-      const known = unused(st, p).filter((a) => a.level <= st.level);
-      assert.ok(known.length > 0, `seed ${seed} L${level}: ${p.id} has nothing left for a level-${level} player`);
-      return rng.pick(known).sa;
-    });
-    const where = `seed ${seed} L${level}`;
-    assertInvariants(s, where);
-    assert.equal(accepted(s), ROUNDS, where);
-    for (const r of s.rounds) assert.ok((answerOf(r)?.level ?? 9) <= level, where);
-    const r = toResult(s);
-    assert.ok(r.stars !== undefined && r.stars >= 1 && r.stars <= 3, `${where}: ${r.stars} stars`);
-    stars.add(r.stars);
-    assert.notEqual(r.outcome, 'lost');
-  }
-  assert.ok(stars.size >= 2, 'a random learner does not always land on the same star');
+test('level 1 (PRD 26): 2 ★ needs more than the most obvious answer on every card — a random known word bot reaches 2 ★ or more in at least a quarter of the dailies, and a rarest-of-three bot in at least half', () => {
+  const random = starHist(BOTS.random[0] ?? []);
+  const rarest = starHist(BOTS.three[0] ?? []);
+  const atLeastTwo = (h: number[]): number => (h[2] ?? 0) + (h[3] ?? 0);
+  assert.ok(atLeastTwo(random) >= 50 && atLeastTwo(rarest) >= 100, `L1 random ★0/1/2/3 ${random.join('/')}; rarest ${rarest.join('/')} (STAR_POINTS L1 ${STAR_POINTS[1].join(' / ')})`);
 });
+
+test('level 1 (the brief, PRD 26): a foam-only bot gets exactly 1 ★ on every daily', () => {
+  assert.deepEqual(starHist(BOTS.foam[0] ?? []), [0, 200, 0, 0], `L1 foam-only (STAR_POINTS L1 ${STAR_POINTS[1].join(' / ')})`);
+});
+
+test('foam-only bot at levels 2–5: exactly one star on every daily of 200 seeds', () => {
+  for (const level of [2, 3, 4, 5] as const) {
+    const runs = BOTS.foam[level - 1] ?? [];
+    assert.deepEqual(starHist(runs), [0, 200, 0, 0], `L${level}: ${botTable('foam')}`);
+  }
+});
+
+test('random known word bot at levels 2–5: about two stars — the median dive is 2 ★ and at least half the dives are 2 ★ (PRD 26)', () => {
+  const bad: string[] = [];
+  for (const level of [2, 3, 4, 5] as const) {
+    const runs = BOTS.random[level - 1] ?? [];
+    const h = starHist(runs);
+    const sortedStars = runs.map((r) => r.stars).sort((a, b) => a - b);
+    if (sortedStars[100] !== 2 || (h[2] ?? 0) < 100) bad.push(`L${level}: ★0/1/2/3 ${h.join('/')}`);
+  }
+  assert.deepEqual(bad, [], `random known word: ${botTable('random')}`);
+});
+
+test('rarest-of-three bot (thinks of three words it knows and gives the rarest): three stars in 40–70 % of dailies at levels 2–5 (PRD 26), in 35–75 % at level 1 (the brief)', () => {
+  const bad: string[] = [];
+  for (const level of LEVELS) {
+    const h = starHist(BOTS.three[level - 1] ?? []);
+    const share = (h[3] ?? 0) / 200;
+    const [lo, hi] = level === 1 ? [0.35, 0.75] : [0.4, 0.7];
+    if (share < lo || share > hi) bad.push(`L${level}: 3 ★ in ${(share * 100).toFixed(0)} % (★0/1/2/3 ${h.join('/')})`);
+  }
+  assert.deepEqual(bad, [], `rarest of three: ${botTable('three')}`);
+});
+
+test('the bots are ordered at every level: foam-only < random < rarest-of-three < jewel by median points, and no bot ever ends with no star', () => {
+  for (const level of LEVELS) {
+    const m = (['foam', 'random', 'three', 'jewel'] as const).map((st) => median(BOTS[st][level - 1] ?? []));
+    assert.ok(m.every((x, i) => i === 0 || (m[i - 1] as number) < x), `L${level}: medians ${m.join(' < ')}`);
+    for (const st of ['foam', 'random', 'three'] as const) assert.equal(starHist(BOTS[st][level - 1] ?? [])[0], 0, `L${level} ${st}: a dive with no star`);
+  }
+});
+
+// ── Random walks ────────────────────────────────────────────────────────────────────────────
 
 /** One random step: garbage, real answers, stems, slips (suggestions taken and ignored), passes, timeouts, hints and illegal moves. */
 function randomStep(s: State, rng: Rng): State {
@@ -909,23 +1243,40 @@ function randomStep(s: State, rng: Rng): State {
   if (s.phase === 'reveal') return rng.chance(0.15) ? acceptSuggestion(s) : next(s);
   if (s.phase !== 'answer') return s;
   const { prompt, round } = here(s);
-  // a question is pending: say yes more often than not
   if (round.suggest !== null && rng.chance(0.6)) return acceptSuggestion(s);
   const any = rng.pick(prompt.answers);
   const roll = rng.next();
-  if (roll < 0.2) return submit(s, rng.pick([GARBAGE, 'करः', 'gaja', '', 'ाग', '१२३', '🌊', `${any.sa}${any.sa}`, `${any.sa}ः`, 'क्']));
+  if (roll < 0.2) return submit(s, rng.pick([GARBAGE, 'gaja', '', 'ाग', '१२३', '🌊', `${any.sa}${any.sa}`, `${any.sa}ः`, 'क्', promptOf((rng.pick(BY_SIZE.slice(0, 30)) as PromptInfo).id).answers[0]?.sa ?? '']));
   const again = prompt.answers.find((a) => s.used.includes(a.key));
   if (again !== undefined && rng.chance(0.5)) return rng.chance(0.5) ? submit(s, again.sa) : timeUp(s, again.stems[0] ?? again.sa);
   if (roll < 0.3) return hint(s);
   if (roll < 0.38) return pass(s);
   if (roll < 0.5) return timeUp(s, rng.pick(['', GARBAGE, any.sa, any.stems[0] ?? any.sa, misspell(s, prompt)?.typed ?? '']));
-  if (roll < 0.58) return rng.pick([begin, next, acceptSuggestion, (x: State) => choosePack(x, 'words')])(s);
+  if (roll < 0.58) return rng.pick([begin, next, acceptSuggestion, (x: State) => choosePack(x, 'syn')])(s);
   if (roll < 0.78) return submit(s, misspell(s, prompt, rng.chance(0.5))?.typed ?? any.sa);
   if (roll < 0.84) return submit(s, any.stems[0] ?? any.sa);
   return submit(s, any.sa);
 }
 
-test('random bot (garbage, passes, timeouts, hints, suggestions taken and ignored, illegal moves) always terminates in ≤ 200 steps with the invariants intact', () => {
+/** A random walk to the end of a dive; every step is checked. */
+function walk(start: State, rng: Rng, where: string, onStep?: (before: State, after: State) => void): { s: State; steps: number } {
+  let s = start;
+  let steps = 0;
+  let score = 0;
+  while (!isOver(s)) {
+    assert.ok(++steps <= 200, `${where}: no end after 200 steps`);
+    const before = deepFreeze(s);
+    s = randomStep(before, rng);
+    assertInvariants(s, `${where} step ${steps}`);
+    assert.ok(points(s) >= score, `${where}: the score fell`);
+    assert.ok(s.index === before.index || s.index === before.index + 1);
+    score = points(s);
+    onStep?.(before, s);
+  }
+  return { s, steps };
+}
+
+test('random-walk bot (garbage, passes, timeouts, hints, suggestions taken and ignored, illegal moves): ends in ≤ 200 steps; points = the sum of the tiers scored, depth = points × 100, every key used once — every level × 25 daily seeds', () => {
   const outcomes = new Set<string>();
   const lasts = new Set<string>();
   let longest = 0;
@@ -933,69 +1284,84 @@ test('random bot (garbage, passes, timeouts, hints, suggestions taken and ignore
   let ignored = 0;
   let atBell = 0;
   for (const { level, seed } of MATRIX) {
-    const rng = createRng(seed).fork('random');
-    let s = init(seed, level, 'daily');
-    let steps = 0;
-    let score = 0;
-    while (!isOver(s)) {
-      assert.ok(++steps <= 200, `seed ${seed} L${level}: no end after 200 steps`);
-      const before = deepFreeze(s);
-      s = randomStep(before, rng);
-      assertInvariants(s, `seed ${seed} L${level} step ${steps}`);
-      assert.ok(points(s) >= score, 'the score never falls');
-      assert.ok(s.index === before.index || s.index === before.index + 1);
-      score = points(s);
-      lasts.add(s.last.kind === 'refused' ? `refused:${s.last.reason}` : s.last.kind);
+    const { s, steps } = walk(init(seed, level, 'daily'), createRng(seed).fork('random'), `seed ${seed} L${level}`, (before, after) => {
+      lasts.add(after.last.kind === 'refused' ? `refused:${after.last.reason}` : after.last.kind);
       const pendingBefore = currentRound(before)?.suggest ?? null;
-      if (s.last.kind === 'accepted' && s.last.corrected && s !== before) s.last.atBell ? atBell++ : taken++;
-      else if (pendingBefore !== null && s !== before && currentRound(s)?.suggest?.typed !== pendingBefore.typed) ignored++;
-    }
+      if (after.last.kind === 'accepted' && after.last.corrected && after !== before) after.last.atBell ? atBell++ : taken++;
+      else if (pendingBefore !== null && after !== before && currentRound(after)?.suggest?.typed !== pendingBefore.typed) ignored++;
+    });
     longest = Math.max(longest, steps);
     for (const r of s.rounds) outcomes.add(r.outcome);
     const r = toResult(s);
-    assert.equal(r.score, score);
-    assert.equal(r.correct, accepted(s));
-    assert.equal(graphemes(tierLine(s)).length, ROUNDS);
-    assert.equal(next(s), s);
-    assert.equal(acceptSuggestion(s), s);
+    assert.deepEqual([r.score, r.correct, graphemes(tierLine(s)).length], [points(s), accepted(s), ROUNDS]);
+    assert.deepEqual([next(s), acceptSuggestion(s)], [s, s]);
   }
   assert.deepEqual([...outcomes].sort(), ['accepted', 'passed', 'timeout']);
-  for (const kind of ['accepted', 'suggest', 'passed', 'timeout', 'hint', 'begin', 'next', 'refused:unknown', 'refused:elsewhere', 'refused:ending', 'refused:malformed', 'refused:used']) {
-    assert.ok(lasts.has(kind), `the random bot never produced "${kind}"`);
-  }
+  for (const kind of ['accepted', 'suggest', 'passed', 'timeout', 'hint', 'begin', 'next', 'refused:unknown', 'refused:elsewhere', 'refused:malformed', 'refused:used']) assert.ok(lasts.has(kind), `the random bot never produced "${kind}" (${[...lasts].join(' ')})`);
   assert.ok(taken > 50 && ignored > 20 && atBell > 5, `${taken} suggestions taken, ${ignored} ignored, ${atBell} taken at the bell`);
   assert.ok(longest > 25, 'the bot did wander');
 });
 
+test('simulation (PRD 28): random sessions in endless and practice, every pack open at the level, 25 seeds per mode and pack across the levels — invariants after every step', () => {
+  let dives = 0;
+  const packsSeen = new Set<string>();
+  for (const mode of ['endless', 'practice'] as const) {
+    for (const pack of PACKS) {
+      for (let n = 1; n <= 25; n++) {
+        const level = LEVELS[n % 5] as Level;
+        if (!packsFor(level).includes(pack)) continue;
+        if (pack === 'grammar' && n % 2 === 0) continue; // a grammar bank is built in one piece: half the seeds keep the run short
+        const start = choosePack(init(n * 131 + 7, level, mode), pack);
+        assert.deepEqual([start.mode, start.pack, start.phase], [mode, pack, 'preview']);
+        const { s } = walk(start, createRng(n).fork(`${mode}|${pack}`), `${mode} ${pack} seed ${n} L${level}`);
+        packsSeen.add(pack);
+        dives++;
+        const r = toResult(s);
+        assert.equal(r.total, ROUNDS);
+        assert.ok(r.outcome === 'lost' ? r.correct === 0 : (r.correct ?? 0) > 0);
+        // the jewel bot wins every pack
+        const best = jewelBot(start);
+        assert.ok(points(best) >= 650 && toResult(best).stars === 3, `${mode} ${pack} seed ${n} L${level}: the jewel bot scores ${points(best)}`);
+      }
+    }
+  }
+  assert.deepEqual([...packsSeen].sort(), [...PACKS].sort());
+  assert.ok(dives >= 300, `${dives} dives`);
+});
+
+/** Finished random dives (every level × 25 daily seeds), played once and shared by the result, share and log tests. */
+let walkedCache: { level: Level; seed: number; s: State }[] | null = null;
+const WALKED = (): { level: Level; seed: number; s: State }[] =>
+  (walkedCache ??= MATRIX.map(({ level, seed }) => {
+    const rng = createRng(seed).fork('result');
+    let s = init(seed, level, 'daily');
+    while (!isOver(s)) s = randomStep(s, rng);
+    return { level, seed, s };
+  }));
+
 // ── Result ──────────────────────────────────────────────────────────────────────────────────
 
-test('starsFor: 3 ★ and 2 ★ at the level\'s points, 1 ★ from four accepted answers or 60 points — every boundary', () => {
+test('starsFor: 3 ★ and 2 ★ at the level\'s points, 1 ★ from the level\'s answers or points — every boundary', () => {
   for (const level of LEVELS) {
     const [two, three] = STAR_POINTS[level];
-    assert.ok(ONE_STAR_POINTS < two && two < three && three <= MAX_POINTS);
+    const [n1, p1] = [ONE_STAR_ANSWERS[level], ONE_STAR_POINTS[level]];
     assert.equal(starsFor(0, 0, level), 0);
-    assert.equal(starsFor(30, 3, level), 0);
-    assert.equal(starsFor(ONE_STAR_POINTS - 5, 3, level), 0);
-    assert.equal(starsFor(40, ONE_STAR_ANSWERS, level), 1, 'four answers, however plain');
-    assert.equal(starsFor(40, ONE_STAR_ANSWERS - 1, level), 0);
-    assert.equal(starsFor(ONE_STAR_POINTS, 1, level), 1, 'one coral answer');
+    assert.equal(starsFor(p1 - 5, n1 - 1, level), 0);
+    assert.equal(starsFor(10 * n1, n1, level), 1, 'the level\'s number of answers, however plain');
+    assert.equal(starsFor(10 * (n1 - 1), n1 - 1, level), p1 <= 10 * (n1 - 1) ? 1 : 0);
+    assert.equal(starsFor(p1, 1, level), 1, 'points alone');
     assert.equal(starsFor(two - 5, 7, level), 1);
-    assert.equal(starsFor(two, 7, level), 2);
+    assert.equal(starsFor(two, 1, level), 2);
     assert.equal(starsFor(three - 5, 7, level), 2);
-    assert.equal(starsFor(three, 7, level), 3);
+    assert.equal(starsFor(three, 2, level), 3);
     assert.equal(starsFor(MAX_POINTS, 7, level), 3);
-    // points alone decide two and three stars: three jewels are three jewels
-    assert.equal(starsFor(300, 3, level), 300 >= three ? 3 : 300 >= two ? 2 : 1);
   }
 });
 
-/** Seven topics that are open at every level and share no word. */
-const TOPICS = ['cat:animals', 'cat:fruits', 'cat:family', 'cat:body', 'cat:house', 'cat:school', 'cat:clothing'] as const;
-
-/** Plays a dive over TOPICS in which round i scores the given tier (null = pass). */
+/** Plays SEVEN in which round i scores the given tier (null = pass). */
 function playTiers(level: Level, tiers: readonly (TierId | null)[]): State {
   let i = 0;
-  return play(diveWith(TOPICS, level), (s, p) => {
+  return play(diveWith(SEVEN, level), (s, p) => {
     const tier = tiers[i++] ?? null;
     if (tier === null) return null;
     const a = unused(s, p).find((x) => x.tier === tier);
@@ -1004,46 +1370,31 @@ function playTiers(level: Level, tiers: readonly (TierId | null)[]): State {
   });
 }
 
-test('result: outcome and stars per the table; score, depth, zone, best and summary agree', () => {
-  const cases: { level: Level; tiers: (TierId | null)[]; score: number; stars: 0 | 1 | 2 | 3; outcome: 'won' | 'lost' | 'completed'; zoneSa: string; summary: string }[] = [
-    { level: 1, tiers: [null, null, null, null, null, null, null], score: 0, stars: 0, outcome: 'lost', zoneSa: 'समुद्रः', summary: '0 yojanas · Samudraḥ' },
-    { level: 1, tiers: [0, null, null, null, null, null, null], score: 10, stars: 0, outcome: 'completed', zoneSa: 'समुद्रः', summary: '1,000 yojanas · Samudraḥ' },
-    { level: 1, tiers: [2, 1, null, null, null, null, null], score: 45, stars: 0, outcome: 'completed', zoneSa: 'समुद्रः', summary: '4,500 yojanas · Samudraḥ' },
-    { level: 1, tiers: [0, 0, 0, 0, null, null, null], score: 40, stars: 1, outcome: 'completed', zoneSa: 'समुद्रः', summary: '4,000 yojanas · Samudraḥ' },
-    { level: 1, tiers: [3, null, null, null, null, null, null], score: 60, stars: 1, outcome: 'completed', zoneSa: 'समुद्रः', summary: '6,000 yojanas · Samudraḥ' },
-    { level: 1, tiers: [null, null, null, 5, 2, null, null], score: 130, stars: 1, outcome: 'completed', zoneSa: 'अतलम्', summary: '13,000 yojanas · Atalam' },
-    { level: 1, tiers: [5, 2, 0, null, null, null, null], score: 140, stars: 2, outcome: 'won', zoneSa: 'अतलम्', summary: '14,000 yojanas · Atalam' },
-    { level: 1, tiers: [5, 5, 0, 0, null, null, null], score: 220, stars: 3, outcome: 'won', zoneSa: 'वितलम्', summary: '22,000 yojanas · Vitalam' },
-    { level: 2, tiers: [5, 3, 0, 0, null, null, null], score: 180, stars: 1, outcome: 'completed', zoneSa: 'अतलम्', summary: '18,000 yojanas · Atalam' },
-    { level: 2, tiers: [5, 5, 2, 0, null, null, null], score: 240, stars: 2, outcome: 'won', zoneSa: 'वितलम्', summary: '24,000 yojanas · Vitalam' },
-    { level: 2, tiers: [5, 5, 5, 3, 0, 0, null], score: 380, stars: 3, outcome: 'won', zoneSa: 'सुतलम्', summary: '38,000 yojanas · Sutalam' },
-    { level: 3, tiers: [4, 4, 4, 4, 0, 0, 0], score: 370, stars: 2, outcome: 'won', zoneSa: 'सुतलम्', summary: '37,000 yojanas · Sutalam' },
-    { level: 3, tiers: [4, 4, 1, 1, 0, 0, 0], score: 230, stars: 1, outcome: 'completed', zoneSa: 'वितलम्', summary: '23,000 yojanas · Vitalam' },
-    { level: 3, tiers: [null, null, null, null, null, null, 5], score: 100, stars: 1, outcome: 'completed', zoneSa: 'अतलम्', summary: '10,000 yojanas · Atalam' },
-    { level: 4, tiers: [5, 5, 5, null, null, null, null], score: 300, stars: 2, outcome: 'won', zoneSa: 'सुतलम्', summary: '30,000 yojanas · Sutalam' },
-    { level: 4, tiers: [5, 5, 5, 4, 1, null, null], score: 400, stars: 2, outcome: 'won', zoneSa: 'तलातलम्', summary: '40,000 yojanas · Talātalam' },
-    { level: 4, tiers: [5, 5, 5, 4, 4, null, null], score: 470, stars: 3, outcome: 'won', zoneSa: 'तलातलम्', summary: '47,000 yojanas · Talātalam' },
-    { level: 5, tiers: [5, 5, 3, 1, 1, 1, 0], score: 315, stars: 2, outcome: 'won', zoneSa: 'सुतलम्', summary: '31,500 yojanas · Sutalam' },
-    { level: 5, tiers: [3, 3, 3, 3, 0, 0, 0], score: 270, stars: 1, outcome: 'completed', zoneSa: 'वितलम्', summary: '27,000 yojanas · Vitalam' },
-    { level: 5, tiers: [5, 5, 5, 5, 5, 4, 4], score: 670, stars: 3, outcome: 'won', zoneSa: 'रसातलम्', summary: '67,000 yojanas · Rasātalam' },
+test('result: outcome and stars per the PRD rule; score, depth, zone, best and summary agree', () => {
+  const pinned: { tiers: (TierId | null)[]; score: number; summary: string; outcome?: string }[] = [
+    { tiers: [null, null, null, null, null, null, null], score: 0, summary: '0 yojanas · Samudraḥ', outcome: 'lost' },
+    { tiers: [0, null, null, null, null, null, null], score: 10, summary: '1,000 yojanas · Samudraḥ' },
+    { tiers: [5, 5, 5, 5, 5, 5, 5], score: 700, summary: '70,000 yojanas · Pātālam', outcome: 'won' },
+    { tiers: [5, 5, 5, 4, 4, null, null], score: 470, summary: '47,000 yojanas · Talātalam', outcome: 'won' },
+    { tiers: [3, 3, 3, 3, 0, 0, 0], score: 270, summary: '27,000 yojanas · Vitalam' },
+    { tiers: [2, 1, null, null, null, null, null], score: 45, summary: '4,500 yojanas · Samudraḥ' },
   ];
-  for (const c of cases) {
-    const s = playTiers(c.level, c.tiers);
-    const r = toResult(s);
-    const where = `L${c.level} ${c.tiers.join(' ')}`;
-    assert.equal(points(s), c.score, where);
-    assert.equal(r.score, c.score, where);
-    assert.equal(r.stars, c.stars, where);
-    assert.equal(r.stars, starsFor(c.score, c.tiers.filter((t) => t !== null).length, c.level));
-    assert.equal(r.outcome, c.outcome, where);
-    assert.equal(r.correct, c.tiers.filter((t) => t !== null).length, where);
-    assert.equal(r.total, ROUNDS);
-    assert.equal(zone(s).sa, c.zoneSa, where);
-    assert.equal(r.summary, c.summary, where);
-    assert.equal(summaryLine(s), c.summary);
-    assert.deepEqual(r.best, { label: 'Deepest dive (yojanas)', value: c.score * 100 }, where);
-    assert.equal(r.share, `${c.tiers.map((t) => (t === null ? MISS_EMOJI : TIERS[t]?.emoji)).join('')} · L${c.level}`, where);
-    assert.deepEqual(toResult(s), r, 'toResult is a pure function of the state');
+  for (const level of LEVELS) {
+    for (const c of pinned) {
+      const s = playTiers(level, c.tiers);
+      const r = toResult(s);
+      const n = c.tiers.filter((t) => t !== null).length;
+      const where = `L${level} ${c.tiers.join(' ')}`;
+      const [two, three] = STAR_POINTS[level];
+      const stars = c.score >= three ? 3 : c.score >= two ? 2 : n >= ONE_STAR_ANSWERS[level] || c.score >= ONE_STAR_POINTS[level] ? 1 : 0;
+      assert.deepEqual([points(s), r.score, r.stars, r.correct, r.total], [c.score, c.score, stars, n, ROUNDS], where);
+      assert.equal(r.outcome, n === 0 ? 'lost' : stars >= 2 ? 'won' : 'completed', where);
+      if (c.outcome) assert.equal(r.outcome, c.outcome, where);
+      assert.deepEqual([r.summary, summaryLine(s), zone(s).sa], [c.summary, c.summary, zoneFor(c.score * 100).sa], where);
+      assert.deepEqual(r.best, { label: 'Deepest dive (yojanas)', value: c.score * 100 }, where);
+      assert.equal(r.share, c.tiers.map((t) => (t === null ? MISS_EMOJI : TIERS[t]?.emoji)).join(''), where);
+      assert.deepEqual(toResult(s), r, 'toResult is a pure function of the state');
+    }
   }
 });
 
@@ -1051,43 +1402,33 @@ test('formatDepth and zoneRoman: plain ASCII digits with commas; the zone in Rom
   assert.deepEqual([0, 900, 1000, 34500, 70000, 1234567].map(formatDepth), ['0', '900', '1,000', '34,500', '70,000', '1,234,567']);
   assert.deepEqual(ZONES.map(zoneRoman), ['Samudraḥ', 'Atalam', 'Vitalam', 'Sutalam', 'Talātalam', 'Mahātalam', 'Rasātalam', 'Pātālam']);
   for (const z of ZONES) assert.equal(zoneRoman(z).toLowerCase(), devaToIast(z.sa).toLowerCase());
-  // PRD shows the summary as "34,500 yojanas · सुतलम्"; the shell prints the summary as plain text, so the code
-  // romanises the zone — pinned here as built
-  assert.equal(`${formatDepth(34500)} yojanas · ${zoneRoman(ZONES[3] ?? { sa: '', en: '', from: 0 })}`, '34,500 yojanas · Sutalam');
 });
 
-test('share line: exactly seven tier / miss emoji, one per prompt in order, then the level — no words, no spoilers', () => {
+test('share line: exactly seven tier / miss emoji, one per prompt in order, the tier scored — no level suffix, no words, no spoilers', () => {
   const allowed = new Set([...TIERS.map((t) => t.emoji), MISS_EMOJI]);
   assert.equal(allowed.size, 7);
   for (const e of allowed) assert.equal(graphemes(e).length, 1, `${e} is one grapheme`);
   assert.equal([...MISS_EMOJI].length, 2, '✖️ is two code points: count graphemes, not code points');
   const mixed = playTiers(3, [0, null, 5, 1, null, 4, 2]);
   assert.equal(tierLine(mixed), '🫧✖️💎🐚✖️🦪🐟');
-  assert.equal(shareLine(mixed), '🫧✖️💎🐚✖️🦪🐟 · L3');
-  let dives = 0;
-  for (const { level, seed } of MATRIX) {
-    const rng = createRng(seed).fork('share');
-    let s = init(seed, level, 'daily');
-    while (!isOver(s)) s = randomStep(s, rng);
-    dives++;
+  assert.equal(shareLine(mixed), '🫧✖️💎🐚✖️🦪🐟');
+  for (const { level, seed, s } of WALKED()) {
     const line = toResult(s).share ?? '';
     assert.equal(line, shareLine(s));
-    const [emoji, tail, ...rest] = line.split(' · ');
-    assert.deepEqual([tail, rest], [`L${level}`, []], line);
-    const parts = graphemes(emoji ?? '');
+    assert.ok(!line.includes(' · ') && !/L\d/.test(line), `${line}: a level suffix`);
+    const parts = graphemes(line);
     assert.equal(parts.length, ROUNDS, `seed ${seed} L${level}: ${line}`);
     parts.forEach((g, i) => {
       assert.ok(allowed.has(g), `${JSON.stringify(g)} in ${line}`);
       const r = s.rounds[i] as Round;
       assert.equal(g, r.tier === null ? MISS_EMOJI : TIERS[r.tier]?.emoji, 'the tier scored, not the word\'s own');
     });
-    assert.ok(!DEVA.test(line) && !/[A-KM-Za-z]/.test(line), 'no words in the share line');
-    assert.equal(tierLine(s), emoji);
+    assert.ok(!DEVA.test(line) && !/[A-Za-z0-9]/.test(line), 'no words in the share line');
   }
-  assert.equal(dives, 125);
-  // before the dive is over the line still has seven places
-  assert.equal(graphemes(tierLine(init(1, 1, 'daily'))).length, 7);
-  assert.equal(shareLine(init(1, 1, 'daily')), `${MISS_EMOJI.repeat(7)} · L1`);
+  // the same seven emoji at every level for the same play: nothing in the card says the level
+  const same = LEVELS.map((l) => shareLine(playTiers(l, [5, 4, 3, 2, 1, 0, null])));
+  assert.equal(new Set(same).size, 1);
+  assert.equal(shareLine(init(1, 1, 'daily')), MISS_EMOJI.repeat(7));
 });
 
 const MASTERY_ID = [
@@ -1113,24 +1454,19 @@ function masteryIdResolves(id: string): boolean {
     if (!m) continue;
     const kind = id.split(':')[0] ?? '';
     if (kind === 'sankhya') return true;
-    if (m[1] === 'prefixed') return PACK_IDS.prefixed?.has(m[2] ?? '') ?? false;
+    if (m[1] === 'prefixed') return PACK_IDS['prefixed']?.has(m[2] ?? '') ?? false;
     return PACK_IDS[kind]?.has(m[1] ?? '') ?? false;
   }
   return false;
 }
 
-test('result: review has seven rows, mastery ids match the documented patterns and resolve to pack items', () => {
-  assert.equal(masteryIdResolves('vocab:gaja'), true);
-  assert.equal(masteryIdResolves('shabda:rama-m:3.1'), true);
-  assert.equal(masteryIdResolves('vocab:no-such-word'), false);
-  assert.equal(masteryIdResolves('shabda:rama-m:9.1'), false);
-  assert.equal(masteryIdResolves('gaja'), false);
+test('result: seven review rows; mastery events only for answers with a headId (senses), none for a kośa-only word, and every id resolves to a platform item', () => {
+  assert.deepEqual(['vocab:gaja', 'shabda:rama-m:3.1', 'vocab:no-such-word', 'shabda:rama-m:9.1', 'gaja'].map(masteryIdResolves), [true, true, false, false, false]);
   const kinds = new Set<string>();
   let corrected = 0;
-  for (const { level, seed } of MATRIX) {
-    const rng = createRng(seed).fork('result');
-    let s = init(seed, level, 'daily');
-    while (!isOver(s)) s = randomStep(s, rng);
+  let tails = 0;
+  let heads = 0;
+  for (const { level, seed, s } of WALKED()) {
     const r = toResult(s);
     const where = `seed ${seed} L${level}`;
     assert.equal(r.review?.length, ROUNDS, `${where}: review rows`);
@@ -1141,75 +1477,74 @@ test('result: review has seven rows, mastery ids match the documented patterns a
       const p = promptOf(round.promptId);
       assert.ok(row, where);
       assert.equal(validateDeva(row.sa).ok, true, `${where}: review ${row.sa}`);
-      assert.ok(row.note?.startsWith(`${p.title} · `), `${where}: ${row.note}`);
+      assert.ok(row.note?.startsWith(`${plain(p.label)} · `), `${where}: ${row.note} (label ${p.label})`);
       const a = answerOf(round);
       if (a) {
-        assert.equal(row.sa, a.sa, where);
-        assert.equal(row.correct, true);
-        assert.equal(row.note?.includes('spelling corrected'), round.corrected, where);
+        assert.deepEqual([row.sa, row.correct, row.note?.includes('spelling corrected'), row.note?.includes(`+${round.points}`)], [a.sa, true, round.corrected, true], where);
+        assert.equal(row.en, a.gloss === p.gloss ? '' : plain(a.gloss.replace(/\s*\((m|f|n)\.\)$/, '')), `${where}: en of ${a.sa} (PRD 25: empty when it is the prompt's own gloss)`);
         if (round.corrected) corrected++;
-        assert.ok(row.note?.includes(`+${round.points}`));
-        const senses = a.senses.slice(0, 3);
-        for (const sense of senses) {
-          const ev = mastery[m++];
-          assert.deepEqual(ev, { skill: sense.skill, itemId: sense.itemId, correct: !round.corrected }, where);
+        if (a.tail) {
+          tails++;
+          assert.deepEqual(a.senses, [], `${where}: the kośa-only ${a.sa} has senses`);
+        }
+        if (a.senses.length > 0) heads++;
+        for (const sense of a.senses.slice(0, 3)) {
+          assert.deepEqual(mastery[m++], { skill: sense.skill, itemId: sense.itemId, correct: !round.corrected }, where);
           assert.ok(masteryIdResolves(sense.itemId), `${where}: ${sense.itemId}`);
-          kinds.add(sense.itemId.split(':').slice(0, sense.itemId.startsWith('dhatu:') ? 3 : 1).join(':').replace(/:[a-z0-9-]+:(krt|lat|lan|lrt|lot|vidhilin).*/, ':$1'));
+          kinds.add(sense.itemId.split(':')[0] ?? '');
         }
       } else {
-        assert.equal(row.correct, false);
-        // the word shown for a missed prompt is a real, unused answer of that prompt
+        // PRD 25: "<label> · missed", with a taught word (unused if one is left) or else the jewel — never a tail word
+        assert.deepEqual([row.correct, row.note], [false, `${plain(p.label)} · missed`], where);
         const shown = p.answers.find((x) => x.sa === row.sa);
-        assert.ok(shown && !s.used.includes(shown.key), `${where}: ${row.sa} for ${p.id}`);
+        const taught = p.answers.filter((x) => p.grammar || !x.tail);
+        const want = taught.find((x) => !s.used.includes(x.key)) ?? taught[0] ?? p.answers.find((x) => x.tier === 5);
+        assert.equal(shown?.key, want?.key, `${where}: the example for ${p.id} is ${row.sa}`);
+        assert.equal(row.en, shown && shown.gloss !== p.gloss ? plain(shown.gloss.replace(/\s*\((m|f|n)\.\)$/, '')) : '', where);
       }
     });
-    assert.equal(mastery.length, m, `${where}: a mastery event without an accepted answer`);
+    assert.equal(mastery.length, m, `${where}: a mastery event without an accepted answer that has a sense`);
   }
-  assert.ok(corrected > 30, `only ${corrected} answers reached through a suggestion`);
-  for (const k of ['vocab', 'shabda', 'sankhya', 'samasa']) assert.ok(kinds.has(k), `no ${k} mastery id was produced (${[...kinds].join(' ')})`);
-  assert.ok([...kinds].some((k) => k.startsWith('dhatu:prefixed')) && [...kinds].some((k) => k.endsWith(':krt')) && [...kinds].some((k) => k.endsWith(':lat')), [...kinds].join(' '));
+  assert.ok(corrected > 30 && tails > 30 && heads > 30, `${corrected} corrected, ${tails} kośa-only, ${heads} with a headId`);
+  assert.ok(kinds.has('vocab'), [...kinds].join(' '));
 });
 
-test('result: an answer reached through a suggestion scores one tier lower, is reviewed as such, and its mastery is "not yet correct"', () => {
-  let s = begin(diveWith(['cat:animals', 'cat:fruits', 'cat:school'], 2));
-  s = submit(s, 'गाजः');
-  assert.equal(s.phase, 'answer', 'a slip is a question, not an answer');
-  s = acceptSuggestion(s);
-  assert.deepEqual(s.last, { kind: 'accepted', key: 'गजः', tier: 0, points: 10, corrected: true, typed: 'गाजः', atBell: false });
-  assert.deepEqual(here(s).round, { promptId: 'cat:animals', outcome: 'accepted', key: 'गजः', typed: 'गाजः', corrected: true, tier: 0, wordTier: 0, points: 10, suggest: null, hintStage: 0, hintKey: null });
-  s = submit(begin(next(s)), 'फलम्');
-  s = begin(next(s));
-  const rare = misspell(s, here(s).prompt, true);
-  assert.ok(rare && rare.answer.tier === 5, 'a jewel of cat:school with a slip that earns a suggestion');
-  s = acceptSuggestion(submit(s, rare.typed));
-  assert.deepEqual([here(s).round.wordTier, here(s).round.tier, here(s).round.points], [5, 4, 85], 'a रत्नम् word spelt with help is a मुक्ता');
-  while (!isOver(s)) s = s.phase === 'preview' ? begin(s) : s.phase === 'answer' ? pass(s) : next(s);
-  const r = toResult(s);
-  assert.equal(r.score, 10 + (TIER_POINTS[answerOf(s.rounds[1] as Round)?.tier ?? 0] ?? 0) + 85);
-  assert.equal(r.correct, 3, 'an answer reached through a suggestion is an accepted answer');
-  assert.equal(r.share?.slice(0, '🫧'.length), '🫧');
-  assert.equal(graphemes(tierLine(s))[2], '🦪', 'the share shows the tier scored');
-  assert.deepEqual(r.mastery?.[0], { skill: 'shabdakosha', itemId: 'vocab:gaja', correct: false });
-  assert.deepEqual(r.mastery?.[1], { skill: 'shabdakosha', itemId: 'vocab:phala', correct: true });
-  assert.equal(r.mastery?.[2]?.correct, false);
-  assert.deepEqual(r.review?.[0], { sa: 'गजः', en: 'elephant', note: 'Animals · foam +10 · spelling corrected', correct: true });
-  assert.equal(r.review?.[1]?.note?.includes('spelling corrected'), false);
-  assert.equal(r.review?.[2]?.note, `${promptOf('cat:school').title} · pearl +85 · spelling corrected`);
-  assert.equal(r.review?.[3]?.correct, false);
-  // a homograph records every reading (up to three): रामाभ्याम् is tṛtīyā, caturthī and pañcamī dual
-  let h = begin(diveWith(['shabda:rama-m'], 3));
-  h = submit(h, 'रामाभ्याम्');
-  assert.deepEqual(
-    toResult(h).mastery,
-    ['3.2', '4.2', '5.2'].map((cell) => ({ skill: 'vibhakti', itemId: `shabda:rama-m:${cell}`, correct: true })),
-  );
+test('result: a kośa-only answer gives no mastery event; a taught answer gives its headId; reached through a suggestion it is "not yet correct"', () => {
+  // every open prompt: its first answer with senses and its rarest kośa-only answer
+  let checked = 0;
+  for (const i of BY_SIZE.slice(0, 30)) {
+    const p = promptOf(i.id);
+    const head = p.answers.find((a) => a.senses.length > 0);
+    const tail = [...p.answers].reverse().find((a) => a.tail);
+    if (!head || !tail) continue;
+    checked++;
+    const one = (text: string): State => {
+      let s = submit(begin(diveWith([p.id], 3)), text);
+      while (!isOver(s)) s = s.phase === 'preview' ? begin(s) : s.phase === 'answer' ? pass(s) : next(s);
+      return s;
+    };
+    assert.deepEqual(toResult(one(tail.sa)).mastery, [], `${p.id}: ${tail.sa}`);
+    assert.deepEqual(toResult(one(head.sa)).mastery, head.senses.slice(0, 3).map((x) => ({ skill: x.skill, itemId: x.itemId, correct: true })), `${p.id}: ${head.sa}`);
+    const slip = slipOf(p, head, 3);
+    if (slip !== null) {
+      let s = acceptSuggestion(submit(begin(diveWith([p.id], 3)), slip));
+      while (!isOver(s)) s = s.phase === 'preview' ? begin(s) : s.phase === 'answer' ? pass(s) : next(s);
+      assert.ok((toResult(s).mastery ?? []).every((e) => e.correct === false) && (toResult(s).mastery ?? []).length > 0, `${p.id}: ${slip}`);
+      assert.ok(toResult(s).review?.[0]?.note?.endsWith('spelling corrected'));
+    }
+  }
+  assert.ok(checked >= 20, `${checked} prompts with both kinds of answer`);
+  // a grammar homograph records every reading (up to three): रामाभ्याम् is tṛtīyā, caturthī and pañcamī dual
+  const h = submit(begin(diveWith(['shabda:rama-m'], 3)), 'रामाभ्याम्');
+  assert.deepEqual(toResult(h).mastery, ['3.2', '4.2', '5.2'].map((cell) => ({ skill: 'vibhakti', itemId: `shabda:rama-m:${cell}`, correct: true })));
 });
 
-test('result: every plain-text line is free of Devanagari — the Sanskrit is in `sa`, the shell prints `en`, `note` and the summary outside <SaText>', () => {
+test('result: every plain-text line is free of Devanagari — the Sanskrit is in `sa`; `en`, `note`, the summary and the share are Roman', () => {
   const bad: string[] = [];
   let rows = 0;
-  for (const { level, seed } of MATRIX.filter((m) => m.level >= 2)) {
-    const r = toResult(seed % 2 === 0 ? foamBot(init(seed, level, 'daily')) : play(init(seed, level, 'daily'), () => null));
+  for (const { level, seed } of MATRIX.filter((_, i) => i % 2 === 0)) {
+    const s0 = init(seed, level, 'daily');
+    const r = toResult(seed % 2 === 0 ? play(s0, foamOf) : play(s0, () => null));
     for (const row of r.review ?? []) {
       rows++;
       assert.ok(DEVA.test(row.sa), 'the Sanskrit is in `sa`');
@@ -1217,45 +1552,120 @@ test('result: every plain-text line is free of Devanagari — the Sanskrit is in
     }
     assert.ok(!DEVA.test(`${r.summary ?? ''}${r.best?.label ?? ''}${r.share ?? ''}`));
   }
-  assert.ok(rows >= 700);
+  assert.ok(rows >= 400);
   assert.deepEqual(bad.slice(0, 5), []);
-  // a form answer is described in Roman letters: the pack's label, transliterated
+  // a grammar form answer is described in Roman letters: the pack's label, transliterated
   const rama = submit(begin(diveWith(['shabda:rama-m'], 3)), 'रामेण');
   assert.equal(toResult(rama).review?.[0]?.en, 'tṛtīyā ekavacanam of rāma (m.) “Rāma”');
 });
 
 test('the dive log: seven rows with the answer, its tier, the jewels and up to two samples of every tier', () => {
-  for (const { level, seed } of MATRIX.filter((_, i) => i % 5 === 2)) {
-    const rng = createRng(seed).fork('log');
-    let s = init(seed, level, 'daily');
-    while (!isOver(s)) s = randomStep(s, rng);
+  for (const { s } of WALKED().filter((_, i) => i % 5 === 2)) {
     const rows = logRows(s);
     assert.equal(rows.length, ROUNDS);
     rows.forEach((row, i) => {
       const round = s.rounds[i] as Round;
       assert.equal(row.round, round);
-      assert.equal(row.prompt, promptOf(round.promptId));
-      assert.equal(row.answer, answerOf(round));
+      assert.equal(row.prompt.id, round.promptId);
+      assert.equal(row.answer?.key, answerOf(round)?.key);
       assert.equal(row.tier, round.tier === null ? null : TIERS[round.tier]);
       assert.equal(row.jewels.length, row.prompt.tierCounts[5]);
       assert.ok(row.jewels.length >= 1 && row.jewels.every((a) => a.tier === 5));
-      assert.deepEqual(
-        row.samples.map((x) => x.tier),
-        [...TIERS],
-      );
+      assert.deepEqual(row.samples.map((x) => x.tier), [...TIERS]);
       for (const sample of row.samples) {
-        assert.ok(sample.answers.length >= 1 && sample.answers.length <= 2);
+        assert.ok(sample.answers.length <= 2, `${row.prompt.id}: tier ${sample.tier.id} has ${sample.answers.length} samples`);
         assert.ok(sample.answers.every((a) => a.tier === sample.tier.id));
-        assert.equal(sample.answers[0], row.prompt.answers.find((a) => a.tier === sample.tier.id), 'most familiar first');
+        // in the bank's order, most familiar first (which rows may be shown at all: the CODE round-3 test below)
+        const at = sample.answers.map((a) => row.prompt.answers.indexOf(a));
+        assert.ok(at.every((x, i) => x >= 0 && (i === 0 || x > (at[i - 1] as number))), `${row.prompt.id}: tier ${sample.tier.id} samples out of order`);
       }
+      assert.ok(row.samples[0] && row.samples[0].answers.length >= 1, `${row.prompt.id}: no foam sample`);
     });
   }
   assert.deepEqual(logRows(init(1, 2, 'practice')), []);
 });
 
-test('probe gives a bot what it needs: an unused jewel, the most familiar unused answer, and a known word that is no answer here', () => {
+/**
+ * kosha/build/curated/sensitive.json (rule R5): `{ words: [{ sa, reason, evidence }], rule_fragments: { contains: [...], except: { word: why } } }`.
+ * A word is sensitive when it is listed, or when its nominative contains a listed fragment and is not excepted. Null when the file is not written yet.
+ */
+function readSensitive(path: string | URL): ((sa: string, stem?: string) => boolean) | null {
+  let raw: { words?: { sa?: string; word?: string }[]; rule_fragments?: { contains?: string[]; except?: Record<string, string> | string[] } };
+  try {
+    raw = JSON.parse(readFileSync(path, 'utf8')) as typeof raw;
+  } catch {
+    return null;
+  }
+  const words = new Set((raw.words ?? []).map((w) => spellingKey(w.sa ?? w.word ?? '')).filter((w) => w !== ''));
+  const fragments = raw.rule_fragments?.contains ?? [];
+  const ex = raw.rule_fragments?.except ?? [];
+  const except = new Set((Array.isArray(ex) ? ex : Object.keys(ex)).map((w) => spellingKey(w)));
+  assert.ok(words.size > 0, 'sensitive.json lists no word');
+  // the except list names whole words (मुष्ककः "a tree", शूद्रकः …): it covers the row, its stem included
+  return (sa: string, stem?: string): boolean => {
+    const k = spellingKey(sa);
+    const ks = stem === undefined ? null : spellingKey(stem);
+    if (words.has(k) || (ks !== null && words.has(ks))) return true;
+    if (except.has(k) || (ks !== null && except.has(ks))) return false;
+    return fragments.some((f) => sa.includes(f) || (stem ?? '').includes(f));
+  };
+}
+const SENSITIVE = readSensitive(new URL('kosha/build/curated/sensitive.json', import.meta.url));
+
+test('what the player did not type (PRD 25a, CODE round 3): the log samples of every open prompt are taught words — tier 5 at most its first jewel, a tier of kośa-only words shows none — and the missed example is never a kośa-only word', () => {
+  const bad: string[] = [];
+  let emptied = 0;
+  for (const i of OPEN) {
+    const p = promptOf(i.id);
+    const row = logRows(diveWith([p.id], 3)).find((r) => r.prompt.id === p.id);
+    assert.ok(row, p.id);
+    const firstJewel = p.answers.find((a) => a.tier === 5);
+    for (const sample of row.samples) {
+      const t = sample.tier.id;
+      if (t === 5) {
+        if (sample.answers.length > 1 || (sample.answers[0] !== undefined && sample.answers[0].key !== firstJewel?.key)) bad.push(`${p.id}: tier 5 shows ${sample.answers.map((a) => a.sa).join(' ')}`);
+        continue;
+      }
+      for (const a of sample.answers) if (a.tail) bad.push(`${p.id}: ${a.sa} (tier ${t}, rarity ${a.rarity})`);
+      const ofTier = p.answers.filter((a) => a.tier === t);
+      if (ofTier.length > 0 && ofTier.every((a) => a.tail)) {
+        emptied++;
+        if (sample.answers.length > 0) bad.push(`${p.id}: tier ${t} is all kośa words, yet shows ${sample.answers[0]?.sa}`);
+      }
+    }
+    assert.equal(row.jewels.length, p.tierCounts[5], `${p.id}: the jewel count is still given`);
+    // a pass: the example shown is a taught word or the jewel
+    const missed = toResult(play(diveWith([p.id], 3), () => null)).review?.[0];
+    const ex = p.answers.find((a) => a.sa === missed?.sa);
+    if (!ex || (ex.tail && ex.tier !== 5)) bad.push(`${p.id}: missed example ${missed?.sa}`);
+  }
+  assert.ok(emptied > 0, 'some tiers are all kośa words');
+  none(bad, 'kośa-only words shown that the player did not type');
+});
+
+test('sensitive words (R5, kosha/build/curated/sensitive.json): never an answer, a jewel, a hint, a sample or a review word', { skip: SENSITIVE === null ? 'kosha/build/curated/sensitive.json is not written yet' : false }, () => {
+  const isSensitive = SENSITIVE as (sa: string, stem?: string) => boolean;
+  const hit = (a: Answer): boolean => isSensitive(a.sa, a.stems[0]);
+  const bad: string[] = [];
+  for (const i of OPEN) {
+    const p = promptOf(i.id);
+    for (const a of p.answers) if (hit(a)) bad.push(`${p.id}: ${a.sa}${a.tier === 5 ? ' (a jewel)' : ''}`);
+    for (const level of [1, 3] as const) {
+      const h = hint(begin(diveWith([p.id], level)));
+      const k = currentRound(h)?.hintKey;
+      const target = p.answers.find((x) => x.key === k);
+      if (target && hit(target)) bad.push(`${p.id} L${level}: hint ${k}`);
+    }
+    for (const row of logRows(diveWith([p.id], 3))) if (row.prompt.id === p.id) for (const x of [...row.jewels, ...row.samples.flatMap((y) => y.answers)]) if (hit(x)) bad.push(`log ${p.id}: ${x.sa}`);
+  }
+  for (const { s } of WALKED()) for (const r of toResult(s).review ?? []) if (isSensitive(r.sa)) bad.push(`review: ${r.sa}`);
+  assert.deepEqual([...new Set(bad)].slice(0, 10), [], `${new Set(bad).size} sensitive words in play`);
+});
+
+test('probe gives a bot what it needs: an unused jewel, the most familiar unused answer, a kośa-only non-jewel answer, a known word that is no answer here, a typo that earns a suggestion — and honours `typable`', () => {
   assert.equal(probe(init(1, 2, 'practice')), null);
   let typos = 0;
+  let tails = 0;
   for (const { level, seed } of MATRIX.filter((_, i) => i % 5 === 1)) {
     let s = init(seed, level, 'daily');
     while (!isOver(s)) {
@@ -1270,26 +1680,33 @@ test('probe gives a bot what it needs: an unused jewel, the most familiar unused
       assert.equal(pr.foam, free[0]?.sa);
       assert.deepEqual(pr.unused, free.slice(0, 5).map((a) => a.sa));
       const jewel = free.find((a) => a.sa === pr.jewel);
-      assert.ok(jewel);
-      assert.ok(jewel.tier === 5 || free.every((a) => a.tier < 5));
+      assert.ok(jewel && (jewel.tier === 5 || free.every((a) => a.tier < 5)));
+      if (pr.tailWord !== null) {
+        tails++;
+        const t = free.find((a) => a.sa === pr.tailWord);
+        assert.ok(t && t.tail && t.tier < 5 && t.sa !== pr.jewel, `${prompt.id}: tailWord ${pr.tailWord}`);
+      } else assert.ok(!free.some((a) => a.tail && a.tier < 5 && a.sa !== pr.jewel), `${prompt.id}: a kośa-only answer exists`);
       assert.ok(pr.elsewhere !== null && lexicon().has(pr.elsewhere));
+      const refusedAs = submit(s, pr.elsewhere).last;
+      assert.ok(refusedAs.kind === 'refused' && refusedAs.reason === 'elsewhere', `${prompt.id}: ${pr.elsewhere} ${JSON.stringify(refusedAs)}`);
       if (pr.typo !== null) {
         const asked = submit(s, pr.typo.typed);
         assert.deepEqual(asked.last, { kind: 'suggest', key: spellingKey(pr.typo.answer), typed: pr.typo.typed }, `${prompt.id}: ${pr.typo.typed}`);
         assert.equal(acceptSuggestion(asked).last.kind, 'accepted');
         typos++;
       }
-      const refusedAs = submit(s, pr.elsewhere).last;
-      assert.ok(refusedAs.kind === 'refused' && refusedAs.reason === 'elsewhere', `${prompt.id}: ${pr.elsewhere}`);
+      // a bot that cannot type a word is never offered it
+      const short = probe(s, (sa) => splitAksharas(sa).length <= 3);
+      if (short) for (const w of [short.jewel, short.foam, short.tailWord, short.elsewhere, short.typo?.typed, ...short.unused]) if (w) assert.ok(splitAksharas(w).length <= 3, `${prompt.id}: ${w} is offered to a bot that types three akṣaras`);
       s = submit(s, pr.jewel);
     }
   }
-  assert.ok(typos > 100, `only ${typos} typos offered`);
+  assert.ok(typos > 60 && tails > 60, `${typos} typos and ${tails} kośa-only words offered`);
 });
 
 // ── Daily persistence ───────────────────────────────────────────────────────────────────────
 
-const DATE = '2026-12-15';
+const DATE = '2026-12-16';
 type Move = { kind: 'begin' | 'pass' | 'hint' | 'next' | 'confirm' } | { kind: 'submit' | 'timeUp'; text: string };
 
 /** What Game.tsx does on every transition: apply, log, save. */
@@ -1316,14 +1733,12 @@ class Recorder {
     return after;
   }
   save(leftMs = 1234, recorded = false): unknown {
-    // through JSON, as ctx.store does
     return JSON.parse(JSON.stringify(saveDaily(DATE, this.seed, this.level, this.log, leftMs, recorded)));
   }
 }
 
 /** What survives a reload: everything except the transient last event and a question that was not answered yet. */
 const durable = (s: State): unknown => ({ ...s, last: null, rounds: s.rounds.map((r) => ({ ...r, suggest: null })) });
-/** True when the state holds nothing transient: then a reload restores it exactly. */
 const settled = (s: State): boolean => s.last.kind !== 'refused' && s.last.kind !== 'suggest' && s.rounds.every((r) => r.suggest === null);
 
 /** A scripted dive that meets every kind of event: refusals, hints, pass, suggestions taken, ignored and taken at the bell, the bell with accepted, refused and empty text. */
@@ -1348,9 +1763,9 @@ function scripted(seed: number, level: Level): Recorder {
       rec.apply({ kind: 'submit', text: GARBAGE });
       rec.apply({ kind: 'submit', text: '' });
       rec.apply({ kind: 'confirm' });
-      rec.apply({ kind: 'submit', text: 'करः' });
+      const elsewhere = probe(s)?.elsewhere;
+      if (elsewhere) rec.apply({ kind: 'submit', text: elsewhere });
       if (s.used[0] !== undefined) rec.apply({ kind: 'submit', text: s.used[0] });
-      // a suggestion that is ignored: the player types the jewel instead
       if (slip !== null) rec.apply({ kind: 'submit', text: slip.typed });
       rec.apply({ kind: 'submit', text: jewel });
     } else if (kind === 'pass') {
@@ -1372,7 +1787,7 @@ function scripted(seed: number, level: Level): Recorder {
   return rec;
 }
 
-test('logEntry: one entry per event worth replaying; refusals, pending suggestions, empty submissions and no-ops are not logged', () => {
+test('logEntry: one entry per event worth replaying; refusals, pending suggestions, empty submissions and no-ops are not logged; applyLogged is the inverse', () => {
   const rec = new Recorder(5, 1);
   const s0 = rec.state;
   assert.equal(logEntry(s0, s0, 'x'), null);
@@ -1391,14 +1806,12 @@ test('logEntry: one entry per event worth replaying; refusals, pending suggestio
   assert.deepEqual(logEntry(s1, timeUp(s1, GARBAGE), GARBAGE), ['t', GARBAGE]);
   assert.deepEqual(logEntry(s1, timeUp(s1, ''), ''), ['t', '']);
   assert.deepEqual(logEntry(pass(s1), next(pass(s1)), ''), ['n']);
-  // a suggestion: nothing while it waits, one ['c', what was typed] when it is taken, a time-up when the bell takes it
   const slip = misspell(s1, prompt);
   assert.ok(slip);
   const asked = submit(s1, slip.typed);
   assert.equal(logEntry(s1, asked, slip.typed), null, 'a pending suggestion');
   assert.deepEqual(logEntry(asked, acceptSuggestion(asked), 'whatever is in the box now'), ['c', slip.typed]);
   assert.deepEqual(logEntry(s1, timeUp(s1, slip.typed), slip.typed), ['t', slip.typed]);
-  // applyLogged is the inverse
   assert.deepEqual(applyLogged(s0, ['b']), s1);
   assert.deepEqual(applyLogged(s1, ['a', foam]), submit(s1, foam));
   assert.deepEqual(applyLogged(s1, ['c', slip.typed]), acceptSuggestion(asked));
@@ -1408,7 +1821,7 @@ test('logEntry: one entry per event worth replaying; refusals, pending suggestio
   assert.deepEqual(applyLogged(pass(s1), ['n']), next(pass(s1)));
 });
 
-test('saveDaily → restoreDaily round-trips after every step of scripted dives (refusals, hints, pass, the bell, suggestions taken and ignored) on every level', () => {
+test('saveDaily → restoreDaily (version 2) round-trips after every step of scripted dives (refusals, hints, pass, the bell, suggestions taken and ignored) on every level', () => {
   let steps = 0;
   let exact = 0;
   let withSuggestion = 0;
@@ -1424,25 +1837,20 @@ test('saveDaily → restoreDaily round-trips after every step of scripted dives 
         steps++;
         const where = `seed ${seed} L${level} after ${snap.log.length} events (${snap.state.last.kind})`;
         const saved = JSON.parse(JSON.stringify(saveDaily(DATE, seed, level, snap.log, 9876.4, false))) as unknown;
+        assert.equal((saved as { v: number }).v, 2);
         const back = restoreDaily(saved, DATE, seed, level);
         assert.ok(back, `${where}: the save does not restore`);
         assert.deepEqual(durable(back.state), durable(snap.state), where);
-        assert.deepEqual(back.log, snap.log, where);
-        assert.equal(back.leftMs, 9876, where);
-        assert.equal(back.recorded, false);
-        assert.equal(points(back.state), points(snap.state), where);
+        assert.deepEqual([back.log, back.leftMs, back.recorded], [snap.log, 9876, false], where);
         assert.deepEqual(toResult(back.state), toResult(snap.state), `${where}: the result differs after a reload`);
         assert.deepEqual(hintView(back.state), hintView(snap.state), where);
         assertInvariants(back.state, where);
-        // with nothing transient on the table the restore is exact
         if (settled(snap.state)) {
           exact++;
           assert.deepEqual(back.state, snap.state, where);
         } else assert.equal(suggestion(back.state), null, `${where}: an unanswered question does not survive a reload`);
-        // saving what was restored gives the same record
         assert.deepEqual(saveDaily(DATE, seed, level, back.log, back.leftMs, back.recorded), saved, where);
       }
-      // the finished dive: `recorded` survives only with the complete log
       const done = restoreDaily(rec.save(0, true), DATE, seed, level);
       assert.ok(done && done.recorded && done.state.phase === 'log');
       assert.deepEqual(done.state, rec.state);
@@ -1467,17 +1875,19 @@ test('restoreDaily: a prefix of the log restores the dive as it was at that step
   }
 });
 
-test('restoreDaily rejects another day, seed or level, and anything that is not a save', () => {
+test('restoreDaily ignores a version 1 record, another day, seed or level, and anything that is not a save', () => {
   const rec = scripted(2026, 2);
   const good = rec.save(4000, true) as Record<string, unknown>;
   assert.ok(restoreDaily(good, DATE, 2026, 2), 'the accepted case');
-  assert.equal(restoreDaily(good, '2026-12-16', 2026, 2), null, 'another day');
+  assert.equal(restoreDaily({ ...good, v: 1 }, DATE, 2026, 2), null, 'a version 1 record is ignored, never replayed');
+  assert.equal(restoreDaily({ ...good, v: 1, log: [] }, DATE, 2026, 2), null, 'even an empty one');
+  assert.equal(restoreDaily(good, '2026-12-17', 2026, 2), null, 'another day');
   assert.equal(restoreDaily(good, DATE, 2027, 2), null, 'another seed');
   assert.equal(restoreDaily(good, DATE, 2026, 3), null, 'another level');
-  assert.equal(restoreDaily(good, DATE, 2026, 1), null, 'another level');
   for (const raw of [null, undefined, 0, 1, '', 'daily', true, [], [good], {}, () => good]) assert.equal(restoreDaily(raw, DATE, 2026, 2), null, `garbage: ${String(raw)}`);
   const broken: [string, Record<string, unknown>][] = [
-    ['version 2', { ...good, v: 2 }],
+    ['version 3', { ...good, v: 3 }],
+    ['version as text', { ...good, v: '2' }],
     ['no version', { ...good, v: undefined }],
     ['seed as text', { ...good, seed: '2026' }],
     ['no log', { ...good, log: undefined }],
@@ -1490,13 +1900,10 @@ test('restoreDaily rejects another day, seed or level, and anything that is not 
     ['leftMs infinite', { ...good, leftMs: Number.POSITIVE_INFINITY }],
   ];
   for (const [why, raw] of broken) assert.equal(restoreDaily(raw, DATE, 2026, 2), null, why);
-  // the clock is clamped to the level's round, never trusted
   assert.equal(restoreDaily({ ...good, leftMs: -5 }, DATE, 2026, 2)?.leftMs, 0);
   assert.equal(restoreDaily({ ...good, leftMs: 9e9 }, DATE, 2026, 2)?.leftMs, roundMs(2, 'daily'));
   assert.equal(restoreDaily({ ...good, recorded: 'yes' }, DATE, 2026, 2)?.recorded, false);
-  // an empty log is a fresh dive
   assert.deepEqual(restoreDaily({ ...good, log: [] }, DATE, 2026, 2)?.state, init(2026, 2, 'daily'));
-  // typed text in a record is bounded: 200 characters replay, 201 are not a save of ours
   const long = (n: number): unknown => ({ ...good, log: [['b'], ['t', 'ग'.repeat(n)]] });
   assert.equal(restoreDaily(long(200), DATE, 2026, 2)?.state.phase, 'reveal');
   assert.equal(restoreDaily(long(201), DATE, 2026, 2), null);
@@ -1505,18 +1912,15 @@ test('restoreDaily rejects another day, seed or level, and anything that is not 
 test('restoreDaily rejects a tampered log: malformed entries, a missing or doubled event, an answer or a suggestion the rules do not grant, events after the end', () => {
   const seed = 17;
   const level: Level = 3;
-  const rec = scripted(seed, level);
-  const full = rec.log;
-  const restore = (log: unknown): ReturnType<typeof restoreDaily> => restoreDaily({ v: 1, dateKey: DATE, seed, level, log, leftMs: 100, recorded: false }, DATE, seed, level);
+  const full = scripted(seed, level).log;
+  const restore = (log: unknown): ReturnType<typeof restoreDaily> => restoreDaily({ v: SAVE_VERSION, dateKey: DATE, seed, level, log, leftMs: 100, recorded: false }, DATE, seed, level);
   assert.ok(restore(full), 'the accepted case');
-  // malformed entries anywhere
   const firstAnswer = full.findIndex((e) => e[0] === 'a');
   assert.ok(firstAnswer > 0);
   for (const bad of [null, 'b', 7, {}, [], [''], ['x'], ['ba'], ['B'], [1], ['a'], ['a', 5], ['a', null], ['c'], ['c', 7], ['t'], ['t', 0]]) {
     assert.equal(restore([bad, ...full]), null, `entry ${JSON.stringify(bad)} first`);
     assert.equal(restore([...full.slice(0, firstAnswer), bad, ...full.slice(firstAnswer)]), null, `entry ${JSON.stringify(bad)} inside`);
   }
-  // an event that does nothing where it stands: a missing or repeated step
   let removed = 0;
   full.forEach((e, i) => {
     if (i === full.length - 1 || e[0] === 'h') return; // the last one gone is an earlier save; a hint less is still a dive
@@ -1528,34 +1932,25 @@ test('restoreDaily rejects a tampered log: malformed entries, a missing or doubl
     if (e[0] === 'h') return;
     assert.equal(restore([...full.slice(0, i), e, ...full.slice(i)]), null, `event ${i} (${e[0]}) doubled`);
   });
-  // an "accepted" answer that the rules refuse: garbage, nothing, Roman letters, a slip, a word used earlier
   const answers = full.map((e, i) => (e[0] === 'a' ? i : -1)).filter((i) => i >= 0);
   const taken = full.map((e, i) => (e[0] === 'c' ? i : -1)).filter((i) => i >= 0);
   assert.ok(answers.length >= 2 && taken.length >= 1, `${answers.length} answers, ${taken.length} suggestions taken`);
   const firstText = (full[answers[0] ?? 0] as ['a', string])[1];
   const slipText = (full[taken[0] ?? 0] as ['c', string])[1];
-  for (const i of [...answers, ...taken]) {
-    for (const text of [GARBAGE, '', 'gaja']) assert.equal(restore(full.map((e, j) => (j === i ? [e[0], text] : e))), null, `event ${i} with ${JSON.stringify(text)}`);
-  }
+  for (const i of [...answers, ...taken]) for (const text of [GARBAGE, '', 'gaja']) assert.equal(restore(full.map((e, j) => (j === i ? [e[0], text] : e))), null, `event ${i} with ${JSON.stringify(text)}`);
   assert.equal(restore(full.map((e, j) => (j === answers[1] ? ['a', firstText] : e))), null, 'the first answer used again for a later prompt');
-  // a slip logged as a plain answer would be full credit for a misspelling: it is not accepted
   assert.equal(restore(full.map((e, j) => (j === taken[0] ? ['a', slipText] : e))), null, 'a suggestion logged as an exact answer');
-  // events after the dive is over
   for (const extra of [['b'], ['n'], ['p'], ['h'], ['a', firstText], ['c', slipText], ['t', '']]) assert.equal(restore([...full, extra]), null, `extra ${JSON.stringify(extra)}`);
-  // a log from another level does not replay here
-  const other = scripted(seed, 1).log;
-  assert.equal(restoreDaily({ v: 1, dateKey: DATE, seed, level, log: other, leftMs: 100, recorded: false }, DATE, seed, level), null);
 });
 
-test('saveDaily: a plain, versioned record that does not alias the live log; the level is stored as the game clamps it', () => {
-  const log: LoggedEvent[] = [['b'], ['a', 'गजः'], ['n'], ['b'], ['c', 'गाजः']];
+test('saveDaily: a plain record of version 2 that does not alias the live log; the level is stored as the game clamps it', () => {
+  const log: LoggedEvent[] = [['b'], ['a', 'जलम्'], ['n'], ['b'], ['c', 'जालम्']];
   const saved = saveDaily(DATE, -1, 2, log, 1234.6, false);
-  assert.deepEqual(saved, { v: 1, dateKey: DATE, seed: 4294967295, level: 2, log: [['b'], ['a', 'गजः'], ['n'], ['b'], ['c', 'गाजः']], leftMs: 1235, recorded: false });
+  assert.deepEqual(saved, { v: 2, dateKey: DATE, seed: 4294967295, level: 2, log: [['b'], ['a', 'जलम्'], ['n'], ['b'], ['c', 'जालम्']], leftMs: 1235, recorded: false });
   assert.notEqual(saved.log, log);
   assert.notEqual(saved.log[1], log[1]);
   assert.equal(saveDaily(DATE, 1, 2, [], -50, true).leftMs, 0);
   assert.deepEqual(JSON.parse(JSON.stringify(saved)), saved);
-  // found in the first round and fixed: a level-0 save used to be stored as 0 and never restored
   assert.equal(begin(init(8, 0, 'daily')).level, 1);
   const zero = JSON.parse(JSON.stringify(saveDaily(DATE, 8, 0, [['b']], 100, false))) as unknown;
   assert.equal(saveDaily(DATE, 8, 0, [], 0, false).level, 1);

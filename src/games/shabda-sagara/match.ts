@@ -8,11 +8,15 @@
  * grammar lives in the endings, so:
  *  - only the named slips count (no arbitrary letter may be changed, added or dropped);
  *  - the first sound and the ending (from the last vowel on) must be exactly the answer's;
- *  - a typed word the packs know in any way is a word, not a slip.
+ *  - a typed word the packs or the kośa know in any way is a word, not a slip;
+ *  - where a platform (head) word and kośa-only (tail) words are equally close, the head word is the one meant.
+ *
+ * Banks run to thousands of answers. The exact-spelling table of a prompt is built on its first check; the
+ * near-miss tables only when a word is not found (or ahead of time, in steps, by `warmSteps`).
  */
 import { countAksharas, devaToSlp1, normalizeDeva, spellingKey, validateDeva } from '@sanskrit';
 import type { Level } from '@sdk';
-import { type Answer, type Prompt, lexicon } from './content';
+import { type Answer, type Prompt, getPrompt, lexicon, lexiconSteps, promptSteps } from './content';
 
 export type RefusalReason = 'empty' | 'malformed' | 'elsewhere' | 'ending' | 'near' | 'unknown';
 
@@ -144,44 +148,105 @@ interface Spelling {
   answer: Answer;
 }
 
-interface Index {
-  exact: Map<string, { answer: Answer; via: 'exact' | 'stem' }>;
-  /** every accepted spelling, grouped by its ending (the near-miss search only looks at one group) */
-  byEnding: Map<string, Spelling[]>;
+/** The tables behind a near-miss search: built only when a typed word is not an answer as it stands. */
+interface Near {
+  /** every accepted spelling, grouped by its ending and first sound (the search reads one or two groups) */
+  byGroup: Map<string, Spelling[]>;
   /** every accepted spelling by its body, for "another form of an answer" */
   byBody: Map<string, Answer>;
 }
+
+interface Index {
+  exact: Map<string, { answer: Answer; via: 'exact' | 'stem' }>;
+  near: Near | null;
+  building: Generator<void, Near, void> | null;
+}
 const INDEX = new WeakMap<Prompt, Index>();
+
+const groupOf = (ending: string, onset: string): string => `${ending}|${onset}`;
+/** Spellings filed between two pauses of `nearSteps`. */
+const STEP_SPELLINGS = 500;
 
 function indexOf(prompt: Prompt): Index {
   const have = INDEX.get(prompt);
   if (have) return have;
   const exact: Index['exact'] = new Map();
-  const byEnding: Index['byEnding'] = new Map();
-  const byBody: Index['byBody'] = new Map();
-  const file = (key: string, answer: Answer): void => {
-    const slp = devaToSlp1(key);
-    const { body, ending } = splitEnding(slp);
-    const list = byEnding.get(ending);
-    const item: Spelling = { slp, body, ending, answer };
-    if (list) list.push(item);
-    else byEnding.set(ending, [item]);
-    if (body !== '' && !byBody.has(body)) byBody.set(body, answer); // answers are sorted: the most familiar wins
-  };
+  for (const answer of prompt.answers) exact.set(answer.key, { answer, via: 'exact' });
   for (const answer of prompt.answers) {
-    exact.set(answer.key, { answer, via: 'exact' });
-    file(answer.key, answer);
+    for (const stem of answer.stems) if (!exact.has(stem)) exact.set(stem, { answer, via: 'stem' });
   }
-  for (const answer of prompt.answers) {
-    for (const stem of answer.stems) {
-      if (exact.has(stem)) continue;
-      exact.set(stem, { answer, via: 'stem' });
-      file(stem, answer);
-    }
-  }
-  const idx: Index = { exact, byEnding, byBody };
+  const idx: Index = { exact, near: null, building: null };
   INDEX.set(prompt, idx);
   return idx;
+}
+
+function* buildNear(exact: Index['exact']): Generator<void, Near, void> {
+  const byGroup: Near['byGroup'] = new Map();
+  const byBody: Near['byBody'] = new Map();
+  let filed = 0;
+  // the table lists every answer's own spelling first, most familiar first, then the stems: the first to claim a body keeps it
+  for (const [key, { answer }] of exact) {
+    const slp = devaToSlp1(key);
+    const { body, ending } = splitEnding(slp);
+    const group = groupOf(ending, slp.charAt(0));
+    const list = byGroup.get(group);
+    const item: Spelling = { slp, body, ending, answer };
+    if (list) list.push(item);
+    else byGroup.set(group, [item]);
+    if (body !== '' && !byBody.has(body)) byBody.set(body, answer);
+    filed += 1;
+    if (filed % STEP_SPELLINGS === 0) yield;
+  }
+  return { byGroup, byBody };
+}
+
+function nearOf(idx: Index): Near {
+  if (idx.near !== null) return idx.near;
+  idx.building ??= buildNear(idx.exact);
+  let r = idx.building.next();
+  while (!r.done) r = idx.building.next();
+  idx.near = r.value;
+  idx.building = null;
+  return idx.near;
+}
+
+/** Builds a prompt's near-miss tables a few milliseconds at a time. */
+function* nearSteps(prompt: Prompt): Generator<void, void, void> {
+  const idx = indexOf(prompt);
+  yield;
+  for (;;) {
+    if (idx.near !== null) return; // built already, or `check` finished the same steps meanwhile
+    idx.building ??= buildNear(idx.exact);
+    const r = idx.building.next();
+    if (r.done) {
+      idx.near = r.value;
+      idx.building = null;
+      return;
+    }
+    yield;
+  }
+}
+
+/**
+ * Everything the first key press of a dive would otherwise have to build, in steps of a few milliseconds: the
+ * first prompt's bank, the word list, then every prompt's bank and near-miss tables. Run it to the end between
+ * frames; `getPrompt`, `lexicon` and `check` stay correct at any point (they finish what they need at once).
+ */
+export function* warmSteps(ids: readonly string[]): Generator<void, void, void> {
+  const first = ids[0];
+  if (first !== undefined) yield* promptSteps(first);
+  yield* lexiconSteps();
+  for (const id of ids) {
+    yield* promptSteps(id);
+    const prompt = getPrompt(id);
+    if (prompt) yield* nearSteps(prompt);
+  }
+}
+
+/** The answer of a prompt with this key (the `spellingKey` of its own spelling), or null. */
+export function answerByKey(prompt: Prompt, key: string): Answer | null {
+  const hit = indexOf(prompt).exact.get(key);
+  return hit !== undefined && hit.via === 'exact' ? hit.answer : null;
 }
 
 /** Every spelling the prompt accepts (answers and stems), as `spellingKey`s. */
@@ -202,6 +267,28 @@ function notAWord(typed: string): boolean {
 function sameOnset(answer: string, typed: string): boolean {
   if (answer.charAt(0) === typed.charAt(0)) return true;
   return (answer.startsWith('jY') && typed.startsWith('gy')) || (answer.startsWith('gy') && typed.startsWith('jY'));
+}
+
+/**
+ * The one answer a misspelt word can be offered as, or null. A single close answer with no rival is it. Among
+ * several, a platform (head) word is the one a learner meant when every other close answer is a kośa-only (tail)
+ * word that is no closer: a rare tail word never crowds out, and is never offered in place of, a familiar word.
+ * Two head words, or a tail word that is strictly closer, leave it open ("check the spelling").
+ */
+function intended(within: ReadonlyMap<Answer, number>, rivals: ReadonlySet<Answer>): Answer | null {
+  if (within.size === 0) return null;
+  if (within.size === 1 && rivals.size === 0) return [...within.keys()][0] as Answer;
+  let head: Answer | null = null;
+  for (const a of within.keys()) {
+    if (a.tail) continue;
+    if (head !== null) return null;
+    head = a;
+  }
+  if (head === null) return null;
+  const dist = within.get(head) as number;
+  for (const [a, d] of within) if (a !== head && d < dist) return null;
+  for (const a of rivals) if (!a.tail || HALF < dist) return null;
+  return head;
 }
 
 export function check(prompt: Prompt, text: string, level: Level): Verdict {
@@ -230,31 +317,34 @@ export function check(prompt: Prompt, text: string, level: Level): Verdict {
   if (slp.endsWith('a') && isConsonant(slp.charAt(slp.length - 2))) candidates.push({ ...splitEnding(slp.slice(0, -1)), cost: HALF });
 
   // answers within their budget: same first sound, same ending, a body that differs by named slips only
+  const near = nearOf(idx);
   const within = new Map<Answer, number>();
   // answers one slip away that are too short to be suggested: they still make the typed word ambiguous
   const rivals = new Set<Answer>();
+  const first = slp.charAt(0);
+  const onsets = slp.startsWith('gy') ? [first, 'j'] : slp.startsWith('jY') ? [first, 'g'] : [first];
   for (const c of candidates) {
-    for (const s of idx.byEnding.get(c.ending) ?? []) {
-      if (!sameOnset(s.slp, slp)) continue;
-      if (Math.abs(s.body.length - c.body.length) > 3) continue;
-      const dist = slipDistance(c.body, s.body) + c.cost;
-      if (dist === 0) continue;
-      if (dist > slipBudget(s.slp.length, level)) {
-        if (dist <= HALF) rivals.add(s.answer);
-        continue;
+    for (const onset of onsets) {
+      for (const s of near.byGroup.get(groupOf(c.ending, onset)) ?? []) {
+        if (!sameOnset(s.slp, slp)) continue;
+        if (Math.abs(s.body.length - c.body.length) > 3) continue;
+        const dist = slipDistance(c.body, s.body) + c.cost;
+        if (dist === 0) continue;
+        if (dist > slipBudget(s.slp.length, level)) {
+          if (dist <= HALF) rivals.add(s.answer);
+          continue;
+        }
+        const prev = within.get(s.answer);
+        if (prev === undefined || dist < prev) within.set(s.answer, dist);
       }
-      const prev = within.get(s.answer);
-      if (prev === undefined || dist < prev) within.set(s.answer, dist);
     }
   }
   for (const a of within.keys()) rivals.delete(a);
-  if (within.size === 1 && rivals.size === 0) {
-    const [answer, distance] = [...within.entries()][0] as [Answer, number];
-    return { kind: 'suggest', answer, typed, distance };
-  }
+  const meant = intended(within, rivals);
+  if (meant !== null) return { kind: 'suggest', answer: meant, typed, distance: within.get(meant) as number };
   if (within.size + rivals.size > 1) return { kind: 'refused', reason: 'near', typed };
   // the same word with another ending: a different form (or gender), never a spelling slip
-  const sameBody = idx.byBody.get(splitEnding(slp).body);
+  const sameBody = near.byBody.get(splitEnding(slp).body);
   if (sameBody !== undefined && splitEnding(slp).body.length >= 2) return { kind: 'refused', reason: 'ending', typed, near: sameBody };
   return { kind: 'refused', reason: 'unknown', typed };
 }

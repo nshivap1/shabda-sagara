@@ -99,6 +99,14 @@ export interface GameManifest {
   inspiredBy?: string;
   /** 2–6 short steps, shown in the Help sheet and on first launch. */
   howToPlay: string[];
+  /**
+   * Opt-in (default false): the game opens on a title screen of its own that states the rules and offers mode and
+   * level. The shell then does not open How to play by itself on the first launch, leaves level and mode out of the
+   * Help sheet, asks before ✕ only while the game reports `hud.progress`, and in a single-game build shows no ✕.
+   */
+  titleScreen?: boolean;
+  /** Opt-in: date key (YYYY-MM-DD) of the game's daily #1, for the number on the share card. Default: the platform's epoch. */
+  firstDay?: string;
   /** Content pack ids this game reads (for provenance display and validation). */
   content: string[];
   credits?: string[];

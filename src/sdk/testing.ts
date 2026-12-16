@@ -22,6 +22,7 @@ export function validateManifest(m: GameManifest, folderName?: string): string[]
   need(m.title.iast.trim().length > 0 && m.title.en.trim().length > 0, 'title.iast and title.en are required');
   need(m.tagline.length > 0 && m.tagline.length <= 60, 'tagline must be 1–60 chars');
   need(m.description.length >= 20, 'description must be at least 20 chars');
+  if (m.firstDay !== undefined) need(/^\d{4}-\d{2}-\d{2}$/.test(m.firstDay), 'firstDay must be a date key YYYY-MM-DD');
   need(KINDS.includes(m.kind), 'unknown kind');
   need(HUES.includes(m.hue), 'unknown hue');
   need(m.skills.length > 0 && m.skills.every((s) => Object.prototype.hasOwnProperty.call(SKILLS, s)), 'skills must be non-empty and known');

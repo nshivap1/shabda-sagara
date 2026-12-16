@@ -6,7 +6,7 @@ Only a human reviewer ticks the boxes below.
 ## 1. Game-local Sanskrit (the only Sanskrit typed by hand in this game)
 
 Pinned by `content.test.ts`: the list in `content.ts → LOCAL_SANSKRIT` must equal this table, and no other
-Devanagari literal may appear in the game's source.
+Devanagari literal may appear in the game's source (code round 3 added none).
 
 | ☐ | String | Where it is shown | Meaning intended | Evidence (web fact-check of 15 Dec 2026, notes in the build log) |
 |---|---|---|---|---|
@@ -23,29 +23,30 @@ Devanagari literal may appear in the game's source.
 | ☐ | तुमुन् | prompt chip | the infinitive suffix | Aṣṭādhyāyī 3.3.10 |
 | ☐ | क्त | prompt chip | the past-participle suffix | Aṣṭādhyāyī 3.2.102, 1.1.26 |
 
-## 2. Things a teacher should look at first
+## 2. Things a teacher should look at first (version 2.1)
 
-1. **Tiers are computed, not judged.** Play a few prompts and open "What else was down there?" in the dive log: is the
-   फेनः word the one every student knows, and the रत्नम् word a fair "rare" one? The formula is in PRD.md → Rarity;
-   an override table can be added.
-2. **Topic prompts use the vocab pack's categories**, so "Animals" also accepts पुच्छम् (tail) and शृङ्गम् (horn);
-   the prompt therefore says "name any one word on this topic". Words that plainly belong to a second topic are
-   cross-listed by id in `content.ts` (`CROSS`, `CROSS_TABLES`: अद्य under Time, शिक्षकः under Professions, चक्षुः
-   under Body, …). Please read those two short tables: is anything there that does not belong, and which obvious
-   words are still refused on a topic? A word filed elsewhere is refused as "filed under “…” here".
-3. **Spelling tolerance.** Nothing is corrected silently. A word one *named* slip from exactly one answer (vowel
+1. **The kośa pack decides what counts.** Open prompts (synonyms, kinds, epics and lore, shapes, verbs) are
+   catalogue data built from the Amarakośa net, the Digital Corpus of Sanskrit and the course packs; its own
+   review sheet is `kosha/REVIEW.md`, with the build notes in `kosha/README.md`. The game adds no Sanskrit to it.
+2. **Tiers come from the catalogue's rarity** (lower = more familiar), the jewel of each prompt is chosen by the
+   data build (decision D1: a primary-sense member, unique across the catalogue, rare). Please play a few prompts
+   and open each row's ▾ in the dive log: is the फेनः word one every student knows, the रत्नम् word a fair rare one?
+3. **What the reveal says.** The word, its own meaning when the pack has one (a meaning that only repeats the
+   prompt is left out), and for a kośa-only word a "kośa" mark with a locus only where a reader can look it up
+   ("Amarakośa 2.5.1"; "Rāmāyaṇa" / "Mahābhārata" for words attested there). Is "Amarakośa x.y.z" the right
+   citation form, and should a corpus attestation be named at all?
+4. **The daily** is the same seven prompts for every level; at most two of them have no word a first-year
+   learner knows (rarity under 100). Is that a fair day for a beginner?
+5. **Spelling tolerance.** Nothing is corrected silently. A word one *named* slip from exactly one answer (vowel
    length, aspiration, dental / retroflex, a sibilant, a nasal, ब / व, ऋ as रि, a doubled consonant, a missing final
-   virāma) earns "Did you mean …?", and a yes scores one tier lower. The first sound and the ending must already be
-   right; a word the packs know in any way is never suggested away; another ending of an answer is refused as
-   "in this list, but not with this ending". Is that the right lesson — and should the question cost a tier?
-4. **Case and verb-form prompts accept only words that have a full table in the packs** (173 nominal paradigms,
-   199 roots). A correct form of any other word (गृहे, ग्रामात्) is refused as "not in our lists (it may still be
-   good Sanskrit)". This is the largest fairness gap; closing it needs an engine function that declines the vocab
-   nouns (see PRD → Out of scope).
-5. **Lower worlds as a game goal.** The dive ends at पातालम्; the text avoids calling any of it "hell".
-6. **Glosses of refused words.** A known word that does not fit a prompt is shown with what the packs know about
-   it ("गजम् = elephant (in our sentences)"). A word with several readings shows the most familiar one and
-   "(+n more)".
+   virāma) earns "Did you mean …?", and a yes scores one tier lower. A taught word is preferred over a rare one
+   when both are equally close. Is that the right lesson, and should the question cost a tier?
+6. **Grammar pack** (levels 2–5): case and verb-form prompts accept only words that have a full table in the
+   packs. A correct form of any other word is refused as "Not on the list."; the live region adds that it may
+   still be good Sanskrit.
+7. **Lower worlds as a game goal.** The dive ends at पातालम्; the text avoids calling any of it "hell".
+8. **"Filed under …".** A real word that belongs to another open prompt names that prompt's label. Labels are
+   catalogue data.
 
 ## 3. Sign-off
 

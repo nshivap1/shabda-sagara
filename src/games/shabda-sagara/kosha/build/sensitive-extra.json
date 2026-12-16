@@ -1,0 +1,80 @@
+{
+ "note": "Data engineer's additions to curated/sensitive.json from the verification review (item 5), same format; to be folded into the curated file by the curator. R5 classes.",
+ "words": [
+  {
+   "sa": "बाहुजः",
+   "reason": "varṇa name (= क्षत्रियः)",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "गुह्यम्",
+   "reason": "MW \"the pudenda\"",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "अपानम्",
+   "reason": "MW \"the anus\"",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "बन्धुलः",
+   "reason": "\"a bastard\" (illegitimacy)",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "वराङ्गम्",
+   "reason": "\"female pudenda\" (one sense)",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "श्रोणिफलकम्",
+   "reason": "श्रोणिः is out (R5 decision)",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "कुम्भीकः",
+   "reason": "MW first sense \"a pathic, catamite\"",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "गर्दभाण्डः",
+   "reason": "\"donkey's testicle\"",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "गणपीठकम्",
+   "reason": "\"the breast, bosom, L.\"",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "कारीषम्",
+   "reason": "a heap of dung",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "माहिषिकः",
+   "reason": "paramour or pimp",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "वैदेहकः",
+   "reason": "a caste",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "ऋच्छरा",
+   "reason": "\"a harlot\"",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "द्विनग्नकः",
+   "reason": "\"having no prepuce\", a historical slur",
+   "evidence": "review-sa-verify.md item 5"
+  },
+  {
+   "sa": "ब्राह्मणकः",
+   "reason": "\"a bad Brāhman\", caste-derogatory",
+   "evidence": "review-sa-verify.md item 5"
+  }
+ ]
+}

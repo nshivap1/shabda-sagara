@@ -1,0 +1,776 @@
+{
+ "note": "Reviewed overrides. Each has a reason; see REVIEW.md. 'word' is the nominative (or, in verb prompts, the he/she form) in SLP1 or in Devanagari.",
+ "overrides": [
+  {
+   "prompt": "kind:tree",
+   "word": "latA",
+   "action": "drop",
+   "reason": "लता is the ordinary word for a creeper; the Amarakośa lists it once as a name of the priyaṅgu tree, which would let 'creeper' pass as a tree"
+  },
+  {
+   "prompt": "kind:plant",
+   "word": "latA",
+   "action": "rarity",
+   "value": 150,
+   "reason": "everyday word, counts under the umbrella prompt"
+  },
+  {
+   "prompt": "kind:reptile-or-insect",
+   "word": "gajaH",
+   "action": "drop",
+   "reason": "the UoH row files गज under the head नागाः (nāga = elephant); the class 'reptile' belongs to नाग, not to गज"
+  },
+  {
+   "prompt": "kind:reptile-or-insect",
+   "word": "kokilaH",
+   "action": "drop",
+   "reason": "Monier-Williams knows कोकिल as a snake and an insect only from lexicons; every learner means the cuckoo"
+  },
+  {
+   "prompt": "kind:animal",
+   "word": "kokilaH",
+   "action": "drop",
+   "reason": "DCS sense 'a kind of mouse'; a bird to every learner"
+  },
+  {
+   "prompt": "lore:vanara-or-rakshasa",
+   "word": "kuntI",
+   "action": "drop",
+   "reason": "Monier-Williams lists a Rākṣasī of this name; every reader means the mother of the Pāṇḍavas"
+  },
+  {
+   "prompt": "syn:snake",
+   "word": "hariH",
+   "action": "rarity",
+   "value": 930,
+   "reason": "a nānārtha sense of हरि; the word is Viṣṇu to every learner"
+  },
+  {
+   "prompt": "lore:deity",
+   "word": "देवः",
+   "action": "drop",
+   "reason": "the word for a god is not the name of a god; it is accepted under syn:god"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "खेलति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "कृणोति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "कलयति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "कलयते",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "इष्यति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "एषते",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "ईषते",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "वेनति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "सज्जते",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "जरति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "वञ्चति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "चयते",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "पयते",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "हिनोति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "अचते",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "घट्टयति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "घट्टते",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:motion",
+   "word": "वेति",
+   "action": "drop",
+   "reason": "read of all members: the Dhātupāṭha files the root under 'going', but the form is read in another sense (plays, counts, wishes, clings, cheats, stirs ...) or is too doubtful to accept as a motion verb"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "मार्जयते",
+   "action": "drop",
+   "reason": "read of all members: filed under 'sound' in the Dhātupāṭha, but the form is read as wipes, goes, grows short, shines, thickens"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "मार्जयति",
+   "action": "drop",
+   "reason": "read of all members: filed under 'sound' in the Dhātupāṭha, but the form is read as wipes, goes, grows short, shines, thickens"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "मर्चयति",
+   "action": "drop",
+   "reason": "read of all members: filed under 'sound' in the Dhātupāṭha, but the form is read as wipes, goes, grows short, shines, thickens"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "जिगाति",
+   "action": "drop",
+   "reason": "read of all members: filed under 'sound' in the Dhātupāṭha, but the form is read as wipes, goes, grows short, shines, thickens"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "ह्रसति",
+   "action": "drop",
+   "reason": "read of all members: filed under 'sound' in the Dhātupāṭha, but the form is read as wipes, goes, grows short, shines, thickens"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "शुम्भति",
+   "action": "drop",
+   "reason": "read of all members: filed under 'sound' in the Dhātupāṭha, but the form is read as wipes, goes, grows short, shines, thickens"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "स्त्यायति",
+   "action": "drop",
+   "reason": "read of all members: filed under 'sound' in the Dhātupāṭha, but the form is read as wipes, goes, grows short, shines, thickens"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "याति",
+   "action": "drop",
+   "reason": "read of all members: याति is read as 'goes' (moved to verb:motion); the others are read as pities, blames, gambles, swallows, marries"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "दयते",
+   "action": "drop",
+   "reason": "read of all members: याति is read as 'goes' (moved to verb:motion); the others are read as pities, blames, gambles, swallows, marries"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "गर्हते",
+   "action": "drop",
+   "reason": "read of all members: याति is read as 'goes' (moved to verb:motion); the others are read as pities, blames, gambles, swallows, marries"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "ग्लहते",
+   "action": "drop",
+   "reason": "read of all members: याति is read as 'goes' (moved to verb:motion); the others are read as pities, blames, gambles, swallows, marries"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "ग्रसति",
+   "action": "drop",
+   "reason": "read of all members: याति is read as 'goes' (moved to verb:motion); the others are read as pities, blames, gambles, swallows, marries"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "परिणयति",
+   "action": "drop",
+   "reason": "read of all members: याति is read as 'goes' (moved to verb:motion); the others are read as pities, blames, gambles, swallows, marries"
+  },
+  {
+   "prompt": "verb:feeling",
+   "word": "स्पृणोति",
+   "action": "drop",
+   "reason": "read of all members: not read as a feeling (protects / satisfies someone)"
+  },
+  {
+   "prompt": "verb:feeling",
+   "word": "तर्पयते",
+   "action": "drop",
+   "reason": "read of all members: not read as a feeling (protects / satisfies someone)"
+  },
+  {
+   "prompt": "verb:eating",
+   "word": "गलति",
+   "action": "drop",
+   "reason": "read of all members: गलति is read as 'drips'"
+  },
+  {
+   "prompt": "kind:trade-or-craft",
+   "word": "कार्यम्",
+   "action": "drop",
+   "reason": "the platform files कार्यम् (work) under professions; it is not a worker"
+  },
+  {
+   "prompt": "kind:ornament",
+   "word": "मालाकारः",
+   "action": "drop",
+   "reason": "a garland-maker is a person, not an ornament"
+  },
+  {
+   "prompt": "verb:feeling",
+   "word": "म्लायति",
+   "action": "drop",
+   "reason": "read of all members: read as withers"
+  },
+  {
+   "prompt": "*",
+   "word": "कौलटिनेयः",
+   "action": "nojewel",
+   "reason": "correct but not a word to hold up as the prize answer in a learners' game"
+  },
+  {
+   "prompt": "*",
+   "word": "पारस्त्रैणेयः",
+   "action": "nojewel",
+   "reason": "correct but not a word to hold up as the prize answer in a learners' game"
+  },
+  {
+   "prompt": "*",
+   "word": "बान्धकिनेयः",
+   "action": "nojewel",
+   "reason": "correct but not a word to hold up as the prize answer in a learners' game"
+  },
+  {
+   "prompt": "*",
+   "word": "महाशूद्री",
+   "action": "nojewel",
+   "reason": "correct but not a word to hold up as the prize answer in a learners' game"
+  },
+  {
+   "prompt": "*",
+   "word": "कौलटेयः",
+   "action": "nojewel",
+   "reason": "correct but not a word to hold up as the prize answer in a learners' game"
+  },
+  {
+   "prompt": "*",
+   "word": "कौलटेरः",
+   "action": "nojewel",
+   "reason": "correct but not a word to hold up as the prize answer in a learners' game"
+  },
+  {
+   "prompt": "*",
+   "word": "बान्धकेयः",
+   "action": "nojewel",
+   "reason": "correct but not a word to hold up as the prize answer in a learners' game"
+  },
+  {
+   "prompt": "*",
+   "word": "हालाहलः",
+   "action": "nojewel",
+   "reason": "first of all the name of a poison; the lizard sense is a lexicon sense"
+  },
+  {
+   "prompt": "syn:yama-kubera-varuna",
+   "word": "पुण्यम्",
+   "action": "drop",
+   "reason": "artefact: the UoH file splits the verse so that पुण्यम् (merit) falls into the group of Kubera"
+  },
+  {
+   "prompt": "kind:body-part",
+   "word": "पयोधरः",
+   "action": "drop",
+   "reason": "a woman's breast in this prompt (R5); kept under cloud — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:bird",
+   "word": "अजिनपत्रा",
+   "action": "drop",
+   "reason": "not a bird: a bat; the sea; Viṣṇu; mist — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:bird",
+   "word": "रत्ननिधिः",
+   "action": "drop",
+   "reason": "not a bird: a bat; the sea; Viṣṇu; mist — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:bird",
+   "word": "पुण्डरीकाक्षः",
+   "action": "drop",
+   "reason": "not a bird: a bat; the sea; Viṣṇu; mist — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:bird",
+   "word": "कुही",
+   "action": "drop",
+   "reason": "not a bird: a bat; the sea; Viṣṇu; mist — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:produce",
+   "word": "धर्मपत्तनम्",
+   "action": "drop",
+   "reason": "the city Śrāvastī (MW), not produce — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:tree",
+   "word": "बालतनयः",
+   "action": "drop",
+   "reason": "MW \"a young son\", not a tree — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:plant-part",
+   "word": "मातुलपुत्रकः",
+   "action": "drop",
+   "reason": "MW \"a maternal uncle's son\" — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:ganesha",
+   "word": "गजदन्तः",
+   "action": "drop",
+   "reason": "MW \"an elephant's tusk, ivory\", not a name of Gaṇeśa — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:clothing",
+   "word": "ध्वजः",
+   "action": "drop",
+   "reason": "a flag; a colour/letter — not clothing — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:clothing",
+   "word": "वर्णः",
+   "action": "drop",
+   "reason": "a flag; a colour/letter — not clothing — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:ornament",
+   "word": "हस्तः",
+   "action": "drop",
+   "reason": "keśa-hasta (a mass of hair); the hand is no ornament — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:land",
+   "word": "चूर्णम्",
+   "action": "drop",
+   "reason": "powder — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:weapon",
+   "word": "कवचम्",
+   "action": "drop",
+   "reason": "armour, not a weapon — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:apsaras",
+   "word": "अहल्या",
+   "action": "drop",
+   "reason": "Gautama's wife; MW's apsaras of this name is a lexicographers' namesake — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "आददाति",
+   "action": "drop",
+   "reason": "ā-dā is Ātmanepada (1.3.20; आदत्ते is the form); bhṛ \"bears\"; vanu \"asks\" — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "बिभर्ति",
+   "action": "drop",
+   "reason": "ā-dā is Ātmanepada (1.3.20; आदत्ते is the form); bhṛ \"bears\"; vanu \"asks\" — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "बिभृते",
+   "action": "drop",
+   "reason": "ā-dā is Ātmanepada (1.3.20; आदत्ते is the form); bhṛ \"bears\"; vanu \"asks\" — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "verb:giving",
+   "word": "वनुते",
+   "action": "drop",
+   "reason": "ā-dā is Ātmanepada (1.3.20; आदत्ते is the form); bhṛ \"bears\"; vanu \"asks\" — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "verb:feeling",
+   "word": "सीदति",
+   "action": "drop",
+   "reason": "\"sits\", not a feeling — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "पाठयति",
+   "action": "drop",
+   "reason": "teaches / salutes / rules — not speaking or sound as a class — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "वन्दते",
+   "action": "drop",
+   "reason": "teaches / salutes / rules — not speaking or sound as a class — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "verb:speaking",
+   "word": "शास्ति",
+   "action": "drop",
+   "reason": "teaches / salutes / rules — not speaking or sound as a class — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:direction",
+   "word": "ईशानी",
+   "action": "drop",
+   "reason": "MW only \"silk-cotton tree, L.\"; the north-east is ऐशानी — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:instrument",
+   "word": "मञ्जीरम्",
+   "action": "drop",
+   "reason": "an anklet — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:colour",
+   "word": "नारङ्गः",
+   "action": "drop",
+   "reason": "the orange tree — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:fragrance",
+   "word": "गोरोचना",
+   "action": "drop",
+   "reason": "a pigment — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:astra",
+   "word": "हलः",
+   "action": "drop",
+   "reason": "a plough, not a divine weapon — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:time",
+   "word": "प्रोष्ठपदः",
+   "action": "drop",
+   "reason": "a nakṣatra; the month is प्रौष्ठपदः or भाद्रपदः — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:month-or-season",
+   "word": "प्रोष्ठपदः",
+   "action": "drop",
+   "reason": "a nakṣatra; the month is प्रौष्ठपदः or भाद्रपदः — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:priest-or-scholar",
+   "word": "ब्रह्मचारी",
+   "action": "drop",
+   "reason": "a student — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:sacrifice",
+   "word": "विसर्गः",
+   "action": "drop",
+   "reason": "giving (AK 2.7.29-30) — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:sacrifice",
+   "word": "अपवर्जनम्",
+   "action": "drop",
+   "reason": "giving (AK 2.7.29-30) — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:eye",
+   "word": "सुशाकः",
+   "action": "drop",
+   "reason": "Śabdakalpadruma only; on the doubt list — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:sun",
+   "word": "खद्योतः",
+   "action": "drop",
+   "reason": "a firefly — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:earth",
+   "word": "ज्या",
+   "action": "drop",
+   "reason": "a bowstring; an abyss; a water-jar — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:earth",
+   "word": "ऋबीसम्",
+   "action": "drop",
+   "reason": "a bowstring; an abyss; a water-jar — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:earth",
+   "word": "निनाह्यः",
+   "action": "drop",
+   "reason": "a bowstring; an abyss; a water-jar — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:horse",
+   "word": "गन्धर्वः",
+   "action": "drop",
+   "reason": "a celestial musician first — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:bird",
+   "word": "वाजी",
+   "action": "drop",
+   "reason": "a horse first — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:arrow",
+   "word": "खगः",
+   "action": "drop",
+   "reason": "a bird first — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:reptile-or-insect",
+   "word": "शेषः",
+   "action": "drop",
+   "reason": "a proper name (the serpent Śeṣa) — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:naga",
+   "word": "कद्रूः",
+   "action": "drop",
+   "reason": "the mother of the nāgas, not a nāga — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:river",
+   "word": "कुल्या",
+   "action": "drop",
+   "reason": "a canal; a braid; fame; a flood — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:river",
+   "word": "वेणी",
+   "action": "drop",
+   "reason": "a canal; a braid; fame; a flood — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:river",
+   "word": "ख्यातिः",
+   "action": "drop",
+   "reason": "a canal; a braid; fame; a flood — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:river",
+   "word": "पूरः",
+   "action": "drop",
+   "reason": "a canal; a braid; fame; a flood — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:deity",
+   "word": "स्वरः",
+   "action": "drop",
+   "reason": "sound; sound; liquor; afterbirth; laughter — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:deity",
+   "word": "घोषः",
+   "action": "drop",
+   "reason": "sound; sound; liquor; afterbirth; laughter — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:deity",
+   "word": "मदिरा",
+   "action": "drop",
+   "reason": "sound; sound; liquor; afterbirth; laughter — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:deity",
+   "word": "अवरा",
+   "action": "drop",
+   "reason": "sound; sound; liquor; afterbirth; laughter — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "lore:deity",
+   "word": "प्रहासः",
+   "action": "drop",
+   "reason": "sound; sound; liquor; afterbirth; laughter — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:animal",
+   "word": "वधूः",
+   "action": "drop",
+   "reason": "a bride; a name; \"long\" (DCS route) — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:animal",
+   "word": "रघुः",
+   "action": "drop",
+   "reason": "a bride; a name; \"long\" (DCS route) — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:animal",
+   "word": "दीर्घः",
+   "action": "drop",
+   "reason": "a bride; a name; \"long\" (DCS route) — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:plant",
+   "word": "वायसः",
+   "action": "drop",
+   "reason": "a crow; Venus; a club — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:plant",
+   "word": "शुक्रः",
+   "action": "drop",
+   "reason": "a crow; Venus; a club — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:plant",
+   "word": "खट्वाङ्गः",
+   "action": "drop",
+   "reason": "a crow; Venus; a club — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:food-or-drink",
+   "word": "औषधम्",
+   "action": "drop",
+   "reason": "medicine; ointments — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:food-or-drink",
+   "word": "अभ्यञ्जनम्",
+   "action": "drop",
+   "reason": "medicine; ointments — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:food-or-drink",
+   "word": "म्रक्षणम्",
+   "action": "drop",
+   "reason": "medicine; ointments — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:water",
+   "word": "प्रोक्षणी",
+   "action": "drop",
+   "reason": "a holy-water vessel; रयि is no nominative (रयिः) and not water; the sea; a night word — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:water",
+   "word": "रयि",
+   "action": "drop",
+   "reason": "a holy-water vessel; रयि is no nominative (रयिः) and not water; the sea; a night word — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:water",
+   "word": "यादोनिवासः",
+   "action": "drop",
+   "reason": "a holy-water vessel; रयि is no nominative (रयिः) and not water; the sea; a night word — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:water",
+   "word": "क्षणदम्",
+   "action": "drop",
+   "reason": "a holy-water vessel; रयि is no nominative (रयिः) and not water; the sea; a night word — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:fire",
+   "word": "मारुतः",
+   "action": "drop",
+   "reason": "wind; a Manu — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:fire",
+   "word": "चाक्षुषः",
+   "action": "drop",
+   "reason": "wind; a Manu — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:elephant",
+   "word": "पुण्डरीकम्",
+   "action": "drop",
+   "reason": "a lotus; an elephant rider — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "syn:elephant",
+   "word": "वरारोहः",
+   "action": "drop",
+   "reason": "a lotus; an elephant rider — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "verb:eating",
+   "word": "चरति",
+   "action": "rarity",
+   "reason": "\"grazes\" is a secondary sense; its primary sense is motion — verification review 16 Dec (review-sa-verify.md)",
+   "value": 850
+  },
+  {
+   "prompt": "*",
+   "word": "सूरसूतः",
+   "action": "nojewel",
+   "reason": "Aruṇa, a proper name — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "*",
+   "word": "प्रम्लोचन्ती",
+   "action": "nojewel",
+   "reason": "a variant; प्रम्लोचा is the usual name — verification review 16 Dec (review-sa-verify.md)"
+  },
+  {
+   "prompt": "kind:bird",
+   "word": "जतुका",
+   "action": "drop",
+   "reason": "a bat, not a bird — verification review probe"
+  },
+  {
+   "prompt": "lore:ramayana-character",
+   "word": "शकुनिः",
+   "action": "drop",
+   "reason": "Śakuni belongs to the Mahābhārata; a namesake in the Rāmāyaṇa list — verification probe"
+  }
+ ]
+}

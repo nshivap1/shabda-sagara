@@ -42,6 +42,9 @@ export const esbuildOptions = (dev = false, onlyIds = undefined) => ({
   assetNames: 'assets/[name]-[hash]',
   external: ['../fonts/*'],
   define: { 'process.env.NODE_ENV': dev ? '"development"' : '"production"', __SW__: dev || !withSw ? 'false' : 'true' },
+  // Devanagari stays as UTF-8 in the output instead of \uXXXX escapes: about half the bytes for every chunk with
+  // Sanskrit in it, less to scan and compile. Module scripts are always decoded as UTF-8, and index.html says utf-8.
+  charset: 'utf8',
   logLevel: 'warning',
   metafile: true,
   tsconfig: 'tsconfig.json',

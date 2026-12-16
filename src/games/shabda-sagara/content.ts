@@ -1,11 +1,21 @@
 /**
  * Śabdasāgaraḥ — prompts and answer banks.
  *
- * Every answer is a display or accepted form of a verified pack (`@content/vocab`, `shabda`,
- * `dhatu`, `samasa`) or the output of `cardinal` / `cardinalVariants`. Nothing here declines,
- * conjugates or joins anything. The only hand-typed Sanskrit is the short list at the top
- * (title, tier names, the lower worlds, three kṛt suffix names), which is mirrored in PRD.md and
- * REVIEW.md and pinned by content.test.ts.
+ * Two layers of answers (PRD.md → Sanskrit rules):
+ *  - HEAD: display or accepted forms of the verified platform packs (`@content/vocab`, `shabda`, `dhatu`,
+ *    `samasa`). Only these give hints and mastery.
+ *  - TAIL: words of the game-local kośa pack (`kosha/`, read through `kosha.ts`): attested in the sources,
+ *    accepted on exact spelling, shown with the reason they counted.
+ *
+ * The open prompts (`syn`, `kind`, `lore`, `shape`, `verb`) are read from the kośa catalogue: a prompt
+ * added there needs no change here. The grammar pack (`linga` … `samasa`) is built from the platform
+ * packs as in version 1. Nothing here declines, conjugates or joins anything. The only hand-typed
+ * Sanskrit is the short list at the top (title, tier names, the lower worlds, three kṛt suffix names),
+ * which is mirrored in PRD.md and REVIEW.md and pinned by content.test.ts.
+ *
+ * Nothing heavy runs when this module loads. Banks and the word list are built on first use, in small
+ * steps (`promptSteps`, `lexiconSteps`) that the UI runs while the title screen is idle; a caller that
+ * cannot wait (`getPrompt`, `lexicon`) finishes the same steps at once.
  */
 import { DHATUS, LAKARAS, PREFIXED, type DhatuEntry } from '@content/dhatu';
 import { SAMASAS, SAMASA_TYPES } from '@content/samasa';
@@ -17,75 +27,60 @@ import { GENDER_NAMES, LAKARA_NAMES, PURUSHA_NAMES, VACANA_NAMES, VIBHAKTI_NAMES
 import { VOCAB, VOCAB_CATEGORIES, type VocabEntry } from '@content/vocab';
 import { aksharaParts, cardinal, cardinalVariants, devaToSlp1, ordinal, spellingKey as rawSpellingKey, splitAksharas } from '@sanskrit';
 import type { Level, Skill } from '@sdk';
+import { KOSHA_KINDS, type KoshaKind, type KoshaPrompt, MAX_RARITY, TAIL_RARITY, kosha, koshaReady } from './kosha';
 
 // ── Game-local Sanskrit (see PRD.md → Content, and REVIEW.md) ───────────────────────────────
 
-export const TITLE_SA = 'शब्दसागरः';
-
-export type TierId = 0 | 1 | 2 | 3 | 4 | 5;
-
-export interface Tier {
-  id: TierId;
-  /** Devanagari name. */
-  sa: string;
-  en: string;
-  emoji: string;
-  points: number;
-  /** Krillion's name for the same tier (for the help text and the PRD). */
-  after: string;
-  /** One line shown on the reveal card. */
-  line: string;
-}
-
-export const TIERS: readonly Tier[] = [
-  { id: 0, sa: 'फेनः', en: 'foam', emoji: '🫧', points: 10, after: 'Plankton', line: 'One of the best-known answers on this card. It floats.' },
-  { id: 1, sa: 'शुक्तिः', en: 'shell', emoji: '🐚', points: 15, after: 'Too Clever', line: 'It shone like silver — but it is still a well-known answer here.' },
-  { id: 2, sa: 'मत्स्यः', en: 'fish', emoji: '🐟', points: 30, after: 'Schooler', line: 'A real move away from the obvious.' },
-  { id: 3, sa: 'प्रवालः', en: 'coral', emoji: '🪸', points: 60, after: 'Rare', line: 'In the rarer half of this card.' },
-  { id: 4, sa: 'मुक्ता', en: 'pearl', emoji: '🦪', points: 85, after: 'Deep Cut', line: 'A deep find: among the rarest answers on this card.' },
-  { id: 5, sa: 'रत्नम्', en: 'jewel', emoji: '💎', points: 100, after: 'One in a Krillion', line: 'A jewel of this prompt. One whole world deeper.' },
-];
-export const MISS_EMOJI = '✖️';
-export const MAX_TIER_POINTS = 100;
-
-/** One point is this many yojanas of depth (Krillion: 10 m). */
-export const YOJANAS_PER_POINT = 100;
-
-export interface Zone {
-  sa: string;
-  en: string;
-  /** Depth (yojanas) at which the zone begins. */
-  from: number;
-}
-
-/** The sea, then the seven lower worlds, ten thousand yojanas apart (Bhāgavata Purāṇa 5.24.7). */
-export const ZONES: readonly Zone[] = [
-  { sa: 'समुद्रः', en: 'the sea', from: 0 },
-  { sa: 'अतलम्', en: 'the first lower world', from: 10000 },
-  { sa: 'वितलम्', en: 'the second lower world', from: 20000 },
-  { sa: 'सुतलम्', en: 'the third lower world', from: 30000 },
-  { sa: 'तलातलम्', en: 'the fourth lower world', from: 40000 },
-  { sa: 'महातलम्', en: 'the fifth lower world', from: 50000 },
-  { sa: 'रसातलम्', en: 'the sixth lower world', from: 60000 },
-  { sa: 'पातालम्', en: 'the seventh and lowest world', from: 70000 },
-];
+export {
+  MAX_TIER_POINTS,
+  MISS_EMOJI,
+  TIERS,
+  TITLE_SA,
+  YOJANAS_PER_POINT,
+  ZONES,
+  tierOf,
+  zoneFor,
+  type Tier,
+  type TierId,
+  type Zone,
+} from './light';
+import { TIERS, TITLE_SA, type TierId, ZONES, type Zone } from './light';
 
 export type KrtSuffix = 'ktva' | 'tumun' | 'kta';
 export const KRT: Readonly<Record<KrtSuffix, { sa: string; en: string; ask: string; note: string }>> = {
-  ktva: { sa: 'क्त्वा', en: 'gerund', ask: 'A gerund, “having done …”', note: 'Without a prefix. It ends in -tvā (by sandhi also -ṭvā, -dhvā, -ḍhvā); the -ya forms of prefixed verbs do not count here.' },
-  tumun: { sa: 'तुमुन्', en: 'infinitive', ask: 'An infinitive, “to do …”', note: 'Without a prefix. It ends in -tum (by sandhi also -ṭum, -dhum, -ḍhum).' },
-  kta: { sa: 'क्त', en: 'past participle', ask: 'A past participle, “done …”, in the masculine singular', note: 'Without a prefix. It ends in -taḥ or -naḥ (by sandhi also -ṭaḥ, -dhaḥ, -ḍhaḥ, -ṇaḥ), and a few roots have their own.' },
+  ktva: { sa: 'क्त्वा', en: 'gerund', ask: '“Having done …”', note: 'Without a prefix. It ends in -tvā (by sandhi also -ṭvā, -dhvā, -ḍhvā); the -ya forms of prefixed verbs do not count here.' },
+  tumun: { sa: 'तुमुन्', en: 'infinitive', ask: '“To do …”', note: 'Without a prefix. It ends in -tum (by sandhi also -ṭum, -dhum, -ḍhum).' },
+  kta: { sa: 'क्त', en: 'past participle', ask: '“Done …”, in the masculine singular', note: 'Without a prefix. It ends in -taḥ or -naḥ (by sandhi also -ṭaḥ, -dhaḥ, -ḍhaḥ, -ṇaḥ), and a few roots have their own.' },
 };
 
+/**
+ * The title, the six tiers and the eight worlds, typed here once (reviewed in REVIEW.md). `light.ts` spells the same
+ * strings as escapes, because the title screen's chunk must not import this module; the check below stops the
+ * game at load if the two ever differ.
+ */
+const HOME_SA: readonly string[] = ['शब्दसागरः', 'फेनः', 'शुक्तिः', 'मत्स्यः', 'प्रवालः', 'मुक्ता', 'रत्नम्', 'समुद्रः', 'अतलम्', 'वितलम्', 'सुतलम्', 'तलातलम्', 'महातलम्', 'रसातलम्', 'पातालम्'];
+{
+  const mirrored = [TITLE_SA, ...TIERS.map((t) => t.sa), ...ZONES.map((z) => z.sa)];
+  if (mirrored.length !== HOME_SA.length || mirrored.some((s, i) => s !== HOME_SA[i])) throw new Error('shabda-sagara: light.ts and content.ts disagree on the game-local Sanskrit');
+}
+
 /** Every hand-typed Devanagari string of the game, for the tests and REVIEW.md. */
-export const LOCAL_SANSKRIT: readonly string[] = [TITLE_SA, ...TIERS.map((t) => t.sa), ...ZONES.map((z) => z.sa), ...Object.values(KRT).map((k) => k.sa)];
+export const LOCAL_SANSKRIT: readonly string[] = [...HOME_SA, ...Object.values(KRT).map((k) => k.sa)];
 
 // ── Types ───────────────────────────────────────────────────────────────────────────────────
 
-export type Family = 'cat' | 'adi' | 'linga' | 'aksharas' | 'sankhya' | 'vibhakti' | 'shabda' | 'lakara' | 'dhatu' | 'krt' | 'upasarga' | 'samasa';
-export const FAMILIES: readonly Family[] = ['cat', 'adi', 'linga', 'aksharas', 'sankhya', 'vibhakti', 'shabda', 'lakara', 'dhatu', 'krt', 'upasarga', 'samasa'];
+/** The five kinds of open prompt, read from the kośa catalogue. */
+export type KoshaFamily = KoshaKind;
+/** The grammar pack: one grammatical slot, many forms (the version 1 families). */
+export type GrammarFamily = 'linga' | 'vibhakti' | 'shabda' | 'lakara' | 'dhatu' | 'krt' | 'upasarga' | 'samasa';
+export type Family = KoshaFamily | GrammarFamily;
+export const KOSHA_FAMILIES: readonly KoshaFamily[] = KOSHA_KINDS;
+export const GRAMMAR_FAMILIES: readonly GrammarFamily[] = ['linga', 'vibhakti', 'shabda', 'lakara', 'dhatu', 'krt', 'upasarga', 'samasa'];
+export const FAMILIES: readonly Family[] = [...KOSHA_FAMILIES, ...GRAMMAR_FAMILIES];
+const GRAMMAR_SET: ReadonlySet<string> = new Set(GRAMMAR_FAMILIES);
+export const isGrammar = (family: Family): family is GrammarFamily => GRAMMAR_SET.has(family);
 
-/** One reading of an answer: the pack fact behind it. */
+/** One reading of an answer: the platform pack fact behind it. */
 export interface Sense {
   /** Stable mastery id, e.g. `vocab:gaja`, `shabda:rama-m:3.1`, `dhatu:gam-1p:lan.P.1.1`. */
   itemId: string;
@@ -99,37 +94,50 @@ export interface Sense {
 export interface Answer {
   /** `spellingKey` of the display spelling; unique within a prompt. */
   key: string;
-  /** Display spelling (Devanagari). */
+  /** Display spelling (Devanagari): the nominative, or the form itself. */
   sa: string;
   /** Other accepted spellings (bare stems), as `spellingKey`s. Never contains `key`. */
   stems: string[];
+  /** Platform facts behind the answer, for mastery. Empty for a kośa word that no platform item stands behind. */
   senses: Sense[];
-  /** Lowest content level among the senses. */
+  /** Lowest content level at which a learner is expected to know it (5 for tail words). */
   level: Level;
   emoji?: string;
-  /** Familiarity score: lower = better known. */
+  /** Familiarity score: lower = better known. Kośa prompts: 0–999 from the catalogue. */
   rarity: number;
-  /** Position in the packs' teaching order: decides between answers of the same score. */
+  /** Position in the source's own order: decides between answers of the same score. */
   order: number;
   tier: TierId;
+  /** What the word means as an answer here (may contain Devanagari: render with SaMixed). */
+  gloss: string;
+  /** Where the fact comes from: "AK 1.10.3", "MW", "pack:vocab" … With `gloss`, the reason it counts. */
+  ref: string;
+  /** A kośa-only word (rarity 300 and up): never hinted, no mastery, and the reveal names its source. */
+  tail: boolean;
 }
 
 export interface Prompt {
   id: string;
   family: Family;
+  /** Part of the grammar pack (never in the daily). */
+  grammar: boolean;
+  /** May be drawn for the daily dive. */
+  daily: boolean;
   /** Lowest player level at which the prompt is offered. */
   minLevel: Level;
-  /** Sanskrit labels from the packs shown as chips (never joined into a phrase). */
+  /** Sanskrit labels shown as chips (never joined into a phrase). */
   head: string[];
-  /** Short English title, e.g. “Animals”. */
+  /** The whole visible prompt, one sentence. May contain Devanagari: render with SaMixed. */
   title: string;
-  /** The instruction, e.g. “Name one.” */
-  ask: string;
-  /** Small print under the instruction. */
+  /** A short name of the prompt ("Trees", "Names of Viṣṇu"): for "Filed under …" and the review list. May contain Devanagari. */
+  label: string;
+  /** Open prompts: the catalogue's gloss of the prompt itself, which a member without its own gloss carries (the reveal leaves it out). */
+  gloss?: string;
+  /** Small print behind the card's "?" (grammar prompts only). */
   note?: string;
-  /** Answers sorted from most to least familiar. */
+  /** Answers from most to least familiar; the jewels last. `tier` never falls along the list. */
   answers: Answer[];
-  /** Keys of answers a hint should not point at (the topic's own name: "animal" for Animals). */
+  /** Keys of answers a hint should not point at (the word printed on the card's own chip). */
   generic: string[];
   /** Number of answers in each tier (index = TierId). */
   tierCounts: number[];
@@ -146,23 +154,22 @@ interface Raw {
 
 interface Def {
   id: string;
-  family: Family;
+  family: GrammarFamily;
   /** Floor for the level; the real minimum may be higher (see `minLevelOf`). */
   floor: Level;
   head: string[];
   title: string;
-  ask: string;
   note?: string;
   generic?: () => string[];
   raws: () => Raw[];
 }
 
-/** Every prompt needs at least this many answers… */
+/** Every grammar prompt needs at least this many answers… */
 export const MIN_BANK = 8;
 /** …and at least this many whose content level is within the player's level. */
 export const MIN_REACHABLE = 6;
 
-/** `spellingKey`, memoised: the same few thousand pack spellings are keyed again for every prompt they appear in. */
+/** `spellingKey`, memoised: the same spellings are keyed again for every prompt they appear in. */
 const KEYS = new Map<string, string>();
 function spellingKey(sa: string): string {
   let k = KEYS.get(sa);
@@ -175,51 +182,48 @@ function spellingKey(sa: string): string {
 
 const clampLevel = (n: number): Level => Math.max(0, Math.min(5, Math.round(n))) as Level;
 
-// ── Rarity ──────────────────────────────────────────────────────────────────────────────────
+// ── Rarity of platform words and forms (grammar pack) ───────────────────────────────────────
 
 const WORD_POS: ReadonlySet<VocabEntry['pos']> = new Set<VocabEntry['pos']>(['noun', 'adjective', 'verb', 'avyaya']);
 const oneWord = (v: VocabEntry): boolean => !/[\s-]/.test(v.sa);
-/** Single nouns, adjectives, verbs and indeclinables: what the topic prompts are made of. */
-const WORDS: readonly VocabEntry[] = VOCAB.filter((v) => WORD_POS.has(v.pos) && oneWord(v));
-/** Every single-word vocabulary entry, pronoun forms and one-word greetings included: for the prompts about a word's shape. */
-const ALL_WORDS: readonly VocabEntry[] = VOCAB.filter(oneWord);
 
-const VOCAB_INDEX: ReadonlyMap<string, number> = new Map(VOCAB.map((v, i) => [v.id, i]));
-/** Position of a word in its category's teaching order, as a fraction 0–1. */
-const PLACE_IN_CATEGORY: ReadonlyMap<string, number> = (() => {
+let WORD_LIST: VocabEntry[] | null = null;
+/** Single nouns, adjectives, verbs and indeclinables of the vocab pack. */
+function words(): readonly VocabEntry[] {
+  if (WORD_LIST === null) WORD_LIST = VOCAB.filter((v) => WORD_POS.has(v.pos) && oneWord(v));
+  return WORD_LIST;
+}
+
+interface Places {
+  index: Map<string, number>;
+  place: Map<string, number>;
+  byId: Map<string, VocabEntry>;
+}
+let PLACES: Places | null = null;
+/** Where a word stands in the vocab pack and (as a fraction 0–1) in its category's teaching order. */
+function places(): Places {
+  if (PLACES !== null) return PLACES;
   const size = new Map<string, number>();
   for (const v of VOCAB) size.set(v.category, (size.get(v.category) ?? 0) + 1);
   const seen = new Map<string, number>();
-  const out = new Map<string, number>();
-  for (const v of VOCAB) {
-    const i = seen.get(v.category) ?? 0;
-    out.set(v.id, i / Math.max(1, (size.get(v.category) ?? 1) - 1));
-    seen.set(v.category, i + 1);
-  }
-  return out;
-})();
-/**
- * Where the first word of a category is the category's own name (पशुः "animal" for Animals), that word.
- * Where it is an ordinary member (पिता for Family), the topic has no such word.
- */
-const CATEGORY_HEAD: ReadonlyMap<string, string> = (() => {
-  const out = new Map<string, string>();
-  const seen = new Set<string>();
-  const titles = new Map(VOCAB_CATEGORIES.map((c) => [c.id, c.en.toLowerCase()]));
-  for (const v of VOCAB) {
-    if (seen.has(v.category)) continue;
-    seen.add(v.category);
-    const gloss = (v.en.split(/[,;(]/)[0] ?? '').trim().toLowerCase();
-    if (gloss !== '' && (titles.get(v.category) ?? '').includes(gloss)) out.set(v.category, v.sa);
-  }
-  return out;
-})();
+  const place = new Map<string, number>();
+  const index = new Map<string, number>();
+  const byId = new Map<string, VocabEntry>();
+  VOCAB.forEach((v, i) => {
+    const at = seen.get(v.category) ?? 0;
+    place.set(v.id, at / Math.max(1, (size.get(v.category) ?? 1) - 1));
+    seen.set(v.category, at + 1);
+    index.set(v.id, i);
+    byId.set(v.id, v);
+  });
+  PLACES = { index, place, byId };
+  return PLACES;
+}
 
 /**
  * Editorial nudges to the pack's teaching level, by vocab id (see PRD → Rarity). `-1` = one level more
  * familiar than the pack says (everyday tatsama words for Indian learners); `1` = treat as level 1
- * whatever the pack says (the grammar terms the game prints on its own chips; a word that is rare only
- * because it is unpleasant).
+ * whatever the pack says (grammar terms; a word that is rare only because it is unpleasant).
  */
 const FAMILIAR: Readonly<Record<string, -1 | 1>> = {
   mrtyu: -1, lobha: -1, garva: -1, nisa: -1, yuga: -1, isvara: -1, rsi: -1, muni: -1, itihasa: -1, adhunika: -1, dharmasala: -1, jagat: -1,
@@ -242,9 +246,9 @@ function corpusCount(v: VocabEntry): number {
 
 function wordRarity(v: VocabEntry): number {
   const long = Math.max(0, splitAksharas(v.sa).length - 3);
-  // a word that is frequent in the epics is one a learner has met in verses and stories (बुद्धिः, धर्मः)
+  // a word that is frequent in the epics is one a learner has met in verses and stories
   const attested = Math.min(3, Math.log10(corpusCount(v) + 1)) * 5;
-  return (wordLevel(v) - 1) * 100 + (v.emoji ? 0 : 14) + (PLACE_IN_CATEGORY.get(v.id) ?? 0) * 24 + long * 5 - attested;
+  return (wordLevel(v) - 1) * 100 + (v.emoji ? 0 : 14) + (places().place.get(v.id) ?? 0) * 24 + long * 5 - attested;
 }
 
 const VACANA_W: Record<Vacana, number> = { 1: 0, 2: 45, 3: 20 };
@@ -268,7 +272,7 @@ function verbRarity(d: DhatuEntry, lakara: Lakara, pada: Pada, p: Purusha, n: Va
   return d.level * VERB_LEVEL_W + LAKARA_W[lakara] + PURUSHA_W[p] + VERB_VACANA_W[n] + (pada === 'A' ? ATMANEPADA_W : 0) + (alt ? VERB_ALT_W : 0);
 }
 
-// ── Raw answers per source ──────────────────────────────────────────────────────────────────
+// ── Raw answers per platform source ─────────────────────────────────────────────────────────
 
 function genderTag(g: Gender | undefined): string {
   return g === undefined ? '' : ` (${g}.)`;
@@ -280,7 +284,7 @@ function wordRaw(v: VocabEntry): Raw {
   if (have) return have;
   const sense: Sense = { itemId: `vocab:${v.id}`, skill: v.pos === 'verb' ? 'kriyapada' : v.pos === 'avyaya' ? 'avyaya' : 'shabdakosha', gloss: `${v.en}${genderTag(v.gender)}`, level: v.level };
   if (v.gender !== undefined) sense.gender = v.gender;
-  const raw: Raw = { sa: v.sa, sense, rarity: wordRarity(v), order: VOCAB_INDEX.get(v.id) ?? 0 };
+  const raw: Raw = { sa: v.sa, sense, rarity: wordRarity(v), order: places().index.get(v.id) ?? 0 };
   if (v.stem !== undefined && v.stem !== v.sa) raw.stem = v.stem;
   if (v.emoji !== undefined) raw.emoji = v.emoji;
   WORD_RAWS.set(v.id, raw);
@@ -296,14 +300,22 @@ function paradigmLabel(p: ShabdaParadigm): string {
   return p.genderless ? p.stem : `${p.stem} (${p.gender}.)`;
 }
 
-const SHABDA_INDEX: ReadonlyMap<string, number> = new Map(SHABDA.map((p, i) => [p.id, i]));
-const DHATU_INDEX: ReadonlyMap<string, number> = new Map(DHATUS.map((d, i) => [d.id, i]));
+let SHABDA_AT: Map<string, number> | null = null;
+function shabdaIndex(id: string): number {
+  if (SHABDA_AT === null) SHABDA_AT = new Map(SHABDA.map((p, i) => [p.id, i]));
+  return SHABDA_AT.get(id) ?? 0;
+}
+let DHATU_AT: Map<string, number> | null = null;
+function dhatuIndex(id: string): number {
+  if (DHATU_AT === null) DHATU_AT = new Map(DHATUS.map((d, i) => [d.id, i]));
+  return DHATU_AT.get(id) ?? 0;
+}
 /** एक "one" is singular; its plural means "some", and a dual of "one" is not taught: the dual cells are left out. */
 const isEka = (p: ShabdaParadigm): boolean => p.id.startsWith('eka-');
 
 function caseRaws(p: ShabdaParadigm, keep: (v: Vibhakti, n: Vacana) => boolean): Raw[] {
   const out: Raw[] = [];
-  const base = (SHABDA_INDEX.get(p.id) ?? 0) * 100;
+  const base = shabdaIndex(p.id) * 100;
   for (const v of VIBHAKTIS) {
     for (const n of VACANAS) {
       if (!keep(v, n)) continue;
@@ -338,7 +350,7 @@ function verbRaws(d: DhatuEntry, keep: (lakara: Lakara, p: Purusha, n: Vacana) =
               sa,
               sense: { itemId: `dhatu:${d.id}:${lakara}.${pada}.${p}.${n}`, skill: 'kriyapada', gloss: `${LAKARA_NAMES[lakara].sa} ${PURUSHA_NAMES[p].sa} ${VACANA_NAMES[n].sa} of ${d.dhatu} “${d.en}”`, level: d.level },
               rarity: verbRarity(d, lakara, pada, p, n, i > 0),
-              order: DHATU_INDEX.get(d.id) ?? 0,
+              order: dhatuIndex(d.id),
             });
           });
         }
@@ -354,18 +366,9 @@ function tableWordRaw(p: ShabdaParadigm): Raw | null {
   if (n === undefined || /\s/.test(p.citation)) return null;
   const sense: Sense = { itemId: `shabda:${p.id}:1.${n}`, skill: 'shabdakosha', gloss: `${p.en}${p.genderless ? '' : genderTag(p.gender)}`, level: p.level };
   if (!p.genderless) sense.gender = p.gender;
-  const raw: Raw = { sa: p.citation, sense, rarity: (p.level - 1) * 60 + 30, order: 200000 + (SHABDA_INDEX.get(p.id) ?? 0) };
+  const raw: Raw = { sa: p.citation, sense, rarity: (p.level - 1) * 60 + 30, order: 200000 + shabdaIndex(p.id) };
   if (p.stem !== p.citation) raw.stem = p.stem;
   return raw;
-}
-
-/** The present "he / she" form of a root that has a table in the dhātu pack. */
-function rootWordRaw(d: DhatuEntry): Raw | null {
-  for (const pada of PADAS) {
-    const sa = d.forms.lat?.[pada]?.[0]?.[0]?.[0];
-    if (sa !== undefined) return { sa, sense: { itemId: `dhatu:${d.id}:lat.${pada}.1.1`, skill: 'kriyapada', gloss: d.en, level: d.level }, rarity: (d.level - 1) * 60 + 30, order: 300000 + (DHATU_INDEX.get(d.id) ?? 0) };
-  }
-  return null;
 }
 
 const notNull = <T,>(x: T | null): x is T => x !== null;
@@ -394,131 +397,9 @@ function krtRaws(k: KrtSuffix): Raw[] {
         sa,
         sense: { itemId: `dhatu:${d.id}:krt.${k}`, skill: 'krdanta', gloss: `${KRT[k].sa} of ${d.dhatu} “${d.en}”`, level: d.level },
         rarity: d.level * 25 + Math.max(0, splitAksharas(sa).length - 3) * 4 + opaque + (i > 0 ? VERB_ALT_W : 0),
-        order: DHATU_INDEX.get(d.id) ?? 0,
+        order: dhatuIndex(d.id),
       });
     });
-  }
-  return out;
-}
-
-/** How well known a round number is (not its size: शतम् is not rare). */
-const TENS_RARITY: Readonly<Record<number, number>> = { 10: 0, 100: 5, 20: 10, 50: 20, 30: 25, 40: 30, 60: 35, 70: 45, 80: 50, 90: 55 };
-
-function numberRaws(lo: number, hi: number, keep: (n: number) => boolean, level: Level, tens = false): Raw[] {
-  const out: Raw[] = [];
-  for (let n = lo; n <= hi; n++) {
-    if (!keep(n)) continue;
-    const sense: Sense = { itemId: `sankhya:${n}`, skill: 'sankhya', gloss: String(n), level };
-    const base = tens ? (TENS_RARITY[n] ?? 60) : hi <= 10 ? n : ((n - lo) / Math.max(1, hi - lo)) * 60 + (n % 10 === 9 ? 8 : 0);
-    out.push({ sa: cardinal(n), sense, rarity: base, order: n });
-    for (const alt of cardinalVariants(n)) out.push({ sa: alt, sense, rarity: base + 70, order: n });
-  }
-  return out;
-}
-
-/** The nominatives of 1–4 in the three genders, from the śabda pack (एकः एका एकम् · द्वौ द्वे · त्रयः तिस्रः त्रीणि · चत्वारः चतस्रः चत्वारि). */
-function genderedNumberRaws(): Raw[] {
-  const out: Raw[] = [];
-  const which: readonly [string, number, Vacana][] = [['eka', 1, 1], ['dvi', 2, 2], ['tri', 3, 3], ['chatur', 4, 3]];
-  for (const [stem, value, vacana] of which) {
-    for (const g of ['n', 'm', 'f'] as const) {
-      const p = SHABDA.find((x) => x.id === `${stem}-${g}`);
-      if (!p) continue;
-      (p.forms[0]?.[vacana - 1] ?? []).forEach((sa) => {
-        out.push({ sa, sense: { itemId: `shabda:${p.id}:1.${vacana}`, skill: 'sankhya', gloss: `${value} (${GENDER_NAMES[g].sa})`, level: 1, gender: g }, rarity: value + (g === 'n' ? 0 : g === 'm' ? 20 : 40), order: value });
-      });
-    }
-  }
-  return out;
-}
-
-// ── Prompt definitions ──────────────────────────────────────────────────────────────────────
-
-/** "A" or "An" before an English phrase. */
-const a = (phrase: string): string => `${/^[aeiou]/i.test(phrase) ? 'An' : 'A'} ${phrase}`;
-
-function firstSound(sa: string): string {
-  return opening(sa).sound;
-}
-
-function hasConjunct(sa: string): boolean {
-  return splitAksharas(sa).some((ak) => {
-    try {
-      return aksharaParts(ak).consonants.length >= 2;
-    } catch {
-      return false;
-    }
-  });
-}
-
-const packWord = (id: string): string => VOCAB.find((w) => w.id === id)?.sa ?? '';
-/** Four-akṣara pack words shown split, so the count is unambiguous (one ends in a consonant). */
-const LEN4_EXAMPLE: string = ['vidyalaya', 'karayana']
-  .map(packWord)
-  .filter((w) => w !== '')
-  .map((w) => splitAksharas(w).join(' · '))
-  .join('  and  ');
-/** A few words that have a full table in the śabda pack, to say what "our tables" means. */
-const TABLE_WORDS: string = SHABDA.filter((p) => p.kind === 'noun' && p.level <= 2)
-  .slice(0, 9)
-  .map((p) => p.stem)
-  .join(', ');
-const FORM_NOTE = `Only words that have a full table here count: ${TABLE_WORDS} … (about 170 words) and the pronouns.`;
-const VERB_NOTE = 'Only the 199 roots that have tables here count, without prefixes.';
-const YOU_FORMS: string = (SHABDA.find((p) => p.id === 'yushmad')?.forms[0] ?? []).map((f) => f[0] ?? '').filter((f) => f !== '').join(', ');
-
-const VOWEL_ENDING: ReadonlyMap<string, string> = new Map(SHABDA.filter((p) => p.kind === 'noun').map((p) => [devaToSlp1(p.stem).slice(-1), p.anta]));
-
-/** Topics that also take the words of narrower topics (birds are animals; weekdays are time). */
-const ALSO: Readonly<Record<string, readonly string[]>> = { time: ['days', 'months'], people: ['family', 'professions'], food: ['fruits', 'vegetables'], animals: ['birds'], house: ['kitchen'] };
-const NOUN_NOTE = 'One word — its dictionary form or its bare stem.';
-
-/**
- * Words the vocab pack files under one topic that plainly belong to another as well (अद्य is an indeclinable
- * and a time word; शिक्षकः is a school word and a profession). Vocab ids only — nothing Sanskrit is typed here.
- */
-const CROSS: Readonly<Record<string, readonly string[]>> = {
-  questions: ['kah', 'ka', 'kim', 'kasya', 'kati-pronoun'],
-  time: ['adya', 'svah', 'hyah', 'parasvah', 'parahyah', 'idanim', 'adhuna', 'tada', 'sada', 'sarvada', 'ekada', 'kadacit', 'pratah', 'sayam', 'diva', 'naktam', 'pura', 'purvam', 'anantaram', 'kada'],
-  directions: ['atra', 'tatra', 'sarvatra', 'anyatra', 'ekatra', 'itah', 'tatah', 'kutra'],
-  people: ['chatra-m', 'chatra-f', 'siksaka', 'siksika', 'adhyapaka', 'adhyapika', 'acarya', 'guru-m', 'sisya', 'pradhanacarya', 'pacaka', 'yatrika'],
-  professions: ['siksaka', 'siksika', 'adhyapaka', 'adhyapika', 'acarya', 'pradhanacarya', 'pacaka', 'guru-m'],
-  places: ['vidyalaya', 'pathasala', 'granthalaya', 'kridangana', 'udyana', 'grha', 'sthanaka', 'pakasala'],
-  modern: ['ghati', 'vyajana', 'upanetra', 'chatra-n', 'karayana', 'lokayana', 'relayana', 'dvicakrika', 'tricakrika', 'vimana', 'sitaka', 'agnipetika', 'dantakurca'],
-  nature: ['jala', 'hima', 'vasanta', 'grisma', 'sarad', 'hemanta', 'sisira', 'pravrs'],
-  school: ['syuta'],
-  transport: ['relasthanaka', 'vimanapattana', 'marga', 'rajamarga'],
-  feelings: ['ksudha', 'pipasa'],
-  food: ['paka', 'matsya'],
-  kitchen: ['agni', 'jala'],
-};
-/** Paradigm words (śabda ids) whose dictionary form belongs to a topic although the vocab pack has no such entry. */
-const CROSS_TABLES: Readonly<Record<string, readonly string[]>> = {
-  body: ['chakshus-n'],
-  food: ['payas-n', 'vari-n'],
-  nature: ['vari-n', 'sarit-f', 'marut-m', 'bhanu-m', 'chandramas-m', 'bhu-f'],
-  professions: ['bhishaj-m'],
-  people: ['suhrid-m', 'yuvan-m', 'samraj-m'],
-};
-/** A question word is a question word in every case: the topic takes all forms of these paradigms. */
-const CROSS_FORMS: Readonly<Record<string, readonly string[]>> = { questions: ['kim-m', 'kim-f', 'kim-n', 'kati'] };
-export const CROSS_LISTS = { CROSS, CROSS_TABLES, CROSS_FORMS };
-const VOCAB_BY_ID: ReadonlyMap<string, VocabEntry> = new Map(VOCAB.map((v) => [v.id, v]));
-const SHABDA_BY_ID: ReadonlyMap<string, ShabdaParadigm> = new Map(SHABDA.map((p) => [p.id, p]));
-function crossRaws(topic: string): Raw[] {
-  const out: Raw[] = [];
-  for (const id of CROSS[topic] ?? []) {
-    const v = VOCAB_BY_ID.get(id);
-    if (v !== undefined && oneWord(v)) out.push(wordRaw(v));
-  }
-  for (const id of CROSS_TABLES[topic] ?? []) {
-    const p = SHABDA_BY_ID.get(id);
-    const raw = p === undefined ? null : tableWordRaw(p);
-    if (raw !== null) out.push(raw);
-  }
-  for (const id of CROSS_FORMS[topic] ?? []) {
-    const p = SHABDA_BY_ID.get(id);
-    if (p !== undefined) out.push(...caseRaws(p, () => true));
   }
   return out;
 }
@@ -528,70 +409,32 @@ const prefixedRaw = (p: (typeof PREFIXED)[number], i: number): Raw => ({ sa: p.l
 /** Below every score a pack word can have (the corpus term takes common words below zero). */
 const CHIP_RARITY = -1e6;
 
-/** A compound as a dictionary word, for the prompts about a word's shape. */
-const compoundRaw = (x: (typeof SAMASAS)[number], i: number): Raw => ({ sa: x.compound, sense: { itemId: `samasa:${x.id}`, skill: 'samasa', gloss: x.en, level: x.level }, rarity: (x.level - 1) * 60 + 45 + Math.max(0, splitAksharas(x.compound).length - 4) * 3 + i * 0.0137, order: 500000 + i });
-
 /** An answer that is printed on the prompt's own chip costs no recall: it is always the most familiar one. */
 function floatChip(raws: Raw[], ...chips: string[]): Raw[] {
   const keys = new Set(chips.map((c) => spellingKey(c)));
   return raws.map((r) => (keys.has(spellingKey(r.sa)) ? { ...r, rarity: CHIP_RARITY } : r));
 }
 
-/** Every dictionary-form word the packs have, for the prompts about a word's shape (first sound, length, conjunct). */
-let SHAPES: Raw[] | null = null;
-function shapeWords(): Raw[] {
-  if (SHAPES === null) SHAPES = [...ALL_WORDS.map(wordRaw), ...SHABDA.map(tableWordRaw).filter(notNull), ...DHATUS.map(rootWordRaw).filter(notNull), ...PREFIXED.map(prefixedRaw), ...SAMASAS.filter((x) => !/\s/.test(x.compound)).map(compoundRaw)];
-  return SHAPES;
-}
+// ── The grammar pack: prompt definitions ────────────────────────────────────────────────────
+
+/** "a" or "an" before an English phrase. */
+const an = (phrase: string): string => `${/^[aeiou]/i.test(phrase) ? 'an' : 'a'} ${phrase}`;
+
+/** A gender-and-ending prompt is free recall from a small set: below this many answers too many good words are refused. */
+export const MIN_ENDING_BANK = 30;
 
 function defs(): Def[] {
   const out: Def[] = [];
-
-  // cat — one vocabulary topic (or, for the three topics that are parts of speech, every such word)
-  for (const c of VOCAB_CATEGORIES) {
-    const topics = new Set<string>([c.id, ...(ALSO[c.id] ?? [])]);
-    const words = c.id === 'avyaya' ? WORDS.filter((v) => v.pos === 'avyaya') : c.id === 'qualities' ? WORDS.filter((v) => v.pos === 'adjective') : c.id === 'verbs' ? WORDS.filter((v) => v.pos === 'verb') : WORDS.filter((v) => topics.has(v.category));
-    if (words.length === 0) continue;
-    // the two part-of-speech topics also take the words that have tables: every verb, every adjective
-    const extra = (): Raw[] => (c.id === 'verbs' ? [...DHATUS.map(rootWordRaw).filter(notNull), ...PREFIXED.map(prefixedRaw)] : c.id === 'qualities' ? SHABDA.filter((p) => p.kind === 'adjective').map(tableWordRaw).filter(notNull) : []);
-    const kind = c.id === 'avyaya' ? 'avyaya' : c.id === 'qualities' ? 'adjective' : c.id === 'verbs' ? 'verb' : 'topic';
-    const note = kind === 'verb' ? 'One word: the present-tense “he / she” form (the one in -ti or -te).' : kind === 'avyaya' ? 'One word. Indeclinables have one form only.' : kind === 'adjective' ? 'One word — its masculine dictionary form or its bare stem.' : NOUN_NOTE;
-    const head = CATEGORY_HEAD.get(c.id);
-    out.push({
-      id: `cat:${c.id}`,
-      family: 'cat',
-      floor: 1,
-      head: [c.sa],
-      title: c.en,
-      ask: kind === 'topic' ? 'Name any one word on this topic.' : 'Name any one.',
-      note,
-      // neither the topic's own name nor the word on the chip is worth a hint
-      generic: () => [...(kind === 'topic' && head !== undefined ? [spellingKey(head)] : []), ...c.sa.split(/\s+/).map((w) => spellingKey(w))],
-      raws: () => floatChip([...words.map(wordRaw), ...extra(), ...(kind === 'topic' ? crossRaws(c.id) : [])], c.sa),
-    });
-  }
-
-  // adi — first sound (of any dictionary-form word the packs have)
-  const bySound = new Map<string, Raw[]>();
-  for (const r of shapeWords()) {
-    const sound = firstSound(r.sa);
-    if (sound === '') continue;
-    bySound.set(sound, [...(bySound.get(sound) ?? []), r]);
-  }
-  for (const [sound, words] of bySound) {
-    const slp = devaToSlp1(sound);
-    const consonant = slp.length === 2;
-    out.push({
-      id: consonant ? `adi:${slp.charAt(0)}` : `adi:svara-${slp}`,
-      family: 'adi',
-      floor: 1,
-      head: [sound],
-      title: 'First sound',
-      ask: consonant ? 'A word that begins with this consonant.' : 'A word that begins with exactly this vowel.',
-      note: consonant ? 'A dictionary form. Any vowel may follow, and a conjunct that starts with it counts too (kṣ counts for k, jñ for j).' : 'A dictionary form.',
-      raws: () => floatChip(words, sound),
-    });
-  }
+  const WORDS = words();
+  /** A few words that have a full table in the śabda pack, to say what "our tables" means. */
+  const tableWords: string = SHABDA.filter((p) => p.kind === 'noun' && p.level <= 2)
+    .slice(0, 9)
+    .map((p) => p.stem)
+    .join(', ');
+  const FORM_NOTE = `Only words that have a full table here count: ${tableWords} … (about 170 words) and the pronouns.`;
+  const VERB_NOTE = 'Only the 199 roots that have tables here count, without prefixes.';
+  const youForms: string = (SHABDA.find((p) => p.id === 'yushmad')?.forms[0] ?? []).map((f) => f[0] ?? '').filter((f) => f !== '').join(', ');
+  const vowelEnding: ReadonlyMap<string, string> = new Map(SHABDA.filter((p) => p.kind === 'noun').map((p) => [devaToSlp1(p.stem).slice(-1), p.anta]));
 
   // linga — gender, and gender + stem ending
   const nouns = WORDS.filter((v) => v.pos === 'noun' && v.gender !== undefined);
@@ -599,34 +442,21 @@ function defs(): Def[] {
   for (const g of ['m', 'f', 'n'] as const) {
     const ofGender = nouns.filter((v) => v.gender === g);
     const tables = tableNouns.filter((p) => p.gender === g);
-    out.push({ id: `linga:${g}`, family: 'linga', floor: 1, head: [GENDER_NAMES[g].sa], title: `${a(GENDER_NAMES[g].en)} noun`, ask: 'Name any noun of this gender.', note: 'The ending is part of the answer: type the dictionary form exactly.', raws: () => [...ofGender.map(wordRaw), ...tables.map(tableWordRaw).filter(notNull)] });
+    out.push({ id: `linga:${g}`, family: 'linga', floor: 1, head: [GENDER_NAMES[g].sa], title: `Name ${an(GENDER_NAMES[g].en)} noun`, note: 'The ending is part of the answer: type the dictionary form exactly.', raws: () => [...ofGender.map(wordRaw), ...tables.map(tableWordRaw).filter(notNull)] });
     const byEnding = new Map<string, Raw[]>();
     const file = (stem: string, raw: Raw | null): void => {
       const end = devaToSlp1(stem).slice(-1);
-      if (raw === null || !VOWEL_ENDING.has(end) || !'aAiIuUf'.includes(end)) return;
+      if (raw === null || !vowelEnding.has(end) || !'aAiIuUf'.includes(end)) return;
       byEnding.set(end, [...(byEnding.get(end) ?? []), raw]);
     };
     for (const v of ofGender) file(v.stem ?? '', wordRaw(v));
     for (const p of tables) file(p.stem, tableWordRaw(p));
-    for (const [end, words] of byEnding) {
-      if (words.length < MIN_ENDING_BANK) continue;
-      const anta = VOWEL_ENDING.get(end) as string;
-      out.push({ id: `linga:${g}:${end}`, family: 'linga', floor: 2, head: [anta, GENDER_NAMES[g].sa], title: `${a(GENDER_NAMES[g].en)} noun with this stem ending`, ask: 'Name a noun of this gender whose stem ends in this vowel.', note: 'Type the dictionary form exactly, or the bare stem.', raws: () => words });
+    for (const [end, list] of byEnding) {
+      if (list.length < MIN_ENDING_BANK) continue;
+      const anta = vowelEnding.get(end) as string;
+      out.push({ id: `linga:${g}:${end}`, family: 'linga', floor: 2, head: [anta, GENDER_NAMES[g].sa], title: `Name ${an(GENDER_NAMES[g].en)} noun with this stem ending`, note: 'Type the dictionary form exactly, or the bare stem.', raws: () => list });
     }
   }
-
-  // aksharas — length and conjuncts
-  const lengthOf = (r: Raw): number => splitAksharas(r.sa).length;
-  out.push({ id: 'len:1', family: 'aksharas', floor: 2, head: [], title: 'One akṣara', ask: 'A word of a single akṣara.', note: 'A dictionary form.', raws: () => shapeWords().filter((r) => lengthOf(r) === 1) });
-  out.push({ id: 'len:4', family: 'aksharas', floor: 2, head: [], title: 'Four akṣaras', ask: 'A word of exactly four akṣaras.', ...(LEN4_EXAMPLE ? { note: `A dictionary form. Count syllable blocks, not letters: ${LEN4_EXAMPLE}.` } : {}), raws: () => shapeWords().filter((r) => lengthOf(r) === 4) });
-  out.push({ id: 'len:5plus', family: 'aksharas', floor: 2, head: [], title: 'A long word', ask: 'A word of five or more akṣaras.', note: 'A dictionary form.', raws: () => shapeWords().filter((r) => lengthOf(r) >= 5) });
-  out.push({ id: 'samyukta', family: 'aksharas', floor: 2, head: [], title: 'A conjunct', ask: 'A word that contains a conjunct consonant.', note: 'A dictionary form with two or more consonants and no vowel between them. Anusvāra, visarga and a final consonant do not make one.', raws: () => shapeWords().filter((r) => hasConjunct(r.sa)) });
-
-  // sankhya — numbers in words
-  out.push({ id: 'num:1-10', family: 'sankhya', floor: 1, head: [], title: 'A number, 1–10', ask: 'Write any number from 1 to 10 in words.', note: `1 to 4 change with gender, and any gender counts: ${cardinal(1)}, ${cardinal(2)} …`, raws: () => [...numberRaws(1, 10, () => true, 1), ...genderedNumberRaws()] });
-  out.push({ id: 'num:11-19', family: 'sankhya', floor: 2, head: [], title: 'A number, 11–19', ask: 'Write any number from 11 to 19 in words.', raws: () => numberRaws(11, 19, () => true, 2) });
-  out.push({ id: 'num:tens', family: 'sankhya', floor: 2, head: [], title: 'A multiple of ten', ask: 'Write any multiple of ten from 10 to 100 in words.', raws: () => numberRaws(10, 100, (n) => n % 10 === 0, 2, true) });
-  out.push({ id: 'num:21-99', family: 'sankhya', floor: 3, head: [], title: 'A number, 21–99', ask: 'Write any number from 21 to 99 in words (not a multiple of ten).', raws: () => numberRaws(21, 99, (n) => n % 10 !== 0, 3) });
 
   // vibhakti — any form in a case / the dual / a pronoun
   const neuterNouns = nouns.filter((v) => v.gender === 'n');
@@ -636,25 +466,24 @@ function defs(): Def[] {
       family: 'vibhakti',
       floor: v === 4 || v === 5 ? 3 : 2,
       head: [VIBHAKTI_NAMES[v].sa],
-      title: `Any ${VIBHAKTI_NAMES[v].en} form`,
-      ask: 'Type any declined word in this case — any number.',
-      note: v === 2 ? `${FORM_NOTE} A neuter noun's dictionary form is also its ${VIBHAKTI_NAMES[2].sa}.` : FORM_NOTE,
+      title: `Name any ${VIBHAKTI_NAMES[v].en} form`,
+      note: `Any declined word in this case, any number. ${v === 2 ? `${FORM_NOTE} A neuter noun's dictionary form is also its ${VIBHAKTI_NAMES[2].sa}.` : FORM_NOTE}`,
       raws: () => [
         ...SHABDA.flatMap((p) => caseRaws(p, (vv) => vv === v)),
         // a neuter noun's citation form is its accusative singular too: nothing is derived
-        ...(v === 2 ? neuterNouns.map((w): Raw => ({ sa: w.sa, sense: { itemId: `vocab:${w.id}`, skill: 'vibhakti', gloss: `${VIBHAKTI_NAMES[2].sa} ${VACANA_NAMES[1].sa} of ${w.stem ?? w.sa} (n.) “${w.en}”`, level: w.level, gender: 'n' }, rarity: wordLevel(w) * 25 + VIBHAKTI_W[2] + 3, order: 100000 + (VOCAB_INDEX.get(w.id) ?? 0) })) : []),
+        ...(v === 2 ? neuterNouns.map((w): Raw => ({ sa: w.sa, sense: { itemId: `vocab:${w.id}`, skill: 'vibhakti', gloss: `${VIBHAKTI_NAMES[2].sa} ${VACANA_NAMES[1].sa} of ${w.stem ?? w.sa} (n.) “${w.en}”`, level: w.level, gender: 'n' }, rarity: wordLevel(w) * 25 + VIBHAKTI_W[2] + 3, order: 100000 + (places().index.get(w.id) ?? 0) })) : []),
       ],
     });
   }
-  out.push({ id: 'vacana:2', family: 'vibhakti', floor: 3, head: [VACANA_NAMES[2].sa], title: 'Any dual form', ask: 'Type any declined word in the dual — any case.', note: FORM_NOTE, raws: () => SHABDA.flatMap((p) => caseRaws(p, (_v, n) => n === 2)) });
+  out.push({ id: 'vacana:2', family: 'vibhakti', floor: 3, head: [VACANA_NAMES[2].sa], title: 'Name any dual form', note: `Any declined word in the dual, any case. ${FORM_NOTE}`, raws: () => SHABDA.flatMap((p) => caseRaws(p, (_v, n) => n === 2)) });
   const isPronoun = (p: ShabdaParadigm): boolean => p.kind === 'pronoun' || (p.kind === 'numeral' && isEka(p));
   const pronounAnta = SHABDA.find((p) => p.kind === 'pronoun')?.anta;
-  out.push({ id: 'sarvanama', family: 'vibhakti', floor: 2, head: pronounAnta ? [pronounAnta] : [], title: 'Any pronoun form', ask: 'Type any form of any pronoun — he, she, that, this, who, I, you, all, other, one …', raws: () => SHABDA.filter(isPronoun).flatMap((p) => caseRaws(p, () => true)) });
+  out.push({ id: 'sarvanama', family: 'vibhakti', floor: 2, head: pronounAnta ? [pronounAnta] : [], title: 'Name any pronoun form', note: 'Any form of any pronoun: he, she, that, this, who, I, you, all, other, one …', raws: () => SHABDA.filter(isPronoun).flatMap((p) => caseRaws(p, () => true)) });
 
   // shabda — any form of one word
   for (const p of SHABDA) {
     if (new Set(p.forms.flat(2).map((f) => spellingKey(f))).size < MIN_BANK) continue;
-    out.push({ id: `shabda:${p.id}`, family: 'shabda', floor: clampLevel(Math.max(2, p.level + 1)), head: p.genderless ? [p.stem] : [p.stem, GENDER_NAMES[p.gender].sa], title: `“${p.en}”`, ask: 'Type any form of this word — any case, any number.', generic: () => [spellingKey(p.stem)], raws: () => floatChip(caseRaws(p, () => true), p.stem) });
+    out.push({ id: `shabda:${p.id}`, family: 'shabda', floor: clampLevel(Math.max(2, p.level + 1)), head: p.genderless ? [p.stem] : [p.stem, GENDER_NAMES[p.gender].sa], title: `Name any form of “${p.en}”`, note: 'Any case, any number.', generic: () => [spellingKey(p.stem)], raws: () => floatChip(caseRaws(p, () => true), p.stem) });
   }
 
   // lakara — any form in a tense or mood / a person
@@ -666,9 +495,8 @@ function defs(): Def[] {
       family: 'lakara',
       floor: LAKARA_FLOOR[lakara],
       head: [LAKARA_NAMES[lakara].sa],
-      title: `Any ${LAKARA_NAMES[lakara].en} form`,
-      ask: 'Type any verb form in this lakāra — any person, any number.',
-      note: lakara === 'lat' ? 'The 199 roots that have tables here count in every person; prefixed verbs in the “he / she” form.' : VERB_NOTE,
+      title: `Name any ${LAKARA_NAMES[lakara].en} form`,
+      note: `Any person, any number. ${lakara === 'lat' ? 'The 199 roots that have tables here count in every person; prefixed verbs in the “he / she” form.' : VERB_NOTE}`,
       raws: () => [
         ...DHATUS.flatMap((d) => verbRaws(d, (l) => l === lakara)),
         // the packs' prefixed verbs and everyday verbs are present-tense forms too
@@ -682,9 +510,8 @@ function defs(): Def[] {
       family: 'lakara',
       floor: 3,
       head: [PURUSHA_NAMES[pu].sa],
-      title: `Any ${PURUSHA_NAMES[pu].en} verb`,
-      ask: pu === 3 ? 'Type any verb form that says “I …” or “we …” — any tense.' : 'Type any verb form that says “you …” — any tense.',
-      note: pu === 2 && YOU_FORMS ? `The forms that go with ${YOU_FORMS}. ${VERB_NOTE}` : VERB_NOTE,
+      title: pu === 3 ? 'Name any verb form that says “I …” or “we …”' : 'Name any verb form that says “you …”',
+      note: `Any tense. ${pu === 2 && youForms ? `The forms that go with ${youForms}. ${VERB_NOTE}` : VERB_NOTE}`,
       raws: () => DHATUS.flatMap((d) => verbRaws(d, (_l, p) => p === pu)),
     });
   }
@@ -693,12 +520,12 @@ function defs(): Def[] {
   const FIVE = LAKARAS.map((l) => LAKARA_NAMES[l].sa).join(' · ');
   for (const d of DHATUS) {
     if (d.level > 2) continue;
-    out.push({ id: `dhatu:${d.id}`, family: 'dhatu', floor: 3, head: [d.dhatu], title: `“${d.en}”`, ask: 'Type any finite form of this root — any person or number.', note: `Five lakāras count: ${FIVE}. No prefixes.`, raws: () => verbRaws(d, () => true) });
+    out.push({ id: `dhatu:${d.id}`, family: 'dhatu', floor: 3, head: [d.dhatu], title: `Name any form of the root “${d.en}”`, note: `Any person or number. Five lakāras count: ${FIVE}. No prefixes.`, raws: () => verbRaws(d, () => true) });
   }
 
   // krt — three kṛdantas
   for (const k of ['ktva', 'tumun', 'kta'] as const) {
-    out.push({ id: `krt:${k}`, family: 'krt', floor: 3, head: [KRT[k].sa], title: a(KRT[k].en), ask: `${KRT[k].ask} — of any root.`, note: KRT[k].note, raws: () => krtRaws(k) });
+    out.push({ id: `krt:${k}`, family: 'krt', floor: 3, head: [KRT[k].sa], title: `Name ${an(KRT[k].en)}`, note: `${KRT[k].ask}, of any root. ${KRT[k].note}`, raws: () => krtRaws(k) });
   }
 
   // upasarga — prefixed verbs, filed under their first prefix
@@ -708,9 +535,9 @@ function defs(): Def[] {
     byUpasarga.set(first, [...(byUpasarga.get(first) ?? []), { p, i }]);
   });
   for (const [upasarga, verbs] of byUpasarga) {
-    out.push({ id: `upa:${devaToSlp1(upasarga)}`, family: 'upasarga', floor: 3, head: [upasarga], title: 'A verb with this prefix', ask: 'Type a verb that begins with this upasarga (present tense, “he / she” form).', note: 'The prefix may change by sandhi where it meets the verb.', raws: () => verbs.map(({ p, i }) => prefixedRaw(p, i)) });
+    out.push({ id: `upa:${devaToSlp1(upasarga)}`, family: 'upasarga', floor: 3, head: [upasarga], title: 'Name a verb with this prefix', note: 'Present tense, “he / she” form. The prefix may change by sandhi where it meets the verb.', raws: () => verbs.map(({ p, i }) => prefixedRaw(p, i)) });
   }
-  out.push({ id: 'upa:any', family: 'upasarga', floor: 3, head: [], title: 'Any prefixed verb', ask: 'Type any verb with a prefix (present tense, “he / she” form).', note: 'An upasarga such as ā-, pra-, vi-, or a gati word such as namas-, alam-, svī-.', raws: () => PREFIXED.map(prefixedRaw) });
+  out.push({ id: 'upa:any', family: 'upasarga', floor: 3, head: [], title: 'Name any prefixed verb', note: 'Present tense, “he / she” form. An upasarga such as ā-, pra-, vi-, or a gati word such as namas-, alam-, svī-.', raws: () => PREFIXED.map(prefixedRaw) });
 
   // samasa — compounds by type
   for (const [type, info] of Object.entries(SAMASA_TYPES)) {
@@ -720,8 +547,7 @@ function defs(): Def[] {
       family: 'samasa',
       floor: 4,
       head: [info.sa],
-      title: a(info.en),
-      ask: 'Type a compound of this type.',
+      title: `Name ${an(info.en)}`,
       ...(type === 'tatpurusha' ? { note: 'Here: the case-relation kind only. Karmadhāraya, dvigu, nañ- and upapada-compounds have prompts of their own.' } : {}),
       generic: () => [spellingKey(info.sa)],
       // the pack lists each type in teaching order: a later compound is a little rarer, so no two share a score
@@ -731,18 +557,21 @@ function defs(): Def[] {
   return out;
 }
 
-// ── Building a prompt: merge, rank, tier ────────────────────────────────────────────────────
+// ── The grammar pack: merge, rank, tier (as in version 1) ───────────────────────────────────
 
-/** Fractions of the non-jewel answers that end each of the first five tiers. */
+/** Fractions of the non-jewel answers that end each of the first five tiers (grammar prompts). */
 const TIER_CUTS: readonly number[] = [0.14, 0.24, 0.52, 0.8, 1];
 
 /**
- * About 1.2 % of a bank is रत्नम् (one answer up to ~120, then more). `rankAndTier` then moves the cut to the
- * edge of a score class, so the real number can differ: all of the rarest class when it is small.
+ * Grammar prompts: about 1.2 % of a bank is रत्नम् (one answer up to ~120, then more). `rankAndTier` then
+ * moves the cut to the edge of a score class, so the real number can differ.
  */
 export function jewelCount(bankSize: number): number {
   return Math.max(1, Math.min(30, Math.round(bankSize * 0.012)));
 }
+
+/** The platform pack an item id belongs to, as a source label. */
+const packRef = (itemId: string): string => `pack:${itemId.slice(0, Math.max(0, itemId.indexOf(':')))}`;
 
 function merge(raws: readonly Raw[]): Answer[] {
   const byKey = new Map<string, Answer>();
@@ -751,7 +580,7 @@ function merge(raws: readonly Raw[]): Answer[] {
     const stem = r.stem !== undefined ? spellingKey(r.stem) : undefined;
     const have = byKey.get(key);
     if (have === undefined) {
-      const fresh: Answer = { key, sa: r.sa, stems: stem !== undefined && stem !== key ? [stem] : [], senses: [r.sense], level: r.sense.level, rarity: r.rarity, order: r.order, tier: 0 };
+      const fresh: Answer = { key, sa: r.sa, stems: stem !== undefined && stem !== key ? [stem] : [], senses: [r.sense], level: r.sense.level, rarity: r.rarity, order: r.order, tier: 0, gloss: '', ref: '', tail: false };
       if (r.emoji !== undefined) fresh.emoji = r.emoji;
       byKey.set(key, fresh);
       continue;
@@ -779,19 +608,21 @@ function merge(raws: readonly Raw[]): Answer[] {
       return true;
     });
   }
-  for (const ans of answers) ans.senses.sort((x, y) => x.level - y.level || (x.itemId < y.itemId ? -1 : x.itemId > y.itemId ? 1 : 0));
+  for (const ans of answers) {
+    ans.senses.sort((x, y) => x.level - y.level || (x.itemId < y.itemId ? -1 : x.itemId > y.itemId ? 1 : 0));
+    const first = ans.senses[0] as Sense;
+    ans.gloss = first.gloss;
+    ans.ref = packRef(first.itemId);
+  }
   return answers;
 }
 
-/** Most familiar first: by score, then by the packs' teaching order, then by spelling (never by chance). */
+/** Most familiar first: by score, then by the source's own order, then by spelling (never by chance). */
 function byFamiliarity(x: Answer, y: Answer): number {
   return x.rarity - y.rarity || x.order - y.order || (x.key < y.key ? -1 : x.key > y.key ? 1 : 0);
 }
 
-/** A gender-and-ending prompt is free recall from a small set: below this many answers too many good words are refused. */
-export const MIN_ENDING_BANK = 30;
-
-/** Largest jewel set a whole top score class may form. */
+/** Largest jewel set a whole top score class may form (grammar prompts). */
 const MAX_JEWELS = 40;
 
 function rankAndTier(answers: Answer[]): number[] {
@@ -856,86 +687,456 @@ function minLevelOf(floor: Level, answers: readonly Answer[]): Level | null {
   return null;
 }
 
-/** Light description of a prompt, available without building its bank. */
-export interface PromptInfo {
-  id: string;
-  family: Family;
-  minLevel: Level;
-}
-
-/** Families whose banks are large and always usable at their floor level: built only when played. */
-const LAZY_FAMILIES: ReadonlySet<Family> = new Set<Family>(['vibhakti', 'shabda', 'lakara', 'dhatu', 'krt']);
-
-let DEFS: Map<string, Def> | null = null;
-let INFOS: PromptInfo[] | null = null;
-const BUILT = new Map<string, Prompt | null>();
-
-function defMap(): Map<string, Def> {
-  if (DEFS === null) DEFS = new Map(defs().map((d) => [d.id, d]));
-  return DEFS;
-}
-
-function build(def: Def): Prompt | null {
+function buildGrammar(def: Def): Prompt | null {
   const answers = merge(def.raws());
   if (answers.length < MIN_BANK) return null;
   const minLevel = minLevelOf(def.floor, answers);
   if (minLevel === null) return null;
   const tierCounts = rankAndTier(answers);
   const keys = new Set(answers.map((ans) => ans.key));
-  const prompt: Prompt = { id: def.id, family: def.family, minLevel, head: def.head, title: def.title, ask: def.ask, answers, generic: (def.generic?.() ?? []).filter((k) => keys.has(k)), tierCounts };
+  // a grammar prompt's short name is its sentence without "Name": "Any instrumental form"
+  const label = def.title.replace(/^Name\s+/, '');
+  const prompt: Prompt = { id: def.id, family: def.family, grammar: true, daily: false, minLevel, head: def.head, title: def.title, label: label.charAt(0).toUpperCase() + label.slice(1), answers, generic: (def.generic?.() ?? []).filter((k) => keys.has(k)), tierCounts };
   if (def.note !== undefined) prompt.note = def.note;
   return prompt;
+}
+
+// ── The open prompts: banks from the kośa catalogue ─────────────────────────────────────────
+
+/**
+ * Sizes of the first five tiers of a kośa prompt with `n` answers that are not jewels (v2 spec §4): by absolute
+ * count, as Krillion does. फेनः = clamp(round(2 + n / 80), 3, 8); शुक्तिः = clamp(round(n / 60), 2, 8);
+ * मत्स्यः = clamp(round(n × 0.10), 4, 40); प्रवालः = 35 % of what remains; मुक्ता = the rest. A bank under 30
+ * scales the first three down, and every tier that can have an answer has one (the easy tiers first).
+ */
+export function koshaTierSizes(n: number): [number, number, number, number, number] {
+  const count = Math.max(0, Math.floor(n));
+  const clamp = (x: number, lo: number, hi: number): number => Math.max(lo, Math.min(hi, x));
+  const small = count / 30;
+  const want: readonly number[] =
+    count < 30
+      ? [Math.max(1, Math.round(3 * small)), Math.max(1, Math.round(2 * small)), Math.max(1, Math.round(4 * small))]
+      : [clamp(Math.round(2 + count / 80), 3, 8), clamp(Math.round(count / 60), 2, 8), clamp(Math.round(count * 0.1), 4, 40)];
+  const sizes: [number, number, number, number, number] = [0, 0, 0, 0, 0];
+  let left = count;
+  for (let i = 0; i < 5 && left > 0; i++) {
+    const room = Math.max(1, left - (4 - i)); // leave one answer for each later tier when there are enough
+    const wish = i < 3 ? (want[i] as number) : Math.max(1, Math.round(left * 0.35));
+    const take = i === 4 ? left : Math.min(wish, room);
+    sizes[i] = take;
+    left -= take;
+  }
+  return sizes;
+}
+
+/** The content level a member of a kośa prompt is known at, from its rarity band (0–99 → 1, 100–199 → 2, 200–299 → 3 or the pack's own, tail → 5). */
+function memberLevel(rarity: number, sense: Sense | null): Level {
+  if (rarity >= TAIL_RARITY) return 5;
+  if (rarity < 100) return 1;
+  if (rarity < 200) return 2;
+  return sense !== null && sense.level > 3 ? sense.level : 3;
+}
+
+interface Head {
+  sense: Sense;
+  /** Every spelling the platform item itself has (for the check that the catalogue points at the right item). */
+  spellings: string[];
+  emoji?: string;
+}
+
+/** The platform item behind a catalogue `headId`, or null when the id names nothing the packs have. */
+function headOf(headId: string): Head | null {
+  const [pack, a = '', b = ''] = headId.split(':');
+  if (pack === 'vocab') {
+    const v = places().byId.get(a);
+    if (v === undefined || b !== '') return null;
+    const head: Head = { sense: wordRaw(v).sense, spellings: v.stem !== undefined ? [v.sa, v.stem] : [v.sa] };
+    if (v.emoji !== undefined) head.emoji = v.emoji;
+    return head;
+  }
+  if (pack === 'dhatu' && a === 'prefixed') {
+    const p = PREFIXED.find((x) => x.id === b);
+    return p === undefined ? null : { sense: { itemId: headId, skill: 'kriyapada', gloss: p.en, level: p.level }, spellings: [p.lat3s] };
+  }
+  if (pack === 'dhatu') {
+    const d = DHATUS.find((x) => x.id === a);
+    const cell = /^([a-z]+)\.([PA])\.([123])\.([123])$/.exec(b);
+    if (d === undefined || cell === null) return null;
+    const forms = d.forms[cell[1] as Lakara]?.[cell[2] as Pada]?.[Number(cell[3]) - 1]?.[Number(cell[4]) - 1];
+    return forms === undefined || forms.length === 0 ? null : { sense: { itemId: headId, skill: 'kriyapada', gloss: d.en, level: d.level }, spellings: [...forms] };
+  }
+  if (pack === 'shabda') {
+    const p = SHABDA.find((x) => x.id === a);
+    const cell = /^([1-8])\.([123])$/.exec(b);
+    if (p === undefined || cell === null) return null;
+    const forms = p.forms[Number(cell[1]) - 1]?.[Number(cell[2]) - 1];
+    if (forms === undefined || forms.length === 0) return null;
+    const sense: Sense = { itemId: headId, skill: 'shabdakosha', gloss: `${p.en}${p.genderless ? '' : genderTag(p.gender)}`, level: p.level };
+    if (!p.genderless) sense.gender = p.gender;
+    return { sense, spellings: [...forms, p.stem] };
+  }
+  if (pack === 'samasa') {
+    const x = SAMASAS.find((s) => s.id === a);
+    return x === undefined || b !== '' ? null : { sense: { itemId: headId, skill: 'samasa', gloss: x.en, level: x.level }, spellings: [x.compound] };
+  }
+  return null;
+}
+
+/** Outside a production build a catalogue row that points at no platform item stops the build of its prompt. */
+const STRICT: boolean = process.env.NODE_ENV !== 'production';
+
+const NO_SUCH_ITEM = 'which no platform pack has';
+
+/** What is wrong with the `headId`s of one catalogue prompt (empty = nothing). */
+function headProblemsOf(entry: KoshaPrompt): string[] {
+  const { pack } = kosha();
+  const out: string[] = [];
+  for (const m of entry.members) {
+    const headId = m[4];
+    if (headId === null) continue;
+    const head = headOf(headId);
+    const w = pack.words[m[0]] as (typeof pack.words)[number];
+    if (head === null) out.push(`${entry.id}: ${w[0]} points at ${headId}, ${NO_SUCH_ITEM}`);
+    else if (!head.spellings.some((s) => spellingKey(s) === spellingKey(w[0]) || spellingKey(s) === spellingKey(w[1]))) out.push(`${entry.id}: ${w[0]} points at ${headId}, which is spelt ${head.spellings.join(' / ')}`);
+  }
+  return out;
+}
+
+/** Every catalogue `headId` that does not resolve to the platform item it names (for content.test.ts; empty = all resolve). */
+export function headProblems(): string[] {
+  return kosha().catalog.flatMap(headProblemsOf);
+}
+
+/** Members built between two pauses of `koshaSteps` (a few milliseconds of work). */
+const STEP_MEMBERS = 400;
+
+/**
+ * Builds the bank of one catalogue prompt, pausing every few hundred members. Homographs: two members with
+ * the same nominative are one answer, and the entry that scores better (the rarer one, or the jewel) is kept.
+ */
+function* koshaSteps(entry: KoshaPrompt): Generator<void, Prompt, void> {
+  const { pack } = kosha();
+  if (STRICT) {
+    // an id that names nothing stops the build; an id whose item is spelt otherwise is only listed by `headProblems`
+    const bad = headProblemsOf(entry).filter((line) => line.endsWith(NO_SUCH_ITEM));
+    if (bad.length > 0) throw new Error(`kośa pack: ${bad.slice(0, 5).join('; ')}${bad.length > 5 ? ` … (${bad.length} rows)` : ''}`);
+    yield;
+  }
+  const jewelWords = new Set(entry.jewels);
+  const jewelKeys = new Set<string>();
+  const byKey = new Map<string, Answer>();
+  const stemOf = new Map<Answer, string>();
+  const fallback = pack.glosses[entry.gloss] ?? '';
+  for (let i = 0; i < entry.members.length; i++) {
+    if (i > 0 && i % STEP_MEMBERS === 0) yield;
+    const [wordAt, rarity, refAt, glossAt, headId] = entry.members[i] as (typeof entry.members)[number];
+    const w = pack.words[wordAt] as (typeof pack.words)[number];
+    const key = spellingKey(w[0]);
+    if (jewelWords.has(wordAt)) jewelKeys.add(key);
+    const have = byKey.get(key);
+    if (have !== undefined && have.rarity >= rarity) continue;
+    const head = headId === null ? null : headOf(headId);
+    const answer: Answer = {
+      key,
+      sa: w[0],
+      stems: [],
+      senses: head === null ? [] : [head.sense],
+      level: memberLevel(rarity, head?.sense ?? null),
+      rarity,
+      order: i,
+      tier: 0,
+      gloss: glossAt >= 0 ? (pack.glosses[glossAt] ?? fallback) : fallback,
+      ref: pack.refs[refAt] ?? '',
+      tail: rarity >= TAIL_RARITY,
+    };
+    if (head?.emoji !== undefined) answer.emoji = head.emoji;
+    byKey.set(key, answer);
+    // a verb form (gender x) is its own only spelling: a root is not an answer
+    if (w[2] !== 'x') stemOf.set(answer, spellingKey(w[1]));
+  }
+  yield;
+
+  // rank: by rarity, ties in the catalogue's own order; the jewels last
+  const all = [...byKey.values()].sort(byFamiliarity);
+  let jewels = all.filter((a) => jewelKeys.has(a.key));
+  // the jewel always exists: a catalogue row without a usable one gives its rarest word
+  if (jewels.length === 0 && all.length > 0) jewels = [all[all.length - 1] as Answer];
+  const jewelSet = new Set(jewels);
+  const rest = all.filter((a) => !jewelSet.has(a));
+  const sizes = koshaTierSizes(rest.length);
+  let tier = 0;
+  let room = sizes[0];
+  for (const a of rest) {
+    while (room === 0 && tier < 4) {
+      tier += 1;
+      room = sizes[tier] as number;
+    }
+    a.tier = tier as TierId;
+    room -= 1;
+  }
+  for (const a of jewels) a.tier = 5;
+  const answers = [...rest, ...jewels];
+  yield;
+
+  // stems: one that is an answer's own spelling belongs to that answer; one shared by two answers goes to the
+  // better-scoring (the higher tier; within a tier the more familiar). `answers` runs from tier 0 up.
+  const owner = new Map<string, Answer>();
+  for (const a of answers) {
+    const stem = stemOf.get(a);
+    if (stem === undefined || stem === a.key || byKey.has(stem)) continue;
+    const now = owner.get(stem);
+    if (now === undefined || a.tier > now.tier) owner.set(stem, a);
+  }
+  for (const [stem, a] of owner) a.stems.push(stem);
+
+  const chipKey = entry.chip === null ? null : spellingKey(entry.chip);
+  return {
+    id: entry.id,
+    family: entry.kind,
+    grammar: false,
+    daily: entry.daily,
+    minLevel: 1,
+    head: entry.chip === null ? [] : [entry.chip],
+    title: entry.title,
+    label: koshaLabel(entry),
+    gloss: fallback,
+    answers,
+    generic: chipKey !== null && byKey.has(chipKey) ? [chipKey] : [],
+    tierCounts: [...sizes, jewels.length],
+  };
+}
+
+// ── Prompts: light descriptions, and banks built on demand ──────────────────────────────────
+
+/** Light description of a prompt, available without building its bank. */
+export interface PromptInfo {
+  id: string;
+  family: Family;
+  minLevel: Level;
+  /** May be drawn for the daily dive (kośa prompts the catalogue marks so). */
+  daily: boolean;
+  /** Members in the catalogue (kośa prompts; 0 for grammar prompts, whose banks are not counted here). */
+  size: number;
+  /** Members a first-year learner knows (rarity under 100). */
+  easy: number;
+  /** Members a learner is taught (rarity under 300): what a hint can point at. */
+  heads: number;
+  /** `spellingKey`s of the jewels (kośa prompts): a dive never holds two prompts that would have to share one. */
+  jewels: readonly string[];
+}
+
+/**
+ * Where a reader can look a kośa word up, from a member's source: a numbered locus ("Amarakośa 2.5.1"; an old
+ * "AK 2.5.1" is spelt out) or the epic it is attested in. Generic sources ("dictionary", "corpus (DCS)", "curated
+ * list", "course vocabulary") say nothing to a player: null, and the reveal shows only the kośa mark.
+ */
+export function locusOf(ref: string): string | null {
+  if (/\d+\.\d+/.test(ref)) return ref.replace(/^AK(?= )/, 'Amarakośa');
+  const epic = /^(Rāmāyaṇa|Mahābhārata)(?![\p{L}\p{M}])/u.exec(ref);
+  return epic ? (epic[1] ?? null) : null;
+}
+
+const KOSHA_ID = /^(syn|kind|lore|shape|verb):/;
+/** True for the id of an open (kośa) prompt, false for a grammar prompt's. */
+export const isKoshaId = (id: string): boolean => KOSHA_ID.test(id);
+
+/** Grammar families whose banks are large and always usable at their floor level: built only when played. */
+const LAZY_FAMILIES: ReadonlySet<Family> = new Set<Family>(['vibhakti', 'shabda', 'lakara', 'dhatu', 'krt']);
+
+let DEFS: Map<string, Def> | null = null;
+let KOSHA_INFOS: PromptInfo[] | null = null;
+let GRAMMAR_INFOS: PromptInfo[] | null = null;
+const BUILT = new Map<string, Prompt | null>();
+const BUILDING = new Map<string, Generator<void, Prompt | null, void>>();
+/** Built kośa banks kept in memory (a dive uses seven; older ones are rebuilt if asked for again). */
+const MAX_KEPT = 28;
+
+function defMap(): Map<string, Def> {
+  if (DEFS === null) DEFS = new Map(defs().map((d) => [d.id, d]));
+  return DEFS;
+}
+
+/** One step: a grammar bank is built in one piece, as in version 1. */
+// eslint-disable-next-line require-yield
+function* grammarSteps(def: Def): Generator<void, Prompt | null, void> {
+  return buildGrammar(def);
+}
+
+function remember(id: string, prompt: Prompt | null): void {
+  BUILT.set(id, prompt);
+  BUILDING.delete(id);
+  if (!isKoshaId(id)) return;
+  let kept = 0;
+  for (const k of BUILT.keys()) if (isKoshaId(k)) kept += 1;
+  for (const k of [...BUILT.keys()]) {
+    if (kept <= MAX_KEPT) break;
+    if (isKoshaId(k) && k !== id) {
+      BUILT.delete(k);
+      kept -= 1;
+    }
+  }
+}
+
+/** The steps that build one prompt's bank (shared by `getPrompt` and the idle warm-up); null for an unknown id. */
+function buildSteps(id: string): Generator<void, Prompt | null, void> | null {
+  const running = BUILDING.get(id);
+  if (running) return running;
+  let steps: Generator<void, Prompt | null, void> | null = null;
+  if (isKoshaId(id)) {
+    const entry = kosha().byId.get(id);
+    if (entry) steps = koshaSteps(entry);
+  } else {
+    const def = defMap().get(id);
+    if (def) steps = grammarSteps(def);
+  }
+  if (steps) BUILDING.set(id, steps);
+  return steps;
 }
 
 /** The prompt with its bank (built on first use and cached); undefined for an unknown or unusable id. */
 export function getPrompt(id: string): Prompt | undefined {
   if (!BUILT.has(id)) {
-    const def = defMap().get(id);
-    BUILT.set(id, def ? build(def) : null);
+    const steps = buildSteps(id);
+    if (steps === null) BUILT.set(id, null);
+    else {
+      let r = steps.next();
+      while (!r.done) r = steps.next();
+      remember(id, r.value);
+    }
   }
   return BUILT.get(id) ?? undefined;
 }
 
+/** Builds one prompt's bank a few milliseconds at a time: run it to the end between frames. */
+export function* promptSteps(id: string): Generator<void, void, void> {
+  for (;;) {
+    if (BUILT.has(id)) return; // built already, or `getPrompt` finished the same steps meanwhile
+    const steps = buildSteps(id);
+    if (steps === null) return;
+    const r = steps.next();
+    if (r.done) {
+      remember(id, r.value);
+      return;
+    }
+    yield;
+  }
+}
+
+/** The open prompts of the kośa catalogue, in its order. Reads the member rows once; builds nothing. */
+export function koshaInfos(): readonly PromptInfo[] {
+  if (KOSHA_INFOS !== null) return KOSHA_INFOS;
+  const { words } = kosha().pack;
+  KOSHA_INFOS = kosha().catalog.map((e) => {
+    let easy = 0;
+    let heads = 0;
+    for (const m of e.members) {
+      if (m[1] < 100) easy += 1;
+      if (m[1] < TAIL_RARITY) heads += 1;
+    }
+    const jewels = e.jewels.map((w) => spellingKey((words[w] as (typeof words)[number])[0]));
+    return { id: e.id, family: e.kind, minLevel: 1 as Level, daily: e.daily, size: e.members.length, easy, heads, jewels };
+  });
+  return KOSHA_INFOS;
+}
+
 /**
- * Every usable prompt with its level, in a stable order. The banks of the big form families are
- * not built here: their level follows from pack levels alone, which `content.test.ts` re-checks
- * against the built banks.
+ * The grammar pack's prompts with their levels. The banks of the big form families are not built here: their
+ * level follows from pack levels alone, which `content.test.ts` re-checks against the built banks.
  */
-export function promptInfos(): readonly PromptInfo[] {
-  if (INFOS !== null) return INFOS;
+export function grammarInfos(): readonly PromptInfo[] {
+  if (GRAMMAR_INFOS !== null) return GRAMMAR_INFOS;
   const out: PromptInfo[] = [];
   for (const def of defMap().values()) {
     if (LAZY_FAMILIES.has(def.family)) {
-      out.push({ id: def.id, family: def.family, minLevel: def.floor });
+      out.push({ id: def.id, family: def.family, minLevel: def.floor, daily: false, size: 0, easy: 0, heads: 0, jewels: [] });
     } else {
       const p = getPrompt(def.id);
-      if (p) out.push({ id: p.id, family: p.family, minLevel: p.minLevel });
+      if (p) out.push({ id: p.id, family: p.family, minLevel: p.minLevel, daily: false, size: 0, easy: 0, heads: 0, jewels: [] });
     }
   }
-  INFOS = out;
+  GRAMMAR_INFOS = out;
   return out;
 }
 
-export function tierOf(id: TierId): Tier {
-  return TIERS[id] as Tier;
+/**
+ * `koshaInfos()` and `grammarInfos()` built a few prompts at a time, so that setting up the first dive is no long
+ * task: run it to its end between frames before the first `init`. Either function finishes what is left at once.
+ */
+export function* infoSteps(): Generator<void, void, void> {
+  if (KOSHA_INFOS === null) {
+    const { words } = kosha().pack;
+    const out: PromptInfo[] = [];
+    const catalog = kosha().catalog;
+    for (let i = 0; i < catalog.length; i++) {
+      if (KOSHA_INFOS !== null) break; // finished meanwhile by a direct call
+      const e = catalog[i] as (typeof catalog)[number];
+      let easy = 0;
+      let heads = 0;
+      for (const m of e.members) {
+        if (m[1] < 100) easy += 1;
+        if (m[1] < TAIL_RARITY) heads += 1;
+      }
+      const jewels = e.jewels.map((w) => spellingKey((words[w] as (typeof words)[number])[0]));
+      out.push({ id: e.id, family: e.kind, minLevel: 1 as Level, daily: e.daily, size: e.members.length, easy, heads, jewels });
+      if (i % 24 === 23) yield;
+    }
+    KOSHA_INFOS ??= out;
+    yield;
+  }
+  if (GRAMMAR_INFOS === null) {
+    for (const def of defMap().values()) {
+      if (!LAZY_FAMILIES.has(def.family) && !BUILT.has(def.id)) {
+        yield* promptSteps(def.id);
+        yield;
+      }
+    }
+    grammarInfos();
+  }
 }
 
-export function zoneFor(depth: number): Zone {
-  let zone = ZONES[0] as Zone;
-  for (const z of ZONES) if (depth >= z.from) zone = z;
-  return zone;
+/** Every usable prompt, in a stable order: the open prompts, then the grammar pack. */
+export function promptInfos(): readonly PromptInfo[] {
+  return [...koshaInfos(), ...grammarInfos()];
 }
 
-// ── Lexicon: everything the packs know, for "a real word, but not an answer here" ────────────
+const OVERLAPS = new Map<string, number>();
+/** The share (0–1) of the smaller of two kośa banks that is also in the other; 0 when either is not a kośa prompt. */
+export function bankOverlap(idA: string, idB: string): number {
+  if (idA === idB) return 1;
+  if (!isKoshaId(idA) || !isKoshaId(idB)) return 0;
+  const name = idA < idB ? `${idA}|${idB}` : `${idB}|${idA}`;
+  const have = OVERLAPS.get(name);
+  if (have !== undefined) return have;
+  const { byId, pack } = kosha();
+  const a = byId.get(idA);
+  const b = byId.get(idB);
+  let share = 0;
+  if (a && b) {
+    const [small, large] = a.members.length <= b.members.length ? [a, b] : [b, a];
+    const inLarge = new Uint8Array(pack.words.length);
+    for (const m of large.members) inLarge[m[0]] = 1;
+    let both = 0;
+    for (const m of small.members) both += inLarge[m[0]] as number;
+    share = both / small.members.length;
+  }
+  OVERLAPS.set(name, share);
+  return share;
+}
+
+
+// ── Lexicon: everything the packs and the kośa know, for "a real word, but not an answer here" ─
 
 let LEXICON: Map<string, string> | null = null;
+let LEXICON_STEPS: Generator<void, Map<string, string>, void> | null = null;
+/** Familiarity of every platform spelling in the lexicon (lower = better known, roughly 0–250): filled with it. */
+const PLATFORM_RANK = new Map<string, number>();
+/** Kośa rows read between two pauses of the word-list build. */
+const STEP_WORDS = 1500;
 
-/**
- * `spellingKey` → short English description, for every spelling any prompt could accept and the game's
- * own names. A spelling with several readings shows the most familiar one and how many more there are.
- */
-export function lexicon(): ReadonlyMap<string, string> {
-  if (LEXICON !== null) return LEXICON;
+/** Vocabulary entries per step of the lexicon build. */
+const LEXICON_SLICE = 250;
+
+function* buildLexicon(): Generator<void, Map<string, string>, void> {
   const readings = new Map<string, { gloss: string; rank: number }[]>();
   const add = (sa: string, gloss: string, rank: number): void => {
     const k = spellingKey(sa);
@@ -944,20 +1145,41 @@ export function lexicon(): ReadonlyMap<string, string> {
     else if (!list.some((r) => r.gloss === gloss)) list.push({ gloss, rank });
   };
   // words under their own spelling first; a stem only for nominals (a pronoun's "stem" is another word: किम्, इदम्)
-  for (const v of VOCAB) if (!/\s/.test(v.sa)) add(v.sa, v.en, wordRarity(v) / 8);
-  for (const v of VOCAB) if (!/\s/.test(v.sa) && v.stem !== undefined && v.pos !== 'pronoun') add(v.stem, v.en, wordRarity(v) / 8 + 1);
+  // in slices of LEXICON_SLICE entries: one pass over the whole vocabulary is a long task on a slow phone
+  for (let i = 0; i < VOCAB.length; i++) {
+    const v = VOCAB[i] as VocabEntry;
+    if (!/\s/.test(v.sa)) add(v.sa, v.en, wordRarity(v) / 8);
+    if (i % LEXICON_SLICE === LEXICON_SLICE - 1) yield;
+  }
+  yield;
+  for (let i = 0; i < VOCAB.length; i++) {
+    const v = VOCAB[i] as VocabEntry;
+    if (!/\s/.test(v.sa) && v.stem !== undefined && v.pos !== 'pronoun') add(v.stem, v.en, wordRarity(v) / 8 + 1);
+    if (i % LEXICON_SLICE === LEXICON_SLICE - 1) yield;
+  }
+  yield;
+  // numbers in words are real words although no prompt asks for them any more
   for (let n = 1; n <= 100; n++) {
     add(cardinal(n), String(n), 2);
     for (const alt of cardinalVariants(n)) add(alt, String(n), 20);
   }
   for (const p of PREFIXED) add(p.lat3s, p.en, p.level * 25);
   for (const x of SAMASAS) add(x.compound, x.en, x.level * 25);
-  for (const p of SHABDA) for (const r of caseRaws(p, () => true)) add(r.sa, r.sense.gloss, r.rarity + 30);
-  for (const d of DHATUS) {
+  yield;
+  for (let i = 0; i < SHABDA.length; i++) {
+    const p = SHABDA[i] as ShabdaParadigm;
+    for (const r of caseRaws(p, () => true)) add(r.sa, r.sense.gloss, r.rarity + 30);
+    if (i % 6 === 5) yield;
+  }
+  yield;
+  for (let i = 0; i < DHATUS.length; i++) {
+    const d = DHATUS[i] as DhatuEntry;
     for (const r of verbRaws(d, () => true)) add(r.sa, r.sense.gloss, r.rarity + 30);
     for (const [k, forms] of Object.entries(d.krdanta)) for (const sa of forms ?? []) add(sa, `${k in KRT ? `${KRT[k as KrtSuffix].en} of` : 'from'} ${d.dhatu} “${d.en}”`, d.level * 25 + 40);
     for (const l of d.lyap ?? []) add(l.form, l.en, d.level * 25 + 40);
+    if (i % 3 === 2) yield;
   }
+  yield;
   // everything else the packs print or contain: a typed word that is any of these is a word, not a slip
   for (const p of SHABDA) add(p.stem, `the stem of ${p.citation} “${p.en}”`, 60);
   for (const d of DHATUS) add(d.dhatu, `the root “${d.en}”`, 60);
@@ -967,7 +1189,9 @@ export function lexicon(): ReadonlyMap<string, string> {
     for (const m of x.members) add(m, '', 150);
     for (const w of x.vigraha.split(/\s+/)) add(w, '', 150);
   }
+  yield;
   for (const sentence of SENTENCES) for (const w of sentence.words) add(w.sa, `${w.en} (in our sentences)`, 50);
+  yield;
   for (const v of VERSES) for (const w of v.words ?? []) for (const part of w.sa.split(/\s+/)) if (part !== '') add(part, `${w.en} (in our verses)`, 58);
   // the two parts are independent words; a joined result is one too, but the halves of a spaced result (गजा गच्छन्ति) are sandhi forms, not words
   for (const e of SANDHI_EXAMPLES) for (const w of [e.first, e.second, ...(/\s/.test(e.result.trim()) ? [] : [e.result])]) if (w.trim() !== '' && !/\s/.test(w.trim())) add(w.trim(), '', 160);
@@ -978,39 +1202,188 @@ export function lexicon(): ReadonlyMap<string, string> {
   add(TITLE_SA, 'the name of this game', 0);
   for (const t of TIERS) add(t.sa, `${t.en} (a tier of this game)`, 200);
   for (const z of ZONES) add(z.sa, `${z.en} (a depth of this game)`, 200);
+  yield;
   const lex = new Map<string, string>();
+  let done = 0;
   for (const [k, list] of readings) {
     // the most familiar reading that has a meaning; a word known only as a part of something has none ('')
     const glossed = list.filter((r) => r.gloss !== '').sort((x, y) => x.rank - y.rank);
     const first = glossed[0];
     lex.set(k, first === undefined ? '' : glossed.length > 1 ? `${first.gloss} (and ${glossed.length - 1} other reading${glossed.length === 2 ? '' : 's'})` : first.gloss);
+    PLATFORM_RANK.set(k, Math.min(...list.map((r) => r.rank)));
+    done += 1;
+    if (done % 1500 === 0) yield;
   }
-  LEXICON = lex;
+  yield;
+  // every kośa word, under its nominative and its stem: a real word on the wrong card is "known elsewhere", never "unknown"
+  if (koshaReady()) {
+    const { words: rows } = kosha().pack;
+    for (let i = 0; i < rows.length; i++) {
+      const w = rows[i] as (typeof rows)[number];
+      const k = spellingKey(w[0]);
+      if (!lex.has(k)) lex.set(k, '');
+      if (w[2] !== 'x') {
+        const s = spellingKey(w[1]);
+        if (!lex.has(s)) lex.set(s, '');
+      }
+      if (i % STEP_WORDS === STEP_WORDS - 1) yield;
+    }
+  }
   return lex;
 }
 
-let TOPICS: Map<string, string> | null = null;
-/** The topic the vocab pack files a word under (its English title), for "that word is filed under … here". */
-export function topicOf(typed: string): string | undefined {
-  if (TOPICS === null) {
-    TOPICS = new Map();
-    const titles = new Map(VOCAB_CATEGORIES.map((c) => [c.id, c.en]));
-    for (const v of VOCAB) {
-      const title = titles.get(v.category);
-      if (title === undefined || /\s/.test(v.sa)) continue;
-      for (const sa of v.stem !== undefined && v.pos !== 'pronoun' ? [v.sa, v.stem] : [v.sa]) if (!TOPICS.has(spellingKey(sa))) TOPICS.set(spellingKey(sa), title);
-    }
-  }
-  return TOPICS.get(spellingKey(typed));
+/**
+ * `spellingKey` → short English description ('' when no meaning is claimed), for every spelling any prompt
+ * could accept, every kośa word and the game's own names. A spelling with several platform readings shows the
+ * most familiar one and how many more there are.
+ */
+export function lexicon(): ReadonlyMap<string, string> {
+  if (LEXICON !== null) return LEXICON;
+  LEXICON_STEPS ??= buildLexicon();
+  let r = LEXICON_STEPS.next();
+  while (!r.done) r = LEXICON_STEPS.next();
+  LEXICON = r.value;
+  LEXICON_STEPS = null;
+  return LEXICON;
 }
 
-/** Pack names for the themed-pack picker (Sanskrit from `@sdk`'s skill table). */
-export type PackId = 'all' | 'words' | 'nouns' | 'verbs';
+/** Builds the word list a few milliseconds at a time: run it to the end between frames. */
+export function* lexiconSteps(): Generator<void, void, void> {
+  for (;;) {
+    if (LEXICON !== null) return; // built already, or `lexicon` finished the same steps meanwhile
+    LEXICON_STEPS ??= buildLexicon();
+    const r = LEXICON_STEPS.next();
+    if (r.done) {
+      LEXICON = r.value;
+      LEXICON_STEPS = null;
+      return;
+    }
+    yield;
+  }
+}
+
+// ── Swipe typing: the one dictionary the glide keyboard reads ───────────────────────────────
+
+/** A word that can be swiped, with its familiarity (lower = better known; the decoder reads 0–250). */
+export interface SwipeWord {
+  text: string;
+  weight: number;
+}
+
+/** Kośa words handed out between two steps of the word-list build (the keyboard looks at the clock every 24 words). */
+const SWIPE_STEP = 48;
+
+/**
+ * Every word the game knows, for the glide keyboard: all kośa words (weight = a quarter of the word's lowest
+ * rarity in any prompt) and all platform spellings (weight = their rank in the lexicon). Always the whole
+ * dictionary, never one prompt's answers. Read lazily: the word list is built along the way, one small step per
+ * `SWIPE_STEP` words, so no single pull is long.
+ */
+export function* swipeWords(): Generator<SwipeWord, void, void> {
+  const building = lexiconSteps();
+  if (koshaReady()) {
+    const { pack, catalog } = kosha();
+    const best = new Uint16Array(pack.words.length).fill(MAX_RARITY);
+    // a pack word that no prompt holds (a row the data build withdrew) is never offered on the strip
+    const held = new Uint8Array(pack.words.length);
+    for (const entry of catalog)
+      for (const m of entry.members) {
+        held[m[0]] = 1;
+        if (m[1] < (best[m[0]] as number)) best[m[0]] = m[1];
+      }
+    for (let i = 0; i < pack.words.length; i++) {
+      if (i % SWIPE_STEP === SWIPE_STEP - 1) building.next();
+      if (held[i] === 1) yield { text: spellingKey((pack.words[i] as (typeof pack.words)[number])[0]), weight: (best[i] as number) / 4 };
+    }
+  }
+  lexicon();
+  for (const [text, rank] of PLATFORM_RANK) yield { text, weight: Math.max(0, Math.min(250, rank)) };
+}
+
+// ── "Filed under …": where a refused word does belong ───────────────────────────────────────
+
+/** Words that end the head of a prompt's phrase ("word | for water", "character | of the Rāmāyaṇa"). */
+const AFTER_HEAD: ReadonlySet<string> = new Set(['of', 'for', 'about', 'in', 'on', 'at', 'by', 'to', 'from', 'with', 'without', 'that', 'who', 'whose', 'which', 'ending', 'starting', 'beginning', 'containing', 'made', 'used', 'seen', 'found', 'other', 'like', 'than']);
+/** A label longer than this loses the later alternatives of its tail ("Verbs of eating, drinking or cooking" → "Verbs of eating…"). */
+const MAX_LABEL = 28;
+
+function plural(word: string): string {
+  if (/[^aeiou]y$/i.test(word)) return `${word.slice(0, -1)}ies`;
+  if (/(s|x|z|ch|sh)$/i.test(word)) return `${word}es`;
+  return `${word}s`;
+}
+
+/**
+ * A short plural label for a prompt, from its title, for a catalogue that gives none: "Name a word for water" → "Words for water"; "Name a month or
+ * a season" → "Months or seasons"; "Name a priest, an ascetic or a scholar" → "Priests, ascetics or scholars".
+ * Only the head of the phrase (what comes before "of", "for", "ending" …) is made plural. A title that does not
+ * begin "Name a / an …" is used as it stands, without "Name".
+ */
+export function promptLabel(title: string): string {
+  const plain = title.replace(/\s*\([^)]*\)/g, '').replace(/[.?!]+$/, '').trim();
+  const m = /^Name\s+(?:an?|any|one)\s+(.+)$/i.exec(plain);
+  let label = plain.replace(/^Name\s+/i, '');
+  if (m) {
+    const list = (m[1] as string).split(/\s+/);
+    const stop = list.findIndex((w, i) => i > 0 && AFTER_HEAD.has(w.toLowerCase()));
+    const head = (stop < 0 ? list : list.slice(0, stop)).join(' ');
+    const tail = stop < 0 ? '' : list.slice(stop).join(' ');
+    // each alternative of the head ("a priest, an ascetic or a scholar") loses its article and gains a plural
+    const many = head.replace(/(^|,\s*|\s+or\s+)(?:an?\s+|the\s+)?([^,]+?)(?=,|\s+or\s+|$)/gi, (_all, lead: string, noun: string) => {
+      const parts = noun.split(' ');
+      parts[parts.length - 1] = plural(parts[parts.length - 1] as string);
+      return `${lead}${parts.join(' ')}`;
+    });
+    const short = tail.split(/,|\s+or\s+/)[0] as string;
+    label = tail === '' ? many : `${many} ${tail}`.length > MAX_LABEL && short !== tail ? `${many} ${short}…` : `${many} ${tail}`;
+  }
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+/** The catalogue's own short name of a prompt; where it has none yet, one made from the title. */
+function koshaLabel(entry: KoshaPrompt): string {
+  return entry.label !== undefined && entry.label.trim() !== '' ? entry.label.trim() : promptLabel(entry.title);
+}
+
+/**
+ * Where the kośa files a word: the label of the open prompt (not a word-shape one, and not `notId`) in which it
+ * is best known, e.g. "Trees". Undefined for a word no such prompt has.
+ */
+export function filedUnder(typed: string, notId?: string): string | undefined {
+  if (!koshaReady()) return undefined;
+  const { pack, catalog } = kosha();
+  const key = spellingKey(typed);
+  const mine = new Set<number>();
+  pack.words.forEach((w, i) => {
+    if (spellingKey(w[0]) === key || (w[2] !== 'x' && spellingKey(w[1]) === key)) mine.add(i);
+  });
+  if (mine.size === 0) return undefined;
+  let best: KoshaPrompt | undefined;
+  let bestRarity = Infinity;
+  for (const entry of catalog) {
+    if (entry.kind === 'shape' || entry.id === notId) continue;
+    for (const m of entry.members) {
+      if (mine.has(m[0]) && m[1] < bestRarity) {
+        best = entry;
+        bestRarity = m[1];
+      }
+    }
+  }
+  return best === undefined ? undefined : koshaLabel(best);
+}
+
+// ── Packs ───────────────────────────────────────────────────────────────────────────────────
+
+/** `all` is the daily's mix of the five open kinds; `grammar` is the version 1 form prompts. */
+export type PackId = 'all' | 'syn' | 'kind' | 'lore' | 'shape' | 'verb' | 'grammar';
+export const PACKS: readonly PackId[] = ['all', 'syn', 'kind', 'lore', 'shape', 'verb', 'grammar'];
 export const PACK_FAMILIES: Readonly<Record<PackId, readonly Family[]>> = {
-  all: FAMILIES,
-  words: ['cat', 'adi', 'linga', 'aksharas', 'sankhya'],
-  nouns: ['vibhakti', 'shabda'],
-  verbs: ['lakara', 'dhatu', 'krt', 'upasarga'],
+  all: KOSHA_FAMILIES,
+  syn: ['syn'],
+  kind: ['kind'],
+  lore: ['lore'],
+  shape: ['shape'],
+  verb: ['verb'],
+  grammar: GRAMMAR_FAMILIES,
 };
-export const PACK_SKILL: Readonly<Record<Exclude<PackId, 'all'>, Skill>> = { words: 'shabdakosha', nouns: 'vibhakti', verbs: 'kriyapada' };
-export const PACK_MIN_LEVEL: Readonly<Record<PackId, Level>> = { all: 1, words: 1, nouns: 2, verbs: 2 };
+export const PACK_MIN_LEVEL: Readonly<Record<PackId, Level>> = { all: 1, syn: 1, kind: 1, lore: 1, shape: 1, verb: 1, grammar: 2 };

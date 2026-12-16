@@ -69,7 +69,7 @@ Add `-- --e2e` to `npm run check` to include the browser tests (first run:
 | Id | Game | Kind | Skills | Levels | Modes | Status |
 |---|---|---|---|---|---|---|
 | [`akshara-paricaya`](src/games/akshara-paricaya/PRD.md) | अक्षरपरिचयः · Meet the letters | lesson | akshara | L0 | practice | stable |
-| [`shabda-sagara`](src/games/shabda-sagara/PRD.md) | शब्दसागरः · Ocean of Words | daily | shabdakosha, vibhakti, kriyapada, krdanta, sankhya, samasa | L1 L2 L3 L4 L5 | daily, endless, practice | beta |
+| [`shabda-sagara`](src/games/shabda-sagara/PRD.md) | शब्दसागरः · Ocean of Words | daily | shabdakosha, kriyapada, vibhakti, krdanta, samasa | L1 L2 L3 L4 L5 | daily, endless, practice | beta |
 | [`smrti-yugala`](src/games/smrti-yugala/PRD.md) | स्मृतियुगलम् · Memory pairs | puzzle | akshara | L0 | practice, daily | stable |
 <!-- /GAMES-TABLE -->
 

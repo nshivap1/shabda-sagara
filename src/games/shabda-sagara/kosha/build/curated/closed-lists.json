@@ -1,0 +1,1177 @@
+{
+ "note": "Canonical closed sets with the spellings learners use and attested variants. Every \"evidence\" names a source for the word (MW key, Amarakośa verse, platform id) or, for titles, the member that a compound rule (X-पुराणम्, X-काण्डम्, X-पर्व) confirms. Items with \"doubt\" are the curator's; the build should still accept them as members of the matching lore prompt (nakṣatra/rāśi -> lore:nakshatra-or-rashi; months, seasons -> lore:month-or-season and kind:time; Vedas, purāṇas, kāṇḍas, parvans -> lore:sacred-text; Pāṇḍavas, Kauravas -> lore:pandava-or-kaurava and lore:mahabharata-character; worlds -> lore:heaven-hell-world; directions -> kind:direction; dikpālas -> lore:deity). A variant is accepted as the same item (same jewel/mastery identity).",
+ "lists": {
+  "nakshatra": {
+   "note": "27 nakṣatras in the usual order from Aśvinī (with Abhijit as the optional 28th). Variants are other names or spellings a learner will type.",
+   "items": [
+    {
+     "sa": "अश्विनी",
+     "evidence": "MW:aSvinI + AK:1.3.23",
+     "variants": [
+      {
+       "sa": "अश्वयुक्",
+       "evidence": "MW:aSvayuj + AK:1.3.23"
+      }
+     ]
+    },
+    {
+     "sa": "भरणी",
+     "evidence": "MW:BaraRI"
+    },
+    {
+     "sa": "कृत्तिका",
+     "evidence": "MW:kfttikA"
+    },
+    {
+     "sa": "रोहिणी",
+     "evidence": "MW:rohiRI + AK:2.9.68"
+    },
+    {
+     "sa": "मृगशिरः",
+     "evidence": "MW:mfgaSira",
+     "variants": [
+      {
+       "sa": "मृगशीर्षम्",
+       "evidence": "MW:mfgaSIrza + AK:1.3.25"
+      }
+     ],
+     "note": "n. (mṛgaśiras)"
+    },
+    {
+     "sa": "आर्द्रा",
+     "evidence": "MW:ArdrA"
+    },
+    {
+     "sa": "पुनर्वसुः",
+     "evidence": "MW:punarvasu"
+    },
+    {
+     "sa": "पुष्यः",
+     "evidence": "MW:puzya + AK:1.3.24",
+     "variants": [
+      {
+       "sa": "तिष्यः",
+       "evidence": "MW:tizya + AK:3.3.155"
+      }
+     ]
+    },
+    {
+     "sa": "आश्लेषा",
+     "evidence": "MW:ASlezA",
+     "variants": [
+      {
+       "sa": "अश्लेषा",
+       "evidence": "MW:aSlezA"
+      }
+     ]
+    },
+    {
+     "sa": "मघा",
+     "evidence": "MW:maGA"
+    },
+    {
+     "sa": "पूर्वफल्गुनी",
+     "evidence": "MW:pUrvaPalgunI",
+     "variants": [
+      {
+       "sa": "पूर्वाफल्गुनी",
+       "evidence": "MW:pUrvaPalgunI (pūrvā- spelling)"
+      }
+     ]
+    },
+    {
+     "sa": "उत्तरफल्गुनी",
+     "evidence": "MW:uttaraPalgunI",
+     "variants": [
+      {
+       "sa": "उत्तराफल्गुनी",
+       "evidence": "MW:uttaraPalgunI (uttarā- spelling)"
+      }
+     ]
+    },
+    {
+     "sa": "हस्तः",
+     "evidence": "platform:vocab:hasta"
+    },
+    {
+     "sa": "चित्रा",
+     "evidence": "MW:citrA + AK:2.4.87"
+    },
+    {
+     "sa": "स्वातिः",
+     "evidence": "MW:svAti",
+     "variants": [
+      {
+       "sa": "स्वाती",
+       "evidence": "AP:svAtI"
+      }
+     ]
+    },
+    {
+     "sa": "विशाखा",
+     "evidence": "MW:viSAKA + AK:1.3.24"
+    },
+    {
+     "sa": "अनुराधा",
+     "evidence": "MW:anurADA"
+    },
+    {
+     "sa": "ज्येष्ठा",
+     "evidence": "MW:jyezWA"
+    },
+    {
+     "sa": "मूलम्",
+     "evidence": "platform:vocab:mula"
+    },
+    {
+     "sa": "पूर्वाषाढा",
+     "evidence": "MW:pUrvAzAQA"
+    },
+    {
+     "sa": "उत्तराषाढा",
+     "evidence": "MW:uttarAzAQA"
+    },
+    {
+     "sa": "श्रवणः",
+     "evidence": "MW:SravaRa + AK:2.6.95",
+     "variants": [
+      {
+       "sa": "श्रवणा",
+       "evidence": "MW:SravaRA"
+      },
+      {
+       "sa": "श्रोणा",
+       "evidence": "MW:SroRA"
+      }
+     ]
+    },
+    {
+     "sa": "धनिष्ठा",
+     "evidence": "MW:DanizWA + AK:1.3.24",
+     "variants": [
+      {
+       "sa": "श्रविष्ठा",
+       "evidence": "MW:SravizWA + AK:1.3.24"
+      }
+     ]
+    },
+    {
+     "sa": "शतभिषक्",
+     "evidence": "MW:SataBizaj",
+     "variants": [
+      {
+       "sa": "शततारा",
+       "evidence": "MW:SatatArA"
+      },
+      {
+       "sa": "शतभिषा",
+       "evidence": "MW:SataBizA"
+      }
+     ],
+     "note": "f. (śatabhiṣaj), nominative by rule (j -> k)"
+    },
+    {
+     "sa": "पूर्वभाद्रपदा",
+     "evidence": "MW:pUrvaBAdrapada",
+     "variants": [
+      {
+       "sa": "पूर्वप्रोष्ठपदा",
+       "evidence": "MW:prozWapadA + pUrva"
+      }
+     ]
+    },
+    {
+     "sa": "उत्तरभाद्रपदा",
+     "evidence": "MW:uttaraBAdrapadA",
+     "variants": [
+      {
+       "sa": "उत्तरप्रोष्ठपदा",
+       "evidence": "MW:prozWapadA + uttara"
+      }
+     ]
+    },
+    {
+     "sa": "रेवती",
+     "evidence": "MW:revatI"
+    },
+    {
+     "sa": "अभिजित्",
+     "evidence": "MW:aBijit",
+     "note": "the optional 28th nakṣatra; f., nominative by rule"
+    }
+   ]
+  },
+  "rashi": {
+   "note": "12 rāśis from Aries.",
+   "items": [
+    {
+     "sa": "मेषः",
+     "evidence": "platform:vocab:mesa"
+    },
+    {
+     "sa": "वृषभः",
+     "evidence": "platform:vocab:vrsabha",
+     "variants": [
+      {
+       "sa": "वृषः",
+       "evidence": "MW:vfza + AK:1.3.29"
+      }
+     ]
+    },
+    {
+     "sa": "मिथुनम्",
+     "evidence": "MW:miTuna + AK:2.5.41"
+    },
+    {
+     "sa": "कर्कटः",
+     "evidence": "MW:karkawa",
+     "variants": [
+      {
+       "sa": "कर्कः",
+       "evidence": "MW:karka + AK:2.8.46"
+      }
+     ]
+    },
+    {
+     "sa": "सिंहः",
+     "evidence": "platform:vocab:simha"
+    },
+    {
+     "sa": "कन्या",
+     "evidence": "platform:vocab:kanya"
+    },
+    {
+     "sa": "तुला",
+     "evidence": "MW:tulA + AK:2.9.87"
+    },
+    {
+     "sa": "वृश्चिकः",
+     "evidence": "platform:vocab:vrscika"
+    },
+    {
+     "sa": "धनुः",
+     "evidence": "platform:shabda:dhanus-n"
+    },
+    {
+     "sa": "मकरः",
+     "evidence": "platform:vocab:makara"
+    },
+    {
+     "sa": "कुम्भः",
+     "evidence": "MW:kumBa + AK:2.4.34"
+    },
+    {
+     "sa": "मीनः",
+     "evidence": "MW:mIna + AK:1.10.17",
+     "variants": [
+      {
+       "sa": "झषः",
+       "evidence": "MW:Jaza + AK:1.10.17"
+      }
+     ]
+    }
+   ]
+  },
+  "month": {
+   "note": "12 lunar months from Caitra. Variants include the Vedic/Amarakośa season-month names (मधुः = Caitra …, AK 1.4.14-17).",
+   "items": [
+    {
+     "sa": "चैत्रः",
+     "evidence": "platform:vocab:caitra",
+     "variants": [
+      {
+       "sa": "मधुः",
+       "evidence": "MW:maDu + AK:1.4.17"
+      }
+     ]
+    },
+    {
+     "sa": "वैशाखः",
+     "evidence": "platform:vocab:vaisakha",
+     "variants": [
+      {
+       "sa": "माधवः",
+       "evidence": "MW:mADava + AK:1.1.19"
+      }
+     ]
+    },
+    {
+     "sa": "ज्येष्ठः",
+     "evidence": "MW:jyezWa + AK:1.4.17",
+     "variants": [
+      {
+       "sa": "ज्यैष्ठः",
+       "evidence": "platform:vocab:jyaistha"
+      },
+      {
+       "sa": "शुक्रः",
+       "evidence": "MW:Sukra + AK:1.1.67"
+      }
+     ]
+    },
+    {
+     "sa": "आषाढः",
+     "evidence": "platform:vocab:asadha",
+     "variants": [
+      {
+       "sa": "शुचिः",
+       "evidence": "MW:Suci + AK:1.1.68"
+      }
+     ]
+    },
+    {
+     "sa": "श्रावणः",
+     "evidence": "platform:vocab:sravana",
+     "variants": [
+      {
+       "sa": "नभाः",
+       "evidence": "MW:naBas + AK:1.2.1"
+      }
+     ]
+    },
+    {
+     "sa": "भाद्रपदः",
+     "evidence": "platform:vocab:bhadrapada",
+     "variants": [
+      {
+       "sa": "भाद्रः",
+       "evidence": "MW:BAdra + AK:1.4.18"
+      },
+      {
+       "sa": "प्रोष्ठपदः",
+       "evidence": "MW:prozWapada"
+      },
+      {
+       "sa": "नभस्यः",
+       "evidence": "MW:naBasya + AK:1.4.18"
+      }
+     ]
+    },
+    {
+     "sa": "आश्विनः",
+     "evidence": "platform:vocab:asvina",
+     "variants": [
+      {
+       "sa": "आश्वयुजः",
+       "evidence": "MW:ASvayuja + AK:1.4.19"
+      },
+      {
+       "sa": "इषः",
+       "evidence": "MW:iza + AK:1.4.19"
+      }
+     ]
+    },
+    {
+     "sa": "कार्तिकः",
+     "evidence": "AP:kArtika",
+     "variants": [
+      {
+       "sa": "कार्त्तिकः",
+       "evidence": "platform:vocab:karttika"
+      },
+      {
+       "sa": "ऊर्जः",
+       "evidence": "MW:Urja + AK:1.4.19"
+      }
+     ]
+    },
+    {
+     "sa": "मार्गशीर्षः",
+     "evidence": "platform:vocab:margasirsa",
+     "variants": [
+      {
+       "sa": "आग्रहायणः",
+       "evidence": "MW:AgrahAyaRa"
+      },
+      {
+       "sa": "सहाः",
+       "evidence": "MW:sahas + AK:1.4.16"
+      }
+     ]
+    },
+    {
+     "sa": "पौषः",
+     "evidence": "platform:vocab:pausa",
+     "variants": [
+      {
+       "sa": "तैषः",
+       "evidence": "MW:tEza + AK:1.4.16"
+      },
+      {
+       "sa": "सहस्यः",
+       "evidence": "MW:sahasya + AK:1.4.16"
+      }
+     ]
+    },
+    {
+     "sa": "माघः",
+     "evidence": "platform:vocab:magha",
+     "variants": [
+      {
+       "sa": "तपाः",
+       "evidence": "MW:tapas + AK:1.4.16"
+      }
+     ]
+    },
+    {
+     "sa": "फाल्गुनः",
+     "evidence": "platform:vocab:phalguna",
+     "variants": [
+      {
+       "sa": "तपस्यः",
+       "evidence": "MW:tapasya + AK:1.4.17"
+      }
+     ]
+    }
+   ]
+  },
+  "season": {
+   "note": "6 ṛtus.",
+   "items": [
+    {
+     "sa": "वसन्तः",
+     "evidence": "platform:vocab:vasanta",
+     "variants": [
+      {
+       "sa": "सुरभिः",
+       "evidence": "MW:suraBi + AK:1.4.20"
+      }
+     ]
+    },
+    {
+     "sa": "ग्रीष्मः",
+     "evidence": "platform:vocab:grisma",
+     "variants": [
+      {
+       "sa": "निदाघः",
+       "evidence": "MW:nidAGa + AK:1.4.20"
+      }
+     ]
+    },
+    {
+     "sa": "वर्षाः",
+     "evidence": "MW:varzA + AK:1.4.21",
+     "variants": [
+      {
+       "sa": "प्रावृट्",
+       "evidence": "platform:vocab:pravrs"
+      },
+      {
+       "sa": "वर्षा",
+       "evidence": "platform:vocab:varsa-f"
+      }
+     ],
+     "note": "f. plural; वर्षा (sg.) is common later"
+    },
+    {
+     "sa": "शरत्",
+     "evidence": "platform:vocab:sarad"
+    },
+    {
+     "sa": "हेमन्तः",
+     "evidence": "platform:vocab:hemanta"
+    },
+    {
+     "sa": "शिशिरः",
+     "evidence": "platform:vocab:sisira"
+    }
+   ]
+  },
+  "veda": {
+   "note": "4 Vedas.",
+   "items": [
+    {
+     "sa": "ऋग्वेदः",
+     "evidence": "MW:fgveda"
+    },
+    {
+     "sa": "यजुर्वेदः",
+     "evidence": "MW:yajurveda"
+    },
+    {
+     "sa": "सामवेदः",
+     "evidence": "MW:sAmaveda"
+    },
+    {
+     "sa": "अथर्ववेदः",
+     "evidence": "MW:aTarvaveda"
+    }
+   ]
+  },
+  "mahapurana": {
+   "note": "18 mahāpurāṇas (the usual list; some lists give वायुपुराणम् for शिवपुराणम्, so both are listed).",
+   "items": [
+    {
+     "sa": "ब्रह्मपुराणम्",
+     "evidence": "MW:brahma + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "पद्मपुराणम्",
+     "evidence": "MW:padma + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "विष्णुपुराणम्",
+     "evidence": "MW:vizRu + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "शिवपुराणम्",
+     "evidence": "MW:Siva + purARa",
+     "variants": [
+      {
+       "sa": "वायुपुराणम्",
+       "evidence": "MW:vAyupurARa"
+      }
+     ]
+    },
+    {
+     "sa": "भागवतपुराणम्",
+     "evidence": "MW:BAgavatapurARa",
+     "variants": [
+      {
+       "sa": "भागवतम्",
+       "evidence": "MW:BAgavata"
+      },
+      {
+       "sa": "श्रीमद्भागवतम्",
+       "evidence": "MW:BAgavata (śrīmad- honorific)"
+      }
+     ]
+    },
+    {
+     "sa": "नारदपुराणम्",
+     "evidence": "MW:nArada + purARa",
+     "variants": [
+      {
+       "sa": "नारदीयपुराणम्",
+       "evidence": "MW:nAradIya + purARa"
+      }
+     ]
+    },
+    {
+     "sa": "मार्कण्डेयपुराणम्",
+     "evidence": "MW:mArkaRqeya + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "अग्निपुराणम्",
+     "evidence": "MW:agni + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "भविष्यपुराणम्",
+     "evidence": "MW:Bavizya + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "ब्रह्मवैवर्तपुराणम्",
+     "evidence": "MW:brahmavEvarta + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "लिङ्गपुराणम्",
+     "evidence": "MW:liNga + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "वराहपुराणम्",
+     "evidence": "MW:varAha + purARa",
+     "variants": [
+      {
+       "sa": "वाराहपुराणम्",
+       "evidence": "MW:vArAha + purARa"
+      }
+     ]
+    },
+    {
+     "sa": "स्कन्दपुराणम्",
+     "evidence": "MW:skanda + purARa",
+     "variants": [
+      {
+       "sa": "स्कान्दपुराणम्",
+       "evidence": "MW:skAnda + purARa"
+      }
+     ]
+    },
+    {
+     "sa": "वामनपुराणम्",
+     "evidence": "MW:vAmana + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "कूर्मपुराणम्",
+     "evidence": "MW:kUrma + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "मत्स्यपुराणम्",
+     "evidence": "MW:matsya + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "गरुडपुराणम्",
+     "evidence": "MW:garuqa + purARa (X-पुराणम्)"
+    },
+    {
+     "sa": "ब्रह्माण्डपुराणम्",
+     "evidence": "MW:brahmARqa + purARa (X-पुराणम्)"
+    }
+   ]
+  },
+  "kanda": {
+   "note": "7 kāṇḍas of the Vālmīki Rāmāyaṇa.",
+   "items": [
+    {
+     "sa": "बालकाण्डम्",
+     "evidence": "MW:bAla + kARqa (X-काण्डम्)"
+    },
+    {
+     "sa": "अयोध्याकाण्डम्",
+     "evidence": "MW:ayoDyA + kARqa (X-काण्डम्)"
+    },
+    {
+     "sa": "अरण्यकाण्डम्",
+     "evidence": "MW:araRya + kARqa (X-काण्डम्)",
+     "variants": [
+      {
+       "sa": "आरण्यकाण्डम्",
+       "evidence": "MW:AraRya + kARqa"
+      }
+     ]
+    },
+    {
+     "sa": "किष्किन्धाकाण्डम्",
+     "evidence": "MW:kizkinDA + kARqa (X-काण्डम्)"
+    },
+    {
+     "sa": "सुन्दरकाण्डम्",
+     "evidence": "MW:sundara + kARqa (X-काण्डम्)"
+    },
+    {
+     "sa": "युद्धकाण्डम्",
+     "evidence": "MW:yudDa + kARqa (X-काण्डम्)",
+     "variants": [
+      {
+       "sa": "लङ्काकाण्डम्",
+       "evidence": "MW:laNkA + kARqa"
+      }
+     ]
+    },
+    {
+     "sa": "उत्तरकाण्डम्",
+     "evidence": "MW:uttara + kARqa (X-काण्डम्)"
+    }
+   ]
+  },
+  "parvan": {
+   "note": "18 parvans of the Mahābhārata (extra; the lore reviewer asked for them). Nominative of the neuter -parvan is -पर्व.",
+   "items": [
+    {
+     "sa": "आदिपर्व",
+     "evidence": "MW:Adi + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "सभापर्व",
+     "evidence": "MW:saBA + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "वनपर्व",
+     "evidence": "MW:vana + parvan (X-पर्व; nominative of the n. -an stem)",
+     "variants": [
+      {
+       "sa": "आरण्यकपर्व",
+       "evidence": "MW:AraRyaka + parvan"
+      }
+     ]
+    },
+    {
+     "sa": "विराटपर्व",
+     "evidence": "MW:virAwa + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "उद्योगपर्व",
+     "evidence": "MW:udyoga + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "भीष्मपर्व",
+     "evidence": "MW:BIzma + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "द्रोणपर्व",
+     "evidence": "MW:droRa + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "कर्णपर्व",
+     "evidence": "MW:karRa + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "शल्यपर्व",
+     "evidence": "MW:Salya + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "सौप्तिकपर्व",
+     "evidence": "MW:sOptika + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "स्त्रीपर्व",
+     "evidence": "MW:strI + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "शान्तिपर्व",
+     "evidence": "MW:SAnti + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "अनुशासनपर्व",
+     "evidence": "MW:anuSAsana + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "आश्वमेधिकपर्व",
+     "evidence": "MW:ASvameDika + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "आश्रमवासिकपर्व",
+     "evidence": "MW:ASramavAsika + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "मौसलपर्व",
+     "evidence": "MW:mOsala + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "महाप्रस्थानिकपर्व",
+     "evidence": "MW:mahAprasTAnika + parvan (X-पर्व; nominative of the n. -an stem)"
+    },
+    {
+     "sa": "स्वर्गारोहणपर्व",
+     "evidence": "MW:svargArohaRa + parvan (X-पर्व; nominative of the n. -an stem)"
+    }
+   ]
+  },
+  "pandava": {
+   "note": "The 5 Pāṇḍavas; variants are their best-known other names.",
+   "items": [
+    {
+     "sa": "युधिष्ठिरः",
+     "evidence": "MW:yuDizWira",
+     "variants": [
+      {
+       "sa": "धर्मराजः",
+       "evidence": "MW:DarmarAja + AK:1.1.13"
+      },
+      {
+       "sa": "अजातशत्रुः",
+       "evidence": "MW:ajAtaSatru"
+      }
+     ]
+    },
+    {
+     "sa": "भीमः",
+     "evidence": "MW:BIma + AK:1.1.41",
+     "variants": [
+      {
+       "sa": "भीमसेनः",
+       "evidence": "MW:BImasena"
+      },
+      {
+       "sa": "वृकोदरः",
+       "evidence": "MW:vfkodara"
+      }
+     ]
+    },
+    {
+     "sa": "अर्जुनः",
+     "evidence": "MW:arjuna + AK:1.5.14",
+     "variants": [
+      {
+       "sa": "पार्थः",
+       "evidence": "MW:pArTa"
+      },
+      {
+       "sa": "धनञ्जयः",
+       "evidence": "SKD:DanaYjayaH"
+      },
+      {
+       "sa": "फाल्गुनः",
+       "evidence": "platform:vocab:phalguna"
+      },
+      {
+       "sa": "फल्गुनः",
+       "evidence": "MW:Palguna"
+      },
+      {
+       "sa": "गुडाकेशः",
+       "evidence": "MW:guqAkeSa"
+      },
+      {
+       "sa": "जिष्णुः",
+       "evidence": "MW:jizRu + AK:1.1.52"
+      },
+      {
+       "sa": "सव्यसाची",
+       "evidence": "MW:savyasAcin"
+      },
+      {
+       "sa": "किरीटी",
+       "evidence": "MW:kirIwI"
+      }
+     ]
+    },
+    {
+     "sa": "नकुलः",
+     "evidence": "platform:vocab:nakula"
+    },
+    {
+     "sa": "सहदेवः",
+     "evidence": "MW:sahadeva"
+    }
+   ]
+  },
+  "kaurava": {
+   "note": "Best-known of the 100 sons of Dhṛtarāṣṭra (Ādi 108 list) plus Duḥśalā. Evidence names the MW gloss \"son of Dhṛtarāṣṭra\" where MW has it. युयुत्सुः is the son by a vaiśyā wife; he fought on the Pāṇḍava side.",
+   "items": [
+    {
+     "sa": "दुर्योधनः",
+     "evidence": "MW:duryoDana (\"son of Dhṛtarāṣṭra\")",
+     "variants": [
+      {
+       "sa": "सुयोधनः",
+       "evidence": "MW:suyoDana"
+      }
+     ]
+    },
+    {
+     "sa": "दुःशासनः",
+     "evidence": "MW:duHSAsana (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "दुःसहः",
+     "evidence": "MW:duHsaha (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "दुःशलः",
+     "evidence": "MW:duHSala (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "जलसन्धः",
+     "evidence": "MW:jalasaMDa + VCP:jalasanDa"
+    },
+    {
+     "sa": "समः",
+     "evidence": "MW:sama (\"of a son of Dhṛtarāṣṭra\", full article)"
+    },
+    {
+     "sa": "सहः",
+     "evidence": "MW:saha (\"of a son of Dhṛtarāṣṭra\", full article)"
+    },
+    {
+     "sa": "विन्दः",
+     "evidence": "MW:vinda (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "अनुविन्दः",
+     "evidence": "DCS:anuvinda (name lemma: son/daughter of Dhṛtarāṣṭra) + MW:anuvinda"
+    },
+    {
+     "sa": "दुर्धर्षः",
+     "evidence": "MW:durDarza (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "सुबाहुः",
+     "evidence": "MW:subAhu (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "दुर्मर्षणः",
+     "evidence": "MW:durmarzaRa (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "दुर्मुखः",
+     "evidence": "MW:durmuKa (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "दुष्कर्णः",
+     "evidence": "MW:duzkarRa (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "विविंशतिः",
+     "evidence": "DCS:viviMSati (name lemma: son/daughter of Dhṛtarāṣṭra) + MW:viviMSati"
+    },
+    {
+     "sa": "विकर्णः",
+     "evidence": "MW:vikarRa (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "शलः",
+     "evidence": "MW:Sala (\"of a son of Dhṛtarāṣṭra\", full article)"
+    },
+    {
+     "sa": "सुलोचनः",
+     "evidence": "MW:sulocana (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "चित्रः",
+     "evidence": "MW:citra (\"of a son of Dhṛtarāṣṭra\", full article)"
+    },
+    {
+     "sa": "उपचित्रः",
+     "evidence": "DCS:upacitra (name lemma: son/daughter of Dhṛtarāṣṭra) + MW:upacitra"
+    },
+    {
+     "sa": "चित्राक्षः",
+     "evidence": "MW:citrAkza (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "चारुचित्रः",
+     "evidence": "MW:cArucitra (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "दुर्मदः",
+     "evidence": "MW:durmada (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "ऊर्णनाभः",
+     "evidence": "MW:UrRanABa (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "चित्रसेनः",
+     "evidence": "MW:citrasena (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "चित्राङ्गः",
+     "evidence": "MW:citrANga (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "युयुत्सुः",
+     "evidence": "MW:yuyutsu (\"son of Dhṛtarāṣṭra\")"
+    },
+    {
+     "sa": "दुःशला",
+     "evidence": "DCS:duHSalA (name lemma: son/daughter of Dhṛtarāṣṭra) + MW:duHSalA",
+     "note": "the one daughter of Dhṛtarāṣṭra"
+    }
+   ]
+  },
+  "lower_world": {
+   "note": "7 lower worlds in the Bhāgavata (5.24.7) order, which the game's own zones follow.",
+   "items": [
+    {
+     "sa": "अतलम्",
+     "evidence": "MW:atala"
+    },
+    {
+     "sa": "वितलम्",
+     "evidence": "MW:vitala"
+    },
+    {
+     "sa": "सुतलम्",
+     "evidence": "MW:sutala"
+    },
+    {
+     "sa": "तलातलम्",
+     "evidence": "MW:talAtala"
+    },
+    {
+     "sa": "महातलम्",
+     "evidence": "MW:mahAtala"
+    },
+    {
+     "sa": "रसातलम्",
+     "evidence": "MW:rasAtala + AK:1.8.1"
+    },
+    {
+     "sa": "पातालम्",
+     "evidence": "MW:pAtAla + AK:1.8.1"
+    }
+   ]
+  },
+  "upper_world": {
+   "note": "7 upper worlds (vyāhṛti lokas).",
+   "items": [
+    {
+     "sa": "भूलोकः",
+     "evidence": "MW:BUloka",
+     "variants": [
+      {
+       "sa": "भूर्लोकः",
+       "evidence": "MW:BUr + loka"
+      }
+     ]
+    },
+    {
+     "sa": "भुवर्लोकः",
+     "evidence": "MW:Buvarloka"
+    },
+    {
+     "sa": "स्वर्लोकः",
+     "evidence": "MW:svarloka",
+     "variants": [
+      {
+       "sa": "स्वर्गलोकः",
+       "evidence": "MW:svargaloka"
+      }
+     ]
+    },
+    {
+     "sa": "महर्लोकः",
+     "evidence": "MW:maharloka"
+    },
+    {
+     "sa": "जनलोकः",
+     "evidence": "MW:janaloka"
+    },
+    {
+     "sa": "तपोलोकः",
+     "evidence": "MW:tapoloka"
+    },
+    {
+     "sa": "सत्यलोकः",
+     "evidence": "MW:satyaloka",
+     "variants": [
+      {
+       "sa": "ब्रह्मलोकः",
+       "evidence": "MW:brahmaloka"
+      }
+     ]
+    }
+   ]
+  },
+  "direction": {
+   "note": "8 directions clockwise from the east, each with its dikpāla (AK 1.3.2: इन्द्रो वह्निः पितृपतिर्नैरृतो वरुणो मरुत्। कुबेर ईशः पतयः पूर्वादीनां दिशां क्रमात्), then zenith and nadir.",
+   "items": [
+    {
+     "sa": "पूर्वा",
+     "evidence": "MW:pUrvA",
+     "variants": [
+      {
+       "sa": "प्राची",
+       "evidence": "MW:prAcI + AK:1.3.1"
+      }
+     ],
+     "dikpala": {
+      "sa": "इन्द्रः",
+      "evidence": "MW:indra + AK:1.1.51"
+     }
+    },
+    {
+     "sa": "आग्नेयी",
+     "evidence": "MW:AgneyI",
+     "dikpala": {
+      "sa": "अग्निः",
+      "evidence": "platform:vocab:agni",
+      "variants": [
+       {
+        "sa": "वह्निः",
+        "evidence": "MW:vahni + AK:1.1.64"
+       }
+      ]
+     }
+    },
+    {
+     "sa": "दक्षिणा",
+     "evidence": "MW:dakziRA",
+     "variants": [
+      {
+       "sa": "अवाची",
+       "evidence": "MW:avAcI + AK:1.3.1"
+      }
+     ],
+     "dikpala": {
+      "sa": "यमः",
+      "evidence": "MW:yama + AK:1.1.71"
+     }
+    },
+    {
+     "sa": "नैरृती",
+     "evidence": "MW:nErftI",
+     "dikpala": {
+      "sa": "निरृतिः",
+      "evidence": "MW:nirfti + AK:1.9.2",
+      "variants": [
+       {
+        "sa": "नैरृतः",
+        "evidence": "MW:nErfta + AK:1.1.73"
+       }
+      ]
+     }
+    },
+    {
+     "sa": "पश्चिमा",
+     "evidence": "AP:paScimA",
+     "variants": [
+      {
+       "sa": "प्रतीची",
+       "evidence": "MW:pratIcI + AK:1.3.1"
+      }
+     ],
+     "dikpala": {
+      "sa": "वरुणः",
+      "evidence": "MW:varuRa + AK:1.1.73"
+     }
+    },
+    {
+     "sa": "वायव्या",
+     "evidence": "DCS:vAyavyA",
+     "variants": [
+      {
+       "sa": "वायवी",
+       "evidence": "MW:vAyavI"
+      }
+     ],
+     "dikpala": {
+      "sa": "वायुः",
+      "evidence": "platform:vocab:vayu",
+      "variants": [
+       {
+        "sa": "मरुत्",
+        "evidence": "platform:shabda:marut-m"
+       }
+      ]
+     }
+    },
+    {
+     "sa": "उत्तरा",
+     "evidence": "MW:uttarA + AK:1.3.2",
+     "variants": [
+      {
+       "sa": "उदीची",
+       "evidence": "MW:udIcI + AK:1.3.2"
+      }
+     ],
+     "dikpala": {
+      "sa": "कुबेरः",
+      "evidence": "MW:kubera + AK:1.1.83"
+     }
+    },
+    {
+     "sa": "ऐशानी",
+     "evidence": "MW:ESAnI",
+     "variants": [
+      {
+       "sa": "ईशानी",
+       "evidence": "MW:ISAnI"
+      }
+     ],
+     "dikpala": {
+      "sa": "ईशानः",
+      "evidence": "MW:ISAna + AK:1.1.37",
+      "variants": [
+       {
+        "sa": "ईशः",
+        "evidence": "MW:ISa + AK:1.1.36"
+       }
+      ]
+     }
+    },
+    {
+     "sa": "ऊर्ध्वा",
+     "evidence": "MW:UrDvA",
+     "note": "the zenith (9th direction)"
+    },
+    {
+     "sa": "अधः",
+     "evidence": "platform:vocab:adhah",
+     "variants": [
+      {
+       "sa": "ध्रुवा",
+       "evidence": "MW:DruvA + AK:2.4.115"
+      },
+      {
+       "sa": "अधरा",
+       "evidence": "MW:aDarA"
+      }
+     ],
+     "note": "the nadir (10th direction); अधः is indeclinable"
+    }
+   ]
+  }
+ }
+}

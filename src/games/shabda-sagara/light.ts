@@ -1,0 +1,137 @@
+/**
+ * What the title screen and the frame of the play screen need, with no word pack and no platform pack behind it:
+ * tiers, worlds, the dive's constants and pure helpers over a dive's state. `content.ts` and `logic.ts`
+ * re-export all of it. Game.tsx imports this module statically and the rules (`engine.ts`) only with the word
+ * lists, so the title screen's chunk stays small.
+ */
+import type { GameMode, Level } from '@sdk';
+import type { Round, State } from './logic';
+
+// ── Game-local Sanskrit, spelt as escapes: the reviewed strings are typed once, in `content.ts → LOCAL_SANSKRIT`,
+//    which checks at load that these match (PRD.md → Content, REVIEW.md) ──
+
+export const TITLE_SA = '\u0936\u092C\u094D\u0926\u0938\u093E\u0917\u0930\u0903' /* शब्दसागरः */;
+
+export type TierId = 0 | 1 | 2 | 3 | 4 | 5;
+
+export interface Tier {
+  id: TierId;
+  /** Devanagari name. */
+  sa: string;
+  en: string;
+  emoji: string;
+  points: number;
+  /** Krillion's name for the same tier (for the PRD). */
+  after: string;
+}
+
+export const TIERS: readonly Tier[] = [
+  { id: 0, sa: '\u092B\u0947\u0928\u0903' /* फेनः */, en: 'foam', emoji: '🫧', points: 10, after: 'Plankton' },
+  { id: 1, sa: '\u0936\u0941\u0915\u094D\u0924\u093F\u0903' /* शुक्तिः */, en: 'shell', emoji: '🐚', points: 15, after: 'Too Clever' },
+  { id: 2, sa: '\u092E\u0924\u094D\u0938\u094D\u092F\u0903' /* मत्स्यः */, en: 'fish', emoji: '🐟', points: 30, after: 'Schooler' },
+  { id: 3, sa: '\u092A\u094D\u0930\u0935\u093E\u0932\u0903' /* प्रवालः */, en: 'coral', emoji: '🪸', points: 60, after: 'Rare' },
+  { id: 4, sa: '\u092E\u0941\u0915\u094D\u0924\u093E' /* मुक्ता */, en: 'pearl', emoji: '🦪', points: 85, after: 'Deep Cut' },
+  { id: 5, sa: '\u0930\u0924\u094D\u0928\u092E\u094D' /* रत्नम् */, en: 'jewel', emoji: '💎', points: 100, after: 'One in a Krillion' },
+];
+export const MISS_EMOJI = '✖️';
+export const MAX_TIER_POINTS = 100;
+
+/** One point is this many yojanas of depth (Krillion: 10 m). */
+export const YOJANAS_PER_POINT = 100;
+
+export interface Zone {
+  sa: string;
+  en: string;
+  /** Depth (yojanas) at which the zone begins. */
+  from: number;
+}
+
+/** The sea, then the seven lower worlds, ten thousand yojanas apart (Bhāgavata Purāṇa 5.24.7). */
+export const ZONES: readonly Zone[] = [
+  { sa: '\u0938\u092E\u0941\u0926\u094D\u0930\u0903' /* समुद्रः */, en: 'the sea', from: 0 },
+  { sa: '\u0905\u0924\u0932\u092E\u094D' /* अतलम् */, en: 'the first lower world', from: 10000 },
+  { sa: '\u0935\u093F\u0924\u0932\u092E\u094D' /* वितलम् */, en: 'the second lower world', from: 20000 },
+  { sa: '\u0938\u0941\u0924\u0932\u092E\u094D' /* सुतलम् */, en: 'the third lower world', from: 30000 },
+  { sa: '\u0924\u0932\u093E\u0924\u0932\u092E\u094D' /* तलातलम् */, en: 'the fourth lower world', from: 40000 },
+  { sa: '\u092E\u0939\u093E\u0924\u0932\u092E\u094D' /* महातलम् */, en: 'the fifth lower world', from: 50000 },
+  { sa: '\u0930\u0938\u093E\u0924\u0932\u092E\u094D' /* रसातलम् */, en: 'the sixth lower world', from: 60000 },
+  { sa: '\u092A\u093E\u0924\u093E\u0932\u092E\u094D' /* पातालम् */, en: 'the seventh and lowest world', from: 70000 },
+];
+
+export function tierOf(id: TierId): Tier {
+  return TIERS[id] as Tier;
+}
+
+export function zoneFor(depth: number): Zone {
+  let zone = ZONES[0] as Zone;
+  for (const z of ZONES) if (depth >= z.from) zone = z;
+  return zone;
+}
+
+// ── The dive's constants ────────────────────────────────────────────────────────────────────
+
+export const ROUNDS = 7;
+/** The prompt is shown this long before the clock starts (Krillion: 3 s). */
+export const PREVIEW_MS = 3000;
+/** The clock turns red and ticks below this. */
+export const TIME_WARN_MS = 10000;
+export const MAX_POINTS = ROUNDS * 100;
+/** Longest text the entry line takes, in akṣaras (the longest answer in the packs is shorter). */
+export const MAX_TYPED_AKSHARAS = 14;
+
+export const ROUND_MS: Readonly<Record<Level, number>> = { 0: 60000, 1: 60000, 2: 45000, 3: 35000, 4: 30000, 5: 25000 };
+export const HINTS: Readonly<Record<Level, number>> = { 0: 3, 1: 3, 2: 2, 3: 1, 4: 1, 5: 0 };
+
+/** Clock per prompt in ms; 0 = no clock (practice). */
+export function roundMs(level: Level, mode: GameMode): number {
+  return mode === 'practice' ? 0 : ROUND_MS[level];
+}
+
+export function hintsFor(level: Level): number {
+  return HINTS[level];
+}
+
+export function clampLevel(level: number): Level {
+  return Number.isFinite(level) ? (Math.max(1, Math.min(5, Math.round(level))) as Level) : 1;
+}
+
+function openState(seed: number, lv: Level, mode: GameMode): State {
+  return { seed: seed >>> 0, level: lv, mode, pack: 'all', phase: 'pick', index: 0, rounds: [], used: [], hintsLeft: hintsFor(lv), last: { kind: 'start' } };
+}
+
+/** A dive before its prompts are drawn (the pack picker). Needs nothing of the kośa pack. */
+export function idle(seed: number, level: number, mode: GameMode = 'daily'): State {
+  return openState(seed, clampLevel(level), mode);
+}
+
+export function currentRound(state: State): Round | null {
+  return state.phase === 'pick' || state.phase === 'log' ? null : (state.rounds[state.index] ?? null);
+}
+
+// ── Scoring that reads only the state ───────────────────────────────────────────────────────
+
+export function points(state: State): number {
+  return state.rounds.reduce((sum, r) => sum + r.points, 0);
+}
+
+export function depthOf(pointsTotal: number): number {
+  return pointsTotal * YOJANAS_PER_POINT;
+}
+
+export function depth(state: State): number {
+  return depthOf(points(state));
+}
+
+export function accepted(state: State): number {
+  return state.rounds.filter((r) => r.outcome === 'accepted').length;
+}
+
+/** 34500 → "34,500" (plain ASCII digits and commas; locale-independent so share cards match). */
+export function formatDepth(n: number): string {
+  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+
+/** One emoji per prompt: its tier, or ✖️ for nothing. */
+export function tierLine(state: State): string {
+  return state.rounds.map((r) => (r.tier === null ? MISS_EMOJI : tierOf(r.tier).emoji)).join('');
+}

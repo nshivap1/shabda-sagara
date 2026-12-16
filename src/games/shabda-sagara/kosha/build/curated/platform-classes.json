@@ -1,0 +1,6271 @@
+{
+ "note": "Rule R2: every platform noun, adjective, indeclinable, pronoun and phrase (vocab entries except verbs; śabda citation forms) with the kośa prompt ids that its PRIMARY platform meaning fits (kind:*, syn:*, lore:* only where the platform item is itself the proper name or lore item; shape prompts are computed by the build and omitted; verbs are in verb-classes.json). Generous where the meaning genuinely fits (a learner typing it is right: फलम् is a fruit, a part of a plant and a food; दीपः a household object, a light and a thing of worship), strict where it does not (शत्रुः is no royal officer, उपनेत्रम् no clothing, क्षुधा no food, पक्षः no bird, चक्रम् no vehicle). An empty list is information: the word answers no current prompt. A form can still be accepted for another prompt through a DIFFERENT item (जनकः the father here; King Janaka on the Rāmāyaṇa prompt; गोपालः cowherd here, Kṛṣṇa on syn:krishna) — that membership must not carry this platform id. Professions are filed under kind:trade-or-craft (the reviewers asked that prompt to accept jobs, or to be retitled \"a job or a trade\"). Where one nominative is two platform items, \"ids\" lists them and \"senses\" gives their meanings; the prompts then belong to the sense that fits (पत्रम् leaf = plant part, not the letter; पृष्ठम् back = body part, not the page; पक्षः fortnight = time, not the wing). Ids are those of the 06:13 catalogue. Platform numbers (cardinals) are not listed: no prompt asks for a number.",
+ "words": {
+  "अक्षरम्": {
+   "id": "vocab:aksara",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "अक्षि": {
+   "id": "vocab:aksi",
+   "prompts": [
+    "kind:body-part",
+    "syn:eye"
+   ],
+   "ids": [
+    "vocab:aksi",
+    "shabda:akshi-n"
+   ]
+  },
+  "अग्निः": {
+   "id": "vocab:agni",
+   "prompts": [
+    "kind:fire-or-light",
+    "lore:deity",
+    "syn:fire"
+   ],
+   "ids": [
+    "vocab:agni",
+    "shabda:agni-m"
+   ]
+  },
+  "अग्निपेटिका": {
+   "id": "vocab:agnipetika",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "अग्रजः": {
+   "id": "vocab:agraja-m",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "अग्रजा": {
+   "id": "vocab:agraja-f",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "अग्रे": {
+   "id": "vocab:agre",
+   "prompts": []
+  },
+  "अङ्कनी": {
+   "id": "vocab:ankani",
+   "prompts": []
+  },
+  "अङ्कुरः": {
+   "id": "vocab:ankura",
+   "prompts": [
+    "kind:plant-part"
+   ]
+  },
+  "अङ्गणम्": {
+   "id": "vocab:angana",
+   "prompts": []
+  },
+  "अङ्गुली": {
+   "id": "vocab:anguli",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "अङ्गुलीयकम्": {
+   "id": "vocab:anguliyaka",
+   "prompts": [
+    "kind:ornament"
+   ]
+  },
+  "अङ्गुष्ठः": {
+   "id": "vocab:angustha",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "अजः": {
+   "id": "vocab:aja",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "अण्डम्": {
+   "id": "vocab:anda",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "अतः": {
+   "id": "vocab:atah",
+   "prompts": []
+  },
+  "अतिथिः": {
+   "id": "vocab:atithi",
+   "prompts": []
+  },
+  "अतीव": {
+   "id": "vocab:ativa",
+   "prompts": []
+  },
+  "अत्र": {
+   "id": "vocab:atra",
+   "prompts": []
+  },
+  "अथ": {
+   "id": "vocab:atha",
+   "prompts": []
+  },
+  "अथवा": {
+   "id": "vocab:athava",
+   "prompts": []
+  },
+  "अदः": {
+   "id": "shabda:adas-n",
+   "prompts": []
+  },
+  "अद्य": {
+   "id": "vocab:adya",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "अधः": {
+   "id": "vocab:adhah",
+   "prompts": [
+    "kind:direction"
+   ]
+  },
+  "अधिकः": {
+   "id": "vocab:adhika",
+   "prompts": []
+  },
+  "अधुना": {
+   "id": "vocab:adhuna",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "अध्यापकः": {
+   "id": "vocab:adhyapaka",
+   "prompts": [
+    "kind:priest-or-scholar",
+    "kind:trade-or-craft"
+   ]
+  },
+  "अध्यापिका": {
+   "id": "vocab:adhyapika",
+   "prompts": [
+    "kind:priest-or-scholar",
+    "kind:trade-or-craft"
+   ]
+  },
+  "अनन्तरम्": {
+   "id": "vocab:anantaram",
+   "prompts": []
+  },
+  "अनुजः": {
+   "id": "vocab:anuja-m",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "अनुजा": {
+   "id": "vocab:anuja-f",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "अन्तः": {
+   "id": "vocab:anta",
+   "prompts": [],
+   "ids": [
+    "vocab:anta",
+    "vocab:antah"
+   ],
+   "senses": {
+    "vocab:anta": "end",
+    "vocab:antah": "inside"
+   }
+  },
+  "अन्तर्जालम्": {
+   "id": "vocab:antarjala",
+   "prompts": []
+  },
+  "अन्तिमः": {
+   "id": "vocab:antima",
+   "prompts": []
+  },
+  "अन्धकारः": {
+   "id": "vocab:andhakara",
+   "prompts": [
+    "syn:darkness-or-day"
+   ]
+  },
+  "अन्नम्": {
+   "id": "vocab:anna",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "अन्यः": {
+   "id": "vocab:anyah",
+   "prompts": [],
+   "ids": [
+    "vocab:anyah",
+    "shabda:anya-m"
+   ],
+   "senses": {
+    "vocab:anyah": "another (m.)",
+    "shabda:anya-m": "other"
+   }
+  },
+  "अन्यत्": {
+   "id": "shabda:anya-n",
+   "prompts": []
+  },
+  "अन्यत्र": {
+   "id": "vocab:anyatra",
+   "prompts": []
+  },
+  "अन्या": {
+   "id": "shabda:anya-f",
+   "prompts": []
+  },
+  "अपराह्णः": {
+   "id": "vocab:aparahna",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "अपि": {
+   "id": "vocab:api",
+   "prompts": []
+  },
+  "अपूपः": {
+   "id": "vocab:apupa",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "अभितः": {
+   "id": "vocab:abhitah",
+   "prompts": []
+  },
+  "अभिनन्दनम्": {
+   "id": "vocab:abhinandanam",
+   "prompts": []
+  },
+  "अभिनेता": {
+   "id": "vocab:abhinetr",
+   "prompts": [
+    "kind:art-or-skill",
+    "kind:trade-or-craft"
+   ]
+  },
+  "अभियन्ता": {
+   "id": "vocab:abhiyantr",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "अभ्यासः": {
+   "id": "vocab:abhyasa",
+   "prompts": []
+  },
+  "अम्बा": {
+   "id": "vocab:amba",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "अम्लः": {
+   "id": "vocab:amla",
+   "prompts": []
+  },
+  "अयम्": {
+   "id": "vocab:ayam",
+   "prompts": [],
+   "ids": [
+    "vocab:ayam",
+    "shabda:idam-m"
+   ],
+   "senses": {
+    "vocab:ayam": "this (m.)",
+    "shabda:idam-m": "this"
+   }
+  },
+  "अरण्यम्": {
+   "id": "vocab:aranya",
+   "prompts": [
+    "kind:place-in-nature",
+    "syn:forest-or-garden"
+   ]
+  },
+  "अरुणः": {
+   "id": "vocab:aruna",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "अर्थः": {
+   "id": "vocab:artha",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "अलङ्कारः": {
+   "id": "vocab:alankara",
+   "prompts": [
+    "kind:ornament"
+   ]
+  },
+  "अलम्": {
+   "id": "vocab:alam",
+   "prompts": []
+  },
+  "अलसः": {
+   "id": "vocab:alasa",
+   "prompts": []
+  },
+  "अलाबुः": {
+   "id": "vocab:alabu",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "अल्पः": {
+   "id": "vocab:alpa",
+   "prompts": []
+  },
+  "अल्पाहारः": {
+   "id": "vocab:alpahara",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "अवकाशः": {
+   "id": "vocab:avakasa",
+   "prompts": []
+  },
+  "अवश्यम्": {
+   "id": "vocab:avasyam",
+   "prompts": []
+  },
+  "अव्ययम्": {
+   "id": "vocab:avyaya",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "अश्रु": {
+   "id": "vocab:asru",
+   "prompts": [],
+   "ids": [
+    "vocab:asru",
+    "shabda:ashru-n"
+   ]
+  },
+  "अश्वः": {
+   "id": "vocab:asva",
+   "prompts": [
+    "kind:animal",
+    "syn:horse"
+   ]
+  },
+  "असौ": {
+   "id": "vocab:asau",
+   "prompts": [],
+   "ids": [
+    "vocab:asau",
+    "shabda:adas-m",
+    "shabda:adas-f"
+   ],
+   "senses": {
+    "vocab:asau": "that one yonder",
+    "shabda:adas-m": "that (yonder)",
+    "shabda:adas-f": "that (yonder)"
+   }
+  },
+  "अस्तु": {
+   "id": "vocab:astu",
+   "prompts": []
+  },
+  "अस्थि": {
+   "id": "vocab:asthi",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "अहः": {
+   "id": "shabda:ahan-n",
+   "prompts": [
+    "kind:time",
+    "syn:darkness-or-day"
+   ]
+  },
+  "अहम्": {
+   "id": "vocab:aham",
+   "prompts": [],
+   "ids": [
+    "vocab:aham",
+    "shabda:asmad"
+   ]
+  },
+  "अहो": {
+   "id": "vocab:aho",
+   "prompts": []
+  },
+  "आकाशः": {
+   "id": "vocab:akasa",
+   "prompts": [
+    "syn:sky"
+   ]
+  },
+  "आकाशवाणी": {
+   "id": "vocab:akasavani",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "आगच्छतु": {
+   "id": "vocab:agacchatu",
+   "prompts": []
+  },
+  "आचार्यः": {
+   "id": "vocab:acarya",
+   "prompts": [
+    "kind:priest-or-scholar"
+   ]
+  },
+  "आतपः": {
+   "id": "vocab:atapa",
+   "prompts": [
+    "kind:fire-or-light"
+   ]
+  },
+  "आत्मा": {
+   "id": "shabda:atman-m",
+   "prompts": []
+  },
+  "आधुनिकः": {
+   "id": "vocab:adhunika",
+   "prompts": []
+  },
+  "आनन्दः": {
+   "id": "vocab:ananda",
+   "prompts": [
+    "kind:feeling",
+    "syn:joy-or-sorrow"
+   ]
+  },
+  "आपणः": {
+   "id": "vocab:apana",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "आपणिकः": {
+   "id": "vocab:apanika",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "आपत्": {
+   "id": "shabda:apad-f",
+   "prompts": []
+  },
+  "आभरणम्": {
+   "id": "vocab:abharana",
+   "prompts": [
+    "kind:ornament"
+   ]
+  },
+  "आमलकम्": {
+   "id": "vocab:amalaka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "आम्": {
+   "id": "vocab:am",
+   "prompts": []
+  },
+  "आम्रम्": {
+   "id": "vocab:amra",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "आयुः": {
+   "id": "shabda:ayus-n",
+   "prompts": []
+  },
+  "आरक्षकः": {
+   "id": "vocab:araksaka",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "आरम्भः": {
+   "id": "vocab:arambha",
+   "prompts": []
+  },
+  "आरोग्यम्": {
+   "id": "vocab:arogya",
+   "prompts": []
+  },
+  "आर्द्रः": {
+   "id": "vocab:ardra",
+   "prompts": []
+  },
+  "आर्द्रकम्": {
+   "id": "vocab:ardraka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:herb-or-grass",
+    "kind:produce"
+   ]
+  },
+  "आलुकम्": {
+   "id": "vocab:aluka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "आवश्यकः": {
+   "id": "vocab:avasyaka",
+   "prompts": []
+  },
+  "आशा": {
+   "id": "vocab:asa",
+   "prompts": [
+    "kind:feeling",
+    "syn:desire"
+   ]
+  },
+  "आशीः": {
+   "id": "shabda:ashis-f",
+   "prompts": []
+  },
+  "आश्चर्यम्": {
+   "id": "vocab:ascarya",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "आश्रमः": {
+   "id": "vocab:asrama",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "आश्विनः": {
+   "id": "vocab:asvina",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "आषाढः": {
+   "id": "vocab:asadha",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "आसनम्": {
+   "id": "vocab:asana",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "आसन्दः": {
+   "id": "vocab:asanda",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "आहारः": {
+   "id": "vocab:ahara",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "इक्षुः": {
+   "id": "vocab:iksu",
+   "prompts": [
+    "kind:herb-or-grass",
+    "kind:produce"
+   ]
+  },
+  "इच्छा": {
+   "id": "vocab:iccha",
+   "prompts": [
+    "kind:feeling",
+    "syn:desire"
+   ]
+  },
+  "इतः": {
+   "id": "vocab:itah",
+   "prompts": []
+  },
+  "इति": {
+   "id": "vocab:iti",
+   "prompts": []
+  },
+  "इतिहासः": {
+   "id": "vocab:itihasa",
+   "prompts": []
+  },
+  "इदम्": {
+   "id": "vocab:idam",
+   "prompts": [],
+   "ids": [
+    "vocab:idam",
+    "shabda:idam-n"
+   ],
+   "senses": {
+    "vocab:idam": "this (n.)",
+    "shabda:idam-n": "this"
+   }
+  },
+  "इदानीम्": {
+   "id": "vocab:idanim",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "इन्द्रधनुः": {
+   "id": "vocab:indradhanus",
+   "prompts": [
+    "kind:sky-thing"
+   ]
+  },
+  "इन्धनम्": {
+   "id": "vocab:indhana",
+   "prompts": []
+  },
+  "इयम्": {
+   "id": "vocab:iyam",
+   "prompts": [],
+   "ids": [
+    "vocab:iyam",
+    "shabda:idam-f"
+   ],
+   "senses": {
+    "vocab:iyam": "this (f.)",
+    "shabda:idam-f": "this"
+   }
+  },
+  "इव": {
+   "id": "vocab:iva",
+   "prompts": []
+  },
+  "ईर्ष्या": {
+   "id": "vocab:irsya",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "ईश्वरः": {
+   "id": "vocab:isvara",
+   "prompts": [
+    "lore:deity",
+    "syn:god",
+    "syn:shiva"
+   ]
+  },
+  "ईषत्": {
+   "id": "vocab:isat",
+   "prompts": []
+  },
+  "उचितः": {
+   "id": "vocab:ucita",
+   "prompts": []
+  },
+  "उच्चः": {
+   "id": "vocab:ucca",
+   "prompts": []
+  },
+  "उच्चैः": {
+   "id": "vocab:uccaih",
+   "prompts": []
+  },
+  "उत्तमः": {
+   "id": "vocab:uttama",
+   "prompts": []
+  },
+  "उत्तमम्": {
+   "id": "vocab:uttamam",
+   "prompts": []
+  },
+  "उत्तरः": {
+   "id": "vocab:uttara-adj",
+   "prompts": [
+    "kind:direction"
+   ]
+  },
+  "उत्तरम्": {
+   "id": "vocab:uttara-n",
+   "prompts": []
+  },
+  "उत्तरीयम्": {
+   "id": "vocab:uttariya",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "उत्पीठिका": {
+   "id": "vocab:utpithika",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "उत्सवः": {
+   "id": "vocab:utsava",
+   "prompts": []
+  },
+  "उत्साहः": {
+   "id": "vocab:utsaha",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "उदरम्": {
+   "id": "vocab:udara",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "उद्यानम्": {
+   "id": "vocab:udyana",
+   "prompts": [
+    "syn:forest-or-garden"
+   ]
+  },
+  "उद्योगः": {
+   "id": "vocab:udyoga",
+   "prompts": []
+  },
+  "उन्नतः": {
+   "id": "vocab:unnata",
+   "prompts": []
+  },
+  "उपकरणम्": {
+   "id": "vocab:upakarana",
+   "prompts": []
+  },
+  "उपधानम्": {
+   "id": "vocab:upadhana",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "उपनेत्रम्": {
+   "id": "vocab:upanetra",
+   "prompts": []
+  },
+  "उपरि": {
+   "id": "vocab:upari",
+   "prompts": []
+  },
+  "उपविशतु": {
+   "id": "vocab:upavisatu",
+   "prompts": []
+  },
+  "उपानत्": {
+   "id": "vocab:upanah",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "उपाहारगृहम्": {
+   "id": "vocab:upaharagrha",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "उर्वारुकम्": {
+   "id": "vocab:urvaruka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "उलूकः": {
+   "id": "vocab:uluka",
+   "prompts": [
+    "kind:bird",
+    "syn:crow-or-owl"
+   ]
+  },
+  "उष्ट्रः": {
+   "id": "vocab:ustra",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "उष्णः": {
+   "id": "vocab:usna",
+   "prompts": []
+  },
+  "उष्णीषः": {
+   "id": "vocab:usnisa",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "ऊरुः": {
+   "id": "vocab:uru",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "ऊरुकम्": {
+   "id": "vocab:uruka",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "ऊर्णा": {
+   "id": "vocab:urna",
+   "prompts": []
+  },
+  "ऊर्ध्वम्": {
+   "id": "vocab:urdhvam",
+   "prompts": [
+    "kind:direction"
+   ]
+  },
+  "ऋक्षः": {
+   "id": "vocab:rksa",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "ऋतुः": {
+   "id": "vocab:rtu",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "ऋषिः": {
+   "id": "vocab:rsi",
+   "prompts": [
+    "kind:priest-or-scholar"
+   ]
+  },
+  "एकः": {
+   "id": "shabda:eka-m",
+   "prompts": []
+  },
+  "एकत्र": {
+   "id": "vocab:ekatra",
+   "prompts": []
+  },
+  "एकदा": {
+   "id": "vocab:ekada",
+   "prompts": []
+  },
+  "एकम्": {
+   "id": "shabda:eka-n",
+   "prompts": []
+  },
+  "एका": {
+   "id": "shabda:eka-f",
+   "prompts": []
+  },
+  "एतत्": {
+   "id": "vocab:etat",
+   "prompts": [],
+   "ids": [
+    "vocab:etat",
+    "shabda:etad-n"
+   ],
+   "senses": {
+    "vocab:etat": "this (n.)",
+    "shabda:etad-n": "this (it)"
+   }
+  },
+  "एला": {
+   "id": "vocab:ela",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:fragrance"
+   ]
+  },
+  "एव": {
+   "id": "vocab:eva",
+   "prompts": []
+  },
+  "एवम्": {
+   "id": "vocab:evam",
+   "prompts": []
+  },
+  "एषः": {
+   "id": "vocab:esah",
+   "prompts": [],
+   "ids": [
+    "vocab:esah",
+    "shabda:etad-m"
+   ],
+   "senses": {
+    "vocab:esah": "this (m.)",
+    "shabda:etad-m": "this (he)"
+   }
+  },
+  "एषा": {
+   "id": "vocab:esa",
+   "prompts": [],
+   "ids": [
+    "vocab:esa",
+    "shabda:etad-f"
+   ],
+   "senses": {
+    "vocab:esa": "this (f.)",
+    "shabda:etad-f": "this (she)"
+   }
+  },
+  "ओदनम्": {
+   "id": "vocab:odana",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "ओष्ठः": {
+   "id": "vocab:ostha",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "औषधम्": {
+   "id": "vocab:ausadha",
+   "prompts": []
+  },
+  "औषधालयः": {
+   "id": "vocab:ausadhalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "कः": {
+   "id": "vocab:kah",
+   "prompts": [],
+   "ids": [
+    "vocab:kah",
+    "shabda:kim-m"
+   ],
+   "senses": {
+    "vocab:kah": "who? (m.)",
+    "shabda:kim-m": "who?"
+   }
+  },
+  "कक्षा": {
+   "id": "vocab:kaksa",
+   "prompts": []
+  },
+  "कङ्कणम्": {
+   "id": "vocab:kankana",
+   "prompts": [
+    "kind:ornament"
+   ]
+  },
+  "कङ्कतम्": {
+   "id": "vocab:kankata",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "कच्छपः": {
+   "id": "vocab:kacchapa",
+   "prompts": [
+    "kind:reptile-or-insect",
+    "kind:water-creature-or-plant"
+   ]
+  },
+  "कञ्चुकः": {
+   "id": "vocab:kancuka",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "कटः": {
+   "id": "vocab:kata",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "कटाहः": {
+   "id": "vocab:kataha",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "कटिः": {
+   "id": "vocab:kati-f",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "कटुः": {
+   "id": "vocab:katu",
+   "prompts": []
+  },
+  "कठिनः": {
+   "id": "vocab:kathina",
+   "prompts": []
+  },
+  "कठोरः": {
+   "id": "vocab:kathora",
+   "prompts": []
+  },
+  "कण्टकः": {
+   "id": "vocab:kantaka",
+   "prompts": [
+    "kind:plant-part"
+   ]
+  },
+  "कण्ठः": {
+   "id": "vocab:kantha",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "कति": {
+   "id": "vocab:kati-pronoun",
+   "prompts": []
+  },
+  "कथम्": {
+   "id": "vocab:katham",
+   "prompts": []
+  },
+  "कथा": {
+   "id": "vocab:katha",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "कदली": {
+   "id": "vocab:kadali",
+   "prompts": []
+  },
+  "कदलीफलम्": {
+   "id": "vocab:kadaliphala",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "कदा": {
+   "id": "vocab:kada",
+   "prompts": []
+  },
+  "कदाचित्": {
+   "id": "vocab:kadacit",
+   "prompts": []
+  },
+  "कन्दुकः": {
+   "id": "vocab:kanduka",
+   "prompts": []
+  },
+  "कन्या": {
+   "id": "vocab:kanya",
+   "prompts": [
+    "syn:child"
+   ]
+  },
+  "कपाटः": {
+   "id": "vocab:kapata",
+   "prompts": []
+  },
+  "कपिः": {
+   "id": "vocab:kapi",
+   "prompts": [
+    "kind:animal",
+    "syn:monkey"
+   ]
+  },
+  "कपिशः": {
+   "id": "vocab:kapisa",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "कपोतः": {
+   "id": "vocab:kapota",
+   "prompts": [
+    "kind:bird"
+   ]
+  },
+  "कपोलः": {
+   "id": "vocab:kapola",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "कमलम्": {
+   "id": "vocab:kamala",
+   "prompts": [
+    "kind:flower-or-creeper",
+    "kind:water-creature-or-plant",
+    "syn:lotus"
+   ]
+  },
+  "कम्बलः": {
+   "id": "vocab:kambala",
+   "prompts": [
+    "kind:clothing",
+    "kind:household"
+   ]
+  },
+  "करः": {
+   "id": "vocab:kara",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "करदीपः": {
+   "id": "vocab:karadipa",
+   "prompts": [
+    "kind:fire-or-light",
+    "kind:household"
+   ]
+  },
+  "करवस्त्रम्": {
+   "id": "vocab:karavastra",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "करुणा": {
+   "id": "vocab:karuna",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "कर्णः": {
+   "id": "vocab:karna",
+   "prompts": [
+    "kind:body-part",
+    "syn:ear"
+   ]
+  },
+  "कर्तरी": {
+   "id": "vocab:kartari",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "कर्ता": {
+   "id": "shabda:kartri-m",
+   "prompts": []
+  },
+  "कर्म": {
+   "id": "shabda:karman-n",
+   "prompts": []
+  },
+  "कर्मकरः": {
+   "id": "vocab:karmakara",
+   "prompts": [
+    "kind:trade-or-craft",
+    "syn:servant-or-thief"
+   ]
+  },
+  "कलशः": {
+   "id": "vocab:kalasa",
+   "prompts": [
+    "kind:household",
+    "kind:ritual-thing"
+   ]
+  },
+  "कलायः": {
+   "id": "vocab:kalaya",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "कविः": {
+   "id": "vocab:kavi",
+   "prompts": [
+    "kind:trade-or-craft"
+   ],
+   "ids": [
+    "vocab:kavi",
+    "shabda:kavi-m"
+   ]
+  },
+  "कस्मात्": {
+   "id": "vocab:kasmat",
+   "prompts": []
+  },
+  "कस्य": {
+   "id": "vocab:kasya",
+   "prompts": []
+  },
+  "का": {
+   "id": "vocab:ka",
+   "prompts": [],
+   "ids": [
+    "vocab:ka",
+    "shabda:kim-f"
+   ],
+   "senses": {
+    "vocab:ka": "who? (f.)",
+    "shabda:kim-f": "who?"
+   }
+  },
+  "काकः": {
+   "id": "vocab:kaka",
+   "prompts": [
+    "kind:bird",
+    "syn:crow-or-owl"
+   ]
+  },
+  "कागदम्": {
+   "id": "vocab:kagada",
+   "prompts": []
+  },
+  "काफी": {
+   "id": "vocab:kaphi",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "कारयानम्": {
+   "id": "vocab:karayana",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "कारवेल्लः": {
+   "id": "vocab:karavella",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "कारागारम्": {
+   "id": "vocab:karagara",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "कार्त्तिकः": {
+   "id": "vocab:karttika",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "कार्पासः": {
+   "id": "vocab:karpasa",
+   "prompts": []
+  },
+  "कार्यम्": {
+   "id": "vocab:karya",
+   "prompts": []
+  },
+  "कार्यालयः": {
+   "id": "vocab:karyalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "कालः": {
+   "id": "vocab:kala",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "कालिन्दम्": {
+   "id": "vocab:kalinda",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "काष्ठम्": {
+   "id": "vocab:kastha",
+   "prompts": []
+  },
+  "कासः": {
+   "id": "vocab:kasa",
+   "prompts": [
+    "kind:disease"
+   ]
+  },
+  "किञ्चित्": {
+   "id": "vocab:kincit",
+   "prompts": []
+  },
+  "किन्तु": {
+   "id": "vocab:kintu",
+   "prompts": []
+  },
+  "किमर्थम्": {
+   "id": "vocab:kimartham",
+   "prompts": []
+  },
+  "किम्": {
+   "id": "vocab:kim",
+   "prompts": [],
+   "ids": [
+    "vocab:kim",
+    "vocab:kim-particle",
+    "shabda:kim-n"
+   ],
+   "senses": {
+    "vocab:kim": "what?",
+    "vocab:kim-particle": "what? (question marker)",
+    "shabda:kim-n": "what?"
+   }
+  },
+  "कियान्": {
+   "id": "vocab:kiyat",
+   "prompts": []
+  },
+  "कीटः": {
+   "id": "vocab:kita",
+   "prompts": [
+    "kind:reptile-or-insect"
+   ]
+  },
+  "कीदृशः": {
+   "id": "vocab:kidrsa",
+   "prompts": []
+  },
+  "कुक्कुटः": {
+   "id": "vocab:kukkuta",
+   "prompts": [
+    "kind:bird"
+   ]
+  },
+  "कुक्कुरः": {
+   "id": "vocab:kukkura",
+   "prompts": [
+    "kind:animal",
+    "syn:dog-or-jackal"
+   ]
+  },
+  "कुञ्चिका": {
+   "id": "vocab:kuncika",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "कुटुम्बम्": {
+   "id": "vocab:kutumba",
+   "prompts": []
+  },
+  "कुण्डलम्": {
+   "id": "vocab:kundala",
+   "prompts": [
+    "kind:ornament"
+   ]
+  },
+  "कुतः": {
+   "id": "vocab:kutah",
+   "prompts": []
+  },
+  "कुत्र": {
+   "id": "vocab:kutra",
+   "prompts": []
+  },
+  "कुमारः": {
+   "id": "vocab:kumara",
+   "prompts": [
+    "syn:child"
+   ]
+  },
+  "कुम्भकारः": {
+   "id": "vocab:kumbhakara",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "कुर्वन्": {
+   "id": "shabda:kurvat-m",
+   "prompts": []
+  },
+  "कुशलं वा": {
+   "id": "vocab:kusalam-va",
+   "prompts": []
+  },
+  "कुशलः": {
+   "id": "vocab:kusala",
+   "prompts": []
+  },
+  "कूपः": {
+   "id": "vocab:kupa",
+   "prompts": []
+  },
+  "कूर्परः": {
+   "id": "vocab:kurpara",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "कूर्मः": {
+   "id": "vocab:kurma",
+   "prompts": [
+    "kind:reptile-or-insect",
+    "kind:water-creature-or-plant"
+   ]
+  },
+  "कूष्माण्डः": {
+   "id": "vocab:kusmanda",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "कृते": {
+   "id": "vocab:krte",
+   "prompts": []
+  },
+  "कृपया": {
+   "id": "vocab:krpaya",
+   "prompts": []
+  },
+  "कृपा": {
+   "id": "vocab:krpa",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "कृशः": {
+   "id": "vocab:krsa",
+   "prompts": []
+  },
+  "कृषकः": {
+   "id": "vocab:krsaka",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "कृषीवलः": {
+   "id": "vocab:krsivala",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "कृष्णः": {
+   "id": "vocab:krsna",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "कृष्णफलकम्": {
+   "id": "vocab:krsnaphalaka",
+   "prompts": []
+  },
+  "केवलम्": {
+   "id": "vocab:kevalam",
+   "prompts": []
+  },
+  "केशः": {
+   "id": "vocab:kesa",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "कोकिलः": {
+   "id": "vocab:kokila",
+   "prompts": [
+    "kind:bird",
+    "syn:cuckoo"
+   ]
+  },
+  "कोणः": {
+   "id": "vocab:kona",
+   "prompts": []
+  },
+  "कौशेयम्": {
+   "id": "vocab:kauseya",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "क्रियापदम्": {
+   "id": "vocab:kriyapada",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "क्रीडनकम्": {
+   "id": "vocab:kridanaka",
+   "prompts": []
+  },
+  "क्रीडा": {
+   "id": "vocab:krida",
+   "prompts": []
+  },
+  "क्रीडाङ्गणम्": {
+   "id": "vocab:kridangana",
+   "prompts": []
+  },
+  "क्रुद्धः": {
+   "id": "vocab:kruddha",
+   "prompts": []
+  },
+  "क्रेता": {
+   "id": "vocab:kretr",
+   "prompts": []
+  },
+  "क्रोधः": {
+   "id": "vocab:krodha",
+   "prompts": [
+    "kind:feeling",
+    "syn:anger-or-fear"
+   ]
+  },
+  "क्षणः": {
+   "id": "vocab:ksana",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "क्षमा": {
+   "id": "vocab:ksama",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "क्षम्यताम्": {
+   "id": "vocab:ksamyatam",
+   "prompts": []
+  },
+  "क्षीरम्": {
+   "id": "vocab:ksira",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "क्षुत्": {
+   "id": "shabda:kshudh-f",
+   "prompts": []
+  },
+  "क्षुधा": {
+   "id": "vocab:ksudha",
+   "prompts": []
+  },
+  "क्षेत्रम्": {
+   "id": "vocab:ksetra",
+   "prompts": [
+    "kind:land"
+   ]
+  },
+  "खगः": {
+   "id": "vocab:khaga",
+   "prompts": [
+    "kind:bird",
+    "syn:bird"
+   ]
+  },
+  "खर्जूरम्": {
+   "id": "vocab:kharjura",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "खलु": {
+   "id": "vocab:khalu",
+   "prompts": []
+  },
+  "गगनम्": {
+   "id": "vocab:gagana",
+   "prompts": [
+    "syn:sky"
+   ]
+  },
+  "गच्छन्": {
+   "id": "shabda:gacchat-m",
+   "prompts": []
+  },
+  "गजः": {
+   "id": "vocab:gaja",
+   "prompts": [
+    "kind:animal",
+    "syn:elephant"
+   ]
+  },
+  "गणितम्": {
+   "id": "vocab:ganita",
+   "prompts": []
+  },
+  "गभीरः": {
+   "id": "vocab:gabhira",
+   "prompts": []
+  },
+  "गरीयान्": {
+   "id": "shabda:gariyas-m",
+   "prompts": []
+  },
+  "गर्दभः": {
+   "id": "vocab:gardabha",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "गर्वः": {
+   "id": "vocab:garva",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "गायकः": {
+   "id": "vocab:gayaka",
+   "prompts": [
+    "kind:art-or-skill",
+    "kind:trade-or-craft"
+   ]
+  },
+  "गायिका": {
+   "id": "vocab:gayika",
+   "prompts": [
+    "kind:art-or-skill",
+    "kind:trade-or-craft"
+   ]
+  },
+  "गिरिः": {
+   "id": "vocab:giri",
+   "prompts": [
+    "kind:place-in-nature",
+    "syn:mountain"
+   ]
+  },
+  "गीः": {
+   "id": "shabda:gir-f",
+   "prompts": [
+    "kind:speech-word",
+    "syn:sarasvati"
+   ]
+  },
+  "गीतम्": {
+   "id": "vocab:gita",
+   "prompts": [
+    "kind:art-or-skill"
+   ]
+  },
+  "गुणः": {
+   "id": "vocab:guna",
+   "prompts": []
+  },
+  "गुणी": {
+   "id": "shabda:gunin-m",
+   "prompts": []
+  },
+  "गुरुः": {
+   "id": "vocab:guru-m",
+   "prompts": [
+    "kind:priest-or-scholar"
+   ],
+   "ids": [
+    "vocab:guru-m",
+    "vocab:guru-adj",
+    "shabda:guru-m"
+   ],
+   "senses": {
+    "vocab:guru-m": "teacher, guru",
+    "vocab:guru-adj": "heavy",
+    "shabda:guru-m": "teacher"
+   }
+  },
+  "गुरुवासरः": {
+   "id": "vocab:guruvasara",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "गुल्फः": {
+   "id": "vocab:gulpha",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "गुहा": {
+   "id": "vocab:guha",
+   "prompts": [
+    "kind:place-in-nature"
+   ]
+  },
+  "गृध्रः": {
+   "id": "vocab:grdhra",
+   "prompts": [
+    "kind:bird"
+   ]
+  },
+  "गृहपाठः": {
+   "id": "vocab:grhapatha",
+   "prompts": []
+  },
+  "गृहम्": {
+   "id": "vocab:grha",
+   "prompts": [
+    "kind:building",
+    "syn:house"
+   ]
+  },
+  "गोधूमः": {
+   "id": "vocab:godhuma",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "गोपालः": {
+   "id": "vocab:gopala",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "गौः": {
+   "id": "vocab:go",
+   "prompts": [
+    "kind:animal",
+    "syn:cow-or-bull"
+   ],
+   "ids": [
+    "vocab:go",
+    "shabda:go-m",
+    "shabda:go-f"
+   ],
+   "senses": {
+    "vocab:go": "cow",
+    "shabda:go-m": "bull, ox",
+    "shabda:go-f": "cow"
+   }
+  },
+  "ग्रन्थः": {
+   "id": "vocab:grantha",
+   "prompts": []
+  },
+  "ग्रन्थालयः": {
+   "id": "vocab:granthalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "ग्रामः": {
+   "id": "vocab:grama",
+   "prompts": [
+    "syn:town"
+   ]
+  },
+  "ग्रामीणः": {
+   "id": "vocab:gramina",
+   "prompts": []
+  },
+  "ग्रीवा": {
+   "id": "vocab:griva",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "ग्रीष्मः": {
+   "id": "vocab:grisma",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "घटः": {
+   "id": "vocab:ghata",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "घटी": {
+   "id": "vocab:ghati",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "घण्टा": {
+   "id": "vocab:ghanta",
+   "prompts": [
+    "kind:household",
+    "kind:instrument",
+    "kind:ritual-thing"
+   ]
+  },
+  "घृतम्": {
+   "id": "vocab:ghrta",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "च": {
+   "id": "vocab:ca",
+   "prompts": []
+  },
+  "चक्रम्": {
+   "id": "vocab:cakra",
+   "prompts": []
+  },
+  "चक्षुः": {
+   "id": "shabda:chakshus-n",
+   "prompts": [
+    "kind:body-part",
+    "syn:eye"
+   ]
+  },
+  "चञ्चलः": {
+   "id": "vocab:cancala",
+   "prompts": []
+  },
+  "चटकः": {
+   "id": "vocab:cataka",
+   "prompts": [
+    "kind:bird"
+   ]
+  },
+  "चणकः": {
+   "id": "vocab:canaka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "चतुरः": {
+   "id": "vocab:catura",
+   "prompts": []
+  },
+  "चतुष्पथः": {
+   "id": "vocab:catuspatha",
+   "prompts": []
+  },
+  "चन्द्रः": {
+   "id": "vocab:candra",
+   "prompts": [
+    "kind:sky-thing",
+    "lore:deity",
+    "syn:moon"
+   ]
+  },
+  "चन्द्रमाः": {
+   "id": "shabda:chandramas-m",
+   "prompts": [
+    "kind:sky-thing",
+    "lore:deity",
+    "syn:moon"
+   ]
+  },
+  "चमसः": {
+   "id": "vocab:camasa",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "चरणः": {
+   "id": "vocab:carana",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "चलच्चित्रम्": {
+   "id": "vocab:calaccitra",
+   "prompts": []
+  },
+  "चषकः": {
+   "id": "vocab:casaka",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "चायम्": {
+   "id": "vocab:caya",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "चालकः": {
+   "id": "vocab:calaka",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "चिकित्सकः": {
+   "id": "vocab:cikitsaka",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "चिकित्सालयः": {
+   "id": "vocab:cikitsalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "चित्रकारः": {
+   "id": "vocab:citrakara",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "चित्रपतङ्गः": {
+   "id": "vocab:citrapatanga",
+   "prompts": [
+    "kind:reptile-or-insect"
+   ]
+  },
+  "चित्रमन्दिरम्": {
+   "id": "vocab:citramandira",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "चित्रम्": {
+   "id": "vocab:citra",
+   "prompts": []
+  },
+  "चिन्ता": {
+   "id": "vocab:cinta",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "चिन्ता मास्तु": {
+   "id": "vocab:cinta-mastu",
+   "prompts": []
+  },
+  "चिबुकम्": {
+   "id": "vocab:cibuka",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "चुल्ली": {
+   "id": "vocab:culli",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "चेत्": {
+   "id": "vocab:cet",
+   "prompts": []
+  },
+  "चैत्रः": {
+   "id": "vocab:caitra",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "चोरः": {
+   "id": "vocab:cora",
+   "prompts": [
+    "syn:servant-or-thief"
+   ]
+  },
+  "चोलः": {
+   "id": "vocab:cola",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "छत्रम्": {
+   "id": "vocab:chatra-n",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "छात्रः": {
+   "id": "vocab:chatra-m",
+   "prompts": []
+  },
+  "छात्रा": {
+   "id": "vocab:chatra-f",
+   "prompts": []
+  },
+  "छाया": {
+   "id": "vocab:chaya",
+   "prompts": []
+  },
+  "छायाचित्रम्": {
+   "id": "vocab:chayacitra",
+   "prompts": []
+  },
+  "छुरिका": {
+   "id": "vocab:churika",
+   "prompts": [
+    "kind:household",
+    "kind:weapon"
+   ]
+  },
+  "जगत्": {
+   "id": "vocab:jagat",
+   "prompts": [],
+   "ids": [
+    "vocab:jagat",
+    "shabda:jagat-n"
+   ]
+  },
+  "जङ्गमदूरवाणी": {
+   "id": "vocab:jangamaduravani",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "जनः": {
+   "id": "vocab:jana",
+   "prompts": [
+    "syn:person"
+   ],
+   "ids": [
+    "vocab:jana",
+    "shabda:jana-m"
+   ]
+  },
+  "जनकः": {
+   "id": "vocab:janaka",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "जननी": {
+   "id": "vocab:janani",
+   "prompts": [
+    "kind:relative"
+   ],
+   "ids": [
+    "vocab:janani",
+    "shabda:janani-f"
+   ]
+  },
+  "जन्तुशाला": {
+   "id": "vocab:jantusala",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "जन्म": {
+   "id": "shabda:janman-n",
+   "prompts": []
+  },
+  "जन्मदिनम्": {
+   "id": "vocab:janmadina",
+   "prompts": []
+  },
+  "जन्मदिनस्य शुभाशयाः": {
+   "id": "vocab:janmadinasya-subhasayah",
+   "prompts": []
+  },
+  "जम्बूः": {
+   "id": "vocab:jambu",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce",
+    "kind:tree"
+   ]
+  },
+  "जलम्": {
+   "id": "vocab:jala",
+   "prompts": [
+    "kind:food-or-drink",
+    "syn:water"
+   ]
+  },
+  "जलयानम्": {
+   "id": "vocab:jalayana",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "जानु": {
+   "id": "vocab:janu",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "जामाता": {
+   "id": "vocab:jamatr",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "जिह्वा": {
+   "id": "vocab:jihva",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "जीरकः": {
+   "id": "vocab:jiraka",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "जीर्णः": {
+   "id": "vocab:jirna",
+   "prompts": []
+  },
+  "जीवनम्": {
+   "id": "vocab:jivana",
+   "prompts": []
+  },
+  "ज्ञातम्": {
+   "id": "vocab:jnatam",
+   "prompts": []
+  },
+  "ज्ञानम्": {
+   "id": "vocab:jnana",
+   "prompts": [],
+   "ids": [
+    "vocab:jnana",
+    "shabda:jnana-n"
+   ]
+  },
+  "ज्ञानी": {
+   "id": "shabda:jnanin-m",
+   "prompts": [
+    "syn:wise-person"
+   ]
+  },
+  "ज्यैष्ठः": {
+   "id": "vocab:jyaistha",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "ज्योतिः": {
+   "id": "shabda:jyotis-n",
+   "prompts": [
+    "kind:fire-or-light",
+    "syn:ray-or-light"
+   ]
+  },
+  "ज्वरः": {
+   "id": "vocab:jvara",
+   "prompts": [
+    "kind:disease"
+   ]
+  },
+  "झटिति": {
+   "id": "vocab:jhatiti",
+   "prompts": []
+  },
+  "तक्रम्": {
+   "id": "vocab:takra",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "तक्षकः": {
+   "id": "vocab:taksaka",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "तडागः": {
+   "id": "vocab:tadaga",
+   "prompts": [
+    "kind:place-in-nature"
+   ]
+  },
+  "तण्डुलः": {
+   "id": "vocab:tandula",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "ततः": {
+   "id": "vocab:tatah",
+   "prompts": []
+  },
+  "तत्": {
+   "id": "vocab:tat",
+   "prompts": [],
+   "ids": [
+    "vocab:tat",
+    "shabda:tad-n"
+   ]
+  },
+  "तत्र": {
+   "id": "vocab:tatra",
+   "prompts": []
+  },
+  "तथा": {
+   "id": "vocab:tatha",
+   "prompts": []
+  },
+  "तदा": {
+   "id": "vocab:tada",
+   "prompts": []
+  },
+  "तन्तुवायः": {
+   "id": "vocab:tantuvaya",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "तपः": {
+   "id": "shabda:tapas-n",
+   "prompts": []
+  },
+  "तरङ्गः": {
+   "id": "vocab:taranga",
+   "prompts": []
+  },
+  "तरुणः": {
+   "id": "vocab:taruna",
+   "prompts": []
+  },
+  "तर्हि": {
+   "id": "vocab:tarhi",
+   "prompts": []
+  },
+  "तव": {
+   "id": "vocab:tava",
+   "prompts": []
+  },
+  "तस्य": {
+   "id": "vocab:tasya",
+   "prompts": []
+  },
+  "तस्याः": {
+   "id": "vocab:tasyah",
+   "prompts": []
+  },
+  "ताः": {
+   "id": "vocab:tah",
+   "prompts": []
+  },
+  "तानि": {
+   "id": "vocab:tani",
+   "prompts": []
+  },
+  "तारा": {
+   "id": "vocab:tara",
+   "prompts": [
+    "kind:sky-thing"
+   ]
+  },
+  "तावत्": {
+   "id": "vocab:tavat",
+   "prompts": []
+  },
+  "तिक्तः": {
+   "id": "vocab:tikta",
+   "prompts": []
+  },
+  "तिथिः": {
+   "id": "vocab:tithi",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "तिलः": {
+   "id": "vocab:tila",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "तीक्ष्णः": {
+   "id": "vocab:tiksna",
+   "prompts": []
+  },
+  "तु": {
+   "id": "vocab:tu",
+   "prompts": []
+  },
+  "तूष्णीम्": {
+   "id": "vocab:tusnim",
+   "prompts": []
+  },
+  "तृणम्": {
+   "id": "vocab:trna",
+   "prompts": [
+    "kind:herb-or-grass"
+   ]
+  },
+  "ते": {
+   "id": "vocab:te",
+   "prompts": []
+  },
+  "तेजः": {
+   "id": "shabda:tejas-n",
+   "prompts": [
+    "kind:fire-or-light",
+    "syn:ray-or-light"
+   ]
+  },
+  "तैलम्": {
+   "id": "vocab:taila",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "त्रिचक्रिका": {
+   "id": "vocab:tricakrika",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "त्वक्": {
+   "id": "vocab:tvac",
+   "prompts": [
+    "kind:body-part"
+   ],
+   "ids": [
+    "vocab:tvac",
+    "shabda:tvac-f"
+   ]
+  },
+  "त्वम्": {
+   "id": "vocab:tvam",
+   "prompts": [],
+   "ids": [
+    "vocab:tvam",
+    "shabda:yushmad"
+   ],
+   "senses": {
+    "vocab:tvam": "you (informal)",
+    "shabda:yushmad": "you"
+   }
+  },
+  "दक्षिणः": {
+   "id": "vocab:daksina",
+   "prompts": [
+    "kind:direction"
+   ]
+  },
+  "दक्षिणतः": {
+   "id": "vocab:daksinatah",
+   "prompts": []
+  },
+  "दण्डः": {
+   "id": "vocab:danda",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "दधि": {
+   "id": "vocab:dadhi",
+   "prompts": [
+    "kind:food-or-drink"
+   ],
+   "ids": [
+    "vocab:dadhi",
+    "shabda:dadhi-n"
+   ]
+  },
+  "दन्तः": {
+   "id": "vocab:danta",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "दन्तकूर्चः": {
+   "id": "vocab:dantakurca",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "दया": {
+   "id": "vocab:daya",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "दरिद्रः": {
+   "id": "vocab:daridra",
+   "prompts": []
+  },
+  "दर्पणः": {
+   "id": "vocab:darpana",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "दर्वी": {
+   "id": "vocab:darvi",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "दाडिमम्": {
+   "id": "vocab:dadima",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "दाता": {
+   "id": "shabda:datri-m",
+   "prompts": []
+  },
+  "दिक्": {
+   "id": "vocab:dis",
+   "prompts": [],
+   "ids": [
+    "vocab:dis",
+    "shabda:dish-f"
+   ]
+  },
+  "दिनम्": {
+   "id": "vocab:dina",
+   "prompts": [
+    "kind:time",
+    "syn:darkness-or-day"
+   ]
+  },
+  "दिनाङ्कः": {
+   "id": "vocab:dinanka",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "दिवसः": {
+   "id": "vocab:divasa",
+   "prompts": [
+    "kind:time",
+    "syn:darkness-or-day"
+   ]
+  },
+  "दिवा": {
+   "id": "vocab:diva",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "दीपः": {
+   "id": "vocab:dipa",
+   "prompts": [
+    "kind:fire-or-light",
+    "kind:household",
+    "kind:ritual-thing"
+   ]
+  },
+  "दीर्घः": {
+   "id": "vocab:dirgha",
+   "prompts": []
+  },
+  "दुःखम्": {
+   "id": "vocab:duhkha",
+   "prompts": [
+    "kind:feeling",
+    "syn:joy-or-sorrow"
+   ]
+  },
+  "दुःखितः": {
+   "id": "vocab:duhkhita",
+   "prompts": []
+  },
+  "दुग्धम्": {
+   "id": "vocab:dugdha",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "दुर्गम्": {
+   "id": "vocab:durga",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "दुर्बलः": {
+   "id": "vocab:durbala",
+   "prompts": []
+  },
+  "दुष्टः": {
+   "id": "vocab:dusta",
+   "prompts": []
+  },
+  "दुहिता": {
+   "id": "vocab:duhitr",
+   "prompts": [
+    "kind:relative"
+   ],
+   "ids": [
+    "vocab:duhitr",
+    "shabda:duhitri-f"
+   ]
+  },
+  "दूतः": {
+   "id": "vocab:duta",
+   "prompts": [
+    "kind:ruler-or-officer"
+   ]
+  },
+  "दूरदर्शनम्": {
+   "id": "vocab:duradarsana",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "दूरवाणी": {
+   "id": "vocab:duravani",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "दूरे": {
+   "id": "vocab:dure",
+   "prompts": []
+  },
+  "देवः": {
+   "id": "vocab:deva",
+   "prompts": [
+    "kind:celestial-being",
+    "syn:god"
+   ],
+   "ids": [
+    "vocab:deva",
+    "shabda:deva-m"
+   ]
+  },
+  "देवालयः": {
+   "id": "vocab:devalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "देवी": {
+   "id": "vocab:devi",
+   "prompts": [
+    "kind:celestial-being",
+    "syn:god"
+   ],
+   "ids": [
+    "vocab:devi",
+    "shabda:devi-f"
+   ]
+  },
+  "देशः": {
+   "id": "vocab:desa",
+   "prompts": []
+  },
+  "देहः": {
+   "id": "vocab:deha",
+   "prompts": [
+    "syn:body"
+   ]
+  },
+  "दौहित्रः": {
+   "id": "vocab:dauhitra",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "द्राक्षा": {
+   "id": "vocab:draksa",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "द्रोणी": {
+   "id": "vocab:droni",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "द्वाः": {
+   "id": "shabda:dvar-f",
+   "prompts": []
+  },
+  "द्वारम्": {
+   "id": "vocab:dvara",
+   "prompts": []
+  },
+  "द्विचक्रिका": {
+   "id": "vocab:dvicakrika",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "द्वीपः": {
+   "id": "vocab:dvipa",
+   "prompts": [
+    "kind:place-in-nature"
+   ]
+  },
+  "धनम्": {
+   "id": "vocab:dhana",
+   "prompts": [
+    "kind:wealth-kind",
+    "syn:wealth"
+   ]
+  },
+  "धनिकः": {
+   "id": "vocab:dhanika",
+   "prompts": []
+  },
+  "धनुः": {
+   "id": "shabda:dhanus-n",
+   "prompts": [
+    "kind:weapon",
+    "syn:bow"
+   ]
+  },
+  "धन्यवादः": {
+   "id": "vocab:dhanyavadah",
+   "prompts": []
+  },
+  "धर्मः": {
+   "id": "vocab:dharma",
+   "prompts": [
+    "syn:sin-or-merit"
+   ]
+  },
+  "धर्मशाला": {
+   "id": "vocab:dharmasala",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "धवलः": {
+   "id": "vocab:dhavala",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "धान्यकम्": {
+   "id": "vocab:dhanyaka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:herb-or-grass"
+   ]
+  },
+  "धान्यम्": {
+   "id": "vocab:dhanya",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce",
+    "kind:wealth-kind"
+   ]
+  },
+  "धिक्": {
+   "id": "vocab:dhik",
+   "prompts": []
+  },
+  "धीमान्": {
+   "id": "shabda:dhimat-m",
+   "prompts": [
+    "syn:wise-person"
+   ]
+  },
+  "धीरः": {
+   "id": "vocab:dhira",
+   "prompts": []
+  },
+  "धीवरः": {
+   "id": "vocab:dhivara",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "धूमः": {
+   "id": "vocab:dhuma",
+   "prompts": []
+  },
+  "धूलिः": {
+   "id": "vocab:dhuli",
+   "prompts": []
+  },
+  "धूसरः": {
+   "id": "vocab:dhusara",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "धेनुः": {
+   "id": "vocab:dhenu",
+   "prompts": [
+    "kind:animal",
+    "syn:cow-or-bull"
+   ],
+   "ids": [
+    "vocab:dhenu",
+    "shabda:dhenu-f"
+   ]
+  },
+  "धैर्यम्": {
+   "id": "vocab:dhairya",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "न": {
+   "id": "vocab:na",
+   "prompts": []
+  },
+  "न ज्ञातम्": {
+   "id": "vocab:na-jnatam",
+   "prompts": []
+  },
+  "नकुलः": {
+   "id": "vocab:nakula",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "नक्तम्": {
+   "id": "vocab:naktam",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "नक्रः": {
+   "id": "vocab:nakra",
+   "prompts": [
+    "kind:reptile-or-insect",
+    "kind:water-creature-or-plant"
+   ]
+  },
+  "नक्षत्रम्": {
+   "id": "vocab:naksatra",
+   "prompts": [
+    "kind:sky-thing"
+   ]
+  },
+  "नखः": {
+   "id": "vocab:nakha",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "नगरम्": {
+   "id": "vocab:nagara",
+   "prompts": [
+    "syn:town"
+   ]
+  },
+  "नदी": {
+   "id": "vocab:nadi",
+   "prompts": [
+    "kind:place-in-nature",
+    "syn:river"
+   ],
+   "ids": [
+    "vocab:nadi",
+    "shabda:nadi-f"
+   ]
+  },
+  "ननु": {
+   "id": "vocab:nanu",
+   "prompts": []
+  },
+  "नमः": {
+   "id": "vocab:namah",
+   "prompts": []
+  },
+  "नमस्कारः": {
+   "id": "vocab:namaskarah",
+   "prompts": []
+  },
+  "नमस्ते": {
+   "id": "vocab:namaste",
+   "prompts": []
+  },
+  "नमो नमः": {
+   "id": "vocab:namo-namah",
+   "prompts": []
+  },
+  "नयनम्": {
+   "id": "vocab:nayana",
+   "prompts": [
+    "kind:body-part",
+    "syn:eye"
+   ]
+  },
+  "नरः": {
+   "id": "vocab:nara",
+   "prompts": [
+    "syn:person"
+   ],
+   "ids": [
+    "vocab:nara",
+    "shabda:nara-m"
+   ]
+  },
+  "नर्तकः": {
+   "id": "vocab:nartaka",
+   "prompts": [
+    "kind:art-or-skill",
+    "kind:trade-or-craft"
+   ]
+  },
+  "नर्तकी": {
+   "id": "vocab:nartaki",
+   "prompts": [
+    "kind:art-or-skill",
+    "kind:trade-or-craft"
+   ]
+  },
+  "नवः": {
+   "id": "vocab:nava",
+   "prompts": []
+  },
+  "नवनीतम्": {
+   "id": "vocab:navanita",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "नागरिकः": {
+   "id": "vocab:nagarika",
+   "prompts": []
+  },
+  "नाणकम्": {
+   "id": "vocab:nanaka",
+   "prompts": [
+    "kind:wealth-kind"
+   ]
+  },
+  "नापितः": {
+   "id": "vocab:napita",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "नाम": {
+   "id": "vocab:naman",
+   "prompts": [
+    "kind:speech-word"
+   ],
+   "ids": [
+    "vocab:naman",
+    "shabda:naman-n"
+   ]
+  },
+  "नारङ्गम्": {
+   "id": "vocab:naranga",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "नारिकेलः": {
+   "id": "vocab:narikela",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce",
+    "kind:tree"
+   ]
+  },
+  "नारी": {
+   "id": "vocab:nari",
+   "prompts": [
+    "syn:woman"
+   ],
+   "ids": [
+    "vocab:nari",
+    "shabda:nari-f"
+   ]
+  },
+  "नाविकः": {
+   "id": "vocab:navika",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "नासिका": {
+   "id": "vocab:nasika",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "निद्रा": {
+   "id": "vocab:nidra",
+   "prompts": []
+  },
+  "निमेषः": {
+   "id": "vocab:nimesa",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "निम्बूकः": {
+   "id": "vocab:nimbuka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "निर्मलः": {
+   "id": "vocab:nirmala",
+   "prompts": []
+  },
+  "निशा": {
+   "id": "vocab:nisa",
+   "prompts": [
+    "kind:time",
+    "syn:night"
+   ]
+  },
+  "नीचः": {
+   "id": "vocab:nica",
+   "prompts": []
+  },
+  "नीचैः": {
+   "id": "vocab:nicaih",
+   "prompts": []
+  },
+  "नीडम्": {
+   "id": "vocab:nida",
+   "prompts": []
+  },
+  "नीलः": {
+   "id": "vocab:nila",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "नूतनः": {
+   "id": "vocab:nutana",
+   "prompts": []
+  },
+  "नूनम्": {
+   "id": "vocab:nunam",
+   "prompts": []
+  },
+  "नूपुरम्": {
+   "id": "vocab:nupura",
+   "prompts": [
+    "kind:ornament"
+   ]
+  },
+  "नेता": {
+   "id": "vocab:netr",
+   "prompts": [
+    "kind:ruler-or-officer"
+   ],
+   "ids": [
+    "vocab:netr",
+    "shabda:netri-m"
+   ]
+  },
+  "नेत्रम्": {
+   "id": "vocab:netra",
+   "prompts": [
+    "kind:body-part",
+    "syn:eye"
+   ]
+  },
+  "नौः": {
+   "id": "vocab:nau",
+   "prompts": [
+    "kind:vehicle"
+   ],
+   "ids": [
+    "vocab:nau",
+    "shabda:nau-f"
+   ]
+  },
+  "नौका": {
+   "id": "vocab:nauka",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "न्यायाधीशः": {
+   "id": "vocab:nyayadhisa",
+   "prompts": [
+    "kind:ruler-or-officer"
+   ]
+  },
+  "न्यायालयः": {
+   "id": "vocab:nyayalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "न्यूनः": {
+   "id": "vocab:nyuna",
+   "prompts": []
+  },
+  "पक्वः": {
+   "id": "vocab:pakva",
+   "prompts": []
+  },
+  "पक्वान्नम्": {
+   "id": "vocab:pakvanna",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "पक्षः": {
+   "id": "vocab:paksa",
+   "prompts": [
+    "kind:time"
+   ],
+   "ids": [
+    "vocab:paksa",
+    "vocab:paksa-fortnight"
+   ],
+   "senses": {
+    "vocab:paksa": "wing",
+    "vocab:paksa-fortnight": "fortnight"
+   }
+  },
+  "पक्षी": {
+   "id": "vocab:paksin",
+   "prompts": [
+    "kind:bird",
+    "syn:bird"
+   ],
+   "ids": [
+    "vocab:paksin",
+    "shabda:pakshin-m"
+   ]
+  },
+  "पण्यशाला": {
+   "id": "vocab:panyasala",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "पतिः": {
+   "id": "vocab:pati",
+   "prompts": [
+    "kind:relative",
+    "syn:wife-or-husband"
+   ],
+   "ids": [
+    "vocab:pati",
+    "shabda:pati-m"
+   ]
+  },
+  "पत्तनम्": {
+   "id": "vocab:pattana",
+   "prompts": [
+    "syn:town"
+   ]
+  },
+  "पत्नी": {
+   "id": "vocab:patni",
+   "prompts": [
+    "kind:relative",
+    "syn:wife-or-husband"
+   ]
+  },
+  "पत्रपेटिका": {
+   "id": "vocab:patrapetika",
+   "prompts": []
+  },
+  "पत्रम्": {
+   "id": "vocab:patra",
+   "prompts": [
+    "kind:plant-part"
+   ],
+   "ids": [
+    "vocab:patra",
+    "vocab:patra-letter"
+   ],
+   "senses": {
+    "vocab:patra": "leaf",
+    "vocab:patra-letter": "letter"
+   }
+  },
+  "पत्रवाहकः": {
+   "id": "vocab:patravahaka",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "पत्रालयः": {
+   "id": "vocab:patralaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "पनसः": {
+   "id": "vocab:panasa",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce",
+    "kind:tree"
+   ]
+  },
+  "पन्थाः": {
+   "id": "shabda:pathin-m",
+   "prompts": [
+    "syn:path"
+   ]
+  },
+  "पयः": {
+   "id": "shabda:payas-n",
+   "prompts": [
+    "kind:food-or-drink",
+    "syn:water"
+   ]
+  },
+  "परन्तु": {
+   "id": "vocab:parantu",
+   "prompts": []
+  },
+  "परश्वः": {
+   "id": "vocab:parasvah",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "परह्यः": {
+   "id": "vocab:parahyah",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "परिचारिका": {
+   "id": "vocab:paricarika",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "परितः": {
+   "id": "vocab:paritah",
+   "prompts": []
+  },
+  "परिवारः": {
+   "id": "vocab:parivara",
+   "prompts": []
+  },
+  "परीक्षा": {
+   "id": "vocab:pariksa",
+   "prompts": []
+  },
+  "पर्णम्": {
+   "id": "vocab:parna",
+   "prompts": [
+    "kind:plant-part"
+   ]
+  },
+  "पर्याप्तम्": {
+   "id": "vocab:paryaptam",
+   "prompts": []
+  },
+  "पर्वतः": {
+   "id": "vocab:parvata",
+   "prompts": [
+    "kind:place-in-nature",
+    "syn:mountain"
+   ]
+  },
+  "पलाण्डुः": {
+   "id": "vocab:palandu",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "पशुः": {
+   "id": "vocab:pasu",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "पश्चात्": {
+   "id": "vocab:pascat",
+   "prompts": []
+  },
+  "पश्चिमः": {
+   "id": "vocab:pascima",
+   "prompts": [
+    "kind:direction"
+   ]
+  },
+  "पाकः": {
+   "id": "vocab:paka",
+   "prompts": []
+  },
+  "पाकशाला": {
+   "id": "vocab:pakasala",
+   "prompts": []
+  },
+  "पाचकः": {
+   "id": "vocab:pacaka",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "पाटलः": {
+   "id": "vocab:patala",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "पाठः": {
+   "id": "vocab:patha",
+   "prompts": []
+  },
+  "पाठशाला": {
+   "id": "vocab:pathasala",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "पात्रम्": {
+   "id": "vocab:paatra-vessel",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "पादः": {
+   "id": "vocab:pada",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "पादकन्दुकः": {
+   "id": "vocab:padakanduka",
+   "prompts": []
+  },
+  "पादत्राणम्": {
+   "id": "vocab:padatrana",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "पादरक्षा": {
+   "id": "vocab:padaraksa",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "पादुका": {
+   "id": "vocab:paduka",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "पानीयम्": {
+   "id": "vocab:paniya",
+   "prompts": [
+    "kind:food-or-drink",
+    "syn:water"
+   ]
+  },
+  "पायसम्": {
+   "id": "vocab:payasa",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "पार्श्वम्": {
+   "id": "vocab:parsva",
+   "prompts": []
+  },
+  "पाषाणः": {
+   "id": "vocab:pasana",
+   "prompts": []
+  },
+  "पिङ्गलः": {
+   "id": "vocab:pingala",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "पिता": {
+   "id": "vocab:pitr",
+   "prompts": [
+    "kind:relative"
+   ],
+   "ids": [
+    "vocab:pitr",
+    "shabda:pitri-m"
+   ]
+  },
+  "पितामहः": {
+   "id": "vocab:pitamaha",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "पितामही": {
+   "id": "vocab:pitamahi",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "पितृव्यः": {
+   "id": "vocab:pitrvya",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "पितृष्वसा": {
+   "id": "vocab:pitrsvasr",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "पिपासा": {
+   "id": "vocab:pipasa",
+   "prompts": []
+  },
+  "पिपासितः": {
+   "id": "vocab:pipasita",
+   "prompts": []
+  },
+  "पिपीलिका": {
+   "id": "vocab:pipilika",
+   "prompts": [
+    "kind:reptile-or-insect"
+   ]
+  },
+  "पिष्टम्": {
+   "id": "vocab:pista",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "पीठम्": {
+   "id": "vocab:pitha",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "पीतः": {
+   "id": "vocab:pita",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "पुच्छम्": {
+   "id": "vocab:puccha",
+   "prompts": []
+  },
+  "पुत्रः": {
+   "id": "vocab:putra",
+   "prompts": [
+    "kind:relative",
+    "syn:child"
+   ]
+  },
+  "पुत्री": {
+   "id": "vocab:putri",
+   "prompts": [
+    "kind:relative",
+    "syn:child"
+   ]
+  },
+  "पुनः": {
+   "id": "vocab:punah",
+   "prompts": []
+  },
+  "पुनः वदतु": {
+   "id": "vocab:punah-vadatu",
+   "prompts": []
+  },
+  "पुनर्मिलामः": {
+   "id": "vocab:punarmilamah",
+   "prompts": []
+  },
+  "पुरतः": {
+   "id": "vocab:puratah",
+   "prompts": []
+  },
+  "पुरा": {
+   "id": "vocab:pura",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "पुरातनः": {
+   "id": "vocab:puratana",
+   "prompts": []
+  },
+  "पुरुषः": {
+   "id": "vocab:purusa",
+   "prompts": [
+    "syn:person"
+   ]
+  },
+  "पुष्पम्": {
+   "id": "vocab:puspa",
+   "prompts": [
+    "kind:flower-or-creeper",
+    "kind:plant-part"
+   ],
+   "ids": [
+    "vocab:puspa",
+    "shabda:pushpa-n"
+   ]
+  },
+  "पुस्तकम्": {
+   "id": "vocab:pustaka",
+   "prompts": [],
+   "ids": [
+    "vocab:pustaka",
+    "shabda:pustaka-n"
+   ]
+  },
+  "पुस्तकालयः": {
+   "id": "vocab:pustakalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "पूर्णः": {
+   "id": "vocab:purna",
+   "prompts": []
+  },
+  "पूर्वः": {
+   "id": "vocab:purva",
+   "prompts": [
+    "kind:direction"
+   ]
+  },
+  "पूर्वम्": {
+   "id": "vocab:purvam",
+   "prompts": []
+  },
+  "पृथक्": {
+   "id": "vocab:prthak",
+   "prompts": []
+  },
+  "पृथिवी": {
+   "id": "vocab:prthivi",
+   "prompts": [
+    "syn:earth"
+   ]
+  },
+  "पृष्ठतः": {
+   "id": "vocab:prsthatah",
+   "prompts": []
+  },
+  "पृष्ठम्": {
+   "id": "vocab:prstha",
+   "prompts": [
+    "kind:body-part"
+   ],
+   "ids": [
+    "vocab:prstha",
+    "vocab:prstha-page"
+   ],
+   "senses": {
+    "vocab:prstha": "back",
+    "vocab:prstha-page": "page"
+   }
+  },
+  "पेटिका": {
+   "id": "vocab:petika",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "पेयम्": {
+   "id": "vocab:peya",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "पोतः": {
+   "id": "vocab:pota",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "पौत्रः": {
+   "id": "vocab:pautra",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "पौत्री": {
+   "id": "vocab:pautri",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "पौषः": {
+   "id": "vocab:pausa",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "प्रकाशः": {
+   "id": "vocab:prakasa",
+   "prompts": [
+    "kind:fire-or-light",
+    "syn:ray-or-light"
+   ]
+  },
+  "प्रकृतिः": {
+   "id": "vocab:prakrti",
+   "prompts": []
+  },
+  "प्रकोष्ठः": {
+   "id": "vocab:prakostha",
+   "prompts": []
+  },
+  "प्रति": {
+   "id": "vocab:prati",
+   "prompts": []
+  },
+  "प्रतिवेशी": {
+   "id": "vocab:prativesin",
+   "prompts": []
+  },
+  "प्रथमः": {
+   "id": "vocab:prathama",
+   "prompts": []
+  },
+  "प्रधानाचार्यः": {
+   "id": "vocab:pradhanacarya",
+   "prompts": [
+    "kind:priest-or-scholar"
+   ]
+  },
+  "प्रभातम्": {
+   "id": "vocab:prabhata",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "प्रवासः": {
+   "id": "vocab:pravasa",
+   "prompts": []
+  },
+  "प्रश्नः": {
+   "id": "vocab:prasna",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "प्रसन्नः": {
+   "id": "vocab:prasanna",
+   "prompts": []
+  },
+  "प्रसिद्धः": {
+   "id": "vocab:prasiddha",
+   "prompts": []
+  },
+  "प्रातः": {
+   "id": "vocab:pratah",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "प्रातःकालः": {
+   "id": "vocab:pratahkala",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "प्रातराशः": {
+   "id": "vocab:pratarasa",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "प्रायः": {
+   "id": "vocab:prayah",
+   "prompts": []
+  },
+  "प्रावारकः": {
+   "id": "vocab:pravaraka",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "प्रावृट्": {
+   "id": "vocab:pravrs",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "प्रासादः": {
+   "id": "vocab:prasada",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "प्रियः": {
+   "id": "vocab:priya",
+   "prompts": []
+  },
+  "प्रेम": {
+   "id": "vocab:preman",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "फलकम्": {
+   "id": "vocab:phalaka",
+   "prompts": []
+  },
+  "फलम्": {
+   "id": "vocab:phala",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:plant-part",
+    "kind:produce"
+   ],
+   "ids": [
+    "vocab:phala",
+    "shabda:phala-n"
+   ]
+  },
+  "फलरसः": {
+   "id": "vocab:phalarasa",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "फाल्गुनः": {
+   "id": "vocab:phalguna",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "बकः": {
+   "id": "vocab:baka",
+   "prompts": [
+    "kind:bird"
+   ]
+  },
+  "बदरम्": {
+   "id": "vocab:badara",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "बन्धुः": {
+   "id": "vocab:bandhu",
+   "prompts": [
+    "kind:relative",
+    "syn:friend-or-enemy"
+   ]
+  },
+  "बलम्": {
+   "id": "vocab:bala-n",
+   "prompts": []
+  },
+  "बलवान्": {
+   "id": "vocab:balavat",
+   "prompts": [],
+   "ids": [
+    "vocab:balavat",
+    "shabda:balavat-m"
+   ]
+  },
+  "बहिः": {
+   "id": "vocab:bahih",
+   "prompts": []
+  },
+  "बहु": {
+   "id": "vocab:bahu-adv",
+   "prompts": []
+  },
+  "बहु समीचीनम्": {
+   "id": "vocab:bahu-samicinam",
+   "prompts": []
+  },
+  "बहुः": {
+   "id": "vocab:bahu-adj",
+   "prompts": []
+  },
+  "बहुधा": {
+   "id": "vocab:bahudha",
+   "prompts": []
+  },
+  "बालः": {
+   "id": "vocab:bala-m",
+   "prompts": [
+    "syn:child"
+   ]
+  },
+  "बालकः": {
+   "id": "vocab:balaka",
+   "prompts": [
+    "syn:child"
+   ],
+   "ids": [
+    "vocab:balaka",
+    "shabda:balaka-m"
+   ]
+  },
+  "बालिका": {
+   "id": "vocab:balika",
+   "prompts": [
+    "syn:child"
+   ],
+   "ids": [
+    "vocab:balika",
+    "shabda:balika-f"
+   ]
+  },
+  "बाहुः": {
+   "id": "vocab:bahu-m",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "बिडालः": {
+   "id": "vocab:bidala",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "बीजम्": {
+   "id": "vocab:bija",
+   "prompts": [
+    "kind:plant-part"
+   ]
+  },
+  "बुद्धिः": {
+   "id": "vocab:buddhi",
+   "prompts": [],
+   "ids": [
+    "vocab:buddhi",
+    "shabda:buddhi-f"
+   ]
+  },
+  "बुद्धिमान्": {
+   "id": "vocab:buddhimat",
+   "prompts": [
+    "syn:wise-person"
+   ]
+  },
+  "बुधवासरः": {
+   "id": "vocab:budhavasara",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "बुभुक्षितः": {
+   "id": "vocab:bubhuksita",
+   "prompts": []
+  },
+  "ब्रह्म": {
+   "id": "shabda:brahman-n",
+   "prompts": []
+  },
+  "ब्रह्मा": {
+   "id": "shabda:brahman-m",
+   "prompts": [
+    "lore:deity",
+    "syn:brahma"
+   ]
+  },
+  "भक्तिः": {
+   "id": "vocab:bhakti",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "भगवान्": {
+   "id": "shabda:bhagavat-m",
+   "prompts": [
+    "lore:deity",
+    "syn:god"
+   ]
+  },
+  "भगिनी": {
+   "id": "vocab:bhagini",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "भयम्": {
+   "id": "vocab:bhaya",
+   "prompts": [
+    "kind:feeling",
+    "syn:anger-or-fear"
+   ]
+  },
+  "भल्लूकः": {
+   "id": "vocab:bhalluka",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "भवतः": {
+   "id": "vocab:bhavatah",
+   "prompts": []
+  },
+  "भवतः नाम किम्": {
+   "id": "vocab:bhavatah-nama-kim",
+   "prompts": []
+  },
+  "भवती": {
+   "id": "vocab:bhavati-pronoun",
+   "prompts": [],
+   "ids": [
+    "vocab:bhavati-pronoun",
+    "shabda:bhavati-f"
+   ]
+  },
+  "भवत्याः": {
+   "id": "vocab:bhavatyah",
+   "prompts": []
+  },
+  "भवत्याः नाम किम्": {
+   "id": "vocab:bhavatyah-nama-kim",
+   "prompts": []
+  },
+  "भवनम्": {
+   "id": "vocab:bhavana",
+   "prompts": [
+    "kind:building",
+    "syn:house"
+   ]
+  },
+  "भवान्": {
+   "id": "vocab:bhavan",
+   "prompts": [],
+   "ids": [
+    "vocab:bhavan",
+    "shabda:bhavat-m"
+   ]
+  },
+  "भाद्रपदः": {
+   "id": "vocab:bhadrapada",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "भानुः": {
+   "id": "shabda:bhanu-m",
+   "prompts": [
+    "syn:ray-or-light",
+    "syn:sun"
+   ]
+  },
+  "भारः": {
+   "id": "vocab:bhara",
+   "prompts": []
+  },
+  "भार्या": {
+   "id": "vocab:bharya",
+   "prompts": [
+    "kind:relative",
+    "syn:wife-or-husband"
+   ]
+  },
+  "भावः": {
+   "id": "vocab:bhava",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "भाषा": {
+   "id": "vocab:bhasa",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "भिक्षुकः": {
+   "id": "vocab:bhiksuka",
+   "prompts": []
+  },
+  "भित्तिः": {
+   "id": "vocab:bhitti",
+   "prompts": []
+  },
+  "भिन्नः": {
+   "id": "vocab:bhinna",
+   "prompts": []
+  },
+  "भिषक्": {
+   "id": "shabda:bhishaj-m",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "भीतः": {
+   "id": "vocab:bhita",
+   "prompts": []
+  },
+  "भूः": {
+   "id": "shabda:bhu-f",
+   "prompts": [
+    "syn:earth"
+   ]
+  },
+  "भूकम्पः": {
+   "id": "vocab:bhukampa",
+   "prompts": []
+  },
+  "भूतकालः": {
+   "id": "vocab:bhutakala",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "भूमिः": {
+   "id": "vocab:bhumi",
+   "prompts": [
+    "kind:land",
+    "syn:earth"
+   ],
+   "ids": [
+    "vocab:bhumi",
+    "shabda:bhumi-f"
+   ],
+   "senses": {
+    "vocab:bhumi": "ground, land",
+    "shabda:bhumi-f": "earth, ground"
+   }
+  },
+  "भृत्यः": {
+   "id": "vocab:bhrtya",
+   "prompts": [
+    "kind:trade-or-craft",
+    "syn:servant-or-thief"
+   ]
+  },
+  "भोजनम्": {
+   "id": "vocab:bhojana",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "भोजनालयः": {
+   "id": "vocab:bhojanalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "भ्रमरः": {
+   "id": "vocab:bhramara",
+   "prompts": [
+    "kind:reptile-or-insect",
+    "syn:bee"
+   ]
+  },
+  "भ्राता": {
+   "id": "vocab:bhratr",
+   "prompts": [
+    "kind:relative"
+   ],
+   "ids": [
+    "vocab:bhratr",
+    "shabda:bhratri-m"
+   ]
+  },
+  "भ्रूः": {
+   "id": "vocab:bhru",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "मकरः": {
+   "id": "vocab:makara",
+   "prompts": [
+    "kind:reptile-or-insect",
+    "kind:water-creature-or-plant"
+   ]
+  },
+  "मक्षिका": {
+   "id": "vocab:maksika",
+   "prompts": [
+    "kind:reptile-or-insect"
+   ]
+  },
+  "मङ्गलवासरः": {
+   "id": "vocab:mangalavasara",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "मञ्चः": {
+   "id": "vocab:manca",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "मणिबन्धः": {
+   "id": "vocab:manibandha",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "मण्डूकः": {
+   "id": "vocab:manduka",
+   "prompts": [
+    "kind:water-creature-or-plant",
+    "syn:fish-or-frog"
+   ]
+  },
+  "मतिः": {
+   "id": "shabda:mati-f",
+   "prompts": []
+  },
+  "मत्स्यः": {
+   "id": "vocab:matsya",
+   "prompts": [
+    "kind:water-creature-or-plant",
+    "syn:fish-or-frog"
+   ]
+  },
+  "मधु": {
+   "id": "vocab:madhu",
+   "prompts": [
+    "kind:food-or-drink"
+   ],
+   "ids": [
+    "vocab:madhu",
+    "shabda:madhu-n"
+   ]
+  },
+  "मधुकरः": {
+   "id": "vocab:madhukara",
+   "prompts": [
+    "kind:reptile-or-insect",
+    "syn:bee"
+   ]
+  },
+  "मधुरः": {
+   "id": "vocab:madhura",
+   "prompts": []
+  },
+  "मध्यम्": {
+   "id": "vocab:madhya",
+   "prompts": []
+  },
+  "मध्याह्नः": {
+   "id": "vocab:madhyahna",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "मध्ये": {
+   "id": "vocab:madhye",
+   "prompts": []
+  },
+  "मनः": {
+   "id": "vocab:manas",
+   "prompts": [
+    "syn:mind"
+   ],
+   "ids": [
+    "vocab:manas",
+    "shabda:manas-n"
+   ]
+  },
+  "मनुष्यः": {
+   "id": "vocab:manusya",
+   "prompts": [
+    "syn:person"
+   ]
+  },
+  "मन्त्री": {
+   "id": "vocab:mantrin",
+   "prompts": [
+    "kind:ruler-or-officer"
+   ],
+   "ids": [
+    "vocab:mantrin",
+    "shabda:mantrin-m"
+   ]
+  },
+  "मन्दः": {
+   "id": "vocab:manda",
+   "prompts": []
+  },
+  "मन्दम्": {
+   "id": "vocab:mandam",
+   "prompts": []
+  },
+  "मन्दिरम्": {
+   "id": "vocab:mandira",
+   "prompts": [
+    "kind:building",
+    "syn:house"
+   ]
+  },
+  "मम": {
+   "id": "vocab:mama",
+   "prompts": []
+  },
+  "मम नाम": {
+   "id": "vocab:mama-nama",
+   "prompts": []
+  },
+  "मयूरः": {
+   "id": "vocab:mayura",
+   "prompts": [
+    "kind:bird",
+    "syn:peacock"
+   ]
+  },
+  "मरीचम्": {
+   "id": "vocab:marica",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "मरुत्": {
+   "id": "shabda:marut-m",
+   "prompts": [
+    "syn:wind"
+   ]
+  },
+  "मलम्": {
+   "id": "vocab:mala-n",
+   "prompts": []
+  },
+  "मलिनः": {
+   "id": "vocab:malina",
+   "prompts": []
+  },
+  "मशकः": {
+   "id": "vocab:masaka",
+   "prompts": [
+    "kind:reptile-or-insect"
+   ]
+  },
+  "मसी": {
+   "id": "vocab:masi",
+   "prompts": []
+  },
+  "मस्तिष्कम्": {
+   "id": "vocab:mastiska",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "महती": {
+   "id": "shabda:mahati-f",
+   "prompts": []
+  },
+  "महत्": {
+   "id": "shabda:mahat-n",
+   "prompts": []
+  },
+  "महान्": {
+   "id": "vocab:mahat",
+   "prompts": [],
+   "ids": [
+    "vocab:mahat",
+    "shabda:mahat-m"
+   ],
+   "senses": {
+    "vocab:mahat": "big, great",
+    "shabda:mahat-m": "great"
+   }
+  },
+  "महाविद्यालयः": {
+   "id": "vocab:mahavidyalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "महिला": {
+   "id": "vocab:mahila",
+   "prompts": [
+    "syn:woman"
+   ]
+  },
+  "महिषः": {
+   "id": "vocab:mahisa",
+   "prompts": [
+    "kind:animal",
+    "syn:boar-or-buffalo"
+   ]
+  },
+  "मा": {
+   "id": "vocab:ma",
+   "prompts": []
+  },
+  "मांसम्": {
+   "id": "vocab:mamsa",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "माघः": {
+   "id": "vocab:magha",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "माता": {
+   "id": "vocab:matr",
+   "prompts": [
+    "kind:relative"
+   ],
+   "ids": [
+    "vocab:matr",
+    "shabda:matri-f"
+   ]
+  },
+  "मातामहः": {
+   "id": "vocab:matamaha",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "मातामही": {
+   "id": "vocab:matamahi",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "मातुलः": {
+   "id": "vocab:matula",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "मातुलानी": {
+   "id": "vocab:matulani",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "मातृष्वसा": {
+   "id": "vocab:matrsvasr",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "मानचित्रम्": {
+   "id": "vocab:manacitra",
+   "prompts": []
+  },
+  "मार्गः": {
+   "id": "vocab:marga",
+   "prompts": [
+    "syn:path"
+   ]
+  },
+  "मार्गशीर्षः": {
+   "id": "vocab:margasirsa",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "मार्जनी": {
+   "id": "vocab:marjani",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "मार्जारः": {
+   "id": "vocab:marjara",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "माला": {
+   "id": "vocab:mala-f",
+   "prompts": [
+    "kind:ornament"
+   ],
+   "ids": [
+    "vocab:mala-f",
+    "shabda:mala-f"
+   ]
+  },
+  "मालाकारः": {
+   "id": "vocab:malakara",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "माषः": {
+   "id": "vocab:masha-bean",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "मासः": {
+   "id": "vocab:masa",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "मास्तु": {
+   "id": "vocab:mastu",
+   "prompts": []
+  },
+  "मित्रम्": {
+   "id": "vocab:mitra",
+   "prompts": [
+    "syn:friend-or-enemy"
+   ],
+   "ids": [
+    "vocab:mitra",
+    "shabda:mitra-n"
+   ]
+  },
+  "मिथः": {
+   "id": "vocab:mithah",
+   "prompts": []
+  },
+  "मिष्टान्नम्": {
+   "id": "vocab:mistanna",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "मुकुटम्": {
+   "id": "vocab:mukuta",
+   "prompts": [
+    "kind:ornament"
+   ]
+  },
+  "मुखम्": {
+   "id": "vocab:mukha",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "मुद्गः": {
+   "id": "vocab:mudga",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "मुनिः": {
+   "id": "vocab:muni",
+   "prompts": [
+    "kind:priest-or-scholar"
+   ],
+   "ids": [
+    "vocab:muni",
+    "shabda:muni-m"
+   ]
+  },
+  "मूर्खः": {
+   "id": "vocab:murkha",
+   "prompts": []
+  },
+  "मूलकम्": {
+   "id": "vocab:mulaka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "मूलम्": {
+   "id": "vocab:mula",
+   "prompts": [
+    "kind:plant-part"
+   ]
+  },
+  "मूल्यम्": {
+   "id": "vocab:mulya",
+   "prompts": []
+  },
+  "मूषकः": {
+   "id": "vocab:musaka",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "मृगः": {
+   "id": "vocab:mrga",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "मृत्तिका": {
+   "id": "vocab:mrttika",
+   "prompts": []
+  },
+  "मृत्युः": {
+   "id": "vocab:mrtyu",
+   "prompts": [
+    "syn:death-or-killing"
+   ]
+  },
+  "मृदुः": {
+   "id": "vocab:mrdu",
+   "prompts": []
+  },
+  "मेघः": {
+   "id": "vocab:megha",
+   "prompts": [
+    "kind:sky-thing",
+    "syn:cloud"
+   ]
+  },
+  "मेषः": {
+   "id": "vocab:mesa",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "मोदकः": {
+   "id": "vocab:modaka",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "यः": {
+   "id": "vocab:yah",
+   "prompts": [],
+   "ids": [
+    "vocab:yah",
+    "shabda:yad-m"
+   ]
+  },
+  "यतः": {
+   "id": "vocab:yatah",
+   "prompts": []
+  },
+  "यत्": {
+   "id": "vocab:yat",
+   "prompts": [],
+   "ids": [
+    "vocab:yat",
+    "shabda:yad-n"
+   ]
+  },
+  "यत्र": {
+   "id": "vocab:yatra-avyaya",
+   "prompts": []
+  },
+  "यथा": {
+   "id": "vocab:yatha",
+   "prompts": []
+  },
+  "यदा": {
+   "id": "vocab:yada",
+   "prompts": []
+  },
+  "यदि": {
+   "id": "vocab:yadi",
+   "prompts": []
+  },
+  "यन्त्रम्": {
+   "id": "vocab:yantra",
+   "prompts": []
+  },
+  "यवः": {
+   "id": "vocab:yava",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "यवनिका": {
+   "id": "vocab:yavanika",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "यशः": {
+   "id": "shabda:yashas-n",
+   "prompts": []
+  },
+  "या": {
+   "id": "vocab:ya",
+   "prompts": [],
+   "ids": [
+    "vocab:ya",
+    "shabda:yad-f"
+   ]
+  },
+  "यात्रा": {
+   "id": "vocab:yatra-f",
+   "prompts": []
+  },
+  "यात्रिकः": {
+   "id": "vocab:yatrika",
+   "prompts": []
+  },
+  "यानम्": {
+   "id": "vocab:yana",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "यावत्": {
+   "id": "vocab:yavat",
+   "prompts": []
+  },
+  "युगम्": {
+   "id": "vocab:yuga",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "युतकम्": {
+   "id": "vocab:yutaka",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "युवकः": {
+   "id": "vocab:yuvaka",
+   "prompts": []
+  },
+  "युवतिः": {
+   "id": "vocab:yuvati",
+   "prompts": [
+    "syn:woman"
+   ]
+  },
+  "युवा": {
+   "id": "shabda:yuvan-m",
+   "prompts": []
+  },
+  "योगी": {
+   "id": "shabda:yogin-m",
+   "prompts": [
+    "kind:priest-or-scholar"
+   ]
+  },
+  "रक्तः": {
+   "id": "vocab:rakta-adj",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "रक्तम्": {
+   "id": "vocab:rakta-n",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "रजकः": {
+   "id": "vocab:rajaka",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "रजतम्": {
+   "id": "vocab:rajata",
+   "prompts": [
+    "kind:gem-or-metal",
+    "kind:wealth-kind"
+   ]
+  },
+  "रज्जुः": {
+   "id": "vocab:rajju",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "रत्नम्": {
+   "id": "vocab:ratna",
+   "prompts": [
+    "kind:gem-or-metal",
+    "kind:wealth-kind"
+   ]
+  },
+  "रथः": {
+   "id": "vocab:ratha",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "रमा": {
+   "id": "shabda:rama-f",
+   "prompts": [
+    "lore:deity",
+    "syn:lakshmi"
+   ]
+  },
+  "रविवासरः": {
+   "id": "vocab:ravivasara",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "रसः": {
+   "id": "vocab:rasa",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "राजकुमारः": {
+   "id": "vocab:rajakumara",
+   "prompts": [
+    "kind:ruler-or-officer"
+   ]
+  },
+  "राजधानी": {
+   "id": "vocab:rajadhani",
+   "prompts": [
+    "syn:town"
+   ]
+  },
+  "राजमार्गः": {
+   "id": "vocab:rajamarga",
+   "prompts": [
+    "syn:path"
+   ]
+  },
+  "राजा": {
+   "id": "vocab:rajan",
+   "prompts": [
+    "kind:ruler-or-officer",
+    "syn:king"
+   ],
+   "ids": [
+    "vocab:rajan",
+    "shabda:rajan-m"
+   ]
+  },
+  "राज्ञी": {
+   "id": "vocab:rajni",
+   "prompts": [
+    "kind:ruler-or-officer"
+   ]
+  },
+  "राज्यम्": {
+   "id": "vocab:rajya",
+   "prompts": []
+  },
+  "रात्रिः": {
+   "id": "vocab:ratri",
+   "prompts": [
+    "kind:time",
+    "syn:night"
+   ],
+   "ids": [
+    "vocab:ratri",
+    "shabda:ratri-f"
+   ]
+  },
+  "रामः": {
+   "id": "shabda:rama-m",
+   "prompts": [
+    "lore:deity",
+    "lore:ramayana-character",
+    "syn:rama"
+   ]
+  },
+  "राष्ट्रम्": {
+   "id": "vocab:rastra",
+   "prompts": []
+  },
+  "रिक्तः": {
+   "id": "vocab:rikta",
+   "prompts": []
+  },
+  "रुग्णः": {
+   "id": "vocab:rugna",
+   "prompts": []
+  },
+  "रूप्यकम्": {
+   "id": "vocab:rupyaka",
+   "prompts": [
+    "kind:wealth-kind"
+   ]
+  },
+  "रेलयानम्": {
+   "id": "vocab:relayana",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "रेलस्थानकम्": {
+   "id": "vocab:relasthanaka",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "रोगः": {
+   "id": "vocab:roga",
+   "prompts": []
+  },
+  "रोटिका": {
+   "id": "vocab:rotika",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "लक्ष्मीः": {
+   "id": "shabda:lakshmi-f",
+   "prompts": [
+    "lore:deity",
+    "syn:lakshmi"
+   ]
+  },
+  "लघुः": {
+   "id": "vocab:laghu",
+   "prompts": []
+  },
+  "लज्जा": {
+   "id": "vocab:lajja",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "लता": {
+   "id": "vocab:lata",
+   "prompts": [
+    "kind:flower-or-creeper"
+   ],
+   "ids": [
+    "vocab:lata",
+    "shabda:lata-f"
+   ]
+  },
+  "ललाटम्": {
+   "id": "vocab:lalata",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "लवङ्गम्": {
+   "id": "vocab:lavanga",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:fragrance"
+   ]
+  },
+  "लवणम्": {
+   "id": "vocab:lavana",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "लशुनम्": {
+   "id": "vocab:lasuna",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "लिपिकः": {
+   "id": "vocab:lipika",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "लूता": {
+   "id": "vocab:luta",
+   "prompts": [
+    "kind:reptile-or-insect"
+   ]
+  },
+  "लेखः": {
+   "id": "vocab:lekha",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "लेखकः": {
+   "id": "vocab:lekhaka",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "लेखनी": {
+   "id": "vocab:lekhani",
+   "prompts": []
+  },
+  "लोकः": {
+   "id": "vocab:loka",
+   "prompts": []
+  },
+  "लोकयानम्": {
+   "id": "vocab:lokayana",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "लोभः": {
+   "id": "vocab:lobha",
+   "prompts": [
+    "kind:feeling",
+    "syn:desire"
+   ]
+  },
+  "लोहकारः": {
+   "id": "vocab:lohakara",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "लोहितः": {
+   "id": "vocab:lohita",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "वंशः": {
+   "id": "vocab:vamsa",
+   "prompts": []
+  },
+  "वक्षः": {
+   "id": "vocab:vaksas",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "वणिक्": {
+   "id": "vocab:vanij",
+   "prompts": [
+    "kind:trade-or-craft"
+   ],
+   "ids": [
+    "vocab:vanij",
+    "shabda:vanij-m"
+   ]
+  },
+  "वत्सः": {
+   "id": "vocab:vatsa",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "वधूः": {
+   "id": "shabda:vadhu-f",
+   "prompts": [
+    "kind:relative",
+    "syn:wife-or-husband",
+    "syn:woman"
+   ]
+  },
+  "वनम्": {
+   "id": "vocab:vana",
+   "prompts": [
+    "kind:place-in-nature",
+    "syn:forest-or-garden"
+   ],
+   "ids": [
+    "vocab:vana",
+    "shabda:vana-n"
+   ]
+  },
+  "वयः": {
+   "id": "shabda:vayas-n",
+   "prompts": []
+  },
+  "वयम्": {
+   "id": "vocab:vayam",
+   "prompts": []
+  },
+  "वराहः": {
+   "id": "vocab:varaha",
+   "prompts": [
+    "kind:animal",
+    "syn:boar-or-buffalo"
+   ]
+  },
+  "वर्णः": {
+   "id": "vocab:varna",
+   "prompts": []
+  },
+  "वर्षम्": {
+   "id": "vocab:varsa-n",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "वर्षा": {
+   "id": "vocab:varsa-f",
+   "prompts": [
+    "lore:month-or-season"
+   ]
+  },
+  "वसनम्": {
+   "id": "vocab:vasana",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "वसन्तः": {
+   "id": "vocab:vasanta",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "वस्तु": {
+   "id": "shabda:vastu-n",
+   "prompts": []
+  },
+  "वस्त्रम्": {
+   "id": "vocab:vastra",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "वा": {
+   "id": "vocab:va",
+   "prompts": []
+  },
+  "वाक्": {
+   "id": "shabda:vac-f",
+   "prompts": [
+    "kind:speech-word",
+    "syn:sarasvati"
+   ]
+  },
+  "वाक्यम्": {
+   "id": "vocab:vakya",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "वातायनम्": {
+   "id": "vocab:vatayana",
+   "prompts": []
+  },
+  "वादनम्": {
+   "id": "vocab:vadana",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "वानरः": {
+   "id": "vocab:vanara",
+   "prompts": [
+    "kind:animal",
+    "syn:monkey"
+   ]
+  },
+  "वामः": {
+   "id": "vocab:vama",
+   "prompts": [
+    "kind:direction"
+   ]
+  },
+  "वामतः": {
+   "id": "vocab:vamatah",
+   "prompts": []
+  },
+  "वायुः": {
+   "id": "vocab:vayu",
+   "prompts": [
+    "lore:deity",
+    "syn:wind"
+   ]
+  },
+  "वारि": {
+   "id": "shabda:vari-n",
+   "prompts": [
+    "syn:water"
+   ]
+  },
+  "वार्ता": {
+   "id": "vocab:varta",
+   "prompts": []
+  },
+  "वालुका": {
+   "id": "vocab:valuka",
+   "prompts": []
+  },
+  "वासरः": {
+   "id": "vocab:vasara",
+   "prompts": [
+    "kind:time",
+    "syn:darkness-or-day"
+   ]
+  },
+  "वाहनम्": {
+   "id": "vocab:vahana",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "विक्रेता": {
+   "id": "vocab:vikretr",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "विचित्रः": {
+   "id": "vocab:vicitra",
+   "prompts": []
+  },
+  "विज्ञानम्": {
+   "id": "vocab:vijnana",
+   "prompts": []
+  },
+  "वित्तकोषः": {
+   "id": "vocab:vittakosa",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "विद्या": {
+   "id": "vocab:vidya",
+   "prompts": [],
+   "ids": [
+    "vocab:vidya",
+    "shabda:vidya-f"
+   ],
+   "senses": {
+    "vocab:vidya": "learning",
+    "shabda:vidya-f": "knowledge, learning"
+   }
+  },
+  "विद्यालयः": {
+   "id": "vocab:vidyalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "विद्युत्": {
+   "id": "vocab:vidyut",
+   "prompts": [
+    "kind:fire-or-light",
+    "kind:sky-thing",
+    "syn:lightning-or-thunderbolt"
+   ],
+   "ids": [
+    "vocab:vidyut",
+    "shabda:vidyut-f"
+   ]
+  },
+  "विद्युद्दीपः": {
+   "id": "vocab:vidyuddipa",
+   "prompts": [
+    "kind:fire-or-light",
+    "kind:household"
+   ]
+  },
+  "विद्वान्": {
+   "id": "shabda:vidvas-m",
+   "prompts": [
+    "kind:priest-or-scholar",
+    "syn:wise-person"
+   ]
+  },
+  "विना": {
+   "id": "vocab:vina",
+   "prompts": []
+  },
+  "विपणिः": {
+   "id": "vocab:vipani",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "विमानपत्तनम्": {
+   "id": "vocab:vimanapattana",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "विमानम्": {
+   "id": "vocab:vimana",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "विरामः": {
+   "id": "vocab:virama",
+   "prompts": []
+  },
+  "विशालः": {
+   "id": "vocab:visala",
+   "prompts": []
+  },
+  "विश्वविद्यालयः": {
+   "id": "vocab:visvavidyalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "विश्वासः": {
+   "id": "vocab:visvasa",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "विहगः": {
+   "id": "vocab:vihaga",
+   "prompts": [
+    "kind:bird",
+    "syn:bird"
+   ]
+  },
+  "वीथिः": {
+   "id": "vocab:vithi",
+   "prompts": [
+    "syn:path"
+   ]
+  },
+  "वीरः": {
+   "id": "vocab:vira",
+   "prompts": [
+    "kind:army-term"
+   ]
+  },
+  "वृकः": {
+   "id": "vocab:vrka",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "वृक्षः": {
+   "id": "vocab:vrksa",
+   "prompts": [
+    "kind:tree",
+    "syn:tree"
+   ],
+   "ids": [
+    "vocab:vrksa",
+    "shabda:vriksha-m"
+   ]
+  },
+  "वृत्तिः": {
+   "id": "vocab:vrtti",
+   "prompts": []
+  },
+  "वृथा": {
+   "id": "vocab:vrtha",
+   "prompts": []
+  },
+  "वृद्धः": {
+   "id": "vocab:vrddha-m",
+   "prompts": [],
+   "ids": [
+    "vocab:vrddha-m",
+    "vocab:vrddha-adj"
+   ],
+   "senses": {
+    "vocab:vrddha-m": "old man",
+    "vocab:vrddha-adj": "old (aged)"
+   }
+  },
+  "वृद्धा": {
+   "id": "vocab:vrddha-f",
+   "prompts": []
+  },
+  "वृन्ताकः": {
+   "id": "vocab:vrntaka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "वृश्चिकः": {
+   "id": "vocab:vrscika",
+   "prompts": [
+    "kind:reptile-or-insect"
+   ]
+  },
+  "वृषभः": {
+   "id": "vocab:vrsabha",
+   "prompts": [
+    "kind:animal",
+    "syn:cow-or-bull"
+   ]
+  },
+  "वृष्टिः": {
+   "id": "vocab:vrsti",
+   "prompts": []
+  },
+  "वेगः": {
+   "id": "vocab:vega",
+   "prompts": []
+  },
+  "वेदना": {
+   "id": "vocab:vedana",
+   "prompts": [
+    "kind:feeling",
+    "syn:joy-or-sorrow"
+   ]
+  },
+  "वेधाः": {
+   "id": "shabda:vedhas-m",
+   "prompts": [
+    "lore:deity",
+    "syn:brahma"
+   ]
+  },
+  "वैज्ञानिकः": {
+   "id": "vocab:vaijnanika",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "वैद्यः": {
+   "id": "vocab:vaidya",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "वैशाखः": {
+   "id": "vocab:vaisakha",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "व्यजनम्": {
+   "id": "vocab:vyajana",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "व्यञ्जनम्": {
+   "id": "vocab:vyanjana",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "व्याघ्रः": {
+   "id": "vocab:vyaghra",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "शकटम्": {
+   "id": "vocab:sakata",
+   "prompts": [
+    "kind:vehicle"
+   ]
+  },
+  "शत्रुः": {
+   "id": "vocab:satru",
+   "prompts": [
+    "syn:friend-or-enemy"
+   ]
+  },
+  "शनिवासरः": {
+   "id": "vocab:sanivasara",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "शनैः": {
+   "id": "vocab:sanaih",
+   "prompts": []
+  },
+  "शबलः": {
+   "id": "vocab:sabala",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "शब्दः": {
+   "id": "vocab:sabda",
+   "prompts": [
+    "kind:speech-word",
+    "syn:sound"
+   ]
+  },
+  "शब्दकोशः": {
+   "id": "vocab:sabdakosa",
+   "prompts": []
+  },
+  "शय्या": {
+   "id": "vocab:sayya",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "शरत्": {
+   "id": "vocab:sarad",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ],
+   "ids": [
+    "vocab:sarad",
+    "shabda:sharad-f"
+   ]
+  },
+  "शरीरम्": {
+   "id": "vocab:sarira",
+   "prompts": [
+    "syn:body"
+   ]
+  },
+  "शर्करा": {
+   "id": "vocab:sarkara",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "शलभः": {
+   "id": "vocab:salabha",
+   "prompts": [
+    "kind:reptile-or-insect"
+   ]
+  },
+  "शशकः": {
+   "id": "vocab:sasaka",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "शाकम्": {
+   "id": "vocab:saka",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "शाखा": {
+   "id": "vocab:sakha",
+   "prompts": [
+    "kind:plant-part"
+   ]
+  },
+  "शाटिका": {
+   "id": "vocab:satika",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "शान्तः": {
+   "id": "vocab:santa",
+   "prompts": []
+  },
+  "शान्तिः": {
+   "id": "vocab:santi",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "शाला": {
+   "id": "vocab:sala",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "शावकः": {
+   "id": "vocab:savaka",
+   "prompts": []
+  },
+  "शिक्षकः": {
+   "id": "vocab:siksaka",
+   "prompts": [
+    "kind:priest-or-scholar",
+    "kind:trade-or-craft"
+   ]
+  },
+  "शिक्षिका": {
+   "id": "vocab:siksika",
+   "prompts": [
+    "kind:priest-or-scholar",
+    "kind:trade-or-craft"
+   ]
+  },
+  "शिग्रुः": {
+   "id": "vocab:sigru",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce",
+    "kind:tree"
+   ]
+  },
+  "शिरः": {
+   "id": "vocab:siras",
+   "prompts": [
+    "kind:body-part"
+   ],
+   "ids": [
+    "vocab:siras",
+    "shabda:shiras-n"
+   ]
+  },
+  "शिरस्त्रम्": {
+   "id": "vocab:sirastra",
+   "prompts": [
+    "kind:clothing"
+   ]
+  },
+  "शिला": {
+   "id": "vocab:sila",
+   "prompts": []
+  },
+  "शिशिरः": {
+   "id": "vocab:sisira",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "शिशुः": {
+   "id": "vocab:sisu",
+   "prompts": [
+    "syn:child"
+   ],
+   "ids": [
+    "vocab:sisu",
+    "shabda:shishu-m"
+   ],
+   "senses": {
+    "vocab:sisu": "baby",
+    "shabda:shishu-m": "infant"
+   }
+  },
+  "शिष्टाचारः": {
+   "id": "vocab:sistacara",
+   "prompts": []
+  },
+  "शिष्यः": {
+   "id": "vocab:sisya",
+   "prompts": []
+  },
+  "शीघ्रः": {
+   "id": "vocab:sighra",
+   "prompts": []
+  },
+  "शीघ्रम्": {
+   "id": "vocab:sighram",
+   "prompts": []
+  },
+  "शीतः": {
+   "id": "vocab:sita",
+   "prompts": []
+  },
+  "शीतकम्": {
+   "id": "vocab:sitaka",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "शीतलः": {
+   "id": "vocab:sitala",
+   "prompts": []
+  },
+  "शुकः": {
+   "id": "vocab:suka",
+   "prompts": [
+    "kind:bird"
+   ]
+  },
+  "शुक्रवासरः": {
+   "id": "vocab:sukravasara",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "शुक्लः": {
+   "id": "vocab:sukla",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "शुद्धः": {
+   "id": "vocab:suddha",
+   "prompts": []
+  },
+  "शुनकः": {
+   "id": "vocab:sunaka",
+   "prompts": [
+    "kind:animal",
+    "syn:dog-or-jackal"
+   ]
+  },
+  "शुभं भवतु": {
+   "id": "vocab:subham-bhavatu",
+   "prompts": []
+  },
+  "शुभः": {
+   "id": "vocab:subha",
+   "prompts": []
+  },
+  "शुभरात्रिः": {
+   "id": "vocab:subharatrih",
+   "prompts": []
+  },
+  "शुभाशयः": {
+   "id": "vocab:subhasaya",
+   "prompts": []
+  },
+  "शुभाशयाः": {
+   "id": "vocab:subhasayah",
+   "prompts": []
+  },
+  "शुष्कः": {
+   "id": "vocab:suska",
+   "prompts": []
+  },
+  "शृगालः": {
+   "id": "vocab:srgala",
+   "prompts": [
+    "kind:animal",
+    "syn:dog-or-jackal"
+   ]
+  },
+  "शृङ्गम्": {
+   "id": "vocab:srnga",
+   "prompts": []
+  },
+  "शोकः": {
+   "id": "vocab:soka",
+   "prompts": [
+    "kind:feeling",
+    "syn:joy-or-sorrow"
+   ]
+  },
+  "शोभनः": {
+   "id": "vocab:sobhana",
+   "prompts": []
+  },
+  "शौचालयः": {
+   "id": "vocab:saucalaya",
+   "prompts": []
+  },
+  "श्मश्रु": {
+   "id": "vocab:smasru",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "श्यामः": {
+   "id": "vocab:syama",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "श्येनः": {
+   "id": "vocab:syena",
+   "prompts": [
+    "kind:bird"
+   ]
+  },
+  "श्रद्धा": {
+   "id": "vocab:sraddha",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "श्रान्तः": {
+   "id": "vocab:sranta",
+   "prompts": []
+  },
+  "श्रावणः": {
+   "id": "vocab:sravana",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "श्रीः": {
+   "id": "shabda:shri-f",
+   "prompts": [
+    "lore:deity",
+    "syn:lakshmi"
+   ]
+  },
+  "श्रीमत्": {
+   "id": "shabda:shrimat-n",
+   "prompts": []
+  },
+  "श्रीमन्": {
+   "id": "vocab:sriman",
+   "prompts": []
+  },
+  "श्रीमान्": {
+   "id": "shabda:shrimat-m",
+   "prompts": []
+  },
+  "श्रेयः": {
+   "id": "shabda:shreyas-n",
+   "prompts": [
+    "syn:sin-or-merit"
+   ]
+  },
+  "श्रेयान्": {
+   "id": "shabda:shreyas-m",
+   "prompts": []
+  },
+  "श्लोकः": {
+   "id": "vocab:sloka",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "श्वः": {
+   "id": "vocab:svah",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "श्वशुरः": {
+   "id": "vocab:svasura",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "श्वश्रूः": {
+   "id": "vocab:svasru",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "श्वा": {
+   "id": "vocab:svan",
+   "prompts": [
+    "kind:animal",
+    "syn:dog-or-jackal"
+   ],
+   "ids": [
+    "vocab:svan",
+    "shabda:shvan-m"
+   ]
+  },
+  "श्वेतः": {
+   "id": "vocab:sveta",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "संवत्सरः": {
+   "id": "vocab:samvatsara",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "सः": {
+   "id": "vocab:sah",
+   "prompts": [],
+   "ids": [
+    "vocab:sah",
+    "shabda:tad-m"
+   ]
+  },
+  "सखा": {
+   "id": "shabda:sakhi-m",
+   "prompts": [
+    "syn:friend-or-enemy"
+   ]
+  },
+  "सखी": {
+   "id": "vocab:sakhi",
+   "prompts": [
+    "syn:friend-or-enemy"
+   ]
+  },
+  "सङ्ख्या": {
+   "id": "vocab:sankhya",
+   "prompts": []
+  },
+  "सङ्गणकम्": {
+   "id": "vocab:sanganaka",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "सङ्ग्रहालयः": {
+   "id": "vocab:sangrahalaya",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "सज्जः": {
+   "id": "vocab:sajja",
+   "prompts": []
+  },
+  "सत्यः": {
+   "id": "vocab:satya",
+   "prompts": []
+  },
+  "सत्यम्": {
+   "id": "vocab:satya-truth",
+   "prompts": []
+  },
+  "सदा": {
+   "id": "vocab:sada",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "सन्": {
+   "id": "shabda:sat-m",
+   "prompts": []
+  },
+  "सन्तोषः": {
+   "id": "vocab:santosa",
+   "prompts": [
+    "kind:feeling",
+    "syn:joy-or-sorrow"
+   ]
+  },
+  "सन्ध्या": {
+   "id": "vocab:sandhya",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "सप्ताहः": {
+   "id": "vocab:saptaha",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "समयः": {
+   "id": "vocab:samaya",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "समाचारपत्रम्": {
+   "id": "vocab:samacarapatra",
+   "prompts": []
+  },
+  "समानः": {
+   "id": "vocab:samana",
+   "prompts": []
+  },
+  "समीचीनः": {
+   "id": "vocab:samicina",
+   "prompts": []
+  },
+  "समीचीनम्": {
+   "id": "vocab:samicinam",
+   "prompts": []
+  },
+  "समुद्रः": {
+   "id": "vocab:samudra",
+   "prompts": [
+    "kind:place-in-nature",
+    "syn:ocean"
+   ]
+  },
+  "सम्पत्": {
+   "id": "shabda:sampad-f",
+   "prompts": [
+    "syn:wealth"
+   ]
+  },
+  "सम्यक्": {
+   "id": "vocab:samyak",
+   "prompts": []
+  },
+  "सम्राट्": {
+   "id": "shabda:samraj-m",
+   "prompts": [
+    "kind:ruler-or-officer",
+    "syn:king"
+   ]
+  },
+  "सरः": {
+   "id": "vocab:saras",
+   "prompts": [
+    "kind:place-in-nature"
+   ]
+  },
+  "सरलः": {
+   "id": "vocab:sarala",
+   "prompts": []
+  },
+  "सरित्": {
+   "id": "shabda:sarit-f",
+   "prompts": [
+    "kind:place-in-nature",
+    "syn:river"
+   ]
+  },
+  "सर्पः": {
+   "id": "vocab:sarpa",
+   "prompts": [
+    "kind:reptile-or-insect",
+    "syn:snake"
+   ]
+  },
+  "सर्वं कुशलम्": {
+   "id": "vocab:sarvam-kusalam",
+   "prompts": []
+  },
+  "सर्वः": {
+   "id": "shabda:sarva-m",
+   "prompts": []
+  },
+  "सर्वतः": {
+   "id": "vocab:sarvatah",
+   "prompts": []
+  },
+  "सर्वत्र": {
+   "id": "vocab:sarvatra",
+   "prompts": []
+  },
+  "सर्वदा": {
+   "id": "vocab:sarvada",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "सर्वनाम": {
+   "id": "vocab:sarvanaman",
+   "prompts": [
+    "kind:speech-word"
+   ]
+  },
+  "सर्वम्": {
+   "id": "vocab:sarvam",
+   "prompts": [],
+   "ids": [
+    "vocab:sarvam",
+    "shabda:sarva-n"
+   ],
+   "senses": {
+    "vocab:sarvam": "everything",
+    "shabda:sarva-n": "all, every"
+   }
+  },
+  "सर्वा": {
+   "id": "shabda:sarva-f",
+   "prompts": []
+  },
+  "सर्वे": {
+   "id": "vocab:sarve",
+   "prompts": []
+  },
+  "सर्षपः": {
+   "id": "vocab:sarsapa",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "सह": {
+   "id": "vocab:saha",
+   "prompts": []
+  },
+  "सहसा": {
+   "id": "vocab:sahasa",
+   "prompts": []
+  },
+  "सा": {
+   "id": "vocab:sa",
+   "prompts": [],
+   "ids": [
+    "vocab:sa",
+    "shabda:tad-f"
+   ]
+  },
+  "साक्षात्": {
+   "id": "vocab:saksat",
+   "prompts": []
+  },
+  "सागरः": {
+   "id": "vocab:sagara",
+   "prompts": [
+    "kind:place-in-nature",
+    "syn:ocean"
+   ]
+  },
+  "साधु साधु": {
+   "id": "vocab:sadhu-sadhu",
+   "prompts": []
+  },
+  "साधुः": {
+   "id": "vocab:sadhu-m",
+   "prompts": [
+    "kind:priest-or-scholar"
+   ],
+   "ids": [
+    "vocab:sadhu-m",
+    "vocab:sadhu-adj",
+    "shabda:sadhu-m"
+   ],
+   "senses": {
+    "vocab:sadhu-m": "holy man",
+    "vocab:sadhu-adj": "good",
+    "shabda:sadhu-m": "good man, sage"
+   }
+  },
+  "सायङ्कालः": {
+   "id": "vocab:sayankala",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "सायम्": {
+   "id": "vocab:sayam",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "सारसः": {
+   "id": "vocab:sarasa",
+   "prompts": [
+    "kind:bird"
+   ]
+  },
+  "सिंहः": {
+   "id": "vocab:simha",
+   "prompts": [
+    "kind:animal",
+    "syn:lion"
+   ]
+  },
+  "सुखम्": {
+   "id": "vocab:sukha",
+   "prompts": [
+    "kind:feeling",
+    "syn:joy-or-sorrow"
+   ]
+  },
+  "सुखी": {
+   "id": "vocab:sukhin",
+   "prompts": []
+  },
+  "सुधाखण्डः": {
+   "id": "vocab:sudhakhanda",
+   "prompts": []
+  },
+  "सुन्दरः": {
+   "id": "vocab:sundara",
+   "prompts": []
+  },
+  "सुप्रभातम्": {
+   "id": "vocab:suprabhatam",
+   "prompts": []
+  },
+  "सुमनाः": {
+   "id": "shabda:sumanas-m",
+   "prompts": [
+    "kind:celestial-being",
+    "syn:god"
+   ]
+  },
+  "सुहृत्": {
+   "id": "shabda:suhrid-m",
+   "prompts": [
+    "syn:friend-or-enemy"
+   ]
+  },
+  "सूकरः": {
+   "id": "vocab:sukara",
+   "prompts": [
+    "kind:animal",
+    "syn:boar-or-buffalo"
+   ]
+  },
+  "सूक्ष्मः": {
+   "id": "vocab:suksma",
+   "prompts": []
+  },
+  "सूची": {
+   "id": "vocab:suci",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "सूत्रम्": {
+   "id": "vocab:sutra",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "सूपः": {
+   "id": "vocab:supa",
+   "prompts": [
+    "kind:food-or-drink"
+   ]
+  },
+  "सूर्यः": {
+   "id": "vocab:surya",
+   "prompts": [
+    "kind:sky-thing",
+    "lore:deity",
+    "syn:sun"
+   ]
+  },
+  "सेतुः": {
+   "id": "vocab:setu",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "सेवकः": {
+   "id": "vocab:sevaka",
+   "prompts": [
+    "kind:trade-or-craft",
+    "syn:servant-or-thief"
+   ]
+  },
+  "सेवम्": {
+   "id": "vocab:seva",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:produce"
+   ]
+  },
+  "सैनिकः": {
+   "id": "vocab:sainika",
+   "prompts": [
+    "kind:army-term",
+    "kind:trade-or-craft"
+   ]
+  },
+  "सोपानम्": {
+   "id": "vocab:sopana",
+   "prompts": []
+  },
+  "सोमवासरः": {
+   "id": "vocab:somavasara",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "सौचिकः": {
+   "id": "vocab:saucika",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "स्कन्धः": {
+   "id": "vocab:skandha",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "स्तम्भः": {
+   "id": "vocab:stambha",
+   "prompts": []
+  },
+  "स्त्री": {
+   "id": "vocab:stri",
+   "prompts": [
+    "syn:woman"
+   ],
+   "ids": [
+    "vocab:stri",
+    "shabda:stri-f"
+   ]
+  },
+  "स्थानकम्": {
+   "id": "vocab:sthanaka",
+   "prompts": [
+    "kind:building"
+   ]
+  },
+  "स्थानम्": {
+   "id": "vocab:sthana",
+   "prompts": []
+  },
+  "स्थालिका": {
+   "id": "vocab:sthalika",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "स्थाली": {
+   "id": "vocab:sthali",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "स्थिरः": {
+   "id": "vocab:sthira",
+   "prompts": []
+  },
+  "स्थूलः": {
+   "id": "vocab:sthula",
+   "prompts": []
+  },
+  "स्नानगृहम्": {
+   "id": "vocab:snanagrha",
+   "prompts": []
+  },
+  "स्नुषा": {
+   "id": "vocab:snusa",
+   "prompts": [
+    "kind:relative"
+   ]
+  },
+  "स्नेहः": {
+   "id": "vocab:sneha",
+   "prompts": [
+    "kind:feeling"
+   ]
+  },
+  "स्मरणम्": {
+   "id": "vocab:smarana",
+   "prompts": []
+  },
+  "स्यूतः": {
+   "id": "vocab:syuta",
+   "prompts": [
+    "kind:household"
+   ]
+  },
+  "स्रक्": {
+   "id": "shabda:sraj-f",
+   "prompts": [
+    "kind:ornament"
+   ]
+  },
+  "स्वच्छः": {
+   "id": "vocab:svaccha",
+   "prompts": []
+  },
+  "स्वप्नः": {
+   "id": "vocab:svapna",
+   "prompts": []
+  },
+  "स्वयम्": {
+   "id": "vocab:svayam",
+   "prompts": []
+  },
+  "स्वर्णकारः": {
+   "id": "vocab:svarnakara",
+   "prompts": [
+    "kind:trade-or-craft"
+   ]
+  },
+  "स्वर्णम्": {
+   "id": "vocab:svarna",
+   "prompts": [
+    "kind:gem-or-metal",
+    "kind:wealth-kind",
+    "syn:gold"
+   ]
+  },
+  "स्वसा": {
+   "id": "vocab:svasr",
+   "prompts": [
+    "kind:relative"
+   ],
+   "ids": [
+    "vocab:svasr",
+    "shabda:svasri-f"
+   ]
+  },
+  "स्वस्ति": {
+   "id": "vocab:svasti",
+   "prompts": []
+  },
+  "स्वस्थः": {
+   "id": "vocab:svastha",
+   "prompts": []
+  },
+  "स्वागतम्": {
+   "id": "vocab:svagatam",
+   "prompts": []
+  },
+  "स्वादः": {
+   "id": "vocab:svada",
+   "prompts": []
+  },
+  "स्वादुः": {
+   "id": "vocab:svadu",
+   "prompts": []
+  },
+  "स्वामी": {
+   "id": "vocab:svamin",
+   "prompts": [],
+   "ids": [
+    "vocab:svamin",
+    "shabda:svamin-m"
+   ]
+  },
+  "स्वेदः": {
+   "id": "vocab:sveda",
+   "prompts": []
+  },
+  "हंसः": {
+   "id": "vocab:hamsa",
+   "prompts": [
+    "kind:bird"
+   ]
+  },
+  "हरिः": {
+   "id": "shabda:hari-m",
+   "prompts": [
+    "lore:deity",
+    "syn:vishnu"
+   ]
+  },
+  "हरिः ओम्": {
+   "id": "vocab:harih-om",
+   "prompts": []
+  },
+  "हरिणः": {
+   "id": "vocab:harina",
+   "prompts": [
+    "kind:animal"
+   ]
+  },
+  "हरितः": {
+   "id": "vocab:harita",
+   "prompts": [
+    "kind:colour"
+   ]
+  },
+  "हरिद्रा": {
+   "id": "vocab:haridra",
+   "prompts": [
+    "kind:food-or-drink",
+    "kind:herb-or-grass"
+   ]
+  },
+  "हर्षः": {
+   "id": "vocab:harsa",
+   "prompts": [
+    "kind:feeling",
+    "syn:joy-or-sorrow"
+   ]
+  },
+  "हविः": {
+   "id": "shabda:havis-n",
+   "prompts": [
+    "kind:ritual-thing"
+   ]
+  },
+  "हस्तः": {
+   "id": "vocab:hasta",
+   "prompts": [
+    "kind:body-part"
+   ]
+  },
+  "हस्ती": {
+   "id": "vocab:hastin",
+   "prompts": [
+    "kind:animal",
+    "syn:elephant"
+   ],
+   "ids": [
+    "vocab:hastin",
+    "shabda:hastin-m"
+   ]
+  },
+  "हारः": {
+   "id": "vocab:hara",
+   "prompts": [
+    "kind:ornament"
+   ]
+  },
+  "हि": {
+   "id": "vocab:hi",
+   "prompts": []
+  },
+  "हिमम्": {
+   "id": "vocab:hima",
+   "prompts": []
+  },
+  "हृदयम्": {
+   "id": "vocab:hrdaya",
+   "prompts": [
+    "kind:body-part",
+    "syn:mind"
+   ]
+  },
+  "हेमन्तः": {
+   "id": "vocab:hemanta",
+   "prompts": [
+    "kind:time",
+    "lore:month-or-season"
+   ]
+  },
+  "होरा": {
+   "id": "vocab:hora",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "ह्यः": {
+   "id": "vocab:hyah",
+   "prompts": [
+    "kind:time"
+   ]
+  },
+  "ह्रस्वः": {
+   "id": "vocab:hrasva",
+   "prompts": []
+  }
+ }
+}

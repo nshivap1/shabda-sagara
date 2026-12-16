@@ -1,75 +1,143 @@
-import { type CSSProperties, type ReactElement, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type GameProps, SKILLS } from '@sdk';
-import { AVAGRAHA, AksharaKeyboard, BACKSPACE, Button, Pill, SaMixed, SaText, applyKey, cx, renderSa, useCountdown, useKeydown } from '@ui';
-import { type Family, MISS_EMOJI, PACK_SKILL, type PackId, type Prompt, TIERS, TITLE_SA, type Tier, ZONES, lexicon, promptInfos, tierOf, topicOf, zoneFor } from './content';
-
-/** Cards that ask for a dictionary word: there another ending may be another good word, not a mistake. */
-const WORD_FAMILIES: ReadonlySet<Family> = new Set<Family>(['cat', 'adi', 'aksharas', 'sankhya']);
+import { type CSSProperties, type ReactElement, type ReactNode, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { type GameProps, dailySeed, daysBetween, share, shareText } from '@sdk';
+import { AVAGRAHA, BACKSPACE, Button, SaMixed, SaText, applyKey, cx, renderSa, useCountdown, useKeydown, usePaused } from '@ui';
+import type { Answer, PackId, Prompt } from './content';
+import type * as EngineModule from './engine';
+import { GlideKeyboard, prebuildGlide } from './GlideKeyboard';
+import type { GlideWord } from './glide';
+import { Diver, Medal } from './emblems';
+import { Home, type Load } from './Home';
+import { koshaReady, loadKosha } from './kosha';
 import { hasRareVowel, isDevanagari, isRomanKey, mapDevanagari, typeAny, typeDevanagari, typeRoman, typedLength } from './input';
-import {
-  type GameEvent,
-  type LogRow,
-  type LoggedEvent,
-  MAX_POINTS,
-  MAX_TYPED_AKSHARAS,
-  PREVIEW_MS,
-  ROUNDS,
-  type State,
-  TIME_WARN_MS,
-  accepted,
-  acceptSuggestion,
-  answerOf,
-  begin,
-  choosePack,
-  currentPrompt,
-  currentRound,
-  depth,
-  depthOf,
-  formatDepth,
-  hint,
-  hintView,
-  init,
-  logEntry,
-  logRows,
-  next,
-  packsFor,
-  pass,
-  points,
-  probe,
-  restoreDaily,
-  roundMs,
-  saveDaily,
-  submit,
-  suggestion,
-  tierLine,
-  timeUp,
-  toResult,
-} from './logic';
+import { MAX_POINTS, MAX_TYPED_AKSHARAS, MISS_EMOJI, PREVIEW_MS, ROUNDS, TIME_WARN_MS, ZONES, accepted, currentRound, depth, depthOf, formatDepth, idle, points, roundMs, tierLine, tierOf, zoneFor } from './light';
+import type { GameEvent, HintView, LogRow, LoggedEvent, State } from './logic';
+import { Drift, Scene } from './Scene';
 
-/** Today's dive is kept per level, so looking at another level does not wipe it. */
-const dailyKey = (level: number): string => `daily:${level}`;
+/**
+ * The rules and the word banks (`engine.ts`), loaded with the word lists after the title screen is up. Every
+ * function that reads a prompt goes through `eng()`; it is only called once the dive is set up (`booted`).
+ */
+let ENGINE: typeof EngineModule | null = null;
+function eng(): typeof EngineModule {
+  if (ENGINE === null) throw new Error('shabda-sagara: the rules are not loaded yet');
+  return ENGINE;
+}
+/**
+ * The platform packs the rules read. Imported here as well (all at once, in parallel), so that each becomes a chunk
+ * of its own and is evaluated in its own task as it arrives: evaluated together with the rules they would make one
+ * long task on a slow phone.
+ */
+const PLATFORM_PACKS: readonly (() => Promise<unknown>)[] = [
+  () => import('@content/dhatu'),
+  () => import('@content/vocab'),
+  () => import('@content/sentences'),
+  () => import('@content/sandhi'),
+  () => import('@content/shabda'),
+  () => import('@content/subhashita'),
+  () => import('@content/samasa'),
+];
+/** The rules and both word-list files, once per page. */
+let LOADING: Promise<void> | null = null;
+function loadEngine(): Promise<void> {
+  LOADING ??= Promise.all([...PLATFORM_PACKS.map((load) => load()), loadKosha()])
+    .then(() => import('./engine'))
+    .then((m) => {
+      ENGINE = m;
+    });
+  return LOADING;
+}
+const engineReady = (): boolean => ENGINE !== null && koshaReady();
+/** Prompts of the last days' dailies, by date key (the variety rule; worked out once per page and day). */
+const AVOID = new Map<string, ReadonlySet<string>>();
+/** Sessions whose set-up work (prompt infos, the variety set) is done: `${mode}|${dateKey}`. */
+const PREPARED = new Set<string>();
+const prepKey = (ctx: GameProps['ctx']): string => `${ctx.mode}|${ctx.dateKey}`;
+const pad2 = (n: number): string => String(n).padStart(2, '0');
+/** The date key `days` days after `dateKey` (negative: before). */
+function shiftDay(dateKey: string, days: number): string {
+  const [y = 1970, m = 1, d = 1] = dateKey.split('-').map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d + days));
+  return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(t.getUTCDate())}`;
+}
+/**
+ * The variety rule's input for today: the daily seeds (the shell's `dailySeed`, the same for everyone) from
+ * `RECENT_DAYS` days before the last anchor day up to yesterday, and how many of them precede the anchor. Anchors
+ * fall every `ANCHOR_DAYS` days counted from the manifest's `firstDay` (the dive number's day #1).
+ */
+function historyOf(ctx: GameProps['ctx']): { seeds: number[]; before: number } {
+  const E = eng();
+  const dayNo = Math.max(0, daysBetween(ctx.manifest.firstDay ?? ctx.dateKey, ctx.dateKey));
+  const sinceAnchor = dayNo % E.ANCHOR_DAYS;
+  const seeds: number[] = [];
+  for (let k = sinceAnchor + E.RECENT_DAYS; k >= 1; k--) seeds.push(dailySeed(shiftDay(ctx.dateKey, -k), ctx.manifest.id));
+  return { seeds, before: E.RECENT_DAYS };
+}
+/** What a daily avoids (undefined for the other modes). Worked out at once if the preparation has not run. */
+function avoidFor(ctx: GameProps['ctx']): ReadonlySet<string> | undefined {
+  if (ctx.mode !== 'daily') return undefined;
+  let set = AVOID.get(ctx.dateKey);
+  if (set === undefined) {
+    const h = historyOf(ctx);
+    set = eng().dailyHistory(h.seeds, h.before);
+    AVOID.set(ctx.dateKey, set);
+  }
+  return set;
+}
+/** Set-up work after the rules and word lists arrive, in slices: prompt infos, then the last days' dailies. */
+function* prepare(ctx: GameProps['ctx']): Generator<void, void, void> {
+  yield* eng().infoSteps();
+  if (ctx.mode === 'daily' && !AVOID.has(ctx.dateKey)) {
+    const h = historyOf(ctx);
+    AVOID.set(ctx.dateKey, yield* eng().dailyHistorySteps(h.seeds, h.before));
+  }
+  PREPARED.add(prepKey(ctx));
+}
+
+/** Today's dive: one record whatever the level, because the seven prompts are the same for everyone. */
+const DAILY_KEY = 'daily';
+/** The level a dive of today was begun at (it is finished at that level's clock), or null when none has begun. */
+function begunDailyLevel(ctx: GameProps['ctx']): number | null {
+  const raw = ctx.store.get<{ dateKey?: unknown; log?: unknown; level?: unknown } | null>(DAILY_KEY, null);
+  if (typeof raw !== 'object' || raw === null || raw.dateKey !== ctx.dateKey || !Array.isArray(raw.log) || raw.log.length === 0) return null;
+  return typeof raw.level === 'number' && Number.isInteger(raw.level) && raw.level >= 1 && raw.level <= 5 ? raw.level : null;
+}
 const PACK_KEY = 'pack';
 const BEST_KEY = 'best';
 /** Ids of the prompts whose jewel the player has found, ever. */
 const JEWELS_KEY = 'jewels';
 /** Set once the player has started a first prompt: until then the first preview waits for a tap. */
 const SEEN_KEY = 'seen';
+/** Swipe typing on the akṣara keyboard: on unless the player turned it off on the title screen. */
+const GLIDE_KEY = 'glide';
+/** Set once the one-line swipe tip has been shown (it is shown on one prompt, once ever). */
+const TIP_KEY = 'swipeTip';
 const HIDDEN_KEYS = [AVAGRAHA] as const;
-/** After a verdict the Continue button ignores input this long, so a second ⏎ cannot skip the reveal. */
-const ARM_MS = 450;
+/**
+ * The swipe dictionary: every word the game knows (all kośa words, all platform spellings), never one prompt's
+ * answers. Module-level, because the keyboard builds its index once per reference.
+ */
+const GLIDE_WORDS = (): Iterable<GlideWord> => eng().swipeWords();
+/** Background building (banks, word list) runs this long at a stretch, then gives the frame back for this long. */
+const WARM_SLICE_MS = 5;
+const WARM_GAP_MS = 12;
+/**
+ * After a verdict the Next button ignores input this long, so a second tap on ⏎ (Next sits where ⏎ was) cannot skip
+ * the reveal; the next prompt's Start does the same after Next, so a double tap on Next cannot skip the preview.
+ */
+const ARM_MS = 900;
 /** A first tap on Pass asks; it stays armed this long. */
 const PASS_ARM_MS = 2600;
+/** Home → first prompt: the camera goes under the surface in this time (at once under reduced motion). */
+const DIVE_MS = 820;
+/** On the reveal the emblem lands first; the diver starts to sink after this (style.css uses the same delay). */
+const SINK_DELAY_MS = 450;
 /** True when the page was opened by a browser test (`e2e=1`): only then is the bot's snapshot computed. */
 const IS_E2E = typeof window !== 'undefined' && /[?&]e2e=1(&|$)/.test(window.location.hash);
 
-const PACK_LABEL: Record<PackId, { en: string; hint: string; icon: string }> = {
-  all: { en: 'Mixed dive', hint: 'Words, forms and verbs together', icon: '🌊' },
-  words: { en: 'Words', hint: 'Topics, first sounds, genders, numbers', icon: '🐚' },
-  nouns: { en: 'Noun forms', hint: 'Cases and numbers of nouns and pronouns', icon: '🪸' },
-  verbs: { en: 'Verbs', hint: 'Tenses, persons, participles, prefixes', icon: '🐟' },
-};
 
 interface Boot {
+  /** The word lists are not in memory yet: `state` is only the pack picker's, and nothing may be saved over a stored dive. */
+  waiting: boolean;
   state: State;
   log: LoggedEvent[];
   /** Time left on the clock of a prompt that was being answered when the page was closed. */
@@ -78,15 +146,117 @@ interface Boot {
 }
 
 function boot(ctx: GameProps['ctx']): Boot {
+  if (!engineReady() || !PREPARED.has(prepKey(ctx))) return { waiting: true, state: idle(ctx.seed, ctx.level, ctx.mode), log: [], resumeMs: null, recorded: false };
   if (ctx.mode === 'daily') {
-    const saved = restoreDaily(ctx.store.get<unknown>(dailyKey(ctx.level), null), ctx.dateKey, ctx.seed, ctx.level);
-    if (saved) return { state: saved.state, log: saved.log, resumeMs: saved.state.phase === 'answer' ? saved.leftMs : null, recorded: saved.recorded };
+    const saved = eng().restoreDaily(ctx.store.get<unknown>(DAILY_KEY, null), ctx.dateKey, ctx.seed, begunDailyLevel(ctx) ?? ctx.level, avoidFor(ctx));
+    if (saved) return { waiting: false, state: saved.state, log: saved.log, resumeMs: saved.state.phase === 'answer' ? saved.leftMs : null, recorded: saved.recorded };
   }
-  return { state: init(ctx.seed, ctx.level, ctx.mode), log: [], resumeMs: null, recorded: false };
+  return { waiting: false, state: eng().init(ctx.seed, ctx.level, ctx.mode, undefined, avoidFor(ctx)), log: [], resumeMs: null, recorded: false };
+}
+
+/** The title screen is up for a dive that has not begun (a daily in progress or finished goes straight in). */
+const opensAtHome = (b: Boot): boolean => b.state.phase === 'pick' || (b.log.length === 0 && b.state.phase === 'preview' && b.state.index === 0);
+
+/** True when storage holds a dive of today that has begun: it will be resumed, so the title screen is not shown while the word lists load. */
+function hasBegunDaily(ctx: GameProps['ctx']): boolean {
+  return ctx.mode === 'daily' && begunDailyLevel(ctx) !== null;
+}
+
+/**
+ * Loads the rules and the word lists once per page, then does the set-up work in slices between frames (no long
+ * task after the title screen is up), then starts the swipe index. Every dive after the first finds it all done.
+ */
+function useEngine(ctx: GameProps['ctx']): Load {
+  const ready = (): boolean => engineReady() && PREPARED.has(prepKey(ctx));
+  const [load, setLoad] = useState<Load>(() => (ready() ? 'ready' : 'loading'));
+  useEffect(() => {
+    if (ready()) {
+      setLoad('ready');
+      return;
+    }
+    let on = true;
+    let stop = (): void => undefined;
+    const failed = (err: unknown): void => {
+      // a pack that fails its checks (or a chunk that cannot be fetched) leaves the title screen up with a
+      // "did not load" line and Reload; never an empty screen
+      console.error('[shabda-sagara] the word lists did not load:', err instanceof Error ? err.message : err);
+      if (on) setLoad('failed');
+    };
+    loadEngine().then(() => {
+      if (!on) return;
+      let steps: Generator<void, void, void>;
+      try {
+        steps = prepare(ctx);
+      } catch (err) {
+        failed(err);
+        return;
+      }
+      stop = runBetweenFrames(steps, () => {
+        if (!on) return;
+        setLoad('ready');
+        prebuildGlide(GLIDE_WORDS);
+      }, failed);
+    }, failed);
+    return () => {
+      on = false;
+      stop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ctx]);
+  return load;
+}
+
+/** Runs `work` to its end in short slices between frames, then calls `done`. Returns the function that stops it. */
+function runBetweenFrames(work: Generator<void, void, void>, done?: () => void, failed?: (err: unknown) => void): () => void {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const slice = (): void => {
+    const t0 = performance.now();
+    try {
+      do
+        if (work.next().done) {
+          done?.();
+          return;
+        }
+      while (performance.now() - t0 < WARM_SLICE_MS);
+    } catch (err) {
+      if (failed) failed(err);
+      else throw err;
+      return;
+    }
+    timer = setTimeout(slice, WARM_GAP_MS);
+  };
+  timer = setTimeout(slice, WARM_GAP_MS);
+  return () => clearTimeout(timer);
+}
+
+/** The seven prompts a dive will ask (drawn for a daily; for the other modes what the picked pack would draw), then everything they need. */
+function* warmDive(state: State, pack: PackId): Generator<void, void, void> {
+  const ids = state.rounds.length > 0 ? state.rounds.map((r) => r.promptId) : eng().pickPrompts(state.seed, state.level, pack, state.mode === 'daily');
+  yield;
+  yield* eng().warmSteps(ids);
+}
+
+/** The on-screen keyboard can type this word (the browser bot taps keys; a word with a sign that has no key is passed over). */
+const typable = (sa: string): boolean => typeDevanagari('', sa) === sa;
+
+/** Long names of the source codes on the reveal's reason line, for screen readers. */
+const SOURCES: readonly (readonly [string, string])[] = [
+  ['AK', 'Amarakośa'],
+  ['MW', 'Monier-Williams'],
+  ['DCS', 'Digital Corpus of Sanskrit'],
+];
+function sourceName(ref: string): string {
+  const hit = SOURCES.find(([code]) => ref === code || ref.startsWith(`${code} `));
+  return hit ? `${hit[1]}${ref.slice(hit[0].length)}` : ref;
 }
 
 /** A pointer press on a tool button must not move the focus there: Enter has to keep submitting the word. */
 const keepFocus = (e: { preventDefault(): void }): void => e.preventDefault();
+
+/** The operating system asks for less motion (the app's own setting is `ctx.settings.reducedMotion`). */
+function systemReducedMotion(): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
 
 /** Prompts whose answers need the keyboard's two rare vowel keys. */
 const RARE = new WeakMap<Prompt, boolean>();
@@ -99,8 +269,8 @@ function needsRareVowels(prompt: Prompt): boolean {
   return need;
 }
 
-/** A number that runs up to its target (at once under reduced motion). */
-function useCountUp(target: number, animate: boolean): number {
+/** A number that runs up to its target after `delayMs` (at once under reduced motion). */
+function useCountUp(target: number, animate: boolean, delayMs = 0): number {
   const [shown, setShown] = useState(target);
   const from = useRef(target);
   useEffect(() => {
@@ -110,10 +280,10 @@ function useCountUp(target: number, animate: boolean): number {
       return;
     }
     const start = from.current;
-    const t0 = performance.now();
+    const t0 = performance.now() + delayMs;
     let raf = 0;
     const step = (now: number): void => {
-      const k = Math.min(1, (now - t0) / 700);
+      const k = Math.max(0, Math.min(1, (now - t0) / 900));
       const value = Math.round(start + (target - start) * (1 - (1 - k) * (1 - k)));
       setShown(value);
       if (k < 1) raf = requestAnimationFrame(step);
@@ -124,7 +294,7 @@ function useCountUp(target: number, animate: boolean): number {
       cancelAnimationFrame(raf);
       from.current = target;
     };
-  }, [target, animate]);
+  }, [target, animate, delayMs]);
   return shown;
 }
 
@@ -141,13 +311,19 @@ function Chips({ head }: { head: readonly string[] }): ReactElement | null {
   );
 }
 
-/** The seven slots of the dive and the depth reached. */
-function Strip({ state, animate }: { state: State; animate: boolean }): ReactElement {
+/** Depth and world on the left, the seven marks of the dive on the right. (Points are in the shell's top bar.) */
+const Top = memo(function Top({ state, animate, delayMs }: { state: State; animate: boolean; delayMs: number }): ReactElement {
   const d = depth(state);
-  const shown = useCountUp(d, animate);
-  const z = zoneFor(d);
+  const shown = useCountUp(d, animate, delayMs);
+  // the world's name changes when the running number crosses into it
+  const z = zoneFor(shown);
   return (
-    <div className="g-shabda-sagara__strip" data-testid="strip">
+    <div className="g-shabda-sagara__top" data-testid="strip">
+      <div className="g-shabda-sagara__depth" data-testid="depth" data-depth={d}>
+        <span className="g-shabda-sagara__depth-n">↓ {formatDepth(shown)}</span>
+        <span className="g-shabda-sagara__depth-u">yojanas</span>
+        <SaText className="g-shabda-sagara__zone">{z.sa}</SaText>
+      </div>
       <ol className="g-shabda-sagara__slots" aria-label="Prompts of this dive">
         {Array.from({ length: ROUNDS }, (_, i) => {
           const r = state.rounds[i];
@@ -156,192 +332,267 @@ function Strip({ state, animate }: { state: State; animate: boolean }): ReactEle
           const tier = r && r.tier !== null ? tierOf(r.tier) : null;
           return (
             <li key={i} className={cx('g-shabda-sagara__slot', done && 'is-done', now && !done && 'is-now', tier && `is-t${tier.id}`)} data-testid={`slot-${i}`} aria-label={`Prompt ${i + 1}: ${tier ? `${tier.en}, ${tier.points} points` : done ? 'nothing' : now ? 'now' : 'to come'}`}>
-              <span aria-hidden="true">{tier ? tier.emoji : done ? MISS_EMOJI : i + 1}</span>
+              <span aria-hidden="true">{tier ? tier.emoji : done ? MISS_EMOJI : ''}</span>
             </li>
           );
         })}
       </ol>
-      <div className="g-shabda-sagara__depth" data-testid="depth" data-depth={d}>
-        <span className="g-shabda-sagara__depth-n">
-          ↓ {formatDepth(shown)} <span className="g-shabda-sagara__depth-u">yojanas</span>
-        </span>
-        <SaText className="g-shabda-sagara__zone">{z.sa}</SaText>
+    </div>
+  );
+});
+
+/** The slim depth gauge on the right edge: the sea and the seven lower worlds, and the diver. */
+const Gauge = memo(function Gauge({ d, label }: { d: number; label: string }): ReactElement {
+  const max = depthOf(MAX_POINTS);
+  const zi = ZONES.indexOf(zoneFor(d));
+  const at = Math.max(0, Math.min(100, (d / max) * 100));
+  return (
+    <div className="g-shabda-sagara__gauge" data-testid="gauge" data-depth={d} role="img" aria-label={label}>
+      <div className="g-shabda-sagara__gauge-in">
+        <div className="g-shabda-sagara__gauge-track" />
+        {ZONES.map((z, i) => (
+          <div key={z.sa} className={cx('g-shabda-sagara__tick', i < zi && 'is-passed', i === zi && 'is-here', i === zi + 1 && 'is-next')} style={{ top: `${(z.from / max) * 100}%` }}>
+            <SaText className="g-shabda-sagara__tick-label">{z.sa}</SaText>
+            <i />
+          </div>
+        ))}
+        <div className="g-shabda-sagara__gauge-you" style={{ transform: `translateY(${at.toFixed(2)}%)` }}>
+          <Diver />
+        </div>
       </div>
     </div>
   );
-}
+});
 
-/** The sea and the seven lower worlds, with the one reached marked and the distance to the next. */
-function Ladder({ d, caption }: { d: number; caption: boolean }): ReactElement {
-  const z = zoneFor(d);
-  const zi = ZONES.indexOf(z);
-  const nextZone = ZONES[zi + 1];
+/**
+ * The countdown ring. It moves once a second, with the number in it, and has no transition: no main-thread
+ * animation and one small repaint a second (an animated stroke would repaint every frame).
+ */
+const Ring = memo(function Ring({ seconds, totalMs, low }: { seconds: number; totalMs: number; low: boolean }): ReactElement {
+  const round = 2 * Math.PI * 20;
+  const k = Math.max(0, Math.min(1, (seconds * 1000) / totalMs));
   return (
-    <div className="g-shabda-sagara__worlds">
-      <ol className="g-shabda-sagara__ladder" aria-label="The sea and the seven lower worlds">
-        {ZONES.map((zz, i) => (
-          <li key={zz.sa} className={cx(i < zi && 'is-passed', i === zi && 'is-here')}>
-            <SaText>{zz.sa}</SaText>
-          </li>
-        ))}
-      </ol>
-      {caption ? (
-        <p className="g-shabda-sagara__muted" data-testid="to-next">
-          {d >= depthOf(MAX_POINTS) ? (
-            'Seven jewels. The lowest world, lit by the jewels of the nāgas.'
-          ) : nextZone ? (
-            <>
-              {formatDepth(nextZone.from - d)} yojanas more to <SaText>{nextZone.sa}</SaText>.
-            </>
-          ) : null}
-        </p>
-      ) : null}
+    <div className={cx('g-shabda-sagara__ring', low && 'is-low')} data-testid="ring" aria-hidden="true">
+      <svg viewBox="0 0 48 48" focusable="false">
+        <circle cx="24" cy="24" r="20" className="g-shabda-sagara__ring-track" />
+        <circle cx="24" cy="24" r="20" className="g-shabda-sagara__ring-arc" strokeDasharray={round.toFixed(2)} strokeDashoffset={(round * (1 - k)).toFixed(2)} transform="rotate(-90 24 24)" />
+      </svg>
+      <b>{seconds}</b>
     </div>
+  );
+});
+
+/**
+ * The clock of the prompt being answered: the only part of the play screen that updates ten times a second. It
+ * keeps the time left in `leftRef` (for saving), and reports each new second (bar pill, ticks, test snapshot).
+ */
+const Clock = memo(function Clock({ startMs, totalMs, leftRef, onExpire, onSecond }: { startMs: number; totalMs: number; leftRef: { current: number }; onExpire: () => void; onSecond: (seconds: number) => void }): ReactElement {
+  const { leftMs } = useCountdown(startMs, onExpire, true);
+  leftRef.current = leftMs;
+  const seconds = Math.max(0, Math.ceil(leftMs / 1000));
+  useEffect(() => onSecond(seconds), [seconds, onSecond]);
+  return <Ring seconds={seconds} totalMs={totalMs} low={leftMs < TIME_WARN_MS} />;
+});
+
+/** Start on the preview, with its own three-second count when the prompt starts by itself. */
+function StartButton({ auto, armed, onTap, onExpire }: { auto: boolean; armed: boolean; onTap: () => void; onExpire: () => void }): ReactElement {
+  const { leftMs } = useCountdown(PREVIEW_MS, onExpire, auto);
+  return (
+    <Button full onClick={onTap} aria-disabled={!armed} data-testid="start">
+      {auto ? `Start · ${Math.max(1, Math.ceil(leftMs / 1000))}` : 'Start'}
+    </Button>
   );
 }
 
-function PromptCard({ prompt, index, children }: { prompt: Prompt; index: number; children?: ReactNode }): ReactElement {
+/** The prompt card (title, chip, note, hint): renders again only when one of these changes, not on every key. */
+const PromptCard = memo(function PromptCard({ prompt, index, phase, noteOpen, onNote, h, script }: { prompt: Prompt; index: number; phase: State['phase']; noteOpen: boolean; onNote: () => void; h: HintView | null; script: string }): ReactElement {
+  const sa = (t: string): ReactElement => <SaText className="g-shabda-sagara__sa">{t}</SaText>;
+  void script; // the card renders again when the script changes
   return (
-    <section className="g-shabda-sagara__prompt" data-testid="prompt" data-prompt={prompt.id} aria-label={`Prompt ${index + 1} of ${ROUNDS}`}>
+    <section className={cx('g-shabda-sagara__prompt', prompt.note && phase !== 'reveal' && 'has-note')} data-testid="prompt" data-prompt={prompt.id} aria-label={`Prompt ${index + 1} of ${ROUNDS}`}>
       <div className="g-shabda-sagara__prompt-top">
-        <span className="g-shabda-sagara__count">
-          {index + 1}/{ROUNDS}
+        <span className="g-shabda-sagara__title" data-testid="title">
+          <SaMixed text={prompt.title} />
         </span>
         <Chips head={prompt.head} />
-        <span className="g-shabda-sagara__title">{prompt.title}</span>
       </div>
-      <p className="g-shabda-sagara__ask">{prompt.ask}</p>
-      {prompt.note ? (
-        <p className="g-shabda-sagara__note">
+      {prompt.note && phase !== 'reveal' ? (
+        <button type="button" className={cx('g-shabda-sagara__q', noteOpen && 'is-open')} onPointerDown={keepFocus} onClick={onNote} aria-expanded={noteOpen} aria-label="About this prompt" data-testid="note-toggle">
+          ?
+        </button>
+      ) : null}
+      {prompt.note && noteOpen && phase !== 'reveal' ? (
+        <p className="g-shabda-sagara__note" data-testid="note">
           <SaMixed text={prompt.note} />
         </p>
       ) : null}
-      {children}
+      {h ? (
+        <p className="g-shabda-sagara__faint" data-testid="hint-text" data-stage={h.stage}>
+          💡 {h.emoji ? `${h.emoji} ` : ''}
+          <SaMixed text={h.gloss} />
+          {h.stage === 2 ? (
+            h.first ? (
+              <>
+                {' · '}
+                {sa(h.first)}… · {h.size} akṣaras
+              </>
+            ) : (
+              ' · 1 akṣara'
+            )
+          ) : null}
+        </p>
+      ) : null}
     </section>
   );
-}
-
-/** How many answers sit in each tier of the prompt; the player's tier is marked. */
-function Bank({ prompt, mine }: { prompt: Prompt; mine: Tier | null }): ReactElement {
-  return (
-    <div className="g-shabda-sagara__bank" data-testid="bank" role="group" aria-label={`Answers in this prompt: ${TIERS.map((t) => `${prompt.tierCounts[t.id] ?? 0} ${t.en}`).join(', ')}`}>
-      {TIERS.map((t) => (
-        <span key={t.id} className={cx('g-shabda-sagara__bank-cell', mine?.id === t.id && 'is-mine')} data-testid={`bank-${t.id}`}>
-          <span aria-hidden="true">{t.emoji}</span>
-          <b>{prompt.tierCounts[t.id] ?? 0}</b>
-        </span>
-      ))}
-    </div>
-  );
-}
+});
 
 function LogRowView({ row, i, open, onToggle, jewelShown, onShowJewel }: { row: LogRow; i: number; open: boolean; onToggle: () => void; jewelShown: boolean; onShowJewel: () => void }): ReactElement {
   const { prompt, round, answer, tier, jewels } = row;
   const jewel = jewels[0];
   const found = round.wordTier === 5;
   const showJewels = found || jewelShown;
+  const style = { '--g-i': i } as CSSProperties;
   return (
-    <li className={cx('g-shabda-sagara__row', tier ? `is-t${tier.id}` : 'is-miss')} data-testid={`log-${i}`}>
+    <li className={cx('g-shabda-sagara__row', tier ? `is-t${tier.id}` : 'is-miss')} style={style} data-testid={`log-${i}`}>
       <div className="g-shabda-sagara__row-head">
         <span className="g-shabda-sagara__row-emoji" aria-hidden="true">
           {tier ? tier.emoji : MISS_EMOJI}
         </span>
         <span className="g-shabda-sagara__row-main">
-          <span className="g-shabda-sagara__row-prompt">
-            <Chips head={prompt.head} /> {prompt.title}
-          </span>
           {answer && tier ? (
-            <span className="g-shabda-sagara__row-answer">
+            <>
               <SaText className="g-shabda-sagara__sa">{answer.sa}</SaText>
-              <span className="g-shabda-sagara__gloss">
-                {' '}
-                — <SaMixed text={answer.senses[0]?.gloss ?? ''} />
-                {round.corrected ? ' · spelling corrected' : ''}
-              </span>
-            </span>
+              <Gloss answer={answer} prompt={prompt} />
+              {round.corrected ? <span className="g-shabda-sagara__gloss"> ✎</span> : null}
+            </>
           ) : (
-            <span className="g-shabda-sagara__row-answer g-shabda-sagara__muted">
-              {round.outcome === 'passed' ? 'Passed' : 'Time ran out'}
-              {round.typed ? (
-                <>
-                  {' '}
-                  (<SaText>{round.typed}</SaText> did not count)
-                </>
-              ) : null}
-            </span>
+            <span className="g-shabda-sagara__muted">{round.outcome === 'passed' ? 'Passed' : 'Time’s up'}</span>
           )}
         </span>
         <span className="g-shabda-sagara__row-pts">{tier ? `+${tier.points}` : '0'}</span>
-      </div>
-      {jewel ? (
-        <div className="g-shabda-sagara__row-jewel" data-testid={`jewel-${i}`}>
-          {found ? (
-            <>
-              <span aria-hidden="true">{tierOf(5).emoji}</span> You found {jewels.length > 1 ? `one of the ${jewels.length} jewels` : 'the jewel'}.
-            </>
-          ) : jewelShown ? (
-            <>
-              <span aria-hidden="true">{tierOf(5).emoji}</span> {jewels.length > 1 ? `A jewel (one of ${jewels.length})` : 'The jewel'}: <SaText className="g-shabda-sagara__sa">{jewel.sa}</SaText>
-              <span className="g-shabda-sagara__gloss">
-                {' '}
-                — <SaMixed text={jewel.senses[0]?.gloss ?? ''} />
+        {jewel ? (
+          <span className="g-shabda-sagara__row-slot" data-testid={`jewel-${i}`} data-found={found}>
+            {found ? (
+              <span className="g-shabda-sagara__found" role="img" aria-label="Jewel found">
+                ✓
               </span>
-            </>
-          ) : (
-            <button type="button" className="g-shabda-sagara__more" onClick={onShowJewel} data-testid={`show-jewel-${i}`}>
-              <span aria-hidden="true">{tierOf(5).emoji}</span> Show the jewel — or keep it for next time
-            </button>
-          )}
+            ) : jewelShown ? null : (
+              <button type="button" className="g-shabda-sagara__icon" onClick={onShowJewel} data-testid={`show-jewel-${i}`} aria-label="Show the jewel">
+                {tierOf(5).emoji}
+              </button>
+            )}
+          </span>
+        ) : null}
+        <button type="button" className={cx('g-shabda-sagara__icon', open && 'is-open')} onClick={onToggle} aria-expanded={open} aria-label={`Other answers (${prompt.answers.length})`} data-testid={`more-${i}`}>
+          <span aria-hidden="true">▾</span>
+        </button>
+      </div>
+      {jewel && jewelShown && !found ? (
+        <div className="g-shabda-sagara__row-jewel" data-testid={`jewel-word-${i}`}>
+          <span aria-hidden="true">{tierOf(5).emoji}</span> <SaText className="g-shabda-sagara__sa">{jewel.sa}</SaText>
+          <Gloss answer={jewel} prompt={prompt} />
         </div>
       ) : null}
-      <button type="button" className="g-shabda-sagara__more" onClick={onToggle} aria-expanded={open} data-testid={`more-${i}`}>
-        {open ? 'Hide the other answers' : `What else was down there? (${prompt.answers.length} answers)`}
-      </button>
       {open ? (
-        <ul className="g-shabda-sagara__samples" data-testid={`samples-${i}`}>
-          {row.samples.map(({ tier: t, answers }) => (
-            <li key={t.id}>
-              <span aria-hidden="true">{t.emoji}</span>
-              <span className="g-shabda-sagara__sample-n">{prompt.tierCounts[t.id] ?? 0}</span>
-              <span className="g-shabda-sagara__sample-words">
-                {t.id === 5 && !showJewels ? (
-                  <span className="g-shabda-sagara__muted">kept hidden</span>
-                ) : (
-                  <>
-                    {answers.map((a, k) => (
-                      <span key={a.key}>
-                        {k > 0 ? ' · ' : ''}
-                        <SaText className="g-shabda-sagara__sa">{a.sa}</SaText>
-                      </span>
-                    ))}
-                    {(prompt.tierCounts[t.id] ?? 0) > answers.length ? ' …' : ''}
-                  </>
-                )}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="g-shabda-sagara__row-more">
+          <div className="g-shabda-sagara__row-prompt">
+            <SaMixed text={prompt.title} /> <Chips head={prompt.head} />
+          </div>
+          <ul className="g-shabda-sagara__samples" data-testid={`samples-${i}`}>
+            {row.samples.map(({ tier: t, answers }) => (
+              <li key={t.id} className={cx(tier?.id === t.id && 'is-mine')}>
+                <span aria-hidden="true">{t.emoji}</span>
+                <span className="g-shabda-sagara__sample-n" data-testid={`count-${i}-${t.id}`}>
+                  {prompt.tierCounts[t.id] ?? 0}
+                </span>
+                <span className="g-shabda-sagara__sample-words">
+                  {t.id === 5 && !showJewels ? (
+                    <span className="g-shabda-sagara__muted">hidden</span>
+                  ) : (
+                    <>
+                      {answers.map((a, k) => (
+                        <span key={a.key}>
+                          {k > 0 ? ' · ' : ''}
+                          <SaText className="g-shabda-sagara__sa">{a.sa}</SaText>
+                        </span>
+                      ))}
+                      {(prompt.tierCounts[t.id] ?? 0) > answers.length ? ' …' : ''}
+                    </>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
     </li>
   );
 }
 
-export default function Game({ ctx }: GameProps): ReactElement {
+/** What the screen says about a refused word, in a few words. (The live region says more.) */
+function refusalText(ev: Extract<GameEvent, { kind: 'refused' }>, prompt: Prompt): string {
+  if (ev.reason === 'used') return 'Already used.';
+  if (ev.reason === 'ending') return 'Another ending.';
+  if (ev.reason === 'near') return 'Check the spelling.';
+  if (ev.reason === 'malformed') return 'Not a whole word.';
+  if (ev.reason === 'elsewhere') {
+    // on an open prompt, a word the kośa files on another card is told where it belongs
+    const label = eng().isKoshaId(prompt.id) ? eng().filedUnder(ev.typed, prompt.id) : undefined;
+    return label ? `Filed under ${label}${label.endsWith('…') ? '' : '.'}` : 'Not on this card.';
+  }
+  return 'Not on the list.';
+}
+
+/** The meaning of an answer worth printing: none when it only repeats the prompt (a kośa member with no gloss of its own). */
+function meaningOf(answer: Answer, prompt: Prompt): string {
+  return answer.gloss === prompt.gloss ? '' : answer.gloss;
+}
+
+/** Word and meaning of an answer, as the reveal, the log and a shown jewel print them. */
+function Gloss({ answer, prompt }: { answer: Answer; prompt: Prompt }): ReactElement | null {
+  if (meaningOf(answer, prompt) === '') return null;
+  return (
+    <span className="g-shabda-sagara__gloss">
+      {' '}
+      <SaMixed text={answer.gloss} />
+    </span>
+  );
+}
+
+/** The whole game screen. Memoised: the shell re-renders its host when the bar changes, which must not re-render this. */
+const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): ReactElement {
   const started = useMemo(() => boot(ctx), [ctx]);
   const [state, setState] = useState<State>(started.state);
+  /** False until the word lists are in memory and the dive (new or stored) has been set up from them. */
+  const [booted, setBooted] = useState(!started.waiting);
+  /** A stored dive of today will be resumed once the word lists are there: until then the screen stays empty (no title screen flashes by). */
+  const resuming = useMemo(() => started.waiting && hasBegunDaily(ctx), [started, ctx]);
+  /** The title screen is up: a dive that has not begun (a daily in progress or finished goes straight in). */
+  const [home, setHome] = useState<boolean>(() => !resuming && opensAtHome(started));
+  const [diving, setDiving] = useState(false);
+  /** Dive was pressed before the word lists were ready: the title stays, and the button says it is waiting. */
+  const [waiting, setWaiting] = useState(false);
   const [text, setText] = useState('');
   const [recorded, setRecorded] = useState(started.recorded);
   const [armed, setArmed] = useState(true);
+  /** Start on a preview that follows a Next ignores input for a moment (see ARM_MS). */
+  const [startArmed, setStartArmed] = useState(true);
+  const startArmedRef = useRef(true);
+  startArmedRef.current = startArmed;
   const [nudge, setNudge] = useState(0);
   /** The entry holds a refused word: the next key typed starts a new word (⌫ edits the old one). */
   const [stale, setStale] = useState(false);
   /** The text a pending suggestion was made for; any edit withdraws the question. */
   const [askedFor, setAskedFor] = useState<string | null>(null);
   const [passArmed, setPassArmed] = useState(false);
+  const [noteOpen, setNoteOpen] = useState(false);
   const [openRow, setOpenRow] = useState<number | null>(null);
   const [jewelsShown, setJewelsShown] = useState<readonly number[]>([]);
+  const [shared, setShared] = useState<string | null>(null);
   const live = useRef(state);
   live.current = state;
+  const homeRef = useRef(home);
+  homeRef.current = home;
   const textRef = useRef(text);
   textRef.current = text;
   const staleRef = useRef(stale);
@@ -351,20 +602,35 @@ export default function Game({ ctx }: GameProps): ReactElement {
   const logRef = useRef<LoggedEvent[]>(started.log);
   const resumeRef = useRef<number | null>(started.resumeMs);
   const finished = useRef(false);
+  const alive = useRef(true);
   const rootRef = useRef<HTMLDivElement>(null);
   const script = ctx.settings.script;
-  const motion = !ctx.settings.reducedMotion;
+  const motion = useMemo(() => !ctx.settings.reducedMotion && !systemReducedMotion(), [ctx]);
+  const paused = usePaused();
   const isDaily = ctx.mode === 'daily';
   const totalMs = roundMs(state.level, state.mode);
   const timed = totalMs > 0;
   const phase = state.phase;
-  const prompt = currentPrompt(state);
+  /** The word lists loaded but a dive could not be set up from them (a pack that passed the loader's checks but not the rules). */
+  const [broken, setBroken] = useState(false);
+  const shownLoad: Load = broken ? 'failed' : load;
+  // a dive about to be resumed waits on an empty sea, but not for word lists that will never come
+  const view = !booted && resuming && shownLoad !== 'failed' ? 'load' : home || phase === 'pick' ? 'home' : phase;
+  /** No dive on screen yet: the title screen, or the empty sea of a dive about to be resumed. */
+  const ashore = view === 'home' || view === 'load';
+  // on the title screen nothing of a bank is touched: the first prompt's is built in the background
+  const prompt = ashore ? null : eng().currentPrompt(state);
   const round = currentRound(state);
-  const packs = useMemo(() => packsFor(state.level), [state.level]);
-  const [pack, setPack] = useState<PackId>(() => {
-    const saved = ctx.store.get<string>(PACK_KEY, 'all') as PackId;
-    return packsFor(started.state.level).includes(saved) ? saved : 'all';
-  });
+  const packs = useMemo<PackId[]>(() => (booted ? eng().packsFor(state.level) : []), [booted, state.level]);
+  const [savedPack, setPack] = useState<PackId>(() => ctx.store.get<string>(PACK_KEY, 'all') as PackId);
+  const pack: PackId = packs.includes(savedPack) ? savedPack : 'all';
+  const [glideOn, setGlideOn] = useState<boolean>(() => ctx.store.get<boolean>(GLIDE_KEY, true) !== false);
+  /** The one-line swipe tip is still to be shown (once ever, on the first prompt answered with swipe typing on). */
+  const [tipDue, setTipDue] = useState<boolean>(() => ctx.store.get<boolean>(TIP_KEY, false) !== true);
+  const bootedRef = useRef(booted);
+  bootedRef.current = booted;
+  /** Dive was pressed before the word lists arrived: go in as soon as they do. */
+  const wantsIn = useRef(false);
   const bestKey = `${BEST_KEY}:${state.level}`;
   const best = useMemo(() => ctx.store.get<number>(bestKey, 0), [ctx, bestKey]);
   const [jewelsFound, setJewelsFound] = useState<number>(() => ctx.store.get<string[]>(JEWELS_KEY, []).length);
@@ -373,7 +639,8 @@ export default function Game({ ctx }: GameProps): ReactElement {
 
   const persist = useCallback(
     (s: State, leftMs: number, rec: boolean): void => {
-      if (isDaily) ctx.store.set(dailyKey(s.level), saveDaily(ctx.dateKey, ctx.seed, s.level, logRef.current, leftMs, rec));
+      // never before the stored dive has been read: an empty log would overwrite it
+      if (isDaily && bootedRef.current) ctx.store.set(DAILY_KEY, eng().saveDaily(ctx.dateKey, ctx.seed, s.level, logRef.current, leftMs, rec));
     },
     [ctx, isDaily],
   );
@@ -390,13 +657,21 @@ export default function Game({ ctx }: GameProps): ReactElement {
     },
     [ctx],
   );
+  /** The current prompt, for the live region. */
+  const promptSpeech = useCallback(
+    (s: State): string => {
+      const p = eng().currentPrompt(s);
+      return p ? `Prompt ${s.index + 1} of ${ROUNDS}: ${[sayMixed(p.title), ...p.head.map(say)].join(', ')}.${p.note ? ` ${sayMixed(p.note)}` : ''}` : '';
+    },
+    [say, sayMixed],
+  );
 
   /** Applies a transition: log, sounds, announcements. `typed` is the text that was submitted with it. */
   const apply = useCallback(
     (nextState: State, typed = ''): void => {
       const before = live.current;
       if (nextState === before) return;
-      const entry = logEntry(before, nextState, typed);
+      const entry = eng().logEntry(before, nextState, typed);
       if (entry) logRef.current = [...logRef.current, entry];
       live.current = nextState;
       const ev: GameEvent = nextState.last;
@@ -404,8 +679,13 @@ export default function Game({ ctx }: GameProps): ReactElement {
         ctx.sfx(ev.tier === 5 ? 'win' : ev.tier >= 3 ? 'levelup' : 'correct');
         ctx.haptic('success');
         const t = tierOf(ev.tier);
-        const a = answerOf(nextState.rounds[nextState.index] as State['rounds'][number]);
-        announce(`${a ? say(a.sa) : ''} accepted${ev.corrected ? ', spelling corrected' : ''}: ${t.en}, plus ${t.points}. Depth ${formatDepth(depth(nextState))} yojanas.`);
+        const a = eng().answerOf(nextState.rounds[nextState.index] as State['rounds'][number]);
+        const reached = zoneFor(depth(nextState));
+        const crossedInto = zoneFor(depth(before)) !== reached ? ` You have reached ${say(reached.sa)}, ${reached.en}.` : '';
+        const p = eng().currentPrompt(nextState);
+        const meaning = a && p ? meaningOf(a, p) : '';
+        const where = a?.tail ? eng().locusOf(a.ref) : null;
+        announce(`${a ? `${say(a.sa)}${meaning ? `, ${sayMixed(meaning)}` : ''}${a.tail ? `, from the kośa${where ? `, ${where}` : ''}` : ''},` : ''} accepted${ev.corrected ? ', spelling corrected, one tier lower' : ''}: ${t.en}, plus ${t.points}. Depth ${formatDepth(depth(nextState))} yojanas.${crossedInto}`);
         setText('');
         setStale(false);
         setAskedFor(null);
@@ -413,10 +693,10 @@ export default function Game({ ctx }: GameProps): ReactElement {
       } else if (ev.kind === 'suggest') {
         ctx.sfx('tap');
         ctx.haptic('light');
-        const a = suggestion(nextState);
+        const a = eng().suggestion(nextState);
         setAskedFor(typed);
         setStale(false);
-        announce(`Did you mean ${a ? say(a.sa) : ''}? Press Enter to use it, one tier lower, or keep typing.`);
+        announce(`Did you mean ${a ? `${say(a.sa)}, ${sayMixed(a.gloss)}` : ''}? Press Enter to use it, one tier lower, or keep typing.`);
       } else if (ev.kind === 'refused') {
         ctx.sfx('wrong');
         ctx.haptic('error');
@@ -427,14 +707,14 @@ export default function Game({ ctx }: GameProps): ReactElement {
           ev.reason === 'used'
             ? 'Already used in this dive. Try another word.'
             : ev.reason === 'elsewhere'
-              ? 'That word is in our lists, but not in this prompt’s list. Try another.'
+              ? 'That is a word we know, but not an answer to this prompt. Try another.'
               : ev.reason === 'ending'
                 ? 'That word is in this list, but not with this ending.'
                 : ev.reason === 'near'
                   ? 'Almost. Check the spelling.'
                   : ev.reason === 'malformed'
                     ? 'That is not a complete word yet.'
-                    : 'Not in our lists. Try another word.',
+                    : 'Not in our lists; it may still be good Sanskrit. A miss costs nothing. Try another word.',
         );
       } else if (ev.kind === 'passed' || ev.kind === 'timeout') {
         ctx.sfx(ev.kind === 'timeout' ? 'lose' : 'tap');
@@ -446,46 +726,143 @@ export default function Game({ ctx }: GameProps): ReactElement {
         setArmed(false);
       } else if (ev.kind === 'hint') {
         ctx.sfx('tap');
-        const h = hintView(nextState);
+        const h = eng().hintView(nextState);
         if (h) announce(`Hint: think of ${sayMixed(h.gloss)}${h.stage === 2 ? (h.first ? `. It begins with ${say(h.first)} and has ${h.size} akṣaras.` : '. It has one akṣara.') : '.'}`);
       } else if (ev.kind === 'next') {
         ctx.sfx('tap');
-        const p = currentPrompt(nextState);
-        announce(nextState.phase === 'log' ? `Dive complete. ${formatDepth(depth(nextState))} yojanas.` : p ? `Prompt ${nextState.index + 1} of ${ROUNDS}: ${p.head.map(say).join(', ')}. ${p.title}. ${p.ask}` : '');
+        announce(nextState.phase === 'log' ? `Dive complete. ${formatDepth(depth(nextState))} yojanas, ${say(zoneFor(depth(nextState)).sa)}.` : promptSpeech(nextState));
         setText('');
         setStale(false);
         setPassArmed(false);
+        setNoteOpen(false);
+        if (nextState.phase === 'preview') {
+          startArmedRef.current = false;
+          setStartArmed(false);
+        }
       } else if (ev.kind === 'begin') {
         ctx.store.set(SEEN_KEY, true);
       }
       setState(nextState);
     },
-    [ctx, say, sayMixed, announce],
+    [ctx, say, sayMixed, announce, promptSpeech],
   );
 
-  // ── clocks ───────────────────────────────────────────────────────────────────────────────
-  const { leftMs, reset } = useCountdown(totalMs, () => apply(timeUp(live.current, textRef.current), textRef.current), timed && phase === 'answer');
-  const autoStart = timed && phase === 'preview' && !(firstEver && state.index === 0);
-  const preview = useCountdown(PREVIEW_MS, () => apply(begin(live.current)), autoStart);
-  const resetPreview = preview.reset;
-  // The countdown still holds the previous prompt's value until the effect below has reset it:
-  // `clockFor` says which prompt the value on the clock belongs to.
-  const [clockFor, setClockFor] = useState(-1);
-  useEffect(() => {
-    if (phase === 'preview') resetPreview();
-    if (phase === 'answer') {
-      reset(resumeRef.current ?? totalMs);
-      resumeRef.current = null;
-      setClockFor(state.index);
+  // ── home → dive ──────────────────────────────────────────────────────────────────────────
+  const diveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useEffect(
+    () => () => {
+      alive.current = false;
+      clearTimeout(diveTimer.current);
+    },
+    [],
+  );
+  /** Leaves the title screen for the first prompt's preview. */
+  const enter = useCallback((): void => {
+    if (!bootedRef.current) {
+      wantsIn.current = true;
+      return;
     }
-  }, [phase, state.index, reset, resetPreview, totalMs]);
-  /** Time left as shown: the running clock while answering, a full clock otherwise. */
-  const shownMs = phase === 'answer' ? (clockFor === state.index ? leftMs : (resumeRef.current ?? totalMs)) : totalMs;
-
-  const seconds = Math.ceil(shownMs / 1000);
+    let s = live.current;
+    if (s.phase === 'pick') {
+      s = eng().choosePack(s, savedPack);
+      live.current = s;
+      setState(s);
+    }
+    setHome(false);
+    setDiving(false);
+    announce(promptSpeech(s));
+  }, [savedPack, announce, promptSpeech]);
+  const enterRef = useRef(enter);
+  enterRef.current = enter;
+  // The word lists have arrived: set the dive up from them (a stored daily is replayed here), and go in if Dive was already pressed.
   useEffect(() => {
-    if (timed && phase === 'answer' && seconds <= 5 && seconds > 0) ctx.sfx('tick');
-  }, [seconds, timed, phase, ctx]);
+    if (booted || broken || load !== 'ready') return;
+    let b: Boot;
+    try {
+      b = boot(ctx);
+    } catch (err) {
+      console.error('[shabda-sagara] the word lists did not load:', err instanceof Error ? err.message : err);
+      setBroken(true);
+      return;
+    }
+    logRef.current = b.log;
+    resumeRef.current = b.resumeMs;
+    live.current = b.state;
+    bootedRef.current = true;
+    setState(b.state);
+    setRecorded(b.recorded);
+    setHome(opensAtHome(b));
+    setBooted(true);
+    if (wantsIn.current) {
+      wantsIn.current = false;
+      setWaiting(false);
+      descendRef.current();
+    }
+  }, [booted, broken, load, ctx]);
+  // Banks, near-miss tables and the word list are built while the title screen is idle and the first prompt is read.
+  const warmFor = booted && phase !== 'log' ? `${state.rounds.map((r) => r.promptId).join(' ')}|${pack}` : null;
+  useEffect(() => {
+    if (warmFor === null) return;
+    return runBetweenFrames(warmDive(live.current, pack));
+    // `warmFor` names the prompts and the pack; the state itself changes with every answer
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [warmFor]);
+  const onGlide = (on: boolean): void => {
+    setGlideOn(on);
+    ctx.store.set(GLIDE_KEY, on);
+  };
+  /** The descent from the title screen to the first preview (at once under reduced motion). */
+  const descend = (): void => {
+    if (!motion) {
+      enter();
+      return;
+    }
+    setDiving(true);
+    diveTimer.current = setTimeout(enter, DIVE_MS);
+  };
+  const descendRef = useRef(descend);
+  descendRef.current = descend;
+  const onDive = (): void => {
+    if (diving || waiting || !home || shownLoad === 'failed') return;
+    if (!isDaily) ctx.store.set(PACK_KEY, pack);
+    ctx.sfx('tap');
+    ctx.haptic('light');
+    if (!bootedRef.current) {
+      // the word lists are still arriving: stay on the title and go down as soon as they are in
+      wantsIn.current = true;
+      setWaiting(true);
+      return;
+    }
+    descend();
+  };
+
+  // ── clocks: in their own components (Clock, StartButton), so a tick re-renders a ring, not the screen ──────
+  const autoStart = timed && !home && phase === 'preview' && !(firstEver && state.index === 0);
+  /** Time left on the running clock (the Clock writes it); a full clock between prompts. */
+  const leftRef = useRef<number>(totalMs);
+  const answering = phase === 'answer';
+  /** The clock this prompt's answering starts from: full, or what was left when a stored daily was closed. */
+  const clockStart = useMemo(() => {
+    if (!answering) return totalMs;
+    const from = resumeRef.current ?? totalMs;
+    resumeRef.current = null;
+    leftRef.current = from;
+    return from;
+    // a new value per prompt answered
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answering, state.index, totalMs]);
+  const onTimeUp = useCallback((): void => apply(eng().timeUp(live.current, textRef.current), textRef.current), [apply]);
+  /** The test snapshot last published (the clock re-publishes it with the time left once a second). */
+  const snapRef = useRef<Record<string, unknown> | null>(null);
+  const onSecond = useCallback(
+    (sec: number): void => {
+      if (sec <= 5 && sec > 0) ctx.sfx('tick');
+      // the shell's pill shows whole seconds: it is fed once a second, not ten times
+      ctx.hud({ timeLeftMs: Math.max(0, sec * 1000 - 1), timeWarnMs: TIME_WARN_MS });
+      if (IS_E2E && snapRef.current) ctx.expose({ ...snapRef.current, leftMs: Math.round(leftRef.current) });
+    },
+    [ctx],
+  );
 
   // Reveal: ignore Continue for a moment.
   useEffect(() => {
@@ -494,12 +871,47 @@ export default function Game({ ctx }: GameProps): ReactElement {
     return () => clearTimeout(t);
   }, [armed]);
 
+  useEffect(() => {
+    if (startArmed) return;
+    const t = setTimeout(() => setStartArmed(true), ARM_MS);
+    return () => clearTimeout(t);
+  }, [startArmed]);
+
   // Pass: the question lapses.
   useEffect(() => {
     if (!passArmed) return;
     const t = setTimeout(() => setPassArmed(false), PASS_ARM_MS);
     return () => clearTimeout(t);
   }, [passArmed]);
+
+  // "Copied" on the share button goes back to "Share".
+  useEffect(() => {
+    if (shared === null) return;
+    const t = setTimeout(() => setShared(null), 2200);
+    return () => clearTimeout(t);
+  }, [shared]);
+
+  // Start and Next take the focus (Enter and a screen reader land there) after the new screen has painted: an
+  // autoFocus would force its layout inside the commit that mounts it
+  useEffect(() => {
+    if (phase !== 'preview' && phase !== 'reveal') return;
+    let t: ReturnType<typeof setTimeout> | undefined;
+    const raf = requestAnimationFrame(() => {
+      t = setTimeout(() => rootRef.current?.querySelector<HTMLElement>('[data-testid="start"], [data-testid="continue"]')?.focus({ preventScroll: true }), 0);
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(t);
+    };
+  }, [phase, state.index]);
+
+  // A hint just shown is brought into view in the card (on a small screen the card may scroll inside itself).
+  const hintStage = round?.hintStage ?? 0;
+  useEffect(() => {
+    if (hintStage === 0) return;
+    const card = rootRef.current?.querySelector<HTMLElement>('[data-testid="prompt"]');
+    if (card) card.scrollTop = card.scrollHeight;
+  }, [hintStage]);
 
   // The dive log starts at its top, with the depth in view.
   useEffect(() => {
@@ -512,46 +924,76 @@ export default function Game({ ctx }: GameProps): ReactElement {
   // ── shell: top bar, persistence, test snapshot ───────────────────────────────────────────
   useEffect(() => {
     const done = state.rounds.filter((r) => r.outcome !== 'open').length;
-    ctx.hud({ progress: phase === 'pick' ? 0 : done / ROUNDS, score: points(state) });
-  }, [state, phase, ctx]);
+    // on the title screen the bar shows the game's name, not an empty progress bar
+    ctx.hud(ashore ? { progress: undefined, score: undefined } : { progress: done / ROUNDS, score: points(state) });
+  }, [state, ashore, ctx]);
   useEffect(() => {
-    // the pill stays in the bar for the whole dive (showing a full clock between prompts), so the bar does not jump
-    ctx.hud({ timeLeftMs: timed && phase !== 'pick' && phase !== 'log' ? shownMs : undefined, timeWarnMs: TIME_WARN_MS });
-  }, [timed, phase, shownMs, ctx]);
+    // the pill stays in the bar for the whole dive (a full clock between prompts), so the bar does not jump; while a
+    // prompt is answered the Clock feeds it once a second
+    if (!(timed && !ashore && view !== 'log')) ctx.hud({ timeLeftMs: undefined });
+    else if (!answering) ctx.hud({ timeLeftMs: totalMs, timeWarnMs: TIME_WARN_MS });
+  }, [timed, ashore, view, answering, totalMs, ctx]);
 
-  // The first refusal needs the list of every word the packs know (≈ 60 ms to build): build it while the
-  // first prompt is being read instead.
+  // Today's dive is saved on every event, and with the time left when the page is hidden or closed (not every second).
   useEffect(() => {
-    if (phase !== 'preview' || state.index !== 0) return;
-    const t = setTimeout(() => lexicon(), 400);
-    return () => clearTimeout(t);
-  }, [phase, state.index]);
-
-  const leftRef = useRef(shownMs);
-  leftRef.current = shownMs;
+    if (booted) persist(state, phase === 'answer' ? leftRef.current : totalMs, recorded);
+  }, [booted, state, phase, recorded, persist, totalMs]);
+  const recordedRef = useRef(recorded);
+  recordedRef.current = recorded;
   useEffect(() => {
-    persist(state, phase === 'answer' ? leftRef.current : totalMs, recorded);
-  }, [state, phase, seconds, recorded, persist, totalMs]);
+    const save = (): void => {
+      if (!bootedRef.current) return;
+      const s = live.current;
+      persist(s, s.phase === 'answer' ? leftRef.current : totalMs, recordedRef.current);
+    };
+    const onHide = (): void => {
+      if (document.visibilityState === 'hidden') save();
+    };
+    window.addEventListener('pagehide', save);
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      window.removeEventListener('pagehide', save);
+      document.removeEventListener('visibilitychange', onHide);
+    };
+  }, [persist, totalMs]);
 
   // The bot's view of the prompt (a jewel, an easy answer, a wrong word, a slip that earns a suggestion) is costly
   // on the big form banks, so it is computed once per state and only for browser tests.
-  const pr = useMemo(() => (IS_E2E ? probe(state) : null), [state]);
-  const pending = askedFor !== null && askedFor === text ? suggestion(state) : null;
+  const pr = useMemo(() => (IS_E2E && booted && !home ? eng().probe(state, typable) : null), [state, booted, home]);
+  const promptIds = useMemo(() => state.rounds.map((r) => r.promptId), [state.rounds]);
+  const pending = askedFor !== null && askedFor === text ? eng().suggestion(state) : null;
+  // the swipe tip: up while the entry is empty on that prompt; gone for good once a word is entered, it is
+  // dismissed, or the prompt ends
+  const tip = tipDue && glideOn && phase === 'answer' && text === '' && !stale;
+  const tipShown = useRef(false);
   useEffect(() => {
-    if (!IS_E2E) return;
-    ctx.expose({
-      phase,
+    if (tip) {
+      if (!tipShown.current) ctx.store.set(TIP_KEY, true);
+      tipShown.current = true;
+    } else if (tipShown.current && tipDue) setTipDue(false);
+  }, [tip, tipDue, ctx]);
+  const setTip = (on: boolean): void => setTipDue(on);
+  useEffect(() => {
+    // nothing is exposed until the dive is set up, so a test that waits for a phase waits for the word lists too
+    if (!IS_E2E || !booted) return;
+    snapRef.current = {
+      phase: view,
       mode: state.mode,
       level: state.level,
-      pack: state.pack,
+      pack: view === 'home' ? pack : state.pack,
       packs,
       index: state.index,
-      promptId: prompt?.id ?? null,
-      family: prompt?.family ?? null,
+      promptId: promptIds[state.index] ?? null,
+      promptIds,
+      family: prompt?.family ?? (eng().isKoshaId(promptIds[state.index] ?? '') ? (promptIds[state.index] ?? '').split(':')[0] : null),
+      kosha: eng().isKoshaId(promptIds[state.index] ?? ''),
+      promptGloss: prompt?.gloss ?? null,
+      tip,
+      glide: glideOn,
       text,
       stale,
       timed,
-      leftMs: Math.round(shownMs),
+      leftMs: Math.round(phase === 'answer' ? leftRef.current : totalMs),
       points: points(state),
       depth: depth(state),
       accepted: accepted(state),
@@ -565,12 +1007,14 @@ export default function Game({ ctx }: GameProps): ReactElement {
       wordTiers: state.rounds.map((r) => r.wordTier),
       jewel: pr?.jewel ?? null,
       foam: pr?.foam ?? null,
+      tailWord: pr?.tailWord ?? null,
       elsewhere: pr?.elsewhere ?? null,
       typo: pr?.typo ?? null,
       recorded,
       jewelsFound,
-    });
-  }, [state, pr, pending, phase, prompt, round, text, stale, timed, shownMs, packs, recorded, jewelsFound, ctx]);
+    };
+    ctx.expose(snapRef.current);
+  }, [state, booted, view, pack, pr, pending, prompt, promptIds, glideOn, round, text, stale, timed, totalMs, packs, recorded, jewelsFound, tip, ctx]);
 
   // ── input ────────────────────────────────────────────────────────────────────────────────
   /** Puts `nextText` in the entry. */
@@ -610,16 +1054,20 @@ export default function Game({ ctx }: GameProps): ReactElement {
   const onSubmit = useCallback((): void => {
     const s = live.current;
     if (s.phase !== 'answer' || textRef.current === '') return;
-    if (askedRef.current !== null && askedRef.current === textRef.current && suggestion(s)) {
-      apply(acceptSuggestion(s), textRef.current);
+    if (askedRef.current !== null && askedRef.current === textRef.current && eng().suggestion(s)) {
+      apply(eng().acceptSuggestion(s), textRef.current);
       return;
     }
-    apply(submit(s, textRef.current), textRef.current);
+    apply(eng().submit(s, textRef.current), textRef.current);
   }, [apply]);
-  const onStart = useCallback((): void => apply(begin(live.current)), [apply]);
+  const onStart = useCallback((): void => apply(eng().begin(live.current)), [apply]);
+  /** Start by a tap or ⏎: ignored just after a Next, so a double tap there cannot skip the preview. */
+  const onStartTap = useCallback((): void => {
+    if (startArmedRef.current) onStart();
+  }, [onStart]);
   const onNext = useCallback((): void => {
     if (!armed) return;
-    apply(next(live.current));
+    apply(eng().next(live.current));
   }, [apply, armed]);
   const onPass = (): void => {
     if (!passArmed) {
@@ -628,21 +1076,22 @@ export default function Game({ ctx }: GameProps): ReactElement {
       return;
     }
     setPassArmed(false);
-    apply(pass(live.current));
+    apply(eng().pass(live.current));
   };
-  const onHint = (): void => apply(hint(live.current));
+  const onHint = (): void => apply(eng().hint(live.current));
+  const hintable = useMemo(() => booted && eng().canHint(state), [booted, state]);
+  /** The hint on the card, worked out when the state changes (not on every key). */
+  const hv = useMemo(() => (booted && phase === 'answer' ? eng().hintView(state) : null), [booted, phase, state]);
+  const onNote = useCallback((): void => setNoteOpen((o) => !o), []);
+  const rows = useMemo(() => (phase === 'log' ? eng().logRows(state) : []), [phase, state]);
   const onClear = (): void => setEntry('');
-  const onDive = (): void => {
-    ctx.store.set(PACK_KEY, pack);
-    ctx.sfx('tap');
-    setState(choosePack(live.current, pack));
-  };
 
   const finish = (): void => {
     if (finished.current || live.current.phase !== 'log') return;
     if (recorded) {
-      // today's dive already went to the shell on an earlier visit: looking at it again scores nothing
-      ctx.exit();
+      // today's dive already went to the shell on an earlier visit: Back goes to the title screen (✕ there leaves)
+      setHome(true);
+      setDiving(false);
       return;
     }
     finished.current = true;
@@ -657,12 +1106,19 @@ export default function Game({ ctx }: GameProps): ReactElement {
       setRecorded(true);
       persist(s, totalMs, true);
     }
-    ctx.finish(toResult(s));
+    ctx.finish(eng().toResult(s));
+  };
+  const onShare = (): void => {
+    const s = live.current;
+    if (s.phase !== 'log') return;
+    void share(shareText(ctx.manifest, eng().toResult(s), ctx.dateKey, isDaily, 0)).then((how) => {
+      if (alive.current) setShared(how === 'copied' ? 'Copied' : how === 'shared' ? 'Shared' : 'Not shared');
+    });
   };
 
   useKeydown((e) => {
     const s = live.current;
-    if (e.ctrlKey || e.metaKey || e.altKey || ctx.isPaused()) return;
+    if (homeRef.current || e.ctrlKey || e.metaKey || e.altKey || ctx.isPaused()) return;
     // a held key must not run through the reveal, the next preview and the dive log
     if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return;
     const target = e.target as HTMLElement | null;
@@ -671,7 +1127,7 @@ export default function Game({ ctx }: GameProps): ReactElement {
       if (e.key === 'Enter' || e.key === ' ') {
         if (onButton) return;
         e.preventDefault();
-        onStart();
+        onStartTap();
       } else if (isRomanKey(e.key) || (e.key.length <= 2 && isDevanagari(e.key))) {
         // typing starts the clock and keeps the key
         e.preventDefault();
@@ -710,7 +1166,7 @@ export default function Game({ ctx }: GameProps): ReactElement {
 
   useEffect(() => {
     const onPaste = (e: ClipboardEvent): void => {
-      if (live.current.phase !== 'answer' || ctx.isPaused()) return;
+      if (homeRef.current || live.current.phase !== 'answer' || ctx.isPaused()) return;
       const pasted = e.clipboardData?.getData('text') ?? '';
       if (pasted.trim() === '') return;
       e.preventDefault();
@@ -722,68 +1178,51 @@ export default function Game({ ctx }: GameProps): ReactElement {
 
   // ── views ────────────────────────────────────────────────────────────────────────────────
   const d = depth(state);
-  const deep = Math.min(1, d / depthOf(MAX_POINTS));
+  const max = depthOf(MAX_POINTS);
+  const deep = Math.min(1, d / max);
+  const zoneNow = zoneFor(d);
+  const zi = ZONES.indexOf(zoneNow);
+  const floor = d >= max;
   const rootStyle = { '--g-deep': deep.toFixed(3) } as CSSProperties;
   const sa = (t: string): ReactElement => <SaText className="g-shabda-sagara__sa">{t}</SaText>;
+  /** The diver has just sunk: a burst of streaks in the scene, once per accepted answer. */
+  const rush = view === 'reveal' && round && round.points > 0 ? state.index : null;
+  const rootClass = cx('sk-stage g-shabda-sagara', `g-shabda-sagara--${view}`, paused && 'is-paused', diving && 'is-diving', view === 'log' && floor && 'is-floor');
+  const shownTotal = useCountUp(view === 'log' ? d : 0, motion && view === 'log', 250);
 
-  if (phase === 'pick') {
-    return (
-      <div className="sk-stage g-shabda-sagara g-shabda-sagara--pick" style={rootStyle} data-phase={phase} ref={rootRef}>
-        <div className="g-shabda-sagara__hero">
-          <div className="g-shabda-sagara__hero-icon" aria-hidden="true">
-            🌊
-          </div>
-          <SaText className="g-shabda-sagara__hero-title">{TITLE_SA}</SaText>
-          <p className="g-shabda-sagara__hero-line">Seven prompts. The rarer your word, the deeper you dive.</p>
-          <p className="g-shabda-sagara__muted">
-            {timed ? `${Math.round(totalMs / 1000)} seconds a prompt.` : 'No clock in practice — take your time.'}
-            {best > 0 ? ` Your deepest: ${formatDepth(best)} yojanas.` : ''}
-            {jewelsFound > 0 ? ` Jewels found: ${jewelsFound} of ${promptInfos().length}.` : ''}
-          </p>
-        </div>
-        <div className="g-shabda-sagara__packs" role="radiogroup" aria-label="Choose what to dive for">
-          {packs.map((p) => (
-            <button key={p} type="button" role="radio" aria-checked={pack === p} className={cx('g-shabda-sagara__pack', pack === p && 'is-on')} onClick={() => setPack(p)} data-testid={`pack-${p}`}>
-              <span className="g-shabda-sagara__pack-icon" aria-hidden="true">
-                {PACK_LABEL[p].icon}
-              </span>
-              <span className="g-shabda-sagara__pack-text">
-                <span className="g-shabda-sagara__pack-name">
-                  {p !== 'all' ? <SaText>{SKILLS[PACK_SKILL[p]].sa}</SaText> : null} {PACK_LABEL[p].en}
-                </span>
-                <span className="g-shabda-sagara__muted">{PACK_LABEL[p].hint}</span>
-              </span>
-            </button>
-          ))}
-        </div>
-        <Button full onClick={onDive} data-testid="dive" autoFocus>
-          Dive
-        </Button>
-      </div>
-    );
-  }
-
-  if (phase === 'log') {
-    const rows = logRows(state);
-    const z = zoneFor(d);
-    const floor = d >= depthOf(MAX_POINTS);
-    return (
-      <div className={cx('sk-stage g-shabda-sagara g-shabda-sagara--log', floor && 'is-floor')} style={rootStyle} data-phase={phase} ref={rootRef}>
+  let body: ReactNode;
+  if (view === 'load') {
+    body = null;
+  } else if (view === 'home') {
+    body = <Home ctx={ctx} roundMs={totalMs} packs={packs} pack={pack} onPack={setPack} onDive={onDive} diving={diving} waiting={waiting && shownLoad !== 'failed'} best={best} load={shownLoad} glide={glideOn} onGlide={onGlide} />;
+  } else if (view === 'log') {
+    const meta = recorded ? 'Done for today.' : best > 0 ? (d > best ? 'New best' : `Best ↓ ${formatDepth(best)}`) : '';
+    body = (
+      <>
         <div className="g-shabda-sagara__summary" data-testid="summary" tabIndex={-1}>
+          <div className="g-shabda-sagara__arrive" aria-hidden="true">
+            <i />
+            <Diver />
+          </div>
+          <div className="g-shabda-sagara__summary-depth" data-testid="final-depth" data-depth={d} aria-label={`${formatDepth(d)} yojanas`}>
+            ↓ {formatDepth(shownTotal)} <span className="g-shabda-sagara__summary-unit">yojanas</span>
+          </div>
+          <div className="g-shabda-sagara__summary-zone">
+            <SaText className="g-shabda-sagara__zone">{zoneNow.sa}</SaText> <span className="g-shabda-sagara__muted">{zoneNow.en}</span>
+          </div>
+          <ol className="g-shabda-sagara__worlds" aria-label={`World ${zi + 1} of ${ZONES.length}`}>
+            {ZONES.map((z, i) => (
+              <li key={z.sa} className={cx(i < zi && 'is-passed', i === zi && 'is-here')} />
+            ))}
+          </ol>
           <div className="g-shabda-sagara__summary-line" aria-hidden="true">
             {tierLine(state)}
           </div>
-          <div className="g-shabda-sagara__summary-depth" data-testid="final-depth">
-            ↓ {formatDepth(d)} <span className="g-shabda-sagara__summary-unit">yojanas</span>
-          </div>
-          <div className="g-shabda-sagara__summary-zone">
-            <SaText className="g-shabda-sagara__zone">{z.sa}</SaText> <span className="g-shabda-sagara__muted">— {z.en}</span>
-          </div>
-          <Ladder d={d} caption />
-          <p className="g-shabda-sagara__muted">
-            {best > 0 && !recorded ? (d > best ? `Your deepest dive yet (before: ${formatDepth(best)}). ` : `Your deepest: ${formatDepth(best)}. `) : ''}
-            {recorded ? 'Today’s dive is done and recorded — a new one tomorrow.' : ''}
-          </p>
+          {meta ? (
+            <p className="g-shabda-sagara__muted" data-testid="meta">
+              {meta}
+            </p>
+          ) : null}
         </div>
         <ol className="g-shabda-sagara__rows" aria-label="Your seven answers">
           {rows.map((row, i) => (
@@ -791,238 +1230,163 @@ export default function Game({ ctx }: GameProps): ReactElement {
           ))}
         </ol>
         <div className="g-shabda-sagara__finish">
-          <Button full onClick={finish} data-testid="finish">
-            {recorded ? 'Back to games' : 'Finish'}
+          <Button variant="secondary" onClick={onShare} data-testid="share">
+            {shared ?? 'Share'}
+          </Button>
+          <Button onClick={finish} data-testid="finish">
+            {recorded ? 'Back' : 'Finish'}
           </Button>
         </div>
-      </div>
+      </>
+    );
+  } else if (!prompt || !round) {
+    body = null;
+  } else {
+    const ev = state.last;
+    const h = hv;
+    let status: ReactNode = null;
+    let tone: 'none' | 'bad' | 'ask' = 'none';
+    if (phase === 'answer' && pending) {
+      tone = 'ask';
+      status = <>Did you mean {sa(pending.sa)}?</>;
+    } else if (phase === 'answer' && ev.kind === 'refused' && stale) {
+      tone = 'bad';
+      status = <SaMixed text={refusalText(ev, prompt)} />;
+    }
+    const tier = round.tier === null ? null : tierOf(round.tier);
+    const wordTier = round.wordTier === null ? null : tierOf(round.wordTier);
+    const answer = eng().answerOf(round);
+    const locus = answer?.tail ? eng().locusOf(answer.ref) : null;
+    const rare = needsRareVowels(prompt);
+    const before = d - depthOf(round.points);
+    const crossed = round.points > 0 && zoneFor(before) !== zoneNow ? zoneNow : null;
+    const gaugeLabel = `Depth: ${formatDepth(d)} of ${formatDepth(max)} yojanas, ${renderSa(zoneNow.sa, script)}`;
+
+    body = (
+      <>
+        <Top state={state} animate={motion} delayMs={phase === 'reveal' ? SINK_DELAY_MS : 0} />
+
+        <div className="g-shabda-sagara__mid">
+          <div className="g-shabda-sagara__main">
+            <Drift zone={zi} />
+            <PromptCard prompt={prompt} index={state.index} phase={phase} noteOpen={noteOpen} onNote={onNote} h={pending ? null : h} script={script} />
+
+            {phase === 'reveal' ? (
+              <div className={cx('g-shabda-sagara__reveal', tier ? `is-t${tier.id}` : 'is-miss')} data-testid="reveal" data-tier={tier ? tier.id : 'miss'}>
+                {tier && answer ? (
+                  <>
+                    <Medal tier={tier.id} className="g-shabda-sagara__reveal-medal" />
+                    <div className="g-shabda-sagara__reveal-tier">
+                      <SaText className="g-shabda-sagara__reveal-sa">{tier.sa}</SaText>
+                      <span className="g-shabda-sagara__reveal-en">{tier.en}</span>
+                    </div>
+                    <div className="g-shabda-sagara__reveal-word" data-testid="reveal-word">
+                      <SaText className="g-shabda-sagara__sa">{answer.sa}</SaText>
+                      {answer.emoji ? <span aria-hidden="true"> {answer.emoji}</span> : null}
+                      <Gloss answer={answer} prompt={prompt} />
+                    </div>
+                    <div className="g-shabda-sagara__reveal-gain">
+                      <b data-testid="reveal-points">+{tier.points}</b> · {formatDepth(depthOf(tier.points))} yojanas
+                    </div>
+                    {answer.tail ? (
+                      // a kośa-only word: a small mark, and where a reader can look it up when the source says
+                      <p className="g-shabda-sagara__reveal-line" data-testid="reveal-reason" aria-label={locus ? `From the kośa: ${locus}` : 'From the kośa'}>
+                        <span className="g-shabda-sagara__kosha">kośa</span>
+                        {locus ? ` · ${locus}` : ''}
+                      </p>
+                    ) : null}
+                    {round.corrected && round.typed && wordTier ? (
+                      <div className="g-shabda-sagara__fix" data-testid="reveal-fix">
+                        ✎ Typed {sa(round.typed)} · counted as {sa(answer.sa)}
+                        {wordTier.id === tier.id ? '' : ' · one tier lower'}
+                      </div>
+                    ) : null}
+                    {crossed ? (
+                      <div className="g-shabda-sagara__crossed" data-testid="crossed">
+                        <span aria-hidden="true">↓</span> <SaText className="g-shabda-sagara__sa">{crossed.sa}</SaText> <span className="g-shabda-sagara__crossed-en">{crossed.en}</span>
+                      </div>
+                    ) : null}
+                  </>
+                ) : (
+                  <>
+                    <Medal tier={null} className="g-shabda-sagara__reveal-medal" />
+                    <div className="g-shabda-sagara__reveal-tier">
+                      <span className="g-shabda-sagara__reveal-sa">{round.outcome === 'timeout' ? 'Time’s up' : 'Passed'}</span>
+                    </div>
+                    {round.typed ? <div className="g-shabda-sagara__fix">{sa(round.typed)} did not count.</div> : null}
+                    <p className="g-shabda-sagara__reveal-line">Nothing sinks.</p>
+                  </>
+                )}
+              </div>
+            ) : null}
+          </div>
+          <Gauge d={d} label={gaugeLabel} />
+        </div>
+
+        {phase === 'reveal' ? (
+          <Button full onClick={onNext} aria-disabled={!armed} data-testid="continue">
+            {state.index >= ROUNDS - 1 ? 'Dive log' : 'Next'}
+          </Button>
+        ) : phase === 'preview' ? (
+          <StartButton key={state.index} auto={autoStart} armed={startArmed} onTap={onStartTap} onExpire={onStart} />
+        ) : (
+          <>
+            <div className="g-shabda-sagara__bar">
+              <div className={cx('g-shabda-sagara__status', tone === 'bad' && 'is-bad', tone === 'ask' && 'is-ask')} data-testid="status">
+                {status ? <span aria-hidden="true">{status}</span> : null}
+                {tip && !status ? (
+                  <span className="g-shabda-sagara__tip" data-testid="swipe-tip">
+                    <span>Swipe across letters to type a word</span>
+                    <button type="button" className="g-shabda-sagara__tip-x" onPointerDown={keepFocus} onClick={() => setTip(false)} aria-label="Dismiss the tip" data-testid="swipe-tip-close">
+                      ✕
+                    </button>
+                  </span>
+                ) : null}
+                {pending ? (
+                  <Button size="sm" onPointerDown={keepFocus} onClick={onSubmit} data-testid="suggest-yes" aria-label={`Yes, use ${renderSa(pending.sa, script)}, one tier lower`}>
+                    Yes
+                  </Button>
+                ) : null}
+              </div>
+              <button type="button" className="g-shabda-sagara__tool" onPointerDown={keepFocus} onClick={onHint} disabled={!hintable} data-testid="hint" aria-label={`Hint, ${state.hintsLeft} left`}>
+                💡<span className="g-shabda-sagara__tool-n">{round.hintStage === 1 ? '+' : state.hintsLeft}</span>
+              </button>
+              <button type="button" className={cx('g-shabda-sagara__tool', passArmed && 'is-armed')} onPointerDown={keepFocus} onClick={onPass} data-testid="pass" aria-label={passArmed ? 'Tap again to pass this prompt' : 'Pass this prompt'}>
+                {passArmed ? <span className="g-shabda-sagara__tool-ask">Pass?</span> : '⏭'}
+              </button>
+            </div>
+            <p className="g-shabda-sagara__roman">Roman keys work: gacchati, rAmaH.</p>
+            <div className="g-shabda-sagara__entry-row">
+              {timed ? <Clock key={state.index} startMs={clockStart} totalMs={totalMs} leftRef={leftRef} onExpire={onTimeUp} onSecond={onSecond} /> : null}
+              <div key={nudge} className={cx('g-shabda-sagara__entry', nudge > 0 && stale && 'is-bad', stale && 'is-stale')} data-testid="entry" aria-live="polite" aria-label={`Your word: ${text ? renderSa(text, script) : 'empty'}`}>
+                {text ? <SaText>{text}</SaText> : <span className="g-shabda-sagara__placeholder">one word</span>}
+                {text ? (
+                  <button type="button" className="g-shabda-sagara__clear" onPointerDown={keepFocus} onClick={onClear} data-testid="clear" aria-label="Clear the word">
+                    ✕
+                  </button>
+                ) : null}
+              </div>
+            </div>
+            <GlideKeyboard value={text} onChange={onKeyboard} onWord={setEntry} onEnter={onSubmit} hiddenKeys={HIDDEN_KEYS} enterDisabled={text === ''} rareVowels={rare} words={GLIDE_WORDS} glide={glideOn} />
+          </>
+        )}
+      </>
     );
   }
 
-  if (!prompt || !round) return <div className="sk-stage g-shabda-sagara" data-phase={phase} ref={rootRef} />;
-
-  // status line
-  const ev = state.last;
-  const h = hintView(state);
-  let message: ReactNode;
-  let tone: 'info' | 'bad' | 'ask' = 'info';
-  if (phase === 'preview') message = <>Read the prompt. {autoStart ? 'The clock starts in a moment.' : timed ? 'The clock starts when you do.' : 'Start when you are ready.'}</>;
-  else if (pending) {
-    tone = 'ask';
-    message = (
-      <>
-        Did you mean {sa(pending.sa)}
-        <span className="g-shabda-sagara__gloss">
-          {' '}
-          (<SaMixed text={(pending.senses[0]?.gloss ?? '').replace(/\s*\((m|f|n)\.\)$/, '')} />)
-        </span>
-        ? One tier lower — or keep typing.
-      </>
-    );
-  } else if (ev.kind === 'refused' && stale) {
-    tone = 'bad';
-    if (ev.reason === 'used') message = <>{sa(ev.typed)} has already scored in this dive. Try another word.</>;
-    else if (ev.reason === 'elsewhere') {
-      const topic = prompt.family === 'cat' ? topicOf(ev.typed) : undefined;
-      const meaning = ev.gloss ? (
-        <>
-          {' '}
-          (<SaMixed text={ev.gloss} />)
-        </>
-      ) : null;
-      if (prompt.family === 'cat')
-        message = topic ? (
-          <>
-            {sa(ev.typed)}
-            {meaning} is filed under “{topic}” here, so it does not score on this card. Try another.
-          </>
-        ) : (
-          <>
-            {sa(ev.typed)} is in our lists, but not on this card’s list. Try another.
-          </>
-        );
-      // a form, shape or gender card: the word is fine; what the card can count is what its small print says
-      else
-        message = (
-          <>
-            {sa(ev.typed)} is Sanskrit we know, but this card cannot count it. {prompt.note ?? 'Only the words on this card’s list count.'}
-          </>
-        );
-    } else if (ev.reason === 'ending')
-      message = WORD_FAMILIES.has(prompt.family) ? (
-        <>
-          {sa(ev.typed)}: our list has this word with another ending (another gender or form). Yours may be right too — it is just not on the list.
-        </>
-      ) : (
-        <>
-          {sa(ev.typed)}: that word is in this list, but not with this ending — and here the ending is the answer.
-        </>
-      );
-    else if (ev.reason === 'near') message = <>Almost — {sa(ev.typed)} is one slip from more than one answer. Check the spelling.</>;
-    else if (ev.reason === 'malformed') message = <>That does not look like a complete word yet.</>;
-    else
-      message = (
-        <>
-          {sa(ev.typed)} is not in our lists (it may still be good Sanskrit). Try another — a miss costs nothing.
-        </>
-      );
-  } else
-    message = (
-      <>
-        <span className="g-shabda-sagara__stock">Type one word and press ⏎.{timed ? '' : ' No clock here.'}</span>
-        <span className="g-shabda-sagara__stock-note">{prompt.note ?? 'Type one word and press ⏎.'}</span>
-      </>
-    );
-
-  // Once the player is being told something (a hint, a question, a refusal) the prompt's small print gives way,
-  // and the stock line gives way to a hint: on a 640 px phone the keyboard must never be pushed off the screen.
-  const hinted = h !== null && phase === 'answer';
-  const tight = phase === 'answer' && (hinted || tone !== 'info');
-  const stock = phase === 'answer' && tone === 'info';
-
-  const tier = round.tier === null ? null : tierOf(round.tier);
-  const wordTier = round.wordTier === null ? null : tierOf(round.wordTier);
-  const answer = answerOf(round);
-  const pct = timed ? Math.max(0, Math.min(100, (shownMs / totalMs) * 100)) : 100;
-  const rare = needsRareVowels(prompt);
-  const deeper = wordTier ? prompt.tierCounts.slice(wordTier.id + 1).reduce((sum, n) => sum + n, 0) : 0;
-  const before = d - depthOf(round.points);
-  const crossed = round.points > 0 && zoneFor(before) !== zoneFor(d) ? zoneFor(d) : null;
-
   return (
-    <div className={cx('sk-stage g-shabda-sagara', `g-shabda-sagara--${phase}`, tight && 'is-tight')} style={rootStyle} data-phase={phase} ref={rootRef}>
-      <Strip state={state} animate={motion} />
-
-      <PromptCard prompt={prompt} index={state.index}>
-        {timed && phase !== 'reveal' ? (
-          <div className={cx('g-shabda-sagara__clock', phase === 'answer' && shownMs < TIME_WARN_MS && 'is-low')} aria-hidden="true">
-            <div className="g-shabda-sagara__clock-fill" style={{ width: `${phase === 'preview' ? 100 : pct}%` }} />
-          </div>
-        ) : null}
-      </PromptCard>
-
-      {phase === 'reveal' ? (
-        <div className={cx('g-shabda-sagara__reveal', tier ? `is-t${tier.id}` : 'is-miss')} data-testid="reveal" data-tier={tier ? tier.id : 'miss'} role="status">
-          {tier && answer ? (
-            <>
-              <div className="g-shabda-sagara__reveal-emoji" aria-hidden="true">
-                {tier.emoji}
-              </div>
-              <div className="g-shabda-sagara__reveal-tier">
-                <SaText className="g-shabda-sagara__reveal-sa">{tier.sa}</SaText>
-                <span className="g-shabda-sagara__muted"> {tier.en}</span>
-                <Pill tone="accent" data-testid="reveal-points">
-                  +{tier.points}
-                </Pill>
-              </div>
-              <div className="g-shabda-sagara__reveal-word" data-testid="reveal-word">
-                <SaText className="g-shabda-sagara__sa">{answer.sa}</SaText>
-                {answer.emoji ? <span aria-hidden="true"> {answer.emoji}</span> : null}
-                <span className="g-shabda-sagara__gloss">
-                  {' '}
-                  — <SaMixed text={answer.senses[0]?.gloss ?? ''} />
-                </span>
-              </div>
-              {round.corrected && round.typed && wordTier ? (
-                <div className="g-shabda-sagara__fix" data-testid="reveal-fix">
-                  ✎ You typed {sa(round.typed)}; counted as {sa(answer.sa)}. Its own tier is {sa(wordTier.sa)}
-                  {wordTier.id === tier.id ? '.' : ' — one tier lower for the spelling.'}
-                </div>
-              ) : null}
-              <p className="g-shabda-sagara__reveal-line">
-                {tier.line} <b>↓ {formatDepth(depthOf(tier.points))} yojanas.</b>
-                {deeper > 0 ? ` ${deeper} answer${deeper === 1 ? '' : 's'} lay deeper.` : ' Nothing lay deeper.'}
-              </p>
-              {crossed ? (
-                <div className="g-shabda-sagara__crossed" data-testid="crossed">
-                  You have reached {sa(crossed.sa)} <span className="g-shabda-sagara__gloss">— {crossed.en}</span>
-                </div>
-              ) : null}
-            </>
-          ) : (
-            <>
-              <div className="g-shabda-sagara__reveal-emoji" aria-hidden="true">
-                {MISS_EMOJI}
-              </div>
-              <div className="g-shabda-sagara__reveal-tier">{round.outcome === 'timeout' ? 'Time ran out' : 'Passed'}</div>
-              {round.typed ? <div className="g-shabda-sagara__fix">{sa(round.typed)} was in the box when the time ran out, and it did not count.</div> : null}
-              <p className="g-shabda-sagara__reveal-line">Nothing sinks this time. The answers are in the dive log at the end.</p>
-            </>
-          )}
-          <Bank prompt={prompt} mine={tier} />
-          <Ladder d={d} caption={false} />
-          <Button full onClick={onNext} aria-disabled={!armed} data-testid="continue" autoFocus>
-            {state.index >= ROUNDS - 1 ? 'See the dive log' : 'Next prompt'}
-          </Button>
-        </div>
-      ) : (
-        <>
-          <div className={cx('g-shabda-sagara__status', tone === 'bad' && 'is-bad', tone === 'ask' && 'is-ask')} data-testid="status" role="status">
-            {hinted && stock ? null : <div>{message}</div>}
-            {pending ? (
-              <Button size="sm" onPointerDown={keepFocus} onClick={onSubmit} data-testid="suggest-yes">
-                Yes, use it ⏎
-              </Button>
-            ) : null}
-            {h && phase === 'answer' && !pending ? (
-              <div className="g-shabda-sagara__hint" data-testid="hint-text" data-stage={h.stage}>
-                💡 Think of: {h.emoji ? `${h.emoji} ` : ''}
-                <b>
-                  <SaMixed text={h.gloss} />
-                </b>
-                {h.stage === 2 ? (
-                  h.first ? (
-                    <>
-                      {' '}
-                      — begins with {sa(h.first)}, {h.size} akṣaras
-                    </>
-                  ) : (
-                    ' — one akṣara'
-                  )
-                ) : null}
-              </div>
-            ) : null}
-          </div>
-
-          {phase === 'preview' ? (
-            <div className="g-shabda-sagara__ready">
-              <ul className="g-shabda-sagara__legend" aria-label="The six tiers, from the word everyone knows to the jewel">
-                {TIERS.map((t) => (
-                  <li key={t.id}>
-                    <span aria-hidden="true">{t.emoji}</span>
-                    <SaText>{t.sa}</SaText>
-                    <b>{t.points}</b>
-                  </li>
-                ))}
-              </ul>
-              <Button full onClick={onStart} data-testid="start" autoFocus>
-                {autoStart ? `Start now (${Math.max(1, Math.ceil(preview.leftMs / 1000))})` : 'Start'}
-              </Button>
-            </div>
-          ) : (
-            <>
-              <p className="g-shabda-sagara__roman">Keyboard: Roman letters turn into Devanagari — gacchati, rAmaH, shiva, pitaa.</p>
-              <div className="g-shabda-sagara__entry-row">
-                <button type="button" className="g-shabda-sagara__tool" onPointerDown={keepFocus} onClick={onHint} disabled={round.hintStage === 2 || (round.hintStage === 0 && state.hintsLeft <= 0)} data-testid="hint" aria-label={`Hint, ${state.hintsLeft} left`}>
-                  💡<span className="g-shabda-sagara__tool-n">{round.hintStage === 1 ? '+' : state.hintsLeft}</span>
-                </button>
-                <div key={nudge} className={cx('g-shabda-sagara__entry', nudge > 0 && stale && 'is-bad', stale && 'is-stale')} data-testid="entry" aria-live="polite" aria-label={`Your word: ${text ? renderSa(text, script) : 'empty'}`}>
-                  {text ? <SaText>{text}</SaText> : <span className="g-shabda-sagara__placeholder">one word…</span>}
-                  {text ? (
-                    <button type="button" className="g-shabda-sagara__clear" onPointerDown={keepFocus} onClick={onClear} data-testid="clear" aria-label="Clear the word">
-                      ✕
-                    </button>
-                  ) : null}
-                </div>
-                <button type="button" className={cx('g-shabda-sagara__tool', passArmed && 'is-armed')} onPointerDown={keepFocus} onClick={onPass} data-testid="pass" aria-label={passArmed ? 'Tap again to pass this prompt' : 'Pass this prompt'}>
-                  {passArmed ? <span className="g-shabda-sagara__tool-ask">Pass?</span> : '⏭'}
-                </button>
-              </div>
-              <AksharaKeyboard value={text} onChange={onKeyboard} onEnter={onSubmit} hiddenKeys={HIDDEN_KEYS} enterDisabled={text === ''} rareVowels={rare} />
-            </>
-          )}
-        </>
-      )}
+    <div className={rootClass} style={rootStyle} data-phase={view} data-zone={zi} ref={rootRef}>
+      <Scene rush={rush} />
+      {body}
     </div>
   );
+});
+
+/**
+ * The game. A session is one mode, level and seed: the shell remounts the game when the seed changes, and the
+ * key below does the same when only the mode or the level does (the title screen's links, a daily's level).
+ */
+export default function Game({ ctx }: GameProps): ReactElement {
+  const load = useEngine(ctx);
+  return <Dive key={`${ctx.mode}|${ctx.level}|${ctx.seed}|${ctx.dateKey}`} ctx={ctx} load={load} />;
 }

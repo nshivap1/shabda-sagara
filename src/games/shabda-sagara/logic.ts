@@ -8,7 +8,10 @@ import { type GameMode, type Level, type MasteryEvent, type ReviewItem, type Ses
 import {
   type Answer,
   type Family,
+  type GrammarFamily,
+  GRAMMAR_FAMILIES,
   MISS_EMOJI,
+  PACKS,
   PACK_FAMILIES,
   PACK_MIN_LEVEL,
   type PackId,
@@ -19,80 +22,104 @@ import {
   type TierId,
   YOJANAS_PER_POINT,
   type Zone,
+  bankOverlap,
   getPrompt,
+  grammarInfos,
+  koshaInfos,
   lexicon,
-  promptInfos,
   tierOf,
   zoneFor,
 } from './content';
-import { type RefusalReason, check, cleanTyped } from './match';
+import { type RefusalReason, answerByKey, check, cleanTyped } from './match';
+import { MAX_POINTS, ROUNDS, accepted, clampLevel, currentRound, depth, depthOf, formatDepth, hintsFor, idle, points, roundMs, tierLine } from './light';
 
-export const ROUNDS = 7;
-/** The prompt is shown this long before the clock starts (Krillion: 3 s). */
-export const PREVIEW_MS = 3000;
-/** The clock turns red and ticks below this. */
-export const TIME_WARN_MS = 10000;
-export const MAX_POINTS = ROUNDS * 100;
-/** Longest text the entry line takes, in akṣaras (the longest answer in the packs is shorter). */
-export const MAX_TYPED_AKSHARAS = 14;
+export {
+  MAX_POINTS,
+  MAX_TYPED_AKSHARAS,
+  PREVIEW_MS,
+  ROUNDS,
+  TIME_WARN_MS,
+  accepted,
+  currentRound,
+  depth,
+  depthOf,
+  formatDepth,
+  hintsFor,
+  idle,
+  points,
+  roundMs,
+  tierLine,
+} from './light';
 
-const ROUND_MS: Readonly<Record<Level, number>> = { 0: 60000, 1: 60000, 2: 45000, 3: 35000, 4: 30000, 5: 25000 };
-const HINTS: Readonly<Record<Level, number>> = { 0: 3, 1: 3, 2: 2, 3: 1, 4: 1, 5: 0 };
-/** Points for two and three stars, by level. One star needs four accepted answers or ONE_STAR_POINTS. */
-export const STAR_POINTS: Readonly<Record<Level, readonly [number, number]>> = { 0: [140, 220], 1: [140, 220], 2: [240, 380], 3: [280, 440], 4: [300, 460], 5: [310, 480] };
-export const ONE_STAR_ANSWERS = 4;
-export const ONE_STAR_POINTS = 60;
+/**
+ * Points for two and three stars, by level. Set with bots on the daily dive (PRD → Scoring): a learner who gives a
+ * random word they know lands about two stars, one who thinks of three and gives the rarest gets three in about
+ * half the dives. The daily is the same seven prompts at every level, so a low level has fewer words to give:
+ * its thresholds are lower.
+ */
+export const STAR_POINTS: Readonly<Record<Level, readonly [number, number]>> = { 0: [75, 90], 1: [75, 90], 2: [125, 210], 3: [160, 250], 4: [160, 250], 5: [160, 255] };
+/** One star needs this many accepted answers, or `ONE_STAR_POINTS`. (Level 1: about three of the seven daily prompts have no first-year word.) */
+export const ONE_STAR_ANSWERS: Readonly<Record<Level, number>> = { 0: 2, 1: 2, 2: 4, 3: 4, 4: 4, 5: 4 };
+export const ONE_STAR_POINTS: Readonly<Record<Level, number>> = { 0: 20, 1: 20, 2: 60, 3: 60, 4: 60, 5: 60 };
 
-/** Clock per prompt in ms; 0 = no clock (practice). */
-export function roundMs(level: Level, mode: GameMode): number {
-  return mode === 'practice' ? 0 : ROUND_MS[level];
-}
-
-export function hintsFor(level: Level): number {
-  return HINTS[level];
-}
 
 // ── Choosing the seven prompts ──────────────────────────────────────────────────────────────
 
-const FAMILY_WEIGHTS: Readonly<Record<Level, Partial<Record<Family, number>>>> = {
-  0: { cat: 6, adi: 3, linga: 1.5, sankhya: 0.6 },
-  1: { cat: 6, adi: 3, linga: 1.5, sankhya: 0.6 },
-  2: { cat: 5, adi: 2, linga: 2, aksharas: 1.5, sankhya: 1.5, vibhakti: 3, shabda: 2, lakara: 2 },
-  3: { cat: 4, adi: 1.5, linga: 1.5, aksharas: 1, sankhya: 1, vibhakti: 3, shabda: 2.5, lakara: 3, dhatu: 2.5, krt: 2, upasarga: 2 },
-  4: { cat: 3.5, adi: 1, linga: 1.5, aksharas: 1, sankhya: 1, vibhakti: 3, shabda: 3, lakara: 3, dhatu: 2.5, krt: 2, upasarga: 2, samasa: 2.5 },
-  5: { cat: 3, adi: 1, linga: 1, aksharas: 1, sankhya: 1, vibhakti: 3, shabda: 3, lakara: 3, dhatu: 2.5, krt: 2.5, upasarga: 2, samasa: 3 },
+/** A bank under this many answers is a small set: a dive has at most one. */
+export const SMALL_BANK = 60;
+/** Two prompts whose banks share more than this part of the smaller one never meet in a dive (sun-words and names of the Sun). */
+export const MAX_OVERLAP = 0.5;
+/** The opening prompt of a mixed dive has at least this many answers a first-year learner knows (when a `kind` prompt has that many). */
+export const WARM_EASY = 8;
+/** A daily holds at most this many prompts with no answer a first-year learner knows (no member under rarity 100). */
+export const MAX_HARD_DAILY = 2;
+/** A pack of one kind is offered when the catalogue has at least this many prompts of it; a dive tops it up to seven from the mixed pool. */
+export const MIN_PACK = 5;
+/** The daily avoids the prompts of this many previous days' dailies (the variety rule). */
+export const RECENT_DAYS = 6;
+/** The mixed dive after its opening `kind` prompt; the seventh is a verb, a synonym or another kind. */
+const MIX: readonly Family[] = ['syn', 'syn', 'kind', 'lore', 'shape'];
+const WILD: readonly Family[] = ['verb', 'syn', 'kind'];
+
+/** Weights of the grammar families by level (the grammar pack starts at level 2). */
+const GRAMMAR_WEIGHTS: Readonly<Record<Level, Partial<Record<GrammarFamily, number>>>> = {
+  0: { linga: 1 },
+  1: { linga: 1 },
+  2: { linga: 2, vibhakti: 3, shabda: 2, lakara: 2 },
+  3: { linga: 1.5, vibhakti: 3, shabda: 2.5, lakara: 3, dhatu: 2.5, krt: 2, upasarga: 2 },
+  4: { linga: 1.5, vibhakti: 3, shabda: 3, lakara: 3, dhatu: 2.5, krt: 2, upasarga: 2, samasa: 2.5 },
+  5: { linga: 1, vibhakti: 3, shabda: 3, lakara: 3, dhatu: 2.5, krt: 2.5, upasarga: 2, samasa: 3 },
 };
-/** At most this many prompts of one family in a dive. */
-const FAMILY_CAP: Readonly<Record<PackId, number>> = { all: 2, words: 3, nouns: 5, verbs: 3 };
-/** Level 1 has only four families, so its mixed dive may take more from one of them (else every dive has the same shape). */
-const LEVEL1_CAP = 4;
+/** At most this many prompts of one grammar family in a dive. */
+const GRAMMAR_CAP = 2;
 
-/** Packs the player may choose at a level (those with enough prompts). */
-export function packsFor(level: Level): PackId[] {
-  return (Object.keys(PACK_FAMILIES) as PackId[]).filter((p) => level >= PACK_MIN_LEVEL[p] && poolFor(level, p).length >= ROUNDS);
-}
-
-function poolFor(level: Level, pack: PackId): PromptInfo[] {
+/** The open prompts a pack draws from. The daily takes only those the catalogue marks for it (all of them when too few are marked). */
+function openPool(pack: PackId, dailyOnly: boolean): readonly PromptInfo[] {
   const fams = new Set<Family>(PACK_FAMILIES[pack]);
-  return promptInfos().filter((p) => p.minLevel <= level && fams.has(p.family));
+  const all = koshaInfos().filter((p) => fams.has(p.family));
+  if (!dailyOnly) return all;
+  const marked = all.filter((p) => p.daily);
+  return marked.length >= ROUNDS ? marked : all;
 }
 
-/** The seven prompt ids of a dive: deterministic in (seed, level, pack). */
-export function pickPrompts(seed: number, level: Level, pack: PackId): string[] {
-  const usePack: PackId = packsFor(level).includes(pack) ? pack : 'all';
-  const pool = poolFor(level, usePack);
-  const rng = createRng(seed).fork(`shabda-sagara|${usePack}|${level}`);
-  const weights = FAMILY_WEIGHTS[level];
-  const cap = level <= 1 ? Math.max(LEVEL1_CAP, FAMILY_CAP[usePack]) : FAMILY_CAP[usePack];
+/**
+ * Packs the player may choose at a level: the mixed pack, each kind of open prompt that has seven prompts, and
+ * (from level 2) the grammar pack. Needs the kośa pack in memory.
+ */
+export function packsFor(level: Level): PackId[] {
+  return PACKS.filter((p) => level >= PACK_MIN_LEVEL[p] && (p === 'grammar' || openPool(p, false).length >= (p === 'all' ? ROUNDS : MIN_PACK)));
+}
+
+function pickGrammar(seed: number, level: Level): string[] {
+  const pool = grammarInfos().filter((p) => p.minLevel <= level);
+  const rng = createRng(seed).fork(`shabda-sagara|grammar|${level}`);
+  const weights = GRAMMAR_WEIGHTS[level];
   const chosen: PromptInfo[] = [];
   const count = (f: Family): number => chosen.filter((c) => c.family === f).length;
   const free = (f: Family): PromptInfo[] => pool.filter((p) => p.family === f && !chosen.includes(p));
-  // a vocabulary topic first: the warm-up everyone can answer
-  const warm = free('cat');
-  if (warm.length > 0) chosen.push(rng.pick(warm));
   while (chosen.length < ROUNDS) {
-    let fams = PACK_FAMILIES[usePack].filter((f) => (weights[f] ?? 0) > 0 && count(f) < cap && free(f).length > 0);
-    if (fams.length === 0) fams = PACK_FAMILIES[usePack].filter((f) => free(f).length > 0);
+    let fams = GRAMMAR_FAMILIES.filter((f) => (weights[f] ?? 0) > 0 && count(f) < GRAMMAR_CAP && free(f).length > 0);
+    if (fams.length === 0) fams = GRAMMAR_FAMILIES.filter((f) => free(f).length > 0);
     if (fams.length === 0) break;
     const family = rng.weighted(
       fams,
@@ -101,6 +128,114 @@ export function pickPrompts(seed: number, level: Level, pack: PackId): string[] 
     chosen.push(rng.pick(free(family)));
   }
   return chosen.map((c) => c.id);
+}
+
+function pickOpen(seed: number, pack: PackId, dailyOnly: boolean, avoid?: ReadonlySet<string>): string[] {
+  const pool = openPool(pack, dailyOnly);
+  // no level here: the daily is one dive for everyone
+  const rng = createRng(seed).fork(`shabda-sagara|v2|${pack}|${dailyOnly ? 'daily' : 'free'}`);
+  const chosen: PromptInfo[] = [];
+  /** A prompt brings a jewel that no prompt before it has: a word scores once per dive, and seven jewels must stay possible. */
+  const ownJewel = (p: PromptInfo): boolean => p.jewels.length === 0 || p.jewels.some((j) => !chosen.some((c) => c.jewels.includes(j)));
+  /** A daily keeps at most `MAX_HARD_DAILY` prompts that a first-year learner cannot answer (no member under rarity 100). */
+  const hardOk = (p: PromptInfo): boolean => !dailyOnly || p.easy > 0 || chosen.filter((c) => c.easy === 0).length < MAX_HARD_DAILY;
+  /**
+   * `relax` 0: every rule · 1: a prompt of the last days' dailies is allowed · 2: a second small bank too · 3: a
+   * shared jewel too · 4: overlapping banks too · 5: a third hard prompt in a daily too.
+   */
+  const fits = (p: PromptInfo, relax: number): boolean =>
+    !chosen.includes(p) &&
+    (relax >= 5 || hardOk(p)) &&
+    (relax >= 1 || avoid === undefined || !avoid.has(p.id)) &&
+    (relax >= 2 || p.size >= SMALL_BANK || !chosen.some((c) => c.size < SMALL_BANK)) &&
+    (relax >= 3 || ownJewel(p)) &&
+    (relax >= 4 || chosen.every((c) => bankOverlap(c.id, p.id) <= MAX_OVERLAP));
+  const take = (from: readonly PromptInfo[]): boolean => {
+    for (let relax = 0; relax <= 5; relax++) {
+      const free = from.filter((p) => fits(p, relax));
+      if (free.length > 0) {
+        chosen.push(rng.pick(free));
+        return true;
+      }
+    }
+    return false;
+  };
+  const ofKind = (kind: Family): PromptInfo[] => pool.filter((p) => p.family === kind);
+
+  // the opening: a `kind` prompt with a large bank and an easy head, which everyone can answer
+  const kinds = ofKind('kind');
+  if (kinds.length > 0) {
+    const large = kinds.filter((p) => p.size >= SMALL_BANK);
+    const from = large.length > 0 ? large : kinds;
+    const easy = from.filter((p) => p.easy >= WARM_EASY);
+    const top = Math.max(...from.map((p) => p.easy));
+    take(easy.length > 0 ? easy : from.filter((p) => p.easy === top));
+  }
+  if (pack === 'all') {
+    for (const kind of rng.shuffle([...MIX, rng.pick(WILD)])) if (!take(ofKind(kind))) take(pool);
+  }
+  while (chosen.length < ROUNDS && take(pool)) {
+    /* single-kind packs, and a mixed pool that lacks a kind */
+  }
+  // a pack of one kind with fewer than seven prompts (Verbs) is topped up from the whole open catalogue
+  if (chosen.length < ROUNDS && pack !== 'all') {
+    const rest = openPool('all', dailyOnly);
+    while (chosen.length < ROUNDS && take(rest)) {
+      /* fill */
+    }
+  }
+  return chosen.map((c) => c.id);
+}
+
+/**
+ * The seven prompt ids of a dive: deterministic in (seed, pack, daily), and for the grammar pack in the level too.
+ * A dive of open prompts does not depend on the level: the daily is the same seven prompts for everyone, and the
+ * level only sets the clock and the hints.
+ */
+export function pickPrompts(seed: number, level: Level, pack: PackId, daily = false, avoid?: ReadonlySet<string>): string[] {
+  const usePack: PackId = packsFor(level).includes(pack) ? pack : 'all';
+  return usePack === 'grammar' ? pickGrammar(seed, level) : pickOpen(seed, usePack, daily, avoid);
+}
+
+/** The variety rule's chain of dailies restarts every this many days (so setting it up is at most this many draws plus `RECENT_DAYS`). */
+export const ANCHOR_DAYS = 14;
+
+/**
+ * What today's daily avoids, exactly: the prompts of the last `RECENT_DAYS` dailies as they were drawn. Those
+ * dailies are drawn again in order from the last anchor day (each with the same rule), so the set is the same for
+ * everyone and costs at most `ANCHOR_DAYS + RECENT_DAYS` draws. `seeds` are the daily seeds from `RECENT_DAYS`
+ * days before the anchor up to yesterday, oldest first; the first `before` of them precede the anchor and count
+ * as drawn without an exclusion. One step per draw: run it between frames.
+ */
+export function* dailyHistorySteps(seeds: readonly number[], before: number): Generator<void, Set<string>, void> {
+  const drawn: string[][] = [];
+  for (let i = 0; i < seeds.length; i++) {
+    const seed = seeds[i] as number;
+    const avoid = i < before ? undefined : new Set(drawn.slice(-RECENT_DAYS).flat());
+    drawn.push(pickOpen(seed, 'all', true, avoid));
+    yield;
+  }
+  return new Set(drawn.slice(-RECENT_DAYS).flat());
+}
+
+/** `dailyHistorySteps` run to its end. */
+export function dailyHistory(seeds: readonly number[], before: number): Set<string> {
+  const steps = dailyHistorySteps(seeds, before);
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+  }
+}
+
+/**
+ * The prompts of the previous days' dailies, for the variety rule: `seeds` are those days' daily seeds (the shell's
+ * `dailySeed`, worked out by the caller from the date). Each earlier daily is drawn without an exclusion of its
+ * own, so the set is cheap and the same for everyone.
+ */
+export function recentDailyIds(seeds: readonly number[]): Set<string> {
+  const out = new Set<string>();
+  for (const s of seeds) for (const id of pickOpen(s, 'all', true)) out.add(id);
+  return out;
 }
 
 // ── State ───────────────────────────────────────────────────────────────────────────────────
@@ -155,36 +290,30 @@ export interface State {
   last: GameEvent;
 }
 
-function clampLevel(level: number): Level {
-  return Number.isFinite(level) ? (Math.max(1, Math.min(5, Math.round(level))) as Level) : 1;
-}
 
 function openRound(promptId: string): Round {
   return { promptId, outcome: 'open', key: null, typed: null, corrected: false, tier: null, wordTier: null, points: 0, suggest: null, hintStage: 0, hintKey: null };
 }
 
+
 /**
  * A new dive. Daily dives use the mixed pack and start at the first prompt's preview; the other
  * modes start at the pack picker unless a pack is given.
  */
-export function init(seed: number, level: number, mode: GameMode = 'daily', pack?: PackId): State {
-  const lv = clampLevel(level);
-  const base: State = { seed: seed >>> 0, level: lv, mode, pack: 'all', phase: 'pick', index: 0, rounds: [], used: [], hintsLeft: hintsFor(lv), last: { kind: 'start' } };
-  if (mode === 'daily') return choosePack(base, 'all');
+export function init(seed: number, level: number, mode: GameMode = 'daily', pack?: PackId, avoid?: ReadonlySet<string>): State {
+  const base = idle(seed, level, mode);
+  if (mode === 'daily') return choosePack(base, 'all', avoid);
   return pack === undefined ? base : choosePack(base, pack);
 }
 
 /** Leaves the pack picker: fixes the pack and draws the seven prompts. */
-export function choosePack(state: State, pack: PackId): State {
+export function choosePack(state: State, pack: PackId, avoid?: ReadonlySet<string>): State {
   if (state.phase !== 'pick') return state;
   const usePack: PackId = packsFor(state.level).includes(pack) ? pack : 'all';
-  const ids = pickPrompts(state.seed, state.level, usePack);
+  const ids = pickPrompts(state.seed, state.level, usePack, state.mode === 'daily', state.mode === 'daily' ? avoid : undefined);
   return { ...state, pack: usePack, phase: 'preview', index: 0, rounds: ids.map(openRound), last: { kind: 'start' } };
 }
 
-export function currentRound(state: State): Round | null {
-  return state.phase === 'pick' || state.phase === 'log' ? null : (state.rounds[state.index] ?? null);
-}
 
 export function currentPrompt(state: State): Prompt | null {
   const r = currentRound(state);
@@ -193,7 +322,8 @@ export function currentPrompt(state: State): Prompt | null {
 
 export function answerOf(round: Round): Answer | null {
   if (round.key === null) return null;
-  return getPrompt(round.promptId)?.answers.find((a) => a.key === round.key) ?? null;
+  const prompt = getPrompt(round.promptId);
+  return prompt ? answerByKey(prompt, round.key) : null;
 }
 
 /** Preview → answering (the clock starts). */
@@ -267,7 +397,7 @@ export function acceptSuggestion(state: State): State {
   if (state.phase !== 'answer') return state;
   const round = state.rounds[state.index] as Round;
   const prompt = currentPrompt(state);
-  const a = round.suggest && prompt ? prompt.answers.find((x) => x.key === round.suggest?.key) : undefined;
+  const a = round.suggest && prompt ? answerByKey(prompt, round.suggest.key) : null;
   if (!a || !round.suggest || state.used.includes(a.key)) return state;
   return accept(state, a, round.suggest.typed, true, false);
 }
@@ -276,7 +406,8 @@ export function acceptSuggestion(state: State): State {
 export function suggestion(state: State): Answer | null {
   const round = currentRound(state);
   if (!round?.suggest || state.phase !== 'answer') return null;
-  return getPrompt(round.promptId)?.answers.find((x) => x.key === round.suggest?.key) ?? null;
+  const prompt = getPrompt(round.promptId);
+  return prompt ? answerByKey(prompt, round.suggest.key) : null;
 }
 
 /** Gives the prompt up: nothing scored. */
@@ -294,12 +425,34 @@ export function timeUp(state: State, text: string): State {
   return { ...state, phase: 'reveal', rounds: withRound(state, { outcome: 'timeout', typed: typed === '' ? null : typed, suggest: null }), last: { kind: 'timeout', typed } };
 }
 
-/** The answer a hint points at: the most familiar unused one, of the player's level when there is one. */
+/**
+ * The answer a hint points at: the most familiar unused word a learner is taught (rarity under 300), of the player's
+ * level when there is one. Never a kośa-only (tail) word. Null when the card has no such word left.
+ */
 function hintTarget(state: State, prompt: Prompt): Answer | null {
-  const unused = prompt.answers.filter((a) => !state.used.includes(a.key));
-  // not the topic's own name ("animal" for Animals), and not a one-akṣara word (the hint would spell it)
-  const good = unused.filter((a) => !prompt.generic.includes(a.key) && splitAksharas(a.sa).length > 1);
-  return good.find((a) => a.level <= state.level) ?? good[0] ?? unused.find((a) => a.level <= state.level) ?? unused[0] ?? null;
+  let good: Answer | null = null; // not the word on the card's own chip, and not a one-akṣara word (the hint would spell it)
+  let known: Answer | null = null;
+  let any: Answer | null = null;
+  for (const a of prompt.answers) {
+    if (a.tail || state.used.includes(a.key)) continue;
+    const fine = !prompt.generic.includes(a.key) && splitAksharas(a.sa).length > 1;
+    if (fine && a.level <= state.level) return a;
+    if (fine) good ??= a;
+    if (a.level <= state.level) known ??= a;
+    any ??= a;
+  }
+  return good ?? known ?? any;
+}
+
+/** True when the hint button would do something now. */
+export function canHint(state: State): boolean {
+  if (state.phase !== 'answer') return false;
+  const round = state.rounds[state.index] as Round;
+  if (round.hintStage === 2) return false;
+  if (round.hintStage === 1) return true;
+  if (state.hintsLeft <= 0) return false;
+  const prompt = currentPrompt(state);
+  return prompt !== null && hintTarget(state, prompt) !== null;
 }
 
 /** First tap: the meaning of a possible answer (costs one hint). Second tap: its first akṣara and length (free). */
@@ -328,9 +481,12 @@ export interface HintView {
 export function hintView(state: State): HintView | null {
   const round = currentRound(state);
   if (!round || round.hintStage === 0 || round.hintKey === null) return null;
-  const a = getPrompt(round.promptId)?.answers.find((x) => x.key === round.hintKey);
+  const prompt = getPrompt(round.promptId);
+  const a = prompt ? answerByKey(prompt, round.hintKey) : null;
   if (!a) return null;
-  const view: HintView = { stage: round.hintStage, gloss: (a.senses[0]?.gloss ?? '').replace(/\s*\((m|f|n)\.\)$/, '') };
+  // the answer's own meaning; a member without one falls back to the platform sense behind it
+  const meaning = a.gloss !== '' ? a.gloss : (a.senses[0]?.gloss ?? '');
+  const view: HintView = { stage: round.hintStage, gloss: meaning.replace(/\s*\((m|f|n)\.\)$/, '') };
   if (a.emoji !== undefined) view.emoji = a.emoji;
   if (round.hintStage === 2) {
     const aks = splitAksharas(a.sa);
@@ -353,37 +509,19 @@ export function isOver(state: State): boolean {
 
 // ── Scoring ─────────────────────────────────────────────────────────────────────────────────
 
-export function points(state: State): number {
-  return state.rounds.reduce((sum, r) => sum + r.points, 0);
-}
-
-export function depthOf(pointsTotal: number): number {
-  return pointsTotal * YOJANAS_PER_POINT;
-}
-
-export function depth(state: State): number {
-  return depthOf(points(state));
-}
 
 export function zone(state: State): Zone {
   return zoneFor(depth(state));
 }
 
-export function accepted(state: State): number {
-  return state.rounds.filter((r) => r.outcome === 'accepted').length;
-}
 
 export function starsFor(pointsTotal: number, acceptedCount: number, level: Level): 0 | 1 | 2 | 3 {
   const [two, three] = STAR_POINTS[level];
   if (pointsTotal >= three) return 3;
   if (pointsTotal >= two) return 2;
-  return acceptedCount >= ONE_STAR_ANSWERS || pointsTotal >= ONE_STAR_POINTS ? 1 : 0;
+  return acceptedCount >= ONE_STAR_ANSWERS[level] || pointsTotal >= ONE_STAR_POINTS[level] ? 1 : 0;
 }
 
-/** 34500 → "34,500" (plain ASCII digits and commas; locale-independent so share cards match). */
-export function formatDepth(n: number): string {
-  return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-}
 
 /** The zone's name in Roman letters with a capital, for plain-text lines (summary, share). */
 export function zoneRoman(z: Zone): string {
@@ -391,14 +529,10 @@ export function zoneRoman(z: Zone): string {
   return iast.charAt(0).toUpperCase() + iast.slice(1);
 }
 
-/** One emoji per prompt: its tier, or ✖️ for nothing. */
-export function tierLine(state: State): string {
-  return state.rounds.map((r) => (r.tier === null ? MISS_EMOJI : tierOf(r.tier).emoji)).join('');
-}
 
-/** The share card: the seven emoji and the level (the daily differs by level). */
+/** The share card: the seven emoji. (The daily is the same seven prompts at every level, so no level is named.) */
 export function shareLine(state: State): string {
-  return `${tierLine(state)} · L${state.level}`;
+  return tierLine(state);
 }
 
 export function summaryLine(state: State): string {
@@ -411,32 +545,49 @@ export interface LogRow {
   round: Round;
   answer: Answer | null;
   tier: Tier | null;
-  /** The jewel answers of the prompt (1–30; the log shows the first few). */
+  /** The jewel answers of the prompt (the log shows the first). */
   jewels: Answer[];
-  /** Up to two sample answers per tier, most familiar first, for study. */
+  /**
+   * Up to two sample answers per tier, most familiar first, for study: only words a learner is taught (rarity under
+   * 300) and, in the jewel tier, the prompt's jewel. Never a kośa-only (tail) word: tails carry rare senses that
+   * look wrong out of context, so the game shows one only when the player typed it.
+   */
   samples: { tier: Tier; answers: Answer[] }[];
 }
+
+/** Answers the game may show unasked (samples, the missed prompt's example): taught words only, never a tail word. */
+const shownAnswers = (answers: readonly Answer[]): Answer[] => answers.filter((a) => !a.tail);
+/** An answer's meaning for the result list: none when it only repeats the prompt's own gloss. */
+const ownGloss = (a: Answer, prompt: Prompt): string => (a.gloss === prompt.gloss ? '' : plainGloss(a));
 
 export function logRows(state: State): LogRow[] {
   const rows: LogRow[] = [];
   for (const round of state.rounds) {
     const prompt = getPrompt(round.promptId);
     if (!prompt) continue;
-    const answer = answerOf(round);
+    // the answers run tier by tier, so each tier is a slice
+    let from = 0;
+    const slices = TIERS.map((tier) => {
+      const start = from;
+      from += prompt.tierCounts[tier.id] ?? 0;
+      return { tier, start, end: from };
+    });
+    const jewels = slices[5] as { start: number; end: number };
     rows.push({
       prompt,
       round,
-      answer,
+      answer: answerOf(round),
       tier: round.tier === null ? null : tierOf(round.tier),
-      jewels: prompt.answers.filter((a) => a.tier === 5),
-      samples: TIERS.map((tier) => ({ tier, answers: prompt.answers.filter((a) => a.tier === tier.id).slice(0, 2) })),
+      jewels: prompt.answers.slice(jewels.start, jewels.end),
+      samples: slices.map(({ tier, start, end }) => ({ tier, answers: tier.id === 5 ? prompt.answers.slice(start, Math.min(end, start + 1)) : shownAnswers(prompt.answers.slice(start, end)).slice(0, 2) })),
     });
   }
   return rows;
 }
 
-/** The first reading's gloss as plain Roman text (the shell prints review lines outside <SaText>). */
-const plainGloss = (a: Answer): string => (a.senses[0]?.gloss ?? '').replace(/\s*\((m|f|n)\.\)$/, '').replace(/[\u0900-\u097F]+/g, (run) => devaToIast(run));
+/** English text that may hold Devanagari, as plain Roman text (the shell prints review lines outside <SaText>). */
+const plain = (text: string): string => text.replace(/[\u0900-\u097F]+/g, (run) => devaToIast(run));
+const plainGloss = (a: Answer): string => plain(a.gloss.replace(/\s*\((m|f|n)\.\)$/, ''));
 
 /** The session result. Call once, when the dive log is left. */
 export function toResult(state: State): SessionResult {
@@ -451,11 +602,15 @@ export function toResult(state: State): SessionResult {
     const a = answerOf(round);
     if (a && round.tier !== null) {
       const tier = tierOf(round.tier);
-      review.push({ sa: a.sa, en: plainGloss(a), note: `${prompt.title} · ${tier.en} +${tier.points}${round.corrected ? ' · spelling corrected' : ''}`, correct: true });
-      for (const s of a.senses.slice(0, 3)) mastery.push({ skill: s.skill, itemId: s.itemId, correct: !round.corrected });
+      review.push({ sa: a.sa, en: ownGloss(a, prompt), note: `${plain(prompt.label)} · ${tier.en} +${tier.points}${round.corrected ? ' · spelling corrected' : ''}`, correct: true });
+      // mastery only where a platform item stands behind the word (the catalogue's headId); never for a kośa-only word
+      if (!a.tail) for (const s of a.senses.slice(0, 3)) mastery.push({ skill: s.skill, itemId: s.itemId, correct: !round.corrected });
     } else {
-      const easy = prompt.answers.find((x) => !state.used.includes(x.key)) ?? prompt.answers[0];
-      if (easy) review.push({ sa: easy.sa, en: plainGloss(easy), note: `${prompt.title} · not answered — this one would have counted`, correct: false });
+      // the example is a taught word not used elsewhere in the dive, else the prompt's jewel; never a tail word
+      const taught = shownAnswers(prompt.answers);
+      const jewel = prompt.answers.find((x) => x.tier === 5);
+      const easy = taught.find((x) => !state.used.includes(x.key)) ?? taught[0] ?? jewel;
+      if (easy) review.push({ sa: easy.sa, en: ownGloss(easy, prompt), note: `${plain(prompt.label)} · missed`, correct: false });
     }
   }
   return {
@@ -480,8 +635,11 @@ const MAX_LOGGED_TEXT = 200;
 /** b begin · a accepted text · c confirmed suggestion for text · p pass · t time up with text · h hint · n next */
 export type LoggedEvent = ['b'] | ['a', string] | ['c', string] | ['p'] | ['t', string] | ['h'] | ['n'];
 
+/** Version of the stored record. 2: the prompts of version 1 are gone, so a version 1 record is ignored, never replayed. */
+export const SAVE_VERSION = 2;
+
 export interface SavedDaily {
-  v: 1;
+  v: typeof SAVE_VERSION;
   dateKey: string;
   seed: number;
   level: Level;
@@ -533,16 +691,21 @@ export function applyLogged(state: State, e: LoggedEvent): State {
 }
 
 export function saveDaily(dateKey: string, seed: number, level: Level, log: readonly LoggedEvent[], leftMs: number, recorded: boolean): SavedDaily {
-  return { v: 1, dateKey, seed: seed >>> 0, level: clampLevel(level), log: log.map((e) => [...e] as LoggedEvent), leftMs: Math.max(0, Math.round(leftMs)), recorded };
+  return { v: SAVE_VERSION, dateKey, seed: seed >>> 0, level: clampLevel(level), log: log.map((e) => [...e] as LoggedEvent), leftMs: Math.max(0, Math.round(leftMs)), recorded };
 }
 
-/** Rebuilds today's dive from storage; null if the record is missing, from another day, seed or level, or does not replay. */
-export function restoreDaily(raw: unknown, dateKey: string, seed: number, level: number): { state: State; log: LoggedEvent[]; leftMs: number; recorded: boolean } | null {
+/** Rebuilds today's dive from storage; null if the record is missing, of another version, day, seed or level, or does not replay. */
+export function restoreDaily(raw: unknown, dateKey: string, seed: number, level: number, avoid?: ReadonlySet<string>): { state: State; log: LoggedEvent[]; leftMs: number; recorded: boolean } | null {
+  // a dive begun before the variety rule was drawn without it: it is still replayed as it was drawn
+  return replayDaily(raw, dateKey, seed, level, avoid) ?? (avoid !== undefined && avoid.size > 0 ? replayDaily(raw, dateKey, seed, level, undefined) : null);
+}
+
+function replayDaily(raw: unknown, dateKey: string, seed: number, level: number, avoid: ReadonlySet<string> | undefined): { state: State; log: LoggedEvent[]; leftMs: number; recorded: boolean } | null {
   if (typeof raw !== 'object' || raw === null) return null;
   const s = raw as Partial<SavedDaily>;
-  if (s.v !== 1 || s.dateKey !== dateKey || s.seed !== seed >>> 0 || s.level !== clampLevel(level)) return null;
+  if (s.v !== SAVE_VERSION || s.dateKey !== dateKey || s.seed !== seed >>> 0 || s.level !== clampLevel(level)) return null;
   if (!Array.isArray(s.log) || s.log.length > 400 || typeof s.leftMs !== 'number' || !Number.isFinite(s.leftMs)) return null;
-  let state = init(seed, level, 'daily');
+  let state = init(seed, level, 'daily', undefined, avoid);
   const log: LoggedEvent[] = [];
   for (const e of s.log) {
     if (!Array.isArray(e) || typeof e[0] !== 'string' || !'bacpthn'.includes(e[0]) || e[0].length !== 1) return null;
@@ -561,34 +724,50 @@ export function restoreDaily(raw: unknown, dateKey: string, seed: number, level:
 
 // ── For tests and the browser bot ───────────────────────────────────────────────────────────
 
-/** Useful words for the current prompt: what a bot needs to play right and wrong. */
-export function probe(state: State): { jewel: string; foam: string; elsewhere: string | null; typo: { typed: string; answer: string } | null; unused: string[] } | null {
+export interface Probe {
+  jewel: string;
+  foam: string;
+  /** A rare kośa-only answer that is not a jewel, or null when the card has none. */
+  tailWord: string | null;
+  elsewhere: string | null;
+  typo: { typed: string; answer: string } | null;
+  unused: string[];
+}
+
+/**
+ * Useful words for the current prompt: what a bot needs to play right and wrong. `typable` says whether the bot
+ * can type a word (the browser bot taps the on-screen keys); words it cannot type are passed over.
+ */
+export function probe(state: State, typable: (sa: string) => boolean = () => true): Probe | null {
   const prompt = currentPrompt(state);
   if (!prompt) return null;
-  const unused = prompt.answers.filter((a) => !state.used.includes(a.key));
-  const jewel = [...unused].reverse().find((a) => a.tier === 5) ?? unused[unused.length - 1];
+  const unused = prompt.answers.filter((a) => !state.used.includes(a.key) && typable(a.sa));
+  const rarestFirst = [...unused].reverse();
+  const jewel = rarestFirst.find((a) => a.tier === 5) ?? rarestFirst[0];
   const foam = unused[0];
   if (!jewel || !foam) return null;
+  const tail = rarestFirst.find((a) => a.tail && a.tier < 5 && a !== jewel);
   const keys = new Set(prompt.answers.flatMap((a) => [a.key, ...a.stems]));
   let elsewhere: string | null = null;
   for (const k of lexicon().keys()) {
-    if (!keys.has(k) && splitAksharas(k).length <= 3) {
+    if (!keys.has(k) && splitAksharas(k).length <= 3 && typable(k)) {
       elsewhere = k;
       break;
     }
   }
   // a misspelling of an unused answer that earns a suggestion (first short a made long)
   let typo: { typed: string; answer: string } | null = null;
-  for (const a of unused.slice(0, 8)) {
+  for (const a of unused.slice(0, 40)) {
     const slp = devaToSlp1(a.sa);
     const at = slp.indexOf('a');
     if (at < 0) continue;
     const typed = slp1ToDeva(`${slp.slice(0, at)}A${slp.slice(at + 1)}`);
+    if (!typable(typed)) continue;
     const v = check(prompt, typed, state.level);
     if (v.kind === 'suggest' && v.answer.key === a.key) {
       typo = { typed, answer: a.sa };
       break;
     }
   }
-  return { jewel: jewel.sa, foam: foam.sa, elsewhere, typo, unused: unused.slice(0, 5).map((a) => a.sa) };
+  return { jewel: jewel.sa, foam: foam.sa, tailWord: tail?.sa ?? null, elsewhere, typo, unused: unused.slice(0, 5).map((a) => a.sa) };
 }

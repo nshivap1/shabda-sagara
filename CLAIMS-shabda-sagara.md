@@ -1,15 +1,16 @@
 # Game id claimed by the Krillion-adaptation build (15 Dec 2026)
 
 Built as a self-contained game folder following AGENTS.md, docs/GAME_CONTRACT.md and docs/SANSKRIT_ACCURACY.md.
-Platform folders are not touched.
+v2 made small, guarded platform edits (single-game builds, an opt-in `titleScreen` manifest field, lazy audio,
+UTF-8 bundles): each is listed with its reason in `PLATFORM-BUG-from-shabda-sagara-qa.md` §6–§7.
 
 | Id | Title | What it is |
 |---|---|---|
-| `shabda-sagara` | शब्दसागरः · Śabdasāgaraḥ — Ocean of Words | A daily dive after *Krillion*: seven open prompts, one typed Sanskrit word each, and the rarer the accepted answer the deeper it sinks the diver (six tiers, 10–100 points; depth in yojanas through the seven lower worlds). A near-miss is never corrected silently: the game asks "Did you mean …?" and a yes counts one tier lower. All answers come from the vocab, shabda, dhatu and samasa packs and the number engine (the sentences, subhashita and sandhi packs are read only to recognise a typed word as a word); game-local Sanskrit (title, six tier names, eight zone names, three suffix names) is listed in the game's `REVIEW.md`. |
+| `shabda-sagara` | शब्दसागरः · Śabdasāgaraḥ — Ocean of Words | A daily dive after *Krillion*: seven one-sentence prompts ("Name a word for water", "Name a tree", "Name a character of the Rāmāyaṇa", "Name a word ending in -त्वम्", "Name a verb of motion"), one typed Sanskrit word each (on-screen akṣara keyboard with swipe typing, or Roman letters), and the rarer the accepted answer the deeper it sinks the diver (six tiers, 10–100 points; depth in yojanas through the seven lower worlds). v2: 166 kośa prompts in five kinds plus the v1 grammar families as a pack; answers from the platform packs (head) and a game-local kośa pack of 20,971 verified words (Amarakośa, Monier-Williams, Apte, Śabdakalpadruma, Vācaspatyam, DCS — see `src/games/shabda-sagara/kosha/README.md`). A near-miss is never corrected silently: the game asks "Did you mean …?" and a yes counts one tier lower. |
 
 Standalone build: `SAMSKURU_GAME=shabda-sagara node tools/vercel-build.mjs` (opens straight into the game).
 
-Gate: `node tools/check.mjs --e2e --game=shabda-sagara` — registry, typecheck, unit (106 tests), contract, e2e (10 browser tests) all pass.
+Gate: `node tools/check.mjs --e2e --game=shabda-sagara` — registry, typecheck, unit (186 tests), contract, e2e (22 browser tests) all pass (16 Dec 2026).
 
 Status: `beta` — no human Sanskrit reviewer has signed `src/games/shabda-sagara/REVIEW.md` yet.
 

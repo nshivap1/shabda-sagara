@@ -1,183 +1,455 @@
-/* Śabdasāgaraḥ. Every selector is scoped under .g-shabda-sagara; colours only via design tokens. */
-.g-shabda-sagara { --g-deep: 0; position: relative; align-items: stretch; gap: var(--s-2); padding: var(--s-2) var(--s-3) calc(var(--s-3) + var(--safe-bottom)); width: 100%; max-width: var(--content-max); margin: 0 auto; background: linear-gradient(180deg, color-mix(in srgb, var(--accent-soft) calc(85% - var(--g-deep) * 45%), var(--accent)) 0%, color-mix(in srgb, var(--accent-soft) calc(45% - var(--g-deep) * 40%), var(--accent-ink)) 100%); transition: background var(--t-slow) var(--ease); overflow: hidden; }
+/* Śabdasāgaraḥ. Every selector is scoped under .g-shabda-sagara; colours only via design tokens.
+   Art direction and the motion inventory: DESIGN.md. Motion is transform/opacity only (the countdown ring steps
+   once a second, with no transition), frozen by .is-paused, and still under reduced motion (the block at the end). */
+
+/* ── the scene's palette, mixed from tokens: a day sea in the light theme, a night sea in the dark one ── */
+.g-shabda-sagara {
+  --g-deep: 0;
+  --g-sky-h: clamp(190px, 32vh, 300px);
+  --g-rush-delay: 450ms;
+  --g-sky-1: color-mix(in srgb, var(--accent-soft) 78%, var(--surface));
+  --g-sky-2: var(--gold-soft);
+  --g-sun: var(--gold);
+  --g-sun-2: var(--saffron);
+  --g-cloud: var(--surface);
+  --g-wave-0: color-mix(in srgb, var(--accent) 52%, var(--accent-soft));
+  --g-wave-1: color-mix(in srgb, var(--accent) 70%, var(--accent-soft));
+  --g-wave-2: color-mix(in srgb, var(--accent) 86%, var(--accent-soft));
+  --g-sea-1: var(--accent);
+  --g-sea-2: var(--accent-ink);
+  --g-sea-3: color-mix(in srgb, var(--accent-ink) 60%, var(--ink));
+  --g-abyss: color-mix(in srgb, var(--accent-ink) 22%, var(--ink));
+  --g-on-sea: var(--paper);
+  --g-on-sea-2: color-mix(in srgb, var(--paper) 72%, var(--accent));
+  --g-line: color-mix(in srgb, var(--paper) 42%, var(--accent));
+  --g-gold: color-mix(in srgb, var(--gold) 78%, var(--gold-soft));
+  --g-gold-ink: var(--gold-ink);
+  --g-on-gold: var(--ink);
+  --g-pearl: var(--surface);
+  --g-title: var(--accent-ink);
+  --g-on-sky: var(--ink-2);
+  position: relative; isolation: isolate; align-items: stretch; gap: var(--s-2); padding: var(--s-2) var(--s-3) calc(var(--s-3) + var(--safe-bottom)); width: 100%; max-width: var(--content-max); margin: 0 auto; background: var(--g-sea-2); overflow: hidden; overflow: clip;
+}
+:root[data-theme='dark'] .g-shabda-sagara {
+  --g-sky-1: var(--accent-soft);
+  --g-sky-2: color-mix(in srgb, var(--accent-soft) 62%, var(--gold-soft));
+  --g-cloud: color-mix(in srgb, var(--accent-soft) 80%, var(--ink-3));
+  --g-wave-0: color-mix(in srgb, var(--accent-ink) 62%, var(--accent-soft));
+  --g-wave-1: color-mix(in srgb, var(--accent-ink) 46%, var(--accent-soft));
+  --g-wave-2: color-mix(in srgb, var(--accent-ink) 34%, var(--accent-soft));
+  --g-sea-1: color-mix(in srgb, var(--accent-ink) 26%, var(--accent-soft));
+  --g-sea-2: var(--accent-soft);
+  --g-sea-3: color-mix(in srgb, var(--accent-soft) 50%, var(--paper));
+  --g-abyss: color-mix(in srgb, var(--accent-soft) 14%, var(--paper));
+  --g-on-sea: var(--ink);
+  --g-on-sea-2: color-mix(in srgb, var(--ink) 66%, var(--accent-ink));
+  --g-line: color-mix(in srgb, var(--ink) 34%, var(--accent-ink));
+  --g-gold: var(--gold);
+  --g-on-gold: var(--paper);
+  --g-pearl: var(--ink);
+  --g-title: var(--gold);
+  --g-on-sky: var(--ink-2);
+}
 .g-shabda-sagara > * { position: relative; z-index: 1; }
-.g-shabda-sagara::before, .g-shabda-sagara::after { content: ''; position: absolute; z-index: 0; bottom: -40px; width: 10px; height: 10px; border-radius: var(--r-pill); border: 2px solid var(--surface); opacity: 0; pointer-events: none; animation: g-shabda-sagara-bubble 9s linear infinite; }
-.g-shabda-sagara::before { left: 12%; }
-.g-shabda-sagara::after { left: 82%; width: 16px; height: 16px; animation-duration: 13s; animation-delay: 4s; }
 .g-shabda-sagara .g-shabda-sagara__sa { font-weight: 700; }
-.g-shabda-sagara .g-shabda-sagara__muted { color: var(--ink-3); font-size: var(--fs-sm); }
+.g-shabda-sagara .g-shabda-sagara__muted { margin: 0; color: var(--ink-3); font-size: var(--fs-sm); }
 .g-shabda-sagara .g-shabda-sagara__gloss { color: var(--ink-2); font-size: var(--fs-sm); overflow-wrap: anywhere; }
 
-/* dive strip: seven slots and the depth */
-.g-shabda-sagara .g-shabda-sagara__strip { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); padding: 4px 8px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-pill); }
-.g-shabda-sagara .g-shabda-sagara__slots { flex: none; display: flex; gap: 3px; margin: 0; padding: 0; list-style: none; }
-.g-shabda-sagara .g-shabda-sagara__slot { width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink-3); font-size: var(--fs-xs); font-weight: 800; line-height: 1; }
-.g-shabda-sagara .g-shabda-sagara__slot.is-now { background: var(--accent); color: var(--on-accent); }
-.g-shabda-sagara .g-shabda-sagara__slot.is-done { background: var(--paper-3); font-size: var(--fs-sm); animation: g-shabda-sagara-pop var(--t-med) var(--ease-pop) both; }
-.g-shabda-sagara .g-shabda-sagara__depth { min-width: 0; display: flex; flex-direction: column; align-items: flex-end; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-2); white-space: nowrap; line-height: 1.15; }
-.g-shabda-sagara .g-shabda-sagara__depth-u { font-size: var(--fs-xs); font-weight: 700; color: var(--ink-3); }
-.g-shabda-sagara .g-shabda-sagara__depth-n { color: var(--accent-ink); font-size: var(--fs-sm); font-weight: 800; font-variant-numeric: tabular-nums; }
-.g-shabda-sagara .g-shabda-sagara__zone { color: var(--accent-ink); font-weight: 800; line-height: 1.25; }
+/* ── drawings: fills and lines ── */
+.g-shabda-sagara .g-shabda-sagara__c-foam { fill: var(--g-on-sea); }
+.g-shabda-sagara .g-shabda-sagara__c-gold { fill: var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__c-gold2 { fill: var(--g-gold-ink); }
+.g-shabda-sagara .g-shabda-sagara__c-pearl { fill: var(--g-pearl); }
+.g-shabda-sagara .g-shabda-sagara__c-sea { fill: var(--g-sea-2); }
+.g-shabda-sagara .g-shabda-sagara__c-cloud { fill: var(--g-cloud); }
+.g-shabda-sagara .g-shabda-sagara__c-sun { fill: var(--g-sun); }
+.g-shabda-sagara .g-shabda-sagara__l-foam { fill: none; stroke: var(--g-on-sea); }
+.g-shabda-sagara .g-shabda-sagara__l-gold { fill: none; stroke: var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__l-gold2 { fill: none; stroke: var(--g-gold-ink); }
+.g-shabda-sagara .g-shabda-sagara__l-sea { fill: none; stroke: var(--g-sea-2); }
+.g-shabda-sagara .g-shabda-sagara__l-rose { fill: none; stroke: var(--rose); }
+.g-shabda-sagara .g-shabda-sagara__l-sky { fill: none; stroke: var(--g-sky-1); }
+.g-shabda-sagara .g-shabda-sagara__l-sun { fill: none; stroke: var(--g-sun); }
+.g-shabda-sagara .g-shabda-sagara__l-sun2 { fill: none; stroke: var(--g-sun-2); }
+.g-shabda-sagara .g-shabda-sagara__emblem, .g-shabda-sagara .g-shabda-sagara__diver { display: block; }
+.g-shabda-sagara .g-shabda-sagara__medal { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: var(--r-pill); background: radial-gradient(circle at 50% 30%, var(--g-sea-1), var(--g-sea-2) 70%); box-shadow: inset 0 0 0 2px var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__medal .g-shabda-sagara__emblem { width: 70%; height: 70%; }
+.g-shabda-sagara .g-shabda-sagara__medal.is-miss { box-shadow: inset 0 0 0 2px var(--g-on-sea-2); }
 
-/* prompt card */
-.g-shabda-sagara .g-shabda-sagara__prompt { flex: none; padding: var(--s-2) var(--s-3); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-1); animation: g-shabda-sagara-in var(--t-med) var(--ease) both; }
-.g-shabda-sagara .g-shabda-sagara__prompt-top { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.g-shabda-sagara .g-shabda-sagara__count { flex: none; padding: 1px 8px; border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink-3); font-size: var(--fs-xs); font-weight: 800; }
-.g-shabda-sagara .g-shabda-sagara__chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+/* ── the scene ── */
+.g-shabda-sagara > .g-shabda-sagara__scene { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.g-shabda-sagara .g-shabda-sagara__world { position: absolute; inset: 0; transform: translateY(calc(-1 * var(--g-sky-h) - 80px)); transition: transform 800ms cubic-bezier(0.6, 0, 0.3, 1); }
+.g-shabda-sagara--home:not(.is-diving) .g-shabda-sagara__world { transform: none; }
+.g-shabda-sagara .g-shabda-sagara__sky { position: absolute; left: 0; right: 0; top: 0; height: var(--g-sky-h); background: linear-gradient(180deg, var(--g-sky-1), var(--g-sky-2)); overflow: hidden; }
+.g-shabda-sagara .g-shabda-sagara__sun { position: absolute; left: 50%; bottom: -46px; width: 120px; height: 120px; margin-left: -60px; animation: g-shabda-sagara-sunrise 1400ms var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__sun svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g-shabda-sagara .g-shabda-sagara__sun-rays { animation: g-shabda-sagara-spin 90s linear infinite; }
+.g-shabda-sagara .g-shabda-sagara__cloud-lane { position: absolute; left: 0; width: 100%; height: 0; animation: g-shabda-sagara-cloud 100s linear infinite; }
+.g-shabda-sagara .g-shabda-sagara__cloud { position: absolute; left: 0; top: 0; width: 96px; height: 38px; opacity: 0.9; }
+.g-shabda-sagara .g-shabda-sagara__cloud-lane.is-0 { top: 9%; animation-delay: -22s; }
+.g-shabda-sagara .g-shabda-sagara__cloud-lane.is-1 { top: 40%; animation-duration: 140s; animation-delay: -96s; }
+.g-shabda-sagara .g-shabda-sagara__cloud-lane.is-1 .g-shabda-sagara__cloud { width: 70px; height: 28px; opacity: 0.75; }
+.g-shabda-sagara .g-shabda-sagara__cloud-lane.is-2 { top: 62%; animation-duration: 120s; animation-delay: -58s; }
+.g-shabda-sagara .g-shabda-sagara__cloud-lane.is-2 .g-shabda-sagara__cloud { width: 54px; height: 22px; opacity: 0.7; }
+.g-shabda-sagara .g-shabda-sagara__sea { position: absolute; left: 0; right: 0; top: var(--g-sky-h); bottom: calc(-1 * var(--g-sky-h) - 80px); background: linear-gradient(180deg, var(--g-sea-1) 0, var(--g-sea-1) 84px, var(--g-sea-2) 48%, var(--g-sea-3) 100%); overflow: hidden; }
+.g-shabda-sagara .g-shabda-sagara__waves { position: absolute; left: 0; right: 0; top: calc(var(--g-sky-h) - 18px); height: 96px; animation: g-shabda-sagara-swell 5s ease-in-out infinite alternate; }
+.g-shabda-sagara .g-shabda-sagara__wave { position: absolute; left: -40px; top: 0; animation: g-shabda-sagara-wave 7s linear infinite; }
+.g-shabda-sagara .g-shabda-sagara__wave.is-1 { left: -60px; top: 17px; animation-duration: 10s; animation-direction: reverse; }
+.g-shabda-sagara .g-shabda-sagara__wave.is-2 { top: 34px; animation-duration: 13s; }
+.g-shabda-sagara .g-shabda-sagara__wave.is-3 { left: -60px; top: 51px; animation-duration: 17s; animation-direction: reverse; }
+.g-shabda-sagara .g-shabda-sagara__wave-fill { fill: var(--g-wave-0); }
+.g-shabda-sagara .g-shabda-sagara__wave.is-1 .g-shabda-sagara__wave-fill { fill: var(--g-wave-1); }
+.g-shabda-sagara .g-shabda-sagara__wave.is-2 .g-shabda-sagara__wave-fill { fill: var(--g-wave-2); }
+.g-shabda-sagara .g-shabda-sagara__wave.is-3 .g-shabda-sagara__wave-fill { fill: var(--g-sea-1); }
+.g-shabda-sagara .g-shabda-sagara__wave-line { fill: none; stroke: var(--g-line); opacity: 0.6; }
+.g-shabda-sagara .g-shabda-sagara__bubbles i { position: absolute; left: 9%; bottom: -20px; width: 8px; height: 8px; border: 1.5px solid var(--g-on-sea); border-radius: var(--r-pill); opacity: 0; animation: g-shabda-sagara-bubble 11s linear infinite; }
+.g-shabda-sagara .g-shabda-sagara__bubbles i:nth-child(2) { left: 31%; width: 5px; height: 5px; animation-duration: 14s; animation-delay: -5s; }
+.g-shabda-sagara .g-shabda-sagara__bubbles i:nth-child(3) { left: 66%; width: 11px; height: 11px; animation-duration: 16s; animation-delay: -9s; }
+.g-shabda-sagara .g-shabda-sagara__bubbles i:nth-child(4) { left: 87%; width: 6px; height: 6px; animation-duration: 12s; animation-delay: -2s; }
+.g-shabda-sagara .g-shabda-sagara__shafts { position: absolute; inset: 0; opacity: calc(0.9 - var(--g-deep) * 5); transition: opacity 900ms var(--ease) 450ms; }
+.g-shabda-sagara--home .g-shabda-sagara__shafts { opacity: 0; transition-delay: 0s; }
+.g-shabda-sagara .g-shabda-sagara__shafts i { position: absolute; left: 10%; top: -8%; width: 24%; height: 78%; background: linear-gradient(180deg, color-mix(in srgb, var(--g-on-sea) 15%, transparent), transparent); transform: skewX(-14deg); animation: g-shabda-sagara-sway 9s ease-in-out infinite alternate; }
+.g-shabda-sagara .g-shabda-sagara__shafts i:nth-child(2) { left: 50%; width: 13%; height: 62%; animation-duration: 12s; }
+.g-shabda-sagara .g-shabda-sagara__abyss { position: absolute; inset: 0; background: var(--g-abyss); opacity: calc(var(--g-deep) * 0.88); transition: opacity 900ms var(--ease) 450ms; }
+.g-shabda-sagara--home .g-shabda-sagara__abyss { opacity: 0; }
+.g-shabda-sagara .g-shabda-sagara__rush { position: absolute; inset: 0; }
+.g-shabda-sagara .g-shabda-sagara__rush i { position: absolute; left: 14%; top: 100%; width: 2px; height: 30px; border-radius: 2px; background: var(--g-on-sea); opacity: 0; animation: g-shabda-sagara-rush 760ms cubic-bezier(0.3, 0, 0.6, 1) var(--g-rush-delay) 1 both; }
+.g-shabda-sagara .g-shabda-sagara__rush i:nth-child(2) { left: 29%; height: 18px; animation-delay: calc(var(--g-rush-delay) + 90ms); }
+.g-shabda-sagara .g-shabda-sagara__rush i:nth-child(3) { left: 47%; animation-delay: calc(var(--g-rush-delay) + 30ms); }
+.g-shabda-sagara .g-shabda-sagara__rush i:nth-child(4) { left: 63%; height: 22px; animation-delay: calc(var(--g-rush-delay) + 150ms); }
+.g-shabda-sagara .g-shabda-sagara__rush i:nth-child(5) { left: 78%; animation-delay: calc(var(--g-rush-delay) + 60ms); }
+.g-shabda-sagara .g-shabda-sagara__rush i:nth-child(6) { left: 91%; height: 16px; animation-delay: calc(var(--g-rush-delay) + 200ms); }
+.g-shabda-sagara.is-diving { --g-rush-delay: 120ms; }
+
+/* ── home ── */
+.g-shabda-sagara--log, .g-shabda-sagara--home { flex: 0 0 auto; min-height: 100%; }
+.g-shabda-sagara .g-shabda-sagara__home { flex: 1 0 auto; display: flex; flex-direction: column; transition: opacity 260ms var(--ease), transform 520ms var(--ease); }
+.g-shabda-sagara .g-shabda-sagara__home.is-leaving { opacity: 0; transform: translateY(-36px); pointer-events: none; }
+.g-shabda-sagara .g-shabda-sagara__home-top { flex: none; height: calc(var(--g-sky-h) - var(--s-2)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.g-shabda-sagara .g-shabda-sagara__home-title { margin: 2px 0 0; font-size: 40px; font-weight: 400; line-height: 1.4; color: var(--g-title); animation: g-shabda-sagara-rise 700ms var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__home-title .sk-sa { line-height: 1.4; }
+.g-shabda-sagara .g-shabda-sagara__home-sub { margin: -2px 0 0; font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.24em; text-transform: uppercase; color: var(--g-on-sky); animation: g-shabda-sagara-rise 700ms var(--ease) 120ms both; }
+.g-shabda-sagara .g-shabda-sagara__home-rule { margin: var(--s-2) 0 0; font-size: var(--fs-sm); font-weight: 600; color: var(--g-on-sky); animation: g-shabda-sagara-rise 700ms var(--ease) 220ms both; }
+.g-shabda-sagara .g-shabda-sagara__home-sea { flex: 1 0 auto; display: flex; flex-direction: column; align-items: center; gap: var(--s-2); padding-top: 52px; color: var(--g-on-sea); }
+.g-shabda-sagara .g-shabda-sagara__dive { --btn-bg: var(--g-gold); --btn-edge: var(--g-gold-ink); --btn-fg: var(--g-on-gold); min-width: 200px; min-height: 60px; border-radius: var(--r-pill); font-size: var(--fs-xl); letter-spacing: 0.1em; animation: g-shabda-sagara-pop 420ms var(--ease-pop) 120ms both; }
+.g-shabda-sagara .g-shabda-sagara__dive:disabled { opacity: 0.45; }
+/* Dive pressed before the word lists are in: three dots wait in the button (still under reduced motion) */
+.g-shabda-sagara .g-shabda-sagara__wait { display: inline-flex; gap: 8px; align-items: center; height: 1em; }
+.g-shabda-sagara .g-shabda-sagara__wait i { width: 10px; height: 10px; border-radius: var(--r-pill); background: currentColor; animation: g-shabda-sagara-glow 900ms ease-in-out infinite alternate; }
+.g-shabda-sagara .g-shabda-sagara__wait i:nth-child(2) { animation-delay: 300ms; }
+.g-shabda-sagara .g-shabda-sagara__wait i:nth-child(3) { animation-delay: 600ms; }
+.g-shabda-sagara .g-shabda-sagara__reload { min-height: 44px; padding: 0 var(--s-2); border: 0; background: none; color: var(--g-gold); font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+.g-shabda-sagara .g-shabda-sagara__home-no { margin: 4px 0 0; font-size: var(--fs-sm); font-weight: 700; color: var(--g-on-sea-2); font-variant-numeric: tabular-nums; animation: g-shabda-sagara-rise 600ms var(--ease) 420ms both; }
+.g-shabda-sagara .g-shabda-sagara__legend { display: flex; gap: 10px; margin: 0; padding: 0; list-style: none; animation: g-shabda-sagara-rise 600ms var(--ease) 480ms both; }
+.g-shabda-sagara .g-shabda-sagara__legend li { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.g-shabda-sagara .g-shabda-sagara__legend b { font-size: var(--fs-xs); font-weight: 800; color: var(--g-on-sea); font-variant-numeric: tabular-nums; line-height: 1.2; }
+.g-shabda-sagara .g-shabda-sagara__modes, .g-shabda-sagara .g-shabda-sagara__options { animation: g-shabda-sagara-rise 600ms var(--ease) 560ms both; }
+.g-shabda-sagara .g-shabda-sagara__modes { margin-top: auto; display: flex; gap: 2px; padding: 3px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--g-abyss) 46%, transparent); }
+.g-shabda-sagara .g-shabda-sagara__mode { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); color: var(--g-on-sea); font-size: var(--fs-sm); font-weight: 800; text-decoration: none; }
+.g-shabda-sagara .g-shabda-sagara__mode.is-on { background: var(--g-on-sea); color: var(--g-sea-2); }
+.g-shabda-sagara .g-shabda-sagara__options { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px var(--s-3); }
+.g-shabda-sagara .g-shabda-sagara__level { display: inline-flex; align-items: center; }
+.g-shabda-sagara .g-shabda-sagara__step { display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-pill); color: var(--g-on-sea); font-size: var(--fs-xl); font-weight: 800; line-height: 1; text-decoration: none; }
+.g-shabda-sagara .g-shabda-sagara__step.is-off { opacity: 0.28; }
+.g-shabda-sagara .g-shabda-sagara__level-n { min-width: 30px; text-align: center; font-weight: 800; color: var(--g-on-sea); white-space: nowrap; }
+/* seven packs do not fit 360 px: one row that scrolls sideways, the picked pack brought into view by Home.tsx */
+.g-shabda-sagara .g-shabda-sagara__packs { display: flex; gap: 6px; max-width: 100%; padding: 3px var(--s-3); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-snap-type: x proximity; animation: g-shabda-sagara-rise 300ms var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__packs::-webkit-scrollbar { display: none; }
+.g-shabda-sagara .g-shabda-sagara__packs .g-shabda-sagara__pack { flex: none; scroll-snap-align: center; }
+.g-shabda-sagara .g-shabda-sagara__pack { min-height: 44px; padding: 0 12px; border: 2px solid color-mix(in srgb, var(--g-on-sea) 42%, transparent); border-radius: var(--r-pill); background: none; color: var(--g-on-sea); font: inherit; font-size: var(--fs-sm); font-weight: 800; cursor: pointer; }
+.g-shabda-sagara .g-shabda-sagara__pack.is-on { border-color: var(--g-gold); background: var(--g-gold); color: var(--g-on-gold); }
+/* swipe typing: a switch, not a pack */
+.g-shabda-sagara .g-shabda-sagara__toggle { display: inline-flex; white-space: nowrap; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; border: 0; background: none; color: var(--g-on-sea); font: inherit; font-size: var(--fs-sm); font-weight: 800; cursor: pointer; }
+.g-shabda-sagara .g-shabda-sagara__toggle i { position: relative; width: 30px; height: 18px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--g-on-sea) 30%, transparent); transition: background var(--t-med) var(--ease); }
+.g-shabda-sagara .g-shabda-sagara__toggle i::after { content: ''; position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: var(--r-pill); background: var(--g-on-sea); transition: transform var(--t-med) var(--ease); }
+.g-shabda-sagara .g-shabda-sagara__toggle.is-on i { background: var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__toggle.is-on i::after { transform: translateX(12px); background: var(--g-on-gold); }
+.g-shabda-sagara .g-shabda-sagara__toggle:focus-visible { outline: 3px solid var(--g-gold); outline-offset: 2px; border-radius: var(--r-md); }
+.g-shabda-sagara .g-shabda-sagara__mode:focus-visible, .g-shabda-sagara .g-shabda-sagara__step:focus-visible, .g-shabda-sagara .g-shabda-sagara__pack:focus-visible { outline: 3px solid var(--g-gold); outline-offset: 2px; }
+
+/* ── play: depth and the seven marks ── */
+.g-shabda-sagara .g-shabda-sagara__top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 36px; color: var(--g-on-sea); }
+.g-shabda-sagara .g-shabda-sagara__depth { min-width: 0; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; column-gap: 5px; white-space: nowrap; line-height: 1.15; }
+.g-shabda-sagara .g-shabda-sagara__depth-n { font-size: var(--fs-md); font-weight: 800; font-variant-numeric: tabular-nums; }
+.g-shabda-sagara .g-shabda-sagara__depth-u { font-size: var(--fs-xs); font-weight: 700; color: var(--g-on-sea-2); }
+.g-shabda-sagara .g-shabda-sagara__zone { grid-column: 1 / -1; font-size: var(--fs-sm); font-weight: 800; line-height: 1.3; color: var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__slots { flex: none; display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.g-shabda-sagara .g-shabda-sagara__slot { width: 20px; height: 20px; display: grid; place-items: center; border-radius: var(--r-pill); background: color-mix(in srgb, var(--g-on-sea) 18%, transparent); font-size: 12px; line-height: 1; }
+.g-shabda-sagara .g-shabda-sagara__slot.is-now { box-shadow: inset 0 0 0 2px var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__slot.is-done { background: color-mix(in srgb, var(--g-on-sea) 90%, transparent); animation: g-shabda-sagara-pop var(--t-med) var(--ease-pop) both; }
+
+/* ── play: the card, the drifters behind it, the gauge beside it ── */
+.g-shabda-sagara .g-shabda-sagara__mid { flex: 1 1 auto; min-height: 0; display: flex; align-items: stretch; gap: var(--s-2); }
+.g-shabda-sagara .g-shabda-sagara__main { position: relative; flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: var(--s-2); }
+.g-shabda-sagara .g-shabda-sagara__main > * { position: relative; z-index: 1; }
+.g-shabda-sagara .g-shabda-sagara__main > .g-shabda-sagara__drift { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.g-shabda-sagara .g-shabda-sagara__drifter { position: absolute; left: 0; top: 26%; width: 100%; height: 0; opacity: 0.5; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-1 { top: 60%; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-2 { top: 88%; }
+.g-shabda-sagara .g-shabda-sagara__drifter .g-shabda-sagara__emblem { position: absolute; left: 12%; top: -14px; width: 28px; height: 28px; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-1 .g-shabda-sagara__emblem { left: 46%; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-2 .g-shabda-sagara__emblem { left: 74%; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-bob { animation: g-shabda-sagara-bob 5s ease-in-out infinite alternate; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-2.is-bob { animation-duration: 7s; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-glow { animation: g-shabda-sagara-glow 2600ms ease-in-out infinite alternate; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-2.is-glow { animation-delay: -1300ms; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-swim { animation: g-shabda-sagara-swim 34s linear infinite; animation-delay: -11s; }
+.g-shabda-sagara .g-shabda-sagara__drifter.is-swim .g-shabda-sagara__emblem { left: 0; transform: scaleX(-1); }
+.g-shabda-sagara .g-shabda-sagara__prompt { flex: 0 1 auto; min-height: 52px; overflow-y: auto; padding: 10px var(--s-3); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-1); animation: g-shabda-sagara-in var(--t-med) var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__prompt-top { min-height: 28px; }
+/* the chip runs on after the title's last word, so a title that wraps does not push it onto a line of its own */
+.g-shabda-sagara .g-shabda-sagara__prompt-top > .g-shabda-sagara__title { margin-right: 8px; }
+.g-shabda-sagara .g-shabda-sagara__chips { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: baseline; }
 .g-shabda-sagara .g-shabda-sagara__chip { padding: 0 10px; border-radius: var(--r-pill); background: var(--accent-soft); color: var(--accent-ink); font-size: var(--fs-lg); font-weight: 800; line-height: 1.5; }
-.g-shabda-sagara .g-shabda-sagara__title { font-size: var(--fs-md); font-weight: 800; color: var(--ink); }
-.g-shabda-sagara .g-shabda-sagara__ask { margin: 4px 0 0; font-size: var(--fs-md); line-height: 1.3; color: var(--ink); }
-.g-shabda-sagara .g-shabda-sagara__note { margin: 2px 0 0; font-size: var(--fs-xs); line-height: 1.35; color: var(--ink-3); }
-.g-shabda-sagara .g-shabda-sagara__clock { height: 6px; margin-top: var(--s-2); border-radius: var(--r-pill); background: var(--paper-3); overflow: hidden; }
-.g-shabda-sagara .g-shabda-sagara__clock-fill { height: 100%; border-radius: var(--r-pill); background: var(--accent); transition: width 120ms linear; }
-.g-shabda-sagara .g-shabda-sagara__clock.is-low .g-shabda-sagara__clock-fill { background: var(--bad); }
+.g-shabda-sagara .g-shabda-sagara__title { font-size: var(--fs-lg); font-weight: 800; line-height: 1.25; color: var(--ink); }
+.g-shabda-sagara .g-shabda-sagara__q { position: absolute; right: 0; top: 0; width: 44px; height: 44px; padding: 0; border: 0; background: radial-gradient(circle, var(--paper-2) 0, var(--paper-2) 13px, transparent 13.5px); color: var(--ink-2); font: inherit; font-weight: 800; cursor: pointer; }
+.g-shabda-sagara .g-shabda-sagara__q.is-open { color: var(--accent-ink); background: radial-gradient(circle, var(--accent-soft) 0, var(--accent-soft) 13px, transparent 13.5px); }
+.g-shabda-sagara .g-shabda-sagara__prompt.has-note .g-shabda-sagara__prompt-top { padding-right: 34px; }
+.g-shabda-sagara .g-shabda-sagara__note { margin: 6px 0 0; font-size: var(--fs-xs); line-height: 1.35; color: var(--ink-2); }
+.g-shabda-sagara .g-shabda-sagara__faint { margin: 4px 0 0; font-size: var(--fs-sm); line-height: 1.35; color: var(--ink-2); animation: g-shabda-sagara-in var(--t-med) var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__gauge { flex: none; position: relative; width: 22px; }
+.g-shabda-sagara .g-shabda-sagara__gauge-in { position: absolute; inset: 12px 0; }
+.g-shabda-sagara .g-shabda-sagara__gauge-track { position: absolute; top: 0; bottom: 0; right: 9px; width: 3px; border-radius: 2px; background: color-mix(in srgb, var(--g-on-sea) 36%, transparent); }
+.g-shabda-sagara .g-shabda-sagara__tick { position: absolute; left: 0; right: 0; height: 0; display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
+.g-shabda-sagara .g-shabda-sagara__tick i { flex: none; width: 13px; height: 2px; margin-right: 4px; border-radius: 1px; background: color-mix(in srgb, var(--g-on-sea) 62%, transparent); }
+.g-shabda-sagara .g-shabda-sagara__tick.is-passed i, .g-shabda-sagara .g-shabda-sagara__tick.is-here i { background: var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__tick-label { display: none; font-size: var(--fs-xs); font-weight: 700; line-height: 1; white-space: nowrap; color: var(--g-on-sea-2); }
+.g-shabda-sagara .g-shabda-sagara__tick.is-here .g-shabda-sagara__tick-label { color: var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__gauge-you { position: absolute; inset: 0; pointer-events: none; transition: transform 900ms var(--ease) 450ms; }
+.g-shabda-sagara .g-shabda-sagara__gauge-you .g-shabda-sagara__diver { position: absolute; right: 0; top: -11px; width: 21px; height: 21px; animation: g-shabda-sagara-tread 2400ms ease-in-out infinite alternate; }
 
-/* status line */
-.g-shabda-sagara .g-shabda-sagara__status { flex: none; margin-top: auto; min-height: 40px; padding: 6px 10px; display: flex; flex-direction: column; justify-content: center; gap: 2px; border-radius: var(--r-md); background: var(--surface); color: var(--ink-2); font-size: var(--fs-sm); line-height: 1.35; }
-.g-shabda-sagara .g-shabda-sagara__status.is-bad { background: var(--bad-soft); color: var(--bad-ink); }
-.g-shabda-sagara .g-shabda-sagara__hint { color: var(--ink); }
-.g-shabda-sagara .g-shabda-sagara__status.is-ask { background: var(--warn-soft); color: var(--ink); align-items: flex-start; gap: 6px; }
-.g-shabda-sagara .g-shabda-sagara__roman { display: none; flex: none; margin: 0; padding: 2px 10px; border-radius: var(--r-md); background: var(--surface); color: var(--ink-3); font-size: var(--fs-xs); text-align: center; }
-.g-shabda-sagara .g-shabda-sagara__ready { flex: none; display: grid; gap: var(--s-2); }
-.g-shabda-sagara--preview .g-shabda-sagara__status { margin-top: 0; text-align: center; font-weight: 700; }
-.g-shabda-sagara--preview .g-shabda-sagara__ready { margin-top: auto; }
-.g-shabda-sagara .g-shabda-sagara__legend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0; padding: var(--s-2); list-style: none; background: var(--surface); border-radius: var(--r-md); }
-.g-shabda-sagara .g-shabda-sagara__legend li { display: flex; align-items: center; justify-content: center; gap: 4px; font-size: var(--fs-sm); color: var(--ink-2); white-space: nowrap; }
-.g-shabda-sagara .g-shabda-sagara__legend b { color: var(--accent-ink); font-variant-numeric: tabular-nums; }
-
-/* entry line with the two tools */
-.g-shabda-sagara .g-shabda-sagara__entry-row { flex: none; display: flex; align-items: stretch; gap: var(--s-2); }
+/* ── play: status and tools, countdown and entry, keyboard ── */
+.g-shabda-sagara .g-shabda-sagara__bar { flex: none; display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.g-shabda-sagara .g-shabda-sagara__status { flex: 1 1 auto; min-width: 0; min-height: 36px; display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 10px; border-radius: var(--r-md); color: var(--ink); font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; }
+.g-shabda-sagara .g-shabda-sagara__status.is-bad { background: var(--bad-soft); color: var(--bad-ink); animation: g-shabda-sagara-in var(--t-med) var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__status.is-ask { padding-right: 4px; background: var(--warn-soft); animation: g-shabda-sagara-in var(--t-med) var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__status > span { min-width: 0; overflow-wrap: anywhere; }
+.g-shabda-sagara .g-shabda-sagara__status > button { flex: none; }
+.g-shabda-sagara .g-shabda-sagara__tool { flex: none; position: relative; width: 44px; height: 44px; padding: 0; border: 2px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-size: var(--fs-lg); line-height: 1; cursor: pointer; box-shadow: 0 2px 0 var(--line-strong); }
+.g-shabda-sagara .g-shabda-sagara__tool:active { transform: translateY(2px); box-shadow: none; }
+.g-shabda-sagara .g-shabda-sagara__tool:disabled { opacity: 0.45; cursor: default; }
+.g-shabda-sagara .g-shabda-sagara__tool.is-armed { border-color: var(--bad); background: var(--bad-soft); }
+.g-shabda-sagara .g-shabda-sagara__tool-ask { font-size: 11px; font-weight: 800; color: var(--bad-ink); }
+.g-shabda-sagara .g-shabda-sagara__tool-n { position: absolute; right: 3px; bottom: 2px; font-size: 11px; font-weight: 800; color: var(--accent-ink); }
+.g-shabda-sagara .g-shabda-sagara__roman { display: none; flex: none; margin: 0; color: var(--g-on-sea-2); font-size: var(--fs-xs); text-align: center; }
+.g-shabda-sagara .g-shabda-sagara__entry-row { flex: none; display: flex; align-items: center; gap: var(--s-2); }
+.g-shabda-sagara .g-shabda-sagara__ring { flex: none; position: relative; width: 48px; height: 48px; border-radius: var(--r-pill); background: var(--surface); }
+.g-shabda-sagara .g-shabda-sagara__ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.g-shabda-sagara .g-shabda-sagara__ring-track { fill: none; stroke: var(--paper-3); stroke-width: 4; }
+.g-shabda-sagara .g-shabda-sagara__ring-arc { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.g-shabda-sagara .g-shabda-sagara__ring b { position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font-size: var(--fs-md); font-weight: 800; font-variant-numeric: tabular-nums; }
+.g-shabda-sagara .g-shabda-sagara__ring.is-low { animation: g-shabda-sagara-pulse 1s ease-in-out infinite; }
+.g-shabda-sagara .g-shabda-sagara__ring.is-low .g-shabda-sagara__ring-arc { stroke: var(--bad); }
+.g-shabda-sagara .g-shabda-sagara__ring.is-low b { color: var(--bad-ink); }
 .g-shabda-sagara .g-shabda-sagara__entry { position: relative; flex: 1; min-width: 0; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0 var(--s-2); background: var(--surface); border: 2px solid var(--line-strong); border-radius: var(--r-md); font-size: var(--fs-xl); font-weight: 700; color: var(--ink); overflow: hidden; white-space: nowrap; }
 .g-shabda-sagara .g-shabda-sagara__entry .sk-sa { line-height: 1.4; }
 .g-shabda-sagara .g-shabda-sagara__entry.is-bad { border-color: var(--bad); animation: sk-shake var(--t-slow) var(--ease); }
 .g-shabda-sagara .g-shabda-sagara__entry.is-stale .sk-sa { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
-.g-shabda-sagara .g-shabda-sagara__clear { position: absolute; right: 0; top: 0; width: 40px; height: 100%; padding: 0; border: 0; background: none; color: var(--ink-3); font-size: var(--fs-md); cursor: pointer; }
-.g-shabda-sagara .g-shabda-sagara__tool.is-armed { border-color: var(--bad); background: var(--bad-soft); }
-.g-shabda-sagara .g-shabda-sagara__tool-ask { font-size: 11px; font-weight: 800; color: var(--bad-ink); }
-.g-shabda-sagara .g-shabda-sagara__placeholder { color: var(--ink-3); font-size: var(--fs-md); font-weight: 600; opacity: 0.7; }
-.g-shabda-sagara .g-shabda-sagara__tool { flex: none; position: relative; width: 48px; height: 48px; padding: 0; border: 2px solid var(--line-strong); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font-size: var(--fs-lg); line-height: 1; cursor: pointer; box-shadow: 0 2px 0 var(--line-strong); }
-.g-shabda-sagara .g-shabda-sagara__tool:active { transform: translateY(2px); box-shadow: none; }
-.g-shabda-sagara .g-shabda-sagara__tool:disabled { opacity: 0.4; cursor: default; }
-.g-shabda-sagara .g-shabda-sagara__tool-n { position: absolute; right: 3px; bottom: 2px; font-size: 11px; font-weight: 800; color: var(--accent-ink); }
+.g-shabda-sagara .g-shabda-sagara__clear { position: absolute; right: 0; top: 0; width: 44px; height: 100%; padding: 0; border: 0; background: none; color: var(--ink-3); font-size: var(--fs-md); cursor: pointer; }
+.g-shabda-sagara .g-shabda-sagara__placeholder { color: var(--ink-3); font-size: var(--fs-md); font-weight: 600; }
+/* the once-only swipe tip, in the status slot of the first prompt */
+.g-shabda-sagara .g-shabda-sagara__tip { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 4px; padding: 0 0 0 10px; border-radius: var(--r-md); background: var(--accent-soft); color: var(--accent-ink); font-size: var(--fs-xs); font-weight: 700; line-height: 1.25; animation: g-shabda-sagara-in var(--t-med) var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__tip-x { flex: none; width: 36px; height: 36px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.g-shabda-sagara .g-shabda-sagara__status:has(.g-shabda-sagara__tip) { padding: 0; }
 .g-shabda-sagara .sk-kbd { flex: none; padding: 6px 4px; background: var(--surface); border-radius: var(--r-md); }
 
-/* reveal card */
-.g-shabda-sagara .g-shabda-sagara__reveal { flex: none; display: flex; flex-direction: column; align-items: center; gap: var(--s-2); padding: var(--s-3); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-1); text-align: center; animation: g-shabda-sagara-sink var(--t-slow) var(--ease) both; }
-.g-shabda-sagara .g-shabda-sagara__reveal-emoji { font-size: 56px; line-height: 1.1; animation: g-shabda-sagara-pop var(--t-slow) var(--ease-pop) both; }
-.g-shabda-sagara .g-shabda-sagara__reveal-tier { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; font-size: var(--fs-lg); font-weight: 800; color: var(--ink); }
-.g-shabda-sagara .g-shabda-sagara__reveal-sa { font-size: var(--fs-2xl); font-weight: 800; color: var(--accent-ink); line-height: 1.4; }
-.g-shabda-sagara .g-shabda-sagara__reveal-word { font-size: var(--fs-lg); }
-.g-shabda-sagara .g-shabda-sagara__fix { padding: 4px 10px; border-radius: var(--r-md); background: var(--warn-soft); color: var(--ink); font-size: var(--fs-sm); }
+/* ── reveal ── */
+.g-shabda-sagara .g-shabda-sagara__reveal { flex: 0 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: var(--s-4) var(--s-3); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-xl); box-shadow: var(--shadow-1); text-align: center; animation: g-shabda-sagara-sink var(--t-slow) var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__reveal > * { flex: none; animation: g-shabda-sagara-rise 320ms var(--ease) 140ms both; }
+.g-shabda-sagara .g-shabda-sagara__reveal > :nth-child(3) { animation-delay: 200ms; }
+.g-shabda-sagara .g-shabda-sagara__reveal > :nth-child(4) { animation-delay: 260ms; }
+.g-shabda-sagara .g-shabda-sagara__reveal > :nth-child(5) { animation-delay: 320ms; }
+.g-shabda-sagara .g-shabda-sagara__reveal > :nth-child(6) { animation-delay: 380ms; }
+.g-shabda-sagara .g-shabda-sagara__reveal > .g-shabda-sagara__reveal-medal { position: relative; width: 76px; height: 76px; box-shadow: inset 0 0 0 3px var(--g-gold); animation: g-shabda-sagara-settle 380ms var(--ease-pop) both; }
+.g-shabda-sagara .g-shabda-sagara__reveal.is-t4 .g-shabda-sagara__reveal-medal::after, .g-shabda-sagara .g-shabda-sagara__reveal.is-t5 .g-shabda-sagara__reveal-medal::after { content: ''; position: absolute; inset: -5px; border: 2px solid var(--g-gold); border-radius: var(--r-pill); opacity: 0; animation: g-shabda-sagara-ping 1200ms ease-out 380ms 2 both; }
+.g-shabda-sagara .g-shabda-sagara__reveal-tier { display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 0 8px; }
+.g-shabda-sagara .g-shabda-sagara__reveal-sa { font-size: var(--fs-2xl); font-weight: 800; line-height: 1.3; color: var(--accent-ink); }
+.g-shabda-sagara .g-shabda-sagara__reveal-en { font-size: var(--fs-sm); font-weight: 700; color: var(--ink-3); }
+.g-shabda-sagara .g-shabda-sagara__reveal-word { font-size: var(--fs-lg); color: var(--ink); }
+.g-shabda-sagara .g-shabda-sagara__reveal-gain { font-size: var(--fs-md); font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.g-shabda-sagara .g-shabda-sagara__reveal-gain b { font-size: var(--fs-xl); font-weight: 800; color: var(--accent-ink); }
 .g-shabda-sagara .g-shabda-sagara__reveal-line { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
+/* a kośa-only word: a small mark and the source it is attested in */
+.g-shabda-sagara .g-shabda-sagara__kosha { padding: 0 6px; border: 1px solid var(--line-strong); border-radius: var(--r-pill); font-size: var(--fs-xs); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.g-shabda-sagara .g-shabda-sagara__fix { padding: 4px 10px; border-radius: var(--r-md); background: var(--warn-soft); color: var(--ink); font-size: var(--fs-sm); }
 .g-shabda-sagara .g-shabda-sagara__reveal.is-t3 { border-color: var(--rose); }
 .g-shabda-sagara .g-shabda-sagara__reveal.is-t4 { border-color: var(--plum); }
 .g-shabda-sagara .g-shabda-sagara__reveal.is-t5 { border-color: var(--gold); background: var(--gold-soft); }
-.g-shabda-sagara .g-shabda-sagara__crossed { width: 100%; padding: 6px 10px; border-radius: var(--r-md); background: var(--accent); color: var(--on-accent); font-weight: 700; animation: g-shabda-sagara-pop var(--t-slow) var(--ease-pop) both; }
-.g-shabda-sagara .g-shabda-sagara__crossed .g-shabda-sagara__sa, .g-shabda-sagara .g-shabda-sagara__crossed .g-shabda-sagara__gloss { color: var(--on-accent); }
-.g-shabda-sagara .g-shabda-sagara__worlds { width: 100%; }
-.g-shabda-sagara .g-shabda-sagara__worlds p { margin: 0; }
-.g-shabda-sagara .g-shabda-sagara__reveal .g-shabda-sagara__ladder { margin: 0; gap: 3px; }
-.g-shabda-sagara .g-shabda-sagara__reveal .g-shabda-sagara__ladder li { padding: 0 6px; font-size: var(--fs-xs); }
-.g-shabda-sagara--log.is-floor .g-shabda-sagara__summary { border-color: var(--gold); background: var(--gold-soft); }
+.g-shabda-sagara .g-shabda-sagara__reveal > .g-shabda-sagara__crossed { align-self: stretch; padding: 6px 10px; border-radius: var(--r-md); background: var(--g-gold); color: var(--g-on-gold); font-weight: 800; animation: g-shabda-sagara-pop var(--t-slow) var(--ease-pop) 1300ms both; }
+.g-shabda-sagara .g-shabda-sagara__crossed-en { font-size: var(--fs-xs); font-weight: 700; }
+
+/* ── dive log ── */
+.g-shabda-sagara .g-shabda-sagara__summary { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--s-2) 0 var(--s-1); text-align: center; color: var(--g-on-sea); }
 .g-shabda-sagara .g-shabda-sagara__summary:focus { outline: none; }
-.g-shabda-sagara .g-shabda-sagara__bank { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; width: 100%; }
-.g-shabda-sagara .g-shabda-sagara__bank-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 0; border: 2px solid transparent; border-radius: var(--r-md); background: var(--paper-2); font-size: var(--fs-md); line-height: 1.1; }
-.g-shabda-sagara .g-shabda-sagara__bank-cell b { font-size: var(--fs-xs); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.g-shabda-sagara .g-shabda-sagara__bank-cell.is-mine { border-color: var(--accent); background: var(--accent-soft); }
-
-/* pack picker */
-.g-shabda-sagara .g-shabda-sagara__hero { flex: none; padding: var(--s-4) var(--s-3); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-xl); text-align: center; }
-.g-shabda-sagara .g-shabda-sagara__hero-icon { font-size: 40px; line-height: 1.1; }
-.g-shabda-sagara .g-shabda-sagara__hero-title { display: block; font-family: var(--font-shloka); font-size: var(--fs-2xl); color: var(--accent-ink); line-height: 1.5; }
-.g-shabda-sagara .g-shabda-sagara__hero-line { margin: 4px 0; font-weight: 700; color: var(--ink); }
-.g-shabda-sagara .g-shabda-sagara__packs { flex: 1 1 auto; display: grid; gap: var(--s-2); align-content: start; }
-.g-shabda-sagara .g-shabda-sagara__pack { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: var(--s-2) var(--s-3); border: 2px solid var(--line-strong); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; box-shadow: 0 var(--edge) 0 var(--line-strong); font: inherit; }
-.g-shabda-sagara .g-shabda-sagara__pack.is-on { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 var(--edge) 0 var(--accent-ink); }
-.g-shabda-sagara .g-shabda-sagara__pack-icon { flex: none; font-size: 26px; line-height: 1; }
-.g-shabda-sagara .g-shabda-sagara__pack-text { display: flex; flex-direction: column; min-width: 0; }
-.g-shabda-sagara .g-shabda-sagara__pack-name { font-weight: 800; }
-
-/* dive log */
-.g-shabda-sagara--log, .g-shabda-sagara--pick { flex: 0 0 auto; min-height: 100%; }
-.g-shabda-sagara .g-shabda-sagara__summary { flex: none; padding: var(--s-3); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-xl); text-align: center; }
-.g-shabda-sagara .g-shabda-sagara__summary-line { font-size: var(--fs-xl); letter-spacing: 2px; line-height: 1.3; }
-.g-shabda-sagara .g-shabda-sagara__summary-depth { font-size: var(--fs-2xl); font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
-.g-shabda-sagara .g-shabda-sagara__summary-unit { font-size: var(--fs-md); color: var(--ink-2); }
-.g-shabda-sagara .g-shabda-sagara__summary-zone .g-shabda-sagara__zone { font-size: var(--fs-xl); }
-.g-shabda-sagara .g-shabda-sagara__ladder { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: var(--s-2) 0; padding: 0; list-style: none; }
-.g-shabda-sagara .g-shabda-sagara__ladder li { padding: 0 8px; border-radius: var(--r-pill); background: var(--paper-2); color: var(--ink-3); font-size: var(--fs-sm); font-weight: 700; }
-.g-shabda-sagara .g-shabda-sagara__ladder li.is-passed { background: var(--accent-soft); color: var(--accent-ink); }
-.g-shabda-sagara .g-shabda-sagara__ladder li.is-here { background: var(--accent); color: var(--on-accent); }
-.g-shabda-sagara .g-shabda-sagara__rows { display: grid; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
-.g-shabda-sagara .g-shabda-sagara__row { padding: var(--s-2) var(--s-3); background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-lg); }
+.g-shabda-sagara .g-shabda-sagara__summary .g-shabda-sagara__muted { color: var(--g-on-sea-2); }
+.g-shabda-sagara .g-shabda-sagara__arrive { position: relative; width: 52px; height: 52px; }
+.g-shabda-sagara .g-shabda-sagara__arrive .g-shabda-sagara__diver { position: absolute; left: 6px; top: 6px; width: 40px; height: 40px; animation: g-shabda-sagara-arrive 700ms var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__arrive i { position: absolute; inset: 0; border: 2px solid var(--g-gold); border-radius: var(--r-pill); opacity: 0; animation: g-shabda-sagara-ping 1200ms ease-out 620ms 2 both; }
+.g-shabda-sagara .g-shabda-sagara__summary-depth { font-size: var(--fs-3xl); font-weight: 800; line-height: 1.1; color: var(--g-gold); font-variant-numeric: tabular-nums; }
+.g-shabda-sagara .g-shabda-sagara__summary-unit { font-size: var(--fs-md); color: var(--g-on-sea-2); }
+.g-shabda-sagara .g-shabda-sagara__summary-zone .g-shabda-sagara__zone { font-size: var(--fs-xl); font-weight: 800; color: var(--g-on-sea); }
+.g-shabda-sagara .g-shabda-sagara__worlds { display: flex; align-items: center; gap: 7px; margin: 4px 0; padding: 0; list-style: none; }
+.g-shabda-sagara .g-shabda-sagara__worlds li { width: 9px; height: 9px; border: 1.5px solid var(--g-on-sea-2); border-radius: var(--r-pill); }
+.g-shabda-sagara .g-shabda-sagara__worlds li.is-passed { background: var(--g-on-sea-2); }
+.g-shabda-sagara .g-shabda-sagara__worlds li.is-here { width: 13px; height: 13px; border-color: var(--g-gold); background: var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__summary-line { font-size: var(--fs-lg); letter-spacing: 2px; line-height: 1.3; }
+.g-shabda-sagara .g-shabda-sagara__rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.g-shabda-sagara .g-shabda-sagara__row { padding: 0 2px 0 10px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-md); animation: g-shabda-sagara-rise 300ms var(--ease) calc(420ms + var(--g-i, 0) * 60ms) both; }
 .g-shabda-sagara .g-shabda-sagara__row.is-miss { border-style: dashed; }
 .g-shabda-sagara .g-shabda-sagara__row.is-t5 { border-color: var(--gold); }
-.g-shabda-sagara .g-shabda-sagara__row-head { display: flex; align-items: flex-start; gap: var(--s-2); }
-.g-shabda-sagara .g-shabda-sagara__row-emoji { flex: none; font-size: 24px; line-height: 1.3; }
-.g-shabda-sagara .g-shabda-sagara__row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.g-shabda-sagara .g-shabda-sagara__row-prompt { font-size: var(--fs-xs); font-weight: 700; color: var(--ink-3); }
-.g-shabda-sagara .g-shabda-sagara__row-prompt .g-shabda-sagara__chip { font-size: var(--fs-sm); padding: 0 6px; }
-.g-shabda-sagara .g-shabda-sagara__row-answer { font-size: var(--fs-lg); }
+.g-shabda-sagara .g-shabda-sagara__row-head { display: flex; align-items: center; gap: var(--s-2); min-height: 44px; }
+.g-shabda-sagara .g-shabda-sagara__row-emoji { flex: none; font-size: 20px; line-height: 1; }
+.g-shabda-sagara .g-shabda-sagara__row-main { flex: 1; min-width: 0; font-size: var(--fs-md); line-height: 1.35; }
 .g-shabda-sagara .g-shabda-sagara__row-pts { flex: none; font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
-.g-shabda-sagara .g-shabda-sagara__row-jewel { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--ink-2); }
-.g-shabda-sagara .g-shabda-sagara__more { display: block; width: 100%; min-height: 44px; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--accent-ink); font: inherit; font-size: var(--fs-sm); font-weight: 700; text-align: left; cursor: pointer; }
+.g-shabda-sagara .g-shabda-sagara__row-slot { flex: none; display: grid; place-items: center; width: 40px; }
+.g-shabda-sagara .g-shabda-sagara__row-slot:empty { display: none; }
+.g-shabda-sagara .g-shabda-sagara__icon { flex: none; display: grid; place-items: center; width: 40px; height: 44px; padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; font-size: var(--fs-md); cursor: pointer; }
+.g-shabda-sagara .g-shabda-sagara__icon > span { transition: transform var(--t-med) var(--ease); }
+.g-shabda-sagara .g-shabda-sagara__icon.is-open > span { transform: rotate(180deg); }
+.g-shabda-sagara .g-shabda-sagara__found { color: var(--gold-ink); font-weight: 800; }
+.g-shabda-sagara .g-shabda-sagara__row-jewel { padding: 0 var(--s-2) var(--s-2) 28px; font-size: var(--fs-md); }
+.g-shabda-sagara .g-shabda-sagara__row-more { padding: 0 var(--s-2) var(--s-2) 0; border-top: 1px solid var(--line); }
+.g-shabda-sagara .g-shabda-sagara__row-prompt { padding: 6px 0 4px; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-3); }
+.g-shabda-sagara .g-shabda-sagara__row-prompt .g-shabda-sagara__chip { padding: 0 6px; font-size: var(--fs-sm); }
 .g-shabda-sagara .g-shabda-sagara__samples { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; font-size: var(--fs-md); }
-.g-shabda-sagara .g-shabda-sagara__samples li { display: flex; align-items: baseline; gap: 6px; }
+.g-shabda-sagara .g-shabda-sagara__samples li { display: flex; align-items: baseline; gap: 6px; padding: 0 4px; border-radius: var(--r-sm); }
+.g-shabda-sagara .g-shabda-sagara__samples li.is-mine { background: var(--accent-soft); }
 .g-shabda-sagara .g-shabda-sagara__sample-n { flex: none; min-width: 2.2em; font-size: var(--fs-xs); font-weight: 700; color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .g-shabda-sagara .g-shabda-sagara__sample-words { min-width: 0; overflow-wrap: anywhere; }
-.g-shabda-sagara .g-shabda-sagara__finish { position: sticky; bottom: var(--s-2); flex: none; margin-top: auto; padding: var(--s-2) 0 0; }
+/* the bar stays at the bottom of the log on a backing of its own, so the rows do not show through it */
+.g-shabda-sagara .g-shabda-sagara__rows { padding-bottom: var(--s-2); }
+.g-shabda-sagara .g-shabda-sagara__finish { position: sticky; bottom: 0; flex: none; display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--s-2); margin: auto calc(-1 * var(--s-3)) calc(-1 * var(--s-3) - var(--safe-bottom)); padding: var(--s-4) var(--s-3) calc(var(--s-3) + var(--safe-bottom)); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--g-abyss) 92%, transparent) var(--s-4)); }
 
-@keyframes g-shabda-sagara-bubble { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 10% { opacity: 0.55; } 90% { opacity: 0.35; } 100% { transform: translateY(-720px) scale(1.2); opacity: 0; } }
+@keyframes g-shabda-sagara-wave { from { transform: translateX(0); } to { transform: translateX(-40px); } }
+@keyframes g-shabda-sagara-swell { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+@keyframes g-shabda-sagara-cloud { from { transform: translateX(-30%); } to { transform: translateX(106%); } }
+@keyframes g-shabda-sagara-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes g-shabda-sagara-sunrise { from { transform: translateY(46px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@keyframes g-shabda-sagara-sway { from { transform: skewX(-14deg) translateX(0); } to { transform: skewX(-14deg) translateX(16px); } }
+@keyframes g-shabda-sagara-bubble { 0% { transform: translateY(0) scale(0.6); opacity: 0; } 10% { opacity: 0.5; } 85% { opacity: 0.3; } 100% { transform: translateY(-680px) scale(1.2); opacity: 0; } }
+@keyframes g-shabda-sagara-rush { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 0.55; } 100% { transform: translateY(-100vh); opacity: 0; } }
+@keyframes g-shabda-sagara-swim { from { transform: translateX(-12%); } to { transform: translateX(108%); } }
+@keyframes g-shabda-sagara-bob { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+@keyframes g-shabda-sagara-glow { from { opacity: 0.3; } to { opacity: 0.95; } }
+@keyframes g-shabda-sagara-tread { from { transform: translateY(-1.5px); } to { transform: translateY(1.5px); } }
+@keyframes g-shabda-sagara-pulse { 0%, 100% { transform: none; } 50% { transform: scale(1.1); } }
 @keyframes g-shabda-sagara-pop { from { transform: scale(0.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes g-shabda-sagara-settle { from { transform: scale(0.3) rotate(-24deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes g-shabda-sagara-ping { from { transform: scale(0.7); opacity: 0.85; } to { transform: scale(1.5); opacity: 0; } }
 @keyframes g-shabda-sagara-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@keyframes g-shabda-sagara-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes g-shabda-sagara-sink { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+@keyframes g-shabda-sagara-arrive { 0% { transform: translateY(-72px); opacity: 0; } 70% { transform: translateY(5px); opacity: 1; } 100% { transform: none; opacity: 1; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .g-shabda-sagara::before, .g-shabda-sagara::after { display: none; }
-}
-:root[data-reduced-motion='true'] .g-shabda-sagara::before, :root[data-reduced-motion='true'] .g-shabda-sagara::after { display: none; }
+/* ── paused: the shell's help or leave sheet is up ── */
+.g-shabda-sagara.is-paused *, .g-shabda-sagara.is-paused *::before, .g-shabda-sagara.is-paused *::after { animation-play-state: paused !important; }
+/* …except the title screen's one-shot entrance: under a sheet the title is still drawn, never left at its empty first frame */
+.g-shabda-sagara.is-paused .g-shabda-sagara__sun, .g-shabda-sagara.is-paused .g-shabda-sagara__home-title, .g-shabda-sagara.is-paused .g-shabda-sagara__home-sub, .g-shabda-sagara.is-paused .g-shabda-sagara__home-rule, .g-shabda-sagara.is-paused .g-shabda-sagara__dive, .g-shabda-sagara.is-paused .g-shabda-sagara__home-no, .g-shabda-sagara.is-paused .g-shabda-sagara__legend, .g-shabda-sagara.is-paused .g-shabda-sagara__modes, .g-shabda-sagara.is-paused .g-shabda-sagara__options, .g-shabda-sagara.is-paused .g-shabda-sagara__packs { animation-play-state: running !important; }
+/* the sky and the surface are off screen once the dive has begun: their loops stop (they start again on the title screen) */
+.g-shabda-sagara:not(.g-shabda-sagara--home) .g-shabda-sagara__sky *, .g-shabda-sagara:not(.g-shabda-sagara--home) .g-shabda-sagara__waves, .g-shabda-sagara:not(.g-shabda-sagara--home) .g-shabda-sagara__wave { animation: none; }
+/* dark theme: the refusal and "Pass?" in a brighter red than the shell's ink (4.5:1 on the soft red) */
+:root[data-theme='dark'] .g-shabda-sagara .g-shabda-sagara__status.is-bad, :root[data-theme='dark'] .g-shabda-sagara .g-shabda-sagara__tool-ask { color: color-mix(in srgb, var(--bad) 55%, var(--ink)); }
 
+/* ── roomier screens ── */
 @media (hover: hover) and (pointer: fine) and (min-height: 700px) {
   .g-shabda-sagara .g-shabda-sagara__roman { display: block; }
 }
-
+@media (min-width: 380px) and (min-height: 700px) {
+  /* room for the names of the worlds beside the gauge */
+  .g-shabda-sagara .g-shabda-sagara__gauge { width: 82px; }
+  .g-shabda-sagara .g-shabda-sagara__tick-label { display: block; }
+}
 @media (min-height: 760px) {
   .g-shabda-sagara { gap: var(--s-3); padding-top: var(--s-3); }
   .g-shabda-sagara .g-shabda-sagara__prompt { padding: var(--s-3) var(--s-4); }
-  .g-shabda-sagara .g-shabda-sagara__ask { font-size: var(--fs-lg); }
-  .g-shabda-sagara .g-shabda-sagara__entry, .g-shabda-sagara .g-shabda-sagara__tool { height: 56px; }
-  .g-shabda-sagara .g-shabda-sagara__tool { width: 56px; }
-  .g-shabda-sagara .g-shabda-sagara__slot { width: 28px; height: 28px; }
+  .g-shabda-sagara .g-shabda-sagara__entry, .g-shabda-sagara .g-shabda-sagara__ring { height: 56px; }
+  .g-shabda-sagara .g-shabda-sagara__ring { width: 56px; }
+  .g-shabda-sagara .g-shabda-sagara__slot { width: 24px; height: 24px; font-size: 14px; }
+  .g-shabda-sagara .g-shabda-sagara__home-top { height: calc(var(--g-sky-h) - var(--s-3)); }
+  .g-shabda-sagara .g-shabda-sagara__home-title { margin-top: var(--s-3); font-size: 48px; }
+  .g-shabda-sagara .g-shabda-sagara__home-sea { gap: var(--s-3); padding-top: 64px; }
+  .g-shabda-sagara .g-shabda-sagara__legend .g-shabda-sagara__medal { width: 40px; height: 40px; }
+  .g-shabda-sagara .g-shabda-sagara__reveal { gap: var(--s-2); padding: var(--s-5) var(--s-4); }
+  .g-shabda-sagara .g-shabda-sagara__reveal > .g-shabda-sagara__reveal-medal { width: 96px; height: 96px; }
+}
+@media (max-height: 700px) {
+  /* small phones: a two-line title, its chip and a two-line hint fit the card without clipping (fix list P1-2) */
+  .g-shabda-sagara .g-shabda-sagara__prompt { padding: 7px var(--s-3); }
+  .g-shabda-sagara .g-shabda-sagara__title { font-size: 1.125rem; line-height: 1.2; }
+  .g-shabda-sagara .g-shabda-sagara__chip { font-size: 1.125rem; line-height: 1.35; }
+  .g-shabda-sagara .g-shabda-sagara__faint { margin-top: 2px; line-height: 1.3; }
+  .g-shabda-sagara .g-shabda-sagara__reveal { padding: var(--s-3); gap: 4px; }
+  .g-shabda-sagara .g-shabda-sagara__reveal > .g-shabda-sagara__reveal-medal { width: 60px; height: 60px; }
+  .g-shabda-sagara .g-shabda-sagara__legend .g-shabda-sagara__medal { width: 30px; height: 30px; }
 }
 
-/* The reveal must end with its button on screen on a 640 px phone: drop what the player has already read. */
-.g-shabda-sagara.g-shabda-sagara--reveal .g-shabda-sagara__note { display: none; }
-@media (max-height: 720px) {
-  .g-shabda-sagara .g-shabda-sagara__reveal { gap: var(--s-1); padding: var(--s-2) var(--s-3) var(--s-3); }
-  .g-shabda-sagara .g-shabda-sagara__reveal-emoji { font-size: 34px; }
-  .g-shabda-sagara .g-shabda-sagara__reveal .g-shabda-sagara__worlds { display: none; }
-  .g-shabda-sagara .g-shabda-sagara__reveal-sa { line-height: 1.25; }
+/* ── phones held sideways (640 × 360, 844 × 390): two columns. Play: the card, status and entry on the left, the
+   keyboard on the right (all five rows and ⏎ on screen); reveal and its Next on the right. Title screen: a lower sky,
+   the Dive block and the options side by side. ── */
+@media (orientation: landscape) and (max-height: 500px) {
+  .g-shabda-sagara { --g-sky-h: 112px; padding: 6px var(--s-3) calc(6px + var(--safe-bottom)); max-width: 980px; }
+  .g-shabda-sagara--preview, .g-shabda-sagara--answer, .g-shabda-sagara--reveal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr) auto auto; column-gap: var(--s-3); row-gap: 6px; align-items: stretch; }
+  .g-shabda-sagara--preview .g-shabda-sagara__mid, .g-shabda-sagara--answer .g-shabda-sagara__mid, .g-shabda-sagara--reveal .g-shabda-sagara__mid,
+  .g-shabda-sagara--preview .g-shabda-sagara__main, .g-shabda-sagara--answer .g-shabda-sagara__main, .g-shabda-sagara--reveal .g-shabda-sagara__main { display: contents; }
+  .g-shabda-sagara .g-shabda-sagara__top { grid-column: 1; grid-row: 1; min-height: 30px; flex-wrap: wrap; row-gap: 2px; }
+  .g-shabda-sagara .g-shabda-sagara__depth { flex: none; }
+  .g-shabda-sagara .g-shabda-sagara__prompt { grid-column: 1; grid-row: 2; align-self: start; max-height: 100%; }
+  .g-shabda-sagara .g-shabda-sagara__gauge, .g-shabda-sagara .g-shabda-sagara__roman { display: none; }
+  .g-shabda-sagara .g-shabda-sagara__bar { grid-column: 1; grid-row: 3; }
+  .g-shabda-sagara .g-shabda-sagara__entry-row { grid-column: 1; grid-row: 4; }
+  .g-shabda-sagara .g-shabda-sagara__glide { grid-column: 2; grid-row: 1 / -1; align-self: end; }
+  .g-shabda-sagara--reveal .g-shabda-sagara__reveal { grid-column: 2; grid-row: 1 / 4; align-self: stretch; padding: var(--s-2) var(--s-3); gap: 2px; }
+  .g-shabda-sagara--reveal .g-shabda-sagara__reveal > .g-shabda-sagara__reveal-medal { width: 48px; height: 48px; }
+  .g-shabda-sagara--reveal > .sk-btn { grid-column: 2; grid-row: 4; }
+  .g-shabda-sagara--preview > .sk-btn { grid-column: 1; grid-row: 3 / 5; align-self: end; }
+  .g-shabda-sagara .g-shabda-sagara__drift { display: none; }
+  /* the home: title in a lower sky; Dive, number and points on the left, mode, level, swipe and packs on the right */
+  .g-shabda-sagara .g-shabda-sagara__home-title { font-size: 30px; line-height: 1.3; }
+  .g-shabda-sagara .g-shabda-sagara__home-rule { margin-top: 2px; }
+  .g-shabda-sagara .g-shabda-sagara__sun { left: 80%; width: 84px; height: 84px; margin-left: -42px; bottom: -34px; }
+  .g-shabda-sagara .g-shabda-sagara__home-sea { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto auto auto; justify-items: center; align-content: start; gap: 4px var(--s-4); padding-top: 16px; }
+  .g-shabda-sagara .g-shabda-sagara__dive { grid-column: 1; grid-row: 1; min-height: 50px; }
+  .g-shabda-sagara .g-shabda-sagara__home-no { grid-column: 1; grid-row: 2; }
+  .g-shabda-sagara .g-shabda-sagara__legend { grid-column: 1; grid-row: 3 / 5; }
+  .g-shabda-sagara .g-shabda-sagara__modes { grid-column: 2; grid-row: 1; margin-top: 0; }
+  .g-shabda-sagara .g-shabda-sagara__options { grid-column: 2; grid-row: 2 / 4; flex-wrap: nowrap; gap: 4px var(--s-2); }
+  .g-shabda-sagara .g-shabda-sagara__packs { grid-column: 2; grid-row: 4; }
+  .g-shabda-sagara .g-shabda-sagara__step { width: 40px; }
+  .g-shabda-sagara .g-shabda-sagara__legend .g-shabda-sagara__medal { width: 28px; height: 28px; }
+}
+@media (orientation: landscape) and (max-height: 400px) {
+  /* 360 px high: five rows of 40 px keys and the swipe strip fit beside the card */
+  .g-shabda-sagara .sk-kbd .sk-key { height: 40px; }
 }
 
-@media (max-height: 720px) {
-  /* the small print was read during the preview; while typing, a short phone needs the room */
-  .g-shabda-sagara.g-shabda-sagara--answer .g-shabda-sagara__note { display: none; }
-  .g-shabda-sagara.g-shabda-sagara--answer .g-shabda-sagara__ask { font-size: var(--fs-sm); }
-  .g-shabda-sagara.g-shabda-sagara--answer .g-shabda-sagara__prompt { padding-top: var(--s-1); padding-bottom: var(--s-2); }
-  .g-shabda-sagara.g-shabda-sagara--answer .g-shabda-sagara__status { min-height: 32px; padding: 4px 10px; }
+/* ── reduced motion: the design system cuts every animation and transition to 1 ms; here the loops stop on a
+   composed still frame and nothing waits for a delay ── */
+@media (prefers-reduced-motion: reduce) {
+  .g-shabda-sagara *, .g-shabda-sagara *::before, .g-shabda-sagara *::after { animation-delay: 0s !important; transition-delay: 0s !important; }
+  .g-shabda-sagara .g-shabda-sagara__wave, .g-shabda-sagara .g-shabda-sagara__waves, .g-shabda-sagara .g-shabda-sagara__sun-rays, .g-shabda-sagara .g-shabda-sagara__cloud-lane, .g-shabda-sagara .g-shabda-sagara__shafts i, .g-shabda-sagara .g-shabda-sagara__drifter, .g-shabda-sagara .g-shabda-sagara__diver, .g-shabda-sagara .g-shabda-sagara__ring.is-low { animation: none !important; }
+  .g-shabda-sagara .g-shabda-sagara__bubbles, .g-shabda-sagara .g-shabda-sagara__rush, .g-shabda-sagara .g-shabda-sagara__arrive i, .g-shabda-sagara .g-shabda-sagara__reveal-medal::after { display: none !important; }
+  .g-shabda-sagara .g-shabda-sagara__cloud-lane.is-0 { transform: translateX(8%); }
+  .g-shabda-sagara .g-shabda-sagara__cloud-lane.is-1 { transform: translateX(70%); }
+  .g-shabda-sagara .g-shabda-sagara__cloud-lane.is-2 { transform: translateX(34%); }
+  .g-shabda-sagara .g-shabda-sagara__drifter.is-swim { transform: translateX(38%); }
+  .g-shabda-sagara .g-shabda-sagara__drifter.is-glow { opacity: 0.8; }
 }
-/* when the card does have to give way, the clock stays in sight */
-.g-shabda-sagara .g-shabda-sagara__prompt .g-shabda-sagara__clock { position: sticky; bottom: 0; }
+:root[data-reduced-motion='true'] .g-shabda-sagara *, :root[data-reduced-motion='true'] .g-shabda-sagara *::before, :root[data-reduced-motion='true'] .g-shabda-sagara *::after { animation-delay: 0s !important; transition-delay: 0s !important; }
+:root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__wave, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__waves, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__sun-rays, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__cloud-lane, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__shafts i, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__drifter, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__diver, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__ring.is-low { animation: none !important; }
+:root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__bubbles, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__rush, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__arrive i, :root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__reveal-medal::after { display: none !important; }
+:root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__cloud-lane.is-0 { transform: translateX(8%); }
+:root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__cloud-lane.is-1 { transform: translateX(70%); }
+:root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__cloud-lane.is-2 { transform: translateX(34%); }
+:root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__drifter.is-swim { transform: translateX(38%); }
+:root[data-reduced-motion='true'] .g-shabda-sagara .g-shabda-sagara__drifter.is-glow { opacity: 0.8; }
 
-/* Safety net for short phones: the keyboard never leaves the screen; the prompt card gives way and scrolls. */
-.g-shabda-sagara.g-shabda-sagara--answer .g-shabda-sagara__prompt, .g-shabda-sagara.g-shabda-sagara--reveal .g-shabda-sagara__prompt { flex: 0 1 auto; min-height: 60px; overflow-y: auto; }
-.g-shabda-sagara .g-shabda-sagara__status.is-ask { flex-direction: row; align-items: center; justify-content: space-between; }
-.g-shabda-sagara .g-shabda-sagara__status.is-ask > div { flex: 1 1 auto; min-width: 0; }
-.g-shabda-sagara .g-shabda-sagara__status.is-ask > button { flex: none; }
-
-/* On a short phone the card's small print moves into the status line while nothing else is being said. */
-.g-shabda-sagara .g-shabda-sagara__stock-note { display: none; }
-@media (max-height: 720px) {
-  .g-shabda-sagara.g-shabda-sagara--answer .g-shabda-sagara__stock { display: none; }
-  .g-shabda-sagara.g-shabda-sagara--answer .g-shabda-sagara__stock-note { display: inline; }
-}
+/* Glide typing (GlideKeyboard.tsx): suggestion strip and trail. */
+.g-shabda-sagara .g-shabda-sagara__glide { flex: none; display: grid; gap: var(--s-1); min-width: 0; }
+.g-shabda-sagara .g-shabda-sagara__glide-strip { display: flex; justify-content: center; gap: var(--s-2); height: 34px; min-width: 0; }
+.g-shabda-sagara .g-shabda-sagara__glide-word { flex: 0 1 auto; min-width: 64px; max-width: 46%; height: 34px; padding: 0 var(--s-3); border: 2px solid var(--line-strong); border-radius: var(--r-pill); background: var(--surface); color: var(--ink-2); font-size: var(--fs-md); font-weight: 700; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.g-shabda-sagara .g-shabda-sagara__glide-word .sk-sa { line-height: 1.4; }
+.g-shabda-sagara .g-shabda-sagara__glide-word.is-picked { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.g-shabda-sagara .g-shabda-sagara__glide-strip.is-ambiguous .g-shabda-sagara__glide-word:not(.is-picked) { border-color: var(--accent); }
+.g-shabda-sagara .g-shabda-sagara__glide-word:disabled { opacity: 0.4; cursor: default; }
+.g-shabda-sagara .g-shabda-sagara__glide-trail polyline { stroke: var(--accent); stroke-width: 7px; stroke-linecap: round; stroke-linejoin: round; opacity: 0.5; }
+.g-shabda-sagara .g-shabda-sagara__glide-trail[data-fading='true'] { opacity: 0; transition: opacity var(--t-med) var(--ease); }

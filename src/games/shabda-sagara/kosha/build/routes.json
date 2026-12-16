@@ -1,0 +1,146 @@
+{
+ "note": "Category routes and their measured precision. A route with use=false counts only when a second, different kind of source agrees.",
+ "routes": {
+  "ak": {
+   "use": true
+  },
+  "mw:tree": {
+   "use": true
+  },
+  "mw:plant": {
+   "use": true
+  },
+  "mw:bird": {
+   "use": true
+  },
+  "mw:river": {
+   "use": true
+  },
+  "mw:mountain": {
+   "use": true
+  },
+  "mw:instrument": {
+   "use": true
+  },
+  "mw:animal": {
+   "use": true
+  },
+  "mw:ep": {
+   "use": true
+  },
+  "sb:tree": {
+   "use": true
+  },
+  "sb:river": {
+   "use": true
+  },
+  "sb:mammal": {
+   "use": true
+  },
+  "sb:bird": {
+   "use": true
+  },
+  "sb:elephant": {
+   "use": true
+  },
+  "sb:water": {
+   "use": true
+  },
+  "sb:sun": {
+   "use": true
+  },
+  "skd:s": {
+   "use": true
+  },
+  "skd:g": {
+   "use": true
+  },
+  "vcp:s": {
+   "use": true
+  },
+  "vcp:g": {
+   "use": true
+  },
+  "mw:disease": {
+   "use": true
+  },
+  "sb:disease": {
+   "use": true
+  }
+ },
+ "precision_by_kind_of_route": {
+  "ak@syn": {
+   "precision": 97.0,
+   "read": "100 fresh rows, 16 Dec; 3 wrong after the SuBam rule fix (कुः; पुण्यम् under Kubera; क्रोष्टुः doubtful nominative)"
+  },
+  "ak@kind": {
+   "precision": 96.5,
+   "read": "100 fresh rows, 16 Dec (seed 90211): 3 wrong (उल्लोचः clothing, समानः sky-thing, पाटच्चरः trade - that rule is fixed since), 1 borderline (तलम् direction). Earlier rounds on earlier rules: 74, 85, 93"
+  },
+  "ak@lore": {
+   "precision": 96.5,
+   "read": "same route and rules as ak@kind (river and mountain names, months and seasons); not read separately"
+  },
+  "mw": {
+   "precision": 98.7,
+   "read": "155 fresh rows: mw:ep 50/50; tree, plant, animal, river, instrument 15/15 each; bird 14/15 and mountain 14/15 (both patterns fixed since). Phase-1 100-row reads: tree 97, plant 99, bird 96, river 100, mountain 100, instrument 100, animal 97.6"
+  },
+  "sb": {
+   "precision": 97.8,
+   "read": "90 fresh rows: tree, plant, herb, bird 15/15 each; mammal 14/15 (लवणः as camel is doubtful); river 14/15 (करः is doubtful)"
+  },
+  "skd": {
+   "precision": 97.0,
+   "read": "100 fresh rows: skd:s 49/50 (दिवा is an indeclinable); skd:g 48/50 strict (the dictionary says -वृक्षः of sesame and of a creeper), 50/50 against its own wording"
+  },
+  "vcp": {
+   "precision": 99.0,
+   "read": "100 fresh rows: vcp:s 49/50 (प्रेमभक्तिः: first word of a longer definition); vcp:g 50/50"
+  },
+  "mwn": {
+   "precision": 100.0,
+   "read": "72 fresh rows (rel, king, rishi, rakshasa, asura, naga): all agree with Monier-Williams and with the DCS name gloss. \"Character of the epic\" includes gods and ancestors named in it"
+  },
+  "dp": {
+   "precision": 100.0,
+   "read": "30 fresh rows; every member of the five verb class prompts read in full, 35 forms removed by the override table"
+  },
+  "dhatupatha+dcs": {
+   "precision": 100.0,
+   "read": "see dp"
+  },
+  "shape": {
+   "precision": 100.0,
+   "read": "by construction: the platform akshara splitter decides"
+  },
+  "pack": {
+   "precision": 100.0,
+   "read": "platform words matched by the platform gloss or topic; wrong-sense matches removed by rule and by the override table"
+  },
+  "list": {
+   "precision": 100.0,
+   "read": "hand-keyed, every item machine-confirmed (build/lore/evidence.json)"
+  },
+  "famlist": {
+   "precision": 100.0,
+   "read": "hand-keyed familiar words confirmed by a Monier-Williams gloss keyword"
+  },
+  "akhead": {
+   "precision": 100.0,
+   "read": "Amarakosha head words of the gods chapter"
+  },
+  "mw:disease": {
+   "precision": 100.0,
+   "read": "round 3, 16 Dec: 25 fixed-seed rows (seed 20261216) of OK words whose class evidence is this pattern: 25/25 are diseases as Monier-Williams states (several are secondary senses: रक्तम्, मशकः, लोहितः, नीली, ranked deep by the primary-sense rule)"
+  },
+  "sb:disease": {
+   "precision": 96.0,
+   "read": "round 3, 16 Dec: 25 fixed-seed rows: 24/25 (ग्लानिः \"exhaustion\" borderline; तृष्णा and शुक्रम् are disease senses of Ayurveda)"
+  },
+  "sb:bodypart": {
+   "precision": 84.0,
+   "read": "round 3, 16 Dec: 25 fixed-seed rows: 21/25 (मुकुटः, मातृका, रुचकम् not body parts; शङ्खम् and फलम् with a sensitive sense). NOT enabled alone; counts alone only where it is the lemma's dominant corpus sense (05_catalog.py dominant())"
+  }
+ },
+ "note_on_reads": "All reads were done on 16 Dec by the data engineer (one reader, no second reader). The proper-name rule, the gloss rule and the jewel rules were added AFTER these reads; they remove members or change presentation and add no member."
+}

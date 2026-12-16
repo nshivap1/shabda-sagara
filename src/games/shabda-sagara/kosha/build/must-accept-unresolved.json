@@ -1,0 +1,11 @@
+{
+ "note": "must-accept entries the FINAL catalogue refuses, with the reason (R6, DATA-5). The gate accepts exactly these as refused.",
+ "unresolved": [
+  {
+   "evidence": "MW:akzata (m. pl.)",
+   "prompt": "kind:ritual-thing",
+   "reason": "this form needs a gender the sources do not attest for the word (e.g. a neuter of an adjective)",
+   "sa": "अक्षताः"
+  }
+ ]
+}

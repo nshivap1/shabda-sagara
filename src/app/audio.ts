@@ -17,6 +17,15 @@ function ctx(): AudioContext | null {
   }
 }
 
+/**
+ * Creates the audio context ahead of the first sound, in idle time, so that the first tap of a session does not
+ * pay for it (about 200 ms on a slow phone). A context made before any user gesture starts suspended; the first
+ * sound (inside a tap) resumes it, as `ctx()` already does.
+ */
+export function primeAudio(): void {
+  ctx();
+}
+
 function tone(freq: number, startMs: number, durMs: number, type: OscillatorType = 'sine', gain = 0.08): void {
   const a = ctx();
   if (!a) return;

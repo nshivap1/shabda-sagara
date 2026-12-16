@@ -1,0 +1,3266 @@
+{
+ "note": "Rule R8 verb classes: every present 3rd-singular form of the platform dhātu pack (Parasmaipada and, where the pack has it, Ātmanepada), every prefixed verb and every vocab verb, with the verb prompt ids its primary meaning fits (verb:motion, verb:speaking [speaking or sound], verb:eating [eating or drinking], verb:knowing [perceiving or knowing], verb:giving [giving or taking], verb:feeling). Empty list = the verb fits no action class (भवति, करोति). Ātmanepada forms of a root take the class of the root. Then the non-platform forms the reviewers named as refused, each only with a source: \"DP:<index><P|A>\" = the form in the Dhātupāṭha forms table (ashtadhyayi-data, vidyut kartari lat 3sg) for that root and pada; \"DCS:<lemma>(lat3 xN)\" = attested N times as a present 3sg in the DCS corpus (prefixed lemmas included). Forms with no such source are under \"not_attested\" (they stay refused). Causatives keep their own meaning (घोषयति \"proclaims\" = speaking) but a causative of a feeling verb is not a feeling (तर्पयति is excluded, must-reject).",
+ "forms": {
+  "अङ्गीकरोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:angi-kr",
+   "en": "to agree to, to accept"
+  },
+  "अटति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:at-1p",
+   "en": "to wander",
+   "pada": "P"
+  },
+  "अतिक्रामति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:ati-kram",
+   "en": "to cross, to transgress"
+  },
+  "अत्ति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "platform:dhatu:ad-2p",
+   "en": "to eat",
+   "pada": "P"
+  },
+  "अधिगच्छति": {
+   "prompts": [
+    "verb:giving",
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:adhi-gam",
+   "en": "to attain, to learn",
+   "note": "\"attains\" (giving/taking) and \"learns\" (knowing)"
+  },
+  "अधितिष्ठति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:adhi-stha",
+   "en": "to stand upon, to preside over"
+  },
+  "अनुकम्पते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "DCS:anukamp(lat3 x4)"
+  },
+  "अनुकरोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:anu-kr",
+   "en": "to imitate"
+  },
+  "अनुगच्छति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:anu-gam",
+   "en": "to follow"
+  },
+  "अनुजानाति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:anu-jna",
+   "en": "to permit"
+  },
+  "अनुतिष्ठति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:anu-stha",
+   "en": "to carry out, to perform"
+  },
+  "अनुधावति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:anu-dhav",
+   "en": "to run after"
+  },
+  "अनुभवति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:anu-bhu",
+   "en": "to experience"
+  },
+  "अनुमन्यते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:anu-man",
+   "en": "to approve, to consent"
+  },
+  "अनुवदति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:anu-vad",
+   "en": "to repeat; to translate"
+  },
+  "अनुस्मरति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:anusmṛ(lat3 x3)"
+  },
+  "अपकरोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:apa-kr",
+   "en": "to harm"
+  },
+  "अपनयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:apa-ni",
+   "en": "to lead away, to remove"
+  },
+  "अपहरति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:apa-hr",
+   "en": "to take away, to steal"
+  },
+  "अपेक्षते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:apa-iks",
+   "en": "to expect, to need"
+  },
+  "अभिदधाति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:abhi-dha",
+   "en": "to say, to name"
+  },
+  "अभिनन्दति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:abhi-nand",
+   "en": "to welcome, to congratulate"
+  },
+  "अभिभवति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:abhi-bhu",
+   "en": "to overpower"
+  },
+  "अभिवदति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DCS:abhivad(lat3 x59)"
+  },
+  "अभिषिञ्चति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:abhi-sic",
+   "en": "to anoint, to consecrate"
+  },
+  "अर्चति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:arc-1p",
+   "en": "to worship",
+   "pada": "P"
+  },
+  "अर्जयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:arj-10u",
+   "en": "to earn, to acquire",
+   "pada": "P"
+  },
+  "अर्जयते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:arj-10u",
+   "en": "to earn, to acquire",
+   "pada": "A"
+  },
+  "अर्पयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "DCS:arpay(lat3 x46)"
+  },
+  "अर्हति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:arh-1p",
+   "en": "to deserve, to be worthy",
+   "pada": "P"
+  },
+  "अलङ्करोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:alam-kr",
+   "en": "to decorate"
+  },
+  "अवगच्छति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:ava-gam",
+   "en": "to understand"
+  },
+  "अवजानाति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ava-jna",
+   "en": "to despise"
+  },
+  "अवतरति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:ava-tr",
+   "en": "to descend, to come down"
+  },
+  "अवधारयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:avadhāray(lat3 x9)"
+  },
+  "अवबुध्यते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:ava-budh",
+   "en": "to understand, to become aware"
+  },
+  "अवमन्यते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ava-man",
+   "en": "to despise, to disrespect"
+  },
+  "अवरोहति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:ava-ruh",
+   "en": "to climb down, to descend"
+  },
+  "अवलोकयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:ava-lok",
+   "en": "to look at"
+  },
+  "अवसीदति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:prefixed:ava-sad",
+   "en": "to sink down, to lose heart"
+  },
+  "अवेक्षते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:ava-iks",
+   "en": "to look at, to look after"
+  },
+  "अश्नाति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "platform:dhatu:as-9p",
+   "en": "to eat",
+   "pada": "P"
+  },
+  "असूयति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "DCS:asūy(lat3 x5)"
+  },
+  "अस्ति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:as-2p",
+   "en": "to be",
+   "pada": "P"
+  },
+  "अस्यति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:as-4p",
+   "en": "to throw",
+   "pada": "P"
+  },
+  "आकर्णयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:AkarRay (lemma; the 3sg is the regular form of the stem)"
+  },
+  "आकर्षति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:a-krs",
+   "en": "to attract, to pull towards"
+  },
+  "आक्रामति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:a-kram",
+   "en": "to attack, to step upon"
+  },
+  "आक्रोशति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DCS:ākruś(lat3 x2)"
+  },
+  "आक्षिपति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:a-ksip",
+   "en": "to object to; to draw away"
+  },
+  "आगच्छति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:a-gam",
+   "en": "to come"
+  },
+  "आचरति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:a-car",
+   "en": "to practise, to behave"
+  },
+  "आदत्ते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:a-da",
+   "en": "to take, to receive"
+  },
+  "आददाति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "DCS:ādā(lat3 x6)"
+  },
+  "आदिशति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:a-dis",
+   "en": "to order, to command"
+  },
+  "आनयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:a-ni",
+   "en": "to bring"
+  },
+  "आपतति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:a-pat",
+   "en": "to rush at; to befall"
+  },
+  "आप्नोति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:ap-5p",
+   "en": "to obtain, to reach",
+   "pada": "P"
+  },
+  "आयाति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:a-ya",
+   "en": "to come"
+  },
+  "आरभते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:a-rabh",
+   "en": "to begin"
+  },
+  "आरोहति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:a-ruh",
+   "en": "to climb, to mount"
+  },
+  "आलपति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DCS:ālap(lat3 x2)"
+  },
+  "आलोकयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:a-lok",
+   "en": "to behold"
+  },
+  "आविशति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:a-vis",
+   "en": "to enter into, to take possession of"
+  },
+  "आस्ते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:aas-2a",
+   "en": "to sit",
+   "pada": "A"
+  },
+  "आस्वादयति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "DCS:āsvāday(lat3 x4)"
+  },
+  "आह": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:bru-2u",
+   "en": "to speak, to say",
+   "pada": "P"
+  },
+  "आहरति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:a-hr",
+   "en": "to fetch, to bring"
+  },
+  "आह्वयति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:a-hve",
+   "en": "to call, to invite"
+  },
+  "इच्छति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:is-6p",
+   "en": "to wish, to want",
+   "pada": "P"
+  },
+  "ईक्षते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:iks-1a",
+   "en": "to see, to look at",
+   "pada": "A"
+  },
+  "ईर्ष्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "DP:01.0588P + DCS:īrṣy(lat3 x1)"
+  },
+  "उच्चरति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DCS:uccar(lat3 x8)"
+  },
+  "उत्तरति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:ut-tr",
+   "en": "to cross over; to come out of the water"
+  },
+  "उत्तिष्ठति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:ut-stha",
+   "en": "to stand up, to get up"
+  },
+  "उत्पतति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:ut-pat",
+   "en": "to fly up, to jump up"
+  },
+  "उत्पद्यते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ut-pad",
+   "en": "to arise, to be produced"
+  },
+  "उत्सृजति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ut-srj",
+   "en": "to give up, to let loose"
+  },
+  "उदीक्षते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:udīkṣ(lat3 x14)"
+  },
+  "उद्गच्छति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:ud-gam",
+   "en": "to rise, to go up"
+  },
+  "उद्घाटयति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ud-ghat",
+   "en": "to open"
+  },
+  "उद्धरति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ud-hr",
+   "en": "to lift out, to rescue"
+  },
+  "उद्भवति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ud-bhu",
+   "en": "to arise, to spring up"
+  },
+  "उद्वहति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ud-vah",
+   "en": "to carry up; to marry"
+  },
+  "उद्विजते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "DCS:udvij(lat3 x37)"
+  },
+  "उन्नयति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ut-ni",
+   "en": "to lift up, to raise"
+  },
+  "उपकरोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:upa-kr",
+   "en": "to help"
+  },
+  "उपगच्छति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:upa-gam",
+   "en": "to approach"
+  },
+  "उपदिशति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:upa-dis",
+   "en": "to teach, to instruct"
+  },
+  "उपनयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "DCS:upanī(lat3 x17)"
+  },
+  "उपयुङ्क्ते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:upa-yuj",
+   "en": "to use"
+  },
+  "उपलभते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:upalabh(lat3 x18)"
+  },
+  "उपवसति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:upa-vas",
+   "en": "to fast"
+  },
+  "उपविशति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:upa-vis",
+   "en": "to sit down"
+  },
+  "उपसर्पति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DCS:upasṛp(lat3 x34)"
+  },
+  "उपहरति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:upa-hr",
+   "en": "to offer, to present"
+  },
+  "उपेक्षते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:upa-iks",
+   "en": "to neglect, to overlook"
+  },
+  "एति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:i-2p",
+   "en": "to go",
+   "pada": "P"
+  },
+  "एधते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:edh-1a",
+   "en": "to grow, to prosper",
+   "pada": "A"
+  },
+  "कथयति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:kath-10u",
+   "en": "to tell, to narrate",
+   "pada": "P"
+  },
+  "कथयते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:kath-10u",
+   "en": "to tell, to narrate",
+   "pada": "A"
+  },
+  "कम्पते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:kamp-1a",
+   "en": "to tremble, to shake",
+   "pada": "A",
+   "note": "कपि चलने: trembling is motion, not feeling"
+  },
+  "करोति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:kr-8u",
+   "en": "to do, to make",
+   "pada": "P"
+  },
+  "कर्षति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:krs-1p",
+   "en": "to pull, to drag",
+   "pada": "P"
+  },
+  "काङ्क्षति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:kanks-1p",
+   "en": "to desire",
+   "pada": "P"
+  },
+  "कामयते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "DP:01.0511A + DCS:kāmay(lat3 x137)"
+  },
+  "काशते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:kas-1a",
+   "en": "to shine (with प्र: प्रकाशते)",
+   "pada": "A"
+  },
+  "किरति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:kr-6p",
+   "en": "to scatter",
+   "pada": "P"
+  },
+  "कुप्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:kup-4p",
+   "en": "to be angry",
+   "pada": "P"
+  },
+  "कुरुते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:kr-8u",
+   "en": "to do, to make",
+   "pada": "A"
+  },
+  "कूजति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:kuj-1p",
+   "en": "to coo, to warble",
+   "pada": "P"
+  },
+  "कूर्दते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:kurd-1a",
+   "en": "to jump",
+   "pada": "A"
+  },
+  "कृन्तति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:krt-6p",
+   "en": "to cut",
+   "pada": "P"
+  },
+  "कृषति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:krs-6u",
+   "en": "to plough",
+   "pada": "P"
+  },
+  "कृषते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:krs-6u",
+   "en": "to plough",
+   "pada": "A"
+  },
+  "क्रन्दति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:krand-1p",
+   "en": "to cry out",
+   "pada": "P"
+  },
+  "क्रमते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DP:01.0545A + DCS:kram(lat3 x62)"
+  },
+  "क्रामति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:kram-1p",
+   "en": "to step, to stride",
+   "pada": "P"
+  },
+  "क्राम्यति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:kram-1p",
+   "en": "to step, to stride",
+   "pada": "P"
+  },
+  "क्रीडति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:krid-1p",
+   "en": "to play",
+   "pada": "P"
+  },
+  "क्रीणाति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:kri-9u",
+   "en": "to buy",
+   "pada": "P",
+   "note": "buys = taking"
+  },
+  "क्रीणीते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:kri-9u",
+   "en": "to buy",
+   "pada": "A"
+  },
+  "क्रुध्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:krudh-4p",
+   "en": "to be angry",
+   "pada": "P"
+  },
+  "क्रोशति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DP:01.0992P + DCS:kruś(lat3 x5)"
+  },
+  "क्षमते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:ksam-1a",
+   "en": "to forgive, to endure",
+   "pada": "A"
+  },
+  "क्षालयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:ksal-10u",
+   "en": "to wash",
+   "pada": "P"
+  },
+  "क्षालयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:ksal-10u",
+   "en": "to wash",
+   "pada": "A"
+  },
+  "क्षिपति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:ksip-6u",
+   "en": "to throw",
+   "pada": "P"
+  },
+  "क्षिपते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:ksip-6u",
+   "en": "to throw",
+   "pada": "A"
+  },
+  "खनति": {
+   "prompts": [],
+   "evidence": "platform:vocab:khanati",
+   "en": "digs"
+  },
+  "खादति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "platform:dhatu:khad-1p",
+   "en": "to eat",
+   "pada": "P"
+  },
+  "खिद्यते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:khid-4a",
+   "en": "to be sad, to be distressed",
+   "pada": "A"
+  },
+  "खेलति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:khel-1p",
+   "en": "to play",
+   "pada": "P"
+  },
+  "गच्छति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:gam-1p",
+   "en": "to go",
+   "pada": "P"
+  },
+  "गणयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:gan-10u",
+   "en": "to count",
+   "pada": "P"
+  },
+  "गणयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:gan-10u",
+   "en": "to count",
+   "pada": "A"
+  },
+  "गदति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DP:01.0054P"
+  },
+  "गर्जति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:garj-1p",
+   "en": "to roar",
+   "pada": "P"
+  },
+  "गायति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:gai-1p",
+   "en": "to sing",
+   "pada": "P"
+  },
+  "गृह्णाति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:grah-9u",
+   "en": "to take, to grasp",
+   "pada": "P"
+  },
+  "गृह्णीते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:grah-9u",
+   "en": "to take, to grasp",
+   "pada": "A"
+  },
+  "ग्रसते": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "DP:01.0717A + DCS:gras(lat3 x107)"
+  },
+  "ग्लायति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "DP:01.1051P + DCS:glā(lat3 x12)"
+  },
+  "घाटयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:ghat-10u",
+   "en": "to put together; (with उद्) to open",
+   "pada": "P"
+  },
+  "घाटयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:ghat-10u",
+   "en": "to put together; (with उद्) to open",
+   "pada": "A"
+  },
+  "घोषयति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:ghus-10u",
+   "en": "to proclaim, to announce",
+   "pada": "P"
+  },
+  "घोषयते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:ghus-10u",
+   "en": "to proclaim, to announce",
+   "pada": "A"
+  },
+  "चरति": {
+   "prompts": [
+    "verb:eating",
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:car-1p",
+   "en": "to move about; to graze",
+   "pada": "P",
+   "note": "\"moves about\" and \"grazes\""
+  },
+  "चर्वति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "DP:01.0660P"
+  },
+  "चलति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:cal-1p",
+   "en": "to move, to walk",
+   "pada": "P"
+  },
+  "चिनुते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:ci-5u",
+   "en": "to gather, to collect",
+   "pada": "A"
+  },
+  "चिनोति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:ci-5u",
+   "en": "to gather, to collect",
+   "pada": "P"
+  },
+  "चिन्तयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:cint-10u",
+   "en": "to think",
+   "pada": "P"
+  },
+  "चिन्तयते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:cint-10u",
+   "en": "to think",
+   "pada": "A"
+  },
+  "चूषति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "DP:01.0767P + DCS:cūṣ(lat3 x1)"
+  },
+  "चेतति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DP:01.0039P + DCS:cit(lat3 x13)"
+  },
+  "चेष्टते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:cest-1a",
+   "en": "to act, to make an effort",
+   "pada": "A"
+  },
+  "चोरयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:cur-10u",
+   "en": "to steal",
+   "pada": "P",
+   "note": "steals = taking"
+  },
+  "चोरयते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:cur-10u",
+   "en": "to steal",
+   "pada": "A"
+  },
+  "छिनत्ति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:chid-7u",
+   "en": "to cut",
+   "pada": "P"
+  },
+  "छिन्ते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:chid-7u",
+   "en": "to cut",
+   "pada": "A"
+  },
+  "छिन्त्ते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:chid-7u",
+   "en": "to cut",
+   "pada": "A"
+  },
+  "जपति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:jap-1p",
+   "en": "to mutter, to repeat (a mantra)",
+   "pada": "P"
+  },
+  "जयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:ji-1p",
+   "en": "to conquer, to win",
+   "pada": "P"
+  },
+  "जल्पति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DP:01.0464P + DCS:jalp(lat3 x12)"
+  },
+  "जहाति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:ha-3p",
+   "en": "to abandon",
+   "pada": "P"
+  },
+  "जागर्ति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:jagr-2p",
+   "en": "to be awake",
+   "pada": "P"
+  },
+  "जानाति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:jna-9p",
+   "en": "to know",
+   "pada": "P"
+  },
+  "जानीते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DP:09.0043A + DCS:jñā(lat3 x44)",
+   "note": "Ā of ज्ञा (DP 09.0043A)"
+  },
+  "जायते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:jan-4a",
+   "en": "to be born, to arise",
+   "pada": "A"
+  },
+  "जिघ्रति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:ghra-1p",
+   "en": "to smell",
+   "pada": "P"
+  },
+  "जीवति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:jiv-1p",
+   "en": "to live",
+   "pada": "P"
+  },
+  "जुहोति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:hu-3p",
+   "en": "to offer (into the fire)",
+   "pada": "P",
+   "note": "offers (into the fire)"
+  },
+  "जेमति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "DP:01.0544P"
+  },
+  "ज्वलति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:jval-1p",
+   "en": "to burn, to blaze",
+   "pada": "P"
+  },
+  "डयते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DP:01.1123A",
+   "note": "डीङ् विहायसा गतौ (DP 01.1123 Ā) \"flies\""
+  },
+  "तनुते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tan-8u",
+   "en": "to stretch, to spread",
+   "pada": "A"
+  },
+  "तनोति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tan-8u",
+   "en": "to stretch, to spread",
+   "pada": "P"
+  },
+  "तपति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tap-1p",
+   "en": "to heat; to practise austerity",
+   "pada": "P"
+  },
+  "तरति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:tr-1p",
+   "en": "to cross, to swim",
+   "pada": "P"
+  },
+  "ताडयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tad-10u",
+   "en": "to beat, to strike",
+   "pada": "P"
+  },
+  "ताडयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tad-10u",
+   "en": "to beat, to strike",
+   "pada": "A"
+  },
+  "तिरस्करोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:tiras-kr",
+   "en": "to scorn, to disregard"
+  },
+  "तिष्ठति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:stha-1p",
+   "en": "to stand, to stay",
+   "pada": "P"
+  },
+  "तुदति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tud-6u",
+   "en": "to strike, to hurt",
+   "pada": "P"
+  },
+  "तुदते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tud-6u",
+   "en": "to strike, to hurt",
+   "pada": "A"
+  },
+  "तुष्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:tus-4p",
+   "en": "to be pleased",
+   "pada": "P"
+  },
+  "तृप्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:trp-4p",
+   "en": "to be satisfied",
+   "pada": "P"
+  },
+  "तोलयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tul-10u",
+   "en": "to weigh",
+   "pada": "P"
+  },
+  "तोलयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tul-10u",
+   "en": "to weigh",
+   "pada": "A"
+  },
+  "त्यजति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:tyaj-1p",
+   "en": "to abandon, to give up",
+   "pada": "P"
+  },
+  "त्वरते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:tvar-1a",
+   "en": "to hurry",
+   "pada": "A"
+  },
+  "दण्डयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dand-10u",
+   "en": "to punish",
+   "pada": "P"
+  },
+  "दण्डयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dand-10u",
+   "en": "to punish",
+   "pada": "A"
+  },
+  "दत्ते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:da-3u",
+   "en": "to give",
+   "pada": "A"
+  },
+  "ददते": {
+   "prompts": [],
+   "evidence": "DP:01.0017A + DCS:dā(lat3 x9)",
+   "note": "3sg Ā of the rare root दद् (DP 01.0017A); every learner reads it as 3pl of दा: refused (must-reject)"
+  },
+  "ददाति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:da-3u",
+   "en": "to give",
+   "pada": "P"
+  },
+  "दधाति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dha-3u",
+   "en": "to put, to hold",
+   "pada": "P"
+  },
+  "दयते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "DP:01.0553A/01.1117A + DCS:day(lat3 x12)"
+  },
+  "दर्शयति": {
+   "prompts": [],
+   "evidence": "platform:vocab:darsayati",
+   "en": "shows"
+  },
+  "दशति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dams-1p",
+   "en": "to bite",
+   "pada": "P"
+  },
+  "दहति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dah-1p",
+   "en": "to burn",
+   "pada": "P"
+  },
+  "दाशति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "DP:01.1025P + DCS:dāś(lat3 x6)"
+  },
+  "दिशति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dis-6u",
+   "en": "to point out, to show",
+   "pada": "P"
+  },
+  "दिशते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dis-6u",
+   "en": "to point out, to show",
+   "pada": "A"
+  },
+  "दीप्यते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dip-4a",
+   "en": "to shine, to blaze",
+   "pada": "A"
+  },
+  "दीव्यति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:div-4p",
+   "en": "to play (dice); to shine",
+   "pada": "P"
+  },
+  "दुग्धे": {
+   "prompts": [],
+   "evidence": "platform:dhatu:duh-2u",
+   "en": "to milk",
+   "pada": "A"
+  },
+  "दोग्धि": {
+   "prompts": [],
+   "evidence": "platform:dhatu:duh-2u",
+   "en": "to milk",
+   "pada": "P"
+  },
+  "द्विष्टे": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:dvis-2u",
+   "en": "to hate",
+   "pada": "A"
+  },
+  "द्वेष्टि": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:dvis-2u",
+   "en": "to hate",
+   "pada": "P"
+  },
+  "धत्ते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dha-3u",
+   "en": "to put, to hold",
+   "pada": "A"
+  },
+  "धयति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "DP:01.1050P + DCS:dhā(lat3 x13)"
+  },
+  "धरति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dhr-1u",
+   "en": "to hold, to bear",
+   "pada": "P"
+  },
+  "धरते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:dhr-1u",
+   "en": "to hold, to bear",
+   "pada": "A"
+  },
+  "धारयति": {
+   "prompts": [],
+   "evidence": "platform:vocab:dharayati",
+   "en": "wears, holds"
+  },
+  "धावति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:dhav-1p",
+   "en": "to run",
+   "pada": "P"
+  },
+  "धावते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DP:01.0685A + DCS:dhāv(lat3 x12)",
+   "note": "DP 01.0685 Ā (धावु गतिशुद्ध्योः)"
+  },
+  "ध्यायति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:dhyai-1p",
+   "en": "to meditate, to think of",
+   "pada": "P"
+  },
+  "नदति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DP:01.0056P/10.0309P + DCS:nad(lat3 x7)"
+  },
+  "नन्दति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:nand-1p",
+   "en": "to rejoice",
+   "pada": "P"
+  },
+  "नमति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:nam-1p",
+   "en": "to bow, to salute",
+   "pada": "P"
+  },
+  "नमस्करोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:namas-kr",
+   "en": "to salute, to bow to"
+  },
+  "नयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:ni-1u",
+   "en": "to lead, to take along",
+   "pada": "P"
+  },
+  "नयते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:ni-1u",
+   "en": "to lead, to take along",
+   "pada": "A"
+  },
+  "नश्यति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:nas-4p",
+   "en": "to perish, to be lost",
+   "pada": "P"
+  },
+  "निःसरति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DCS:niḥsṛ(lat3 x12)"
+  },
+  "निक्षिपति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ni-ksip",
+   "en": "to put down, to deposit"
+  },
+  "निगदति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DCS:nigad(lat3 x1)"
+  },
+  "निदधाति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ni-dha",
+   "en": "to put down, to deposit"
+  },
+  "निन्दति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:nind-1p",
+   "en": "to blame",
+   "pada": "P"
+  },
+  "निपतति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:ni-pat",
+   "en": "to fall down"
+  },
+  "निभालयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:nibhālay(lat3 x1)"
+  },
+  "नियुङ्क्ते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ni-yuj",
+   "en": "to appoint, to employ"
+  },
+  "निरीक्षते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:nir-iks",
+   "en": "to observe, to look at closely"
+  },
+  "निर्गच्छति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:nir-gam",
+   "en": "to go out"
+  },
+  "निर्दिशति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:nir-dis",
+   "en": "to point out, to specify"
+  },
+  "निर्याति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:nir-ya",
+   "en": "to go out"
+  },
+  "निवर्तते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:ni-vrt",
+   "en": "to turn back, to cease"
+  },
+  "निवसति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ni-vas",
+   "en": "to dwell, to live (in)"
+  },
+  "निश्चिनोति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:nis-ci",
+   "en": "to ascertain, to decide"
+  },
+  "निषीदति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:ni-sad",
+   "en": "to sit down"
+  },
+  "नृत्यति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:nrt-4p",
+   "en": "to dance",
+   "pada": "P"
+  },
+  "पचति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pac-1u",
+   "en": "to cook",
+   "pada": "P"
+  },
+  "पचते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pac-1u",
+   "en": "to cook",
+   "pada": "A"
+  },
+  "पठति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:path-1p",
+   "en": "to read, to study",
+   "pada": "P",
+   "note": "पठ व्यक्तायां वाचि: \"reads aloud, recites\" = speaking; not knowing (review-sa-kind P1-6)"
+  },
+  "पतति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:pat-1p",
+   "en": "to fall",
+   "pada": "P"
+  },
+  "पद्यते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:pad-4a",
+   "en": "to go, to attain",
+   "pada": "A"
+  },
+  "पराभवति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:para-bhu",
+   "en": "to defeat"
+  },
+  "परिगणयति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pari-gan",
+   "en": "to count up, to reckon"
+  },
+  "परिणयति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pari-ni",
+   "en": "to marry; to lead round"
+  },
+  "परित्यजति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pari-tyaj",
+   "en": "to abandon, to give up"
+  },
+  "परिदधाति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pari-dha",
+   "en": "to put on (clothes), to wear"
+  },
+  "परिपालयति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pari-pal",
+   "en": "to protect, to maintain"
+  },
+  "परिभवति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pari-bhu",
+   "en": "to insult, to despise"
+  },
+  "परिवर्तते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pari-vrt",
+   "en": "to turn round, to change"
+  },
+  "परिवेषयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:vocab:parivesayati",
+   "en": "serves (food)"
+  },
+  "परिहरति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pari-hr",
+   "en": "to avoid"
+  },
+  "परीक्षते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:pari-iks",
+   "en": "to examine, to test"
+  },
+  "पश्यति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:drs-1p",
+   "en": "to see",
+   "pada": "P"
+  },
+  "पाठयति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:vocab:pathayati",
+   "en": "teaches"
+  },
+  "पालयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pal-10u",
+   "en": "to protect, to look after",
+   "pada": "P"
+  },
+  "पालयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pal-10u",
+   "en": "to protect, to look after",
+   "pada": "A"
+  },
+  "पिनष्टि": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pis-7p",
+   "en": "to grind",
+   "pada": "P"
+  },
+  "पिबति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "platform:dhatu:pa-1p",
+   "en": "to drink",
+   "pada": "P"
+  },
+  "पीडयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pid-10u",
+   "en": "to oppress, to hurt",
+   "pada": "P"
+  },
+  "पीडयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pid-10u",
+   "en": "to oppress, to hurt",
+   "pada": "A"
+  },
+  "पुनाति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pu-9u",
+   "en": "to purify",
+   "pada": "P"
+  },
+  "पुनीते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pu-9u",
+   "en": "to purify",
+   "pada": "A"
+  },
+  "पुरस्करोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:puras-kr",
+   "en": "to honour, to place in front"
+  },
+  "पुष्यति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:pus-4p",
+   "en": "to nourish, to thrive",
+   "pada": "P"
+  },
+  "पूजयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:puj-10u",
+   "en": "to worship, to honour",
+   "pada": "P"
+  },
+  "पूजयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:puj-10u",
+   "en": "to worship, to honour",
+   "pada": "A"
+  },
+  "पृच्छति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:prach-6p",
+   "en": "to ask",
+   "pada": "P"
+  },
+  "प्रकाशते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-kas",
+   "en": "to shine, to become visible"
+  },
+  "प्रक्षालयति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-ksal",
+   "en": "to wash"
+  },
+  "प्रक्षिपति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-ksip",
+   "en": "to throw in"
+  },
+  "प्रचलति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:pra-cal",
+   "en": "to set out; to be in motion"
+  },
+  "प्रणमति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-nam",
+   "en": "to bow down, to salute"
+  },
+  "प्रणश्यति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-nas",
+   "en": "to be lost, to disappear"
+  },
+  "प्रतिकरोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:prati-kr",
+   "en": "to counteract, to requite"
+  },
+  "प्रतिगृह्णाति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "DCS:pratigrah(lat3 x167)"
+  },
+  "प्रतिददाति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "DCS:pratidā(lat3 x4)"
+  },
+  "प्रतिपद्यते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:prati-pad",
+   "en": "to reach; to accept, to understand"
+  },
+  "प्रतिपालयति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:prati-pal",
+   "en": "to wait for; to protect"
+  },
+  "प्रतिवदति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:prati-vad",
+   "en": "to reply"
+  },
+  "प्रतिष्ठते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DCS:prasthā(lat3 x4)"
+  },
+  "प्रतीक्षते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:prati-iks",
+   "en": "to wait for"
+  },
+  "प्रत्यभिजानाति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:pratyabhijñā(lat3 x4)"
+  },
+  "प्रत्यागच्छति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:praty-a-gam",
+   "en": "to come back, to return"
+  },
+  "प्रददाति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:pra-da",
+   "en": "to give, to bestow"
+  },
+  "प्रधावति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:pra-dhav",
+   "en": "to run forth"
+  },
+  "प्रबुध्यते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-budh",
+   "en": "to wake up"
+  },
+  "प्रभवति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-bhu",
+   "en": "to arise; to be able, to prevail"
+  },
+  "प्रयच्छति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:pra-yam",
+   "en": "to give, to offer"
+  },
+  "प्रयतते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-yat",
+   "en": "to endeavour, to try hard"
+  },
+  "प्रयाति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:pra-ya",
+   "en": "to set out"
+  },
+  "प्रयुङ्क्ते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-yuj",
+   "en": "to employ, to use"
+  },
+  "प्रवदति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DCS:pravad(lat3 x4)"
+  },
+  "प्रवर्तते": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-vrt",
+   "en": "to proceed, to set about"
+  },
+  "प्रवसति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:pra-vas",
+   "en": "to live abroad, to go on a journey"
+  },
+  "प्रवहति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:pra-vah",
+   "en": "to flow forth"
+  },
+  "प्रविशति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:pra-vis",
+   "en": "to enter"
+  },
+  "प्रशंसति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:pra-sams",
+   "en": "to praise"
+  },
+  "प्रसीदति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:prefixed:pra-sad",
+   "en": "to be pleased, to become clear"
+  },
+  "प्रहरति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:pra-hr",
+   "en": "to strike, to attack"
+  },
+  "प्राप्नोति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:pra-ap",
+   "en": "to obtain, to reach"
+  },
+  "प्रेक्षते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:prekṣ(lat3 x51)"
+  },
+  "प्रेषयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:vocab:presayati",
+   "en": "sends"
+  },
+  "प्लवते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DP:01.1112A + DCS:plu(lat3 x27)"
+  },
+  "फलति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:phal-1p",
+   "en": "to bear fruit",
+   "pada": "P"
+  },
+  "बध्नाति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bandh-9p",
+   "en": "to bind, to tie",
+   "pada": "P"
+  },
+  "बिभर्ति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:bhr-3u",
+   "en": "to bear, to support",
+   "pada": "P",
+   "note": "\"bears, supports\": weakest member of giving"
+  },
+  "बिभृते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:bhr-3u",
+   "en": "to bear, to support",
+   "pada": "A"
+  },
+  "बिभेति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:bhi-3p",
+   "en": "to fear",
+   "pada": "P"
+  },
+  "बुध्यते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:budh-4a",
+   "en": "to know, to awaken",
+   "pada": "A"
+  },
+  "बोधति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:budh-1p",
+   "en": "to know, to understand",
+   "pada": "P"
+  },
+  "ब्रवीति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:bru-2u",
+   "en": "to speak, to say",
+   "pada": "P"
+  },
+  "ब्रूते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:bru-2u",
+   "en": "to speak, to say",
+   "pada": "A"
+  },
+  "भक्षयति": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "platform:dhatu:bhaks-10u",
+   "en": "to eat",
+   "pada": "P"
+  },
+  "भक्षयते": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "platform:dhatu:bhaks-10u",
+   "en": "to eat",
+   "pada": "A"
+  },
+  "भजति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bhaj-1u",
+   "en": "to worship, to share",
+   "pada": "P"
+  },
+  "भजते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bhaj-1u",
+   "en": "to worship, to share",
+   "pada": "A"
+  },
+  "भणति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DP:01.0515P + DCS:bhaṇ(lat3 x1)"
+  },
+  "भरति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "DP:01.1045P + DCS:bhṛ(lat3 x18)"
+  },
+  "भवति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bhu-1p",
+   "en": "to be, to become",
+   "pada": "P"
+  },
+  "भाषते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:bhas-1a",
+   "en": "to speak",
+   "pada": "A"
+  },
+  "भिनत्ति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bhid-7u",
+   "en": "to split, to break",
+   "pada": "P"
+  },
+  "भिन्ते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bhid-7u",
+   "en": "to split, to break",
+   "pada": "A"
+  },
+  "भिन्त्ते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bhid-7u",
+   "en": "to split, to break",
+   "pada": "A"
+  },
+  "भुङ्क्ते": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "platform:dhatu:bhuj-7u",
+   "en": "to eat, to enjoy (ātmanepada); to protect (parasmaipada)",
+   "pada": "A"
+  },
+  "भुनक्ति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bhuj-7u",
+   "en": "to eat, to enjoy (ātmanepada); to protect (parasmaipada)",
+   "pada": "P",
+   "note": "platform glosses it \"to eat\", but by P. 1.3.66 (भुजोऽनवने) √भुज् \"eat\" is Ātmanepada (भुङ्क्ते); भुनक्ति means \"protects\": not an eating verb"
+  },
+  "भूषयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bhus-10u",
+   "en": "to adorn, to decorate",
+   "pada": "P"
+  },
+  "भूषयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:bhus-10u",
+   "en": "to adorn, to decorate",
+   "pada": "A"
+  },
+  "भ्रमति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:bhram-1p",
+   "en": "to wander, to roam",
+   "pada": "P"
+  },
+  "मन्यते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:man-4a",
+   "en": "to think, to consider",
+   "pada": "A"
+  },
+  "मार्गयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:marg-10u",
+   "en": "to seek, to search",
+   "pada": "P"
+  },
+  "मार्गयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:marg-10u",
+   "en": "to seek, to search",
+   "pada": "A"
+  },
+  "मिमीते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:ma-3a",
+   "en": "to measure",
+   "pada": "A"
+  },
+  "मिलति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:mil-6p",
+   "en": "to meet, to join",
+   "pada": "P"
+  },
+  "मुञ्चति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:muc-6u",
+   "en": "to release, to free",
+   "pada": "P"
+  },
+  "मुञ्चते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:muc-6u",
+   "en": "to release, to free",
+   "pada": "A"
+  },
+  "मुष्णाति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "DP:09.0066P + DCS:muṣ(lat3 x30)"
+  },
+  "मुह्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:muh-4p",
+   "en": "to be confused, to be deluded",
+   "pada": "P"
+  },
+  "मोदते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:mud-1a",
+   "en": "to rejoice, to be glad",
+   "pada": "A"
+  },
+  "म्रियते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:mr-6a",
+   "en": "to die",
+   "pada": "A"
+  },
+  "यच्छति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:yam-1p",
+   "en": "to restrain; (with प्र) to give",
+   "pada": "P"
+  },
+  "यजति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:yaj-1u",
+   "en": "to sacrifice, to worship",
+   "pada": "P"
+  },
+  "यजते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:yaj-1u",
+   "en": "to sacrifice, to worship",
+   "pada": "A"
+  },
+  "यतते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:yat-1a",
+   "en": "to strive, to try",
+   "pada": "A"
+  },
+  "याचति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:yac-1u",
+   "en": "to ask for, to beg",
+   "pada": "P"
+  },
+  "याचते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:yac-1u",
+   "en": "to ask for, to beg",
+   "pada": "A"
+  },
+  "याति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:ya-2p",
+   "en": "to go",
+   "pada": "P"
+  },
+  "युङ्क्ते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:yuj-7u",
+   "en": "to join, to yoke",
+   "pada": "A"
+  },
+  "युध्यते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:yudh-4a",
+   "en": "to fight",
+   "pada": "A"
+  },
+  "युनक्ति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:yuj-7u",
+   "en": "to join, to yoke",
+   "pada": "P"
+  },
+  "रक्षति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:raks-1p",
+   "en": "to protect",
+   "pada": "P"
+  },
+  "रचयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:rac-10u",
+   "en": "to compose, to arrange",
+   "pada": "P"
+  },
+  "रचयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:rac-10u",
+   "en": "to compose, to arrange",
+   "pada": "A"
+  },
+  "रभते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:rabh-1a",
+   "en": "to begin (with आ: आरभते)",
+   "pada": "A"
+  },
+  "रमते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:ram-1a",
+   "en": "to delight, to enjoy",
+   "pada": "A"
+  },
+  "रुणद्धि": {
+   "prompts": [],
+   "evidence": "platform:dhatu:rudh-7u",
+   "en": "to obstruct, to stop",
+   "pada": "P"
+  },
+  "रुन्द्धे": {
+   "prompts": [],
+   "evidence": "platform:dhatu:rudh-7u",
+   "en": "to obstruct, to stop",
+   "pada": "A"
+  },
+  "रुन्धे": {
+   "prompts": [],
+   "evidence": "platform:dhatu:rudh-7u",
+   "en": "to obstruct, to stop",
+   "pada": "A"
+  },
+  "रोचते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:ruc-1a",
+   "en": "to please, to be liked",
+   "pada": "A"
+  },
+  "रोदिति": {
+   "prompts": [
+    "verb:feeling",
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:rud-2p",
+   "en": "to weep",
+   "pada": "P",
+   "note": "weeping: a sound and a feeling"
+  },
+  "रोहति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:ruh-1p",
+   "en": "to grow, to climb",
+   "pada": "P"
+  },
+  "रौति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DP:02.0028P + DCS:ru(lat3 x10)"
+  },
+  "लङ्घयति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DP:10.0291P/10.0327P + DCS:laṅghay(lat3 x1)"
+  },
+  "लज्जते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:lajj-6a",
+   "en": "to be ashamed, to be shy",
+   "pada": "A"
+  },
+  "लपति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DP:01.0468P + DCS:lap(lat3 x1)"
+  },
+  "लभते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:labh-1a",
+   "en": "to get, to obtain",
+   "pada": "A"
+  },
+  "लम्बते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:lamb-1a",
+   "en": "to hang down",
+   "pada": "A"
+  },
+  "लिखति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:likh-6p",
+   "en": "to write",
+   "pada": "P"
+  },
+  "लिम्पति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:lip-6u",
+   "en": "to smear, to anoint",
+   "pada": "P"
+  },
+  "लिम्पते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:lip-6u",
+   "en": "to smear, to anoint",
+   "pada": "A"
+  },
+  "लुभ्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:lubh-4p",
+   "en": "to covet, to be greedy",
+   "pada": "P"
+  },
+  "लेढि": {
+   "prompts": [
+    "verb:eating"
+   ],
+   "evidence": "DP:02.0006P + DCS:lih(lat3 x4)"
+  },
+  "लोकयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:lok-10u",
+   "en": "to look, to see",
+   "pada": "P"
+  },
+  "लोकयते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:lok-10u",
+   "en": "to look, to see",
+   "pada": "A"
+  },
+  "वक्ति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DP:02.0058P + DCS:vac(lat3 x92)"
+  },
+  "वदति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:vad-1p",
+   "en": "to speak, to say",
+   "pada": "P"
+  },
+  "वन्दते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:vand-1a",
+   "en": "to salute, to praise",
+   "pada": "A"
+  },
+  "वपति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:vap-1u",
+   "en": "to sow",
+   "pada": "P"
+  },
+  "वपते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:vap-1u",
+   "en": "to sow",
+   "pada": "A"
+  },
+  "वर्णयति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:varn-10u",
+   "en": "to describe",
+   "pada": "P"
+  },
+  "वर्णयते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:varn-10u",
+   "en": "to describe",
+   "pada": "A"
+  },
+  "वर्तते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:vrt-1a",
+   "en": "to be, to exist, to happen",
+   "pada": "A"
+  },
+  "वर्धते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:vrdh-1a",
+   "en": "to grow, to increase",
+   "pada": "A"
+  },
+  "वसति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:vas-1p",
+   "en": "to dwell, to live",
+   "pada": "P"
+  },
+  "वहति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:vah-1u",
+   "en": "to carry, to flow",
+   "pada": "P"
+  },
+  "वहते": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:vah-1u",
+   "en": "to carry, to flow",
+   "pada": "A"
+  },
+  "वाञ्छति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:vanch-1p",
+   "en": "to wish",
+   "pada": "P"
+  },
+  "विकरोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:vi-kr",
+   "en": "to alter, to change"
+  },
+  "विक्रीणीते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:vi-kri",
+   "en": "to sell"
+  },
+  "विक्षिपति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:vi-ksip",
+   "en": "to scatter"
+  },
+  "विचरति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:vi-car",
+   "en": "to wander about"
+  },
+  "विचलति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:vi-cal",
+   "en": "to waver, to move away"
+  },
+  "विचारयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:vicāray(lat3 x5)"
+  },
+  "विचिन्तयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:vi-cint",
+   "en": "to consider, to reflect on"
+  },
+  "विजानाति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:vi-jna",
+   "en": "to know well, to discern"
+  },
+  "वितरति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:vi-tr",
+   "en": "to distribute, to bestow"
+  },
+  "विदधाति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:vi-dha",
+   "en": "to arrange, to do, to prescribe"
+  },
+  "विद्यते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:vid-4a",
+   "en": "to exist, to be found",
+   "pada": "A"
+  },
+  "विनश्यति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:vi-nas",
+   "en": "to perish, to be destroyed"
+  },
+  "विन्दति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:vid-6u",
+   "en": "to find, to obtain",
+   "pada": "P"
+  },
+  "विन्दते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:vid-6u",
+   "en": "to find, to obtain",
+   "pada": "A"
+  },
+  "विरचयति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:vi-rac",
+   "en": "to compose"
+  },
+  "विलपति": {
+   "prompts": [
+    "verb:feeling",
+    "verb:speaking"
+   ],
+   "evidence": "DCS:vilap(lat3 x11)",
+   "note": "laments: speaking and feeling"
+  },
+  "विलिखति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:vi-likh",
+   "en": "to scratch, to draw"
+  },
+  "विलोकयति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:vi-lok",
+   "en": "to look at, to observe"
+  },
+  "विशति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:dhatu:vis-6p",
+   "en": "to enter",
+   "pada": "P"
+  },
+  "विश्राम्यति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:vi-sram",
+   "en": "to rest"
+  },
+  "विषीदति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:prefixed:vi-sad",
+   "en": "to despair, to be dejected"
+  },
+  "विसृजति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:vi-srj",
+   "en": "to send away, to let go"
+  },
+  "विस्मरति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:vi-smr",
+   "en": "to forget"
+  },
+  "विहरति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:vi-hr",
+   "en": "to roam, to enjoy oneself"
+  },
+  "वीक्षते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "DCS:vīkṣ(lat3 x38)"
+  },
+  "वृणुते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:vr-5u",
+   "en": "to choose; to cover",
+   "pada": "A"
+  },
+  "वृणोति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:vr-5u",
+   "en": "to choose; to cover",
+   "pada": "P"
+  },
+  "वेत्ति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:vid-2p",
+   "en": "to know",
+   "pada": "P"
+  },
+  "व्याहरति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:vy-a-hr",
+   "en": "to utter, to speak"
+  },
+  "व्रजति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DP:01.0286P + DCS:vraj(lat3 x107)"
+  },
+  "शंसति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:sams-1p",
+   "en": "to praise (with प्र: प्रशंसति)",
+   "pada": "P"
+  },
+  "शक्नोति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sak-5p",
+   "en": "to be able",
+   "pada": "P"
+  },
+  "शङ्कते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:sank-1a",
+   "en": "to doubt, to suspect",
+   "pada": "A"
+  },
+  "शपति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DP:01.1155P + DCS:śap(lat3 x11)"
+  },
+  "शाम्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:sam-4p",
+   "en": "to become calm",
+   "pada": "P"
+  },
+  "शास्ति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:sas-2p",
+   "en": "to rule, to instruct",
+   "pada": "P"
+  },
+  "शिक्षते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:siks-1a",
+   "en": "to learn",
+   "pada": "A"
+  },
+  "शुध्यति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sudh-4p",
+   "en": "to become pure",
+   "pada": "P"
+  },
+  "शुष्यति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sus-4p",
+   "en": "to dry up",
+   "pada": "P"
+  },
+  "शृणोति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:sru-1p",
+   "en": "to hear, to listen",
+   "pada": "P"
+  },
+  "शेते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:si-2a",
+   "en": "to lie down, to sleep",
+   "pada": "A"
+  },
+  "शोचति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:suc-1p",
+   "en": "to grieve",
+   "pada": "P"
+  },
+  "शोभते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:subh-1a",
+   "en": "to shine, to look beautiful",
+   "pada": "A"
+  },
+  "श्रयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sri-1u",
+   "en": "to resort to",
+   "pada": "P"
+  },
+  "श्रयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sri-1u",
+   "en": "to resort to",
+   "pada": "A"
+  },
+  "श्राम्यति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sram-4p",
+   "en": "to be tired, to toil",
+   "pada": "P"
+  },
+  "संरक्षति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-raks",
+   "en": "to protect, to preserve"
+  },
+  "संहरति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-hr",
+   "en": "to withdraw, to destroy"
+  },
+  "सङ्क्षिपति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-ksip",
+   "en": "to abridge, to shorten"
+  },
+  "सञ्चरति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:sam-car",
+   "en": "to move about"
+  },
+  "सञ्चिनोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-ci",
+   "en": "to accumulate"
+  },
+  "सत्करोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sat-kr",
+   "en": "to honour, to treat well"
+  },
+  "सन्तरति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:sam-tr",
+   "en": "to cross over"
+  },
+  "सन्तुष्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:prefixed:sam-tus",
+   "en": "to be content"
+  },
+  "सन्दधाति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-dha",
+   "en": "to join, to put together"
+  },
+  "सन्दिशति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:prefixed:sam-dis",
+   "en": "to send word, to instruct"
+  },
+  "समर्पयति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "DCS:samarpay(lat3 x2)"
+  },
+  "समागच्छति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "platform:prefixed:sam-a-gam",
+   "en": "to come together, to assemble"
+  },
+  "समाचरति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-a-car",
+   "en": "to practise, to do"
+  },
+  "समाप्नोति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-ap",
+   "en": "to obtain fully; to complete"
+  },
+  "समीक्षते": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:prefixed:sam-iks",
+   "en": "to consider, to look at closely"
+  },
+  "सम्पूजयति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-puj",
+   "en": "to honour greatly"
+  },
+  "सम्भवति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-bhu",
+   "en": "to be possible, to arise"
+  },
+  "सम्भाषते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "DCS:sambhāṣ(lat3 x3)"
+  },
+  "सम्मार्जयति": {
+   "prompts": [],
+   "evidence": "platform:vocab:sammarjayati",
+   "en": "sweeps"
+  },
+  "सम्मिलति": {
+   "prompts": [],
+   "evidence": "platform:prefixed:sam-mil",
+   "en": "to meet, to come together"
+  },
+  "सरति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DP:01.1085P + DCS:sṛ(lat3 x17)"
+  },
+  "सर्पति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DP:01.1138P + DCS:sṛp(lat3 x42)"
+  },
+  "सहते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:sah-1a",
+   "en": "to bear, to endure",
+   "pada": "A"
+  },
+  "सान्त्वयति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:santv-10u",
+   "en": "to console",
+   "pada": "P"
+  },
+  "सान्त्वयते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:santv-10u",
+   "en": "to console",
+   "pada": "A"
+  },
+  "सिञ्चति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sic-6u",
+   "en": "to sprinkle, to water",
+   "pada": "P"
+  },
+  "सिञ्चते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sic-6u",
+   "en": "to sprinkle, to water",
+   "pada": "A"
+  },
+  "सिध्यति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sidh-4p",
+   "en": "to succeed, to be accomplished",
+   "pada": "P"
+  },
+  "सीदति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:sad-1p",
+   "en": "to sit; to sink, to despair",
+   "pada": "P",
+   "note": "षद्लृ अवसादने: \"sinks, despairs\""
+  },
+  "सुनुते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:su-5u",
+   "en": "to press out (soma)",
+   "pada": "A"
+  },
+  "सुनोति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:su-5u",
+   "en": "to press out (soma)",
+   "pada": "P"
+  },
+  "सूचयति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:suc-10u",
+   "en": "to indicate",
+   "pada": "P"
+  },
+  "सूचयते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:suc-10u",
+   "en": "to indicate",
+   "pada": "A"
+  },
+  "सृजति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:srj-6p",
+   "en": "to create, to let go",
+   "pada": "P"
+  },
+  "सेवते": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sev-1a",
+   "en": "to serve",
+   "pada": "A"
+  },
+  "स्खलति": {
+   "prompts": [
+    "verb:motion"
+   ],
+   "evidence": "DP:01.0625P + DCS:skhal(lat3 x8)"
+  },
+  "स्तवीति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:stu-2u",
+   "en": "to praise",
+   "pada": "P"
+  },
+  "स्तुते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:stu-2u",
+   "en": "to praise",
+   "pada": "A"
+  },
+  "स्तौति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:stu-2u",
+   "en": "to praise",
+   "pada": "P"
+  },
+  "स्थापयति": {
+   "prompts": [],
+   "evidence": "platform:vocab:sthapayati",
+   "en": "places, sets up"
+  },
+  "स्नाति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sna-2p",
+   "en": "to bathe",
+   "pada": "P"
+  },
+  "स्निह्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:snih-4p",
+   "en": "to feel affection, to love",
+   "pada": "P"
+  },
+  "स्पृशति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:sprs-6p",
+   "en": "to touch",
+   "pada": "P"
+  },
+  "स्पृहयति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:sprh-10u",
+   "en": "to long for",
+   "pada": "P"
+  },
+  "स्पृहयते": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:sprh-10u",
+   "en": "to long for",
+   "pada": "A"
+  },
+  "स्मरति": {
+   "prompts": [
+    "verb:knowing"
+   ],
+   "evidence": "platform:dhatu:smr-1p",
+   "en": "to remember",
+   "pada": "P"
+  },
+  "स्वपिति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:svap-2p",
+   "en": "to sleep",
+   "pada": "P"
+  },
+  "स्वीकरोति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:prefixed:svi-kr",
+   "en": "to accept"
+  },
+  "हन्ति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:han-2p",
+   "en": "to kill, to strike",
+   "pada": "P"
+  },
+  "हरति": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:hr-1u",
+   "en": "to take away, to carry off",
+   "pada": "P"
+  },
+  "हरते": {
+   "prompts": [
+    "verb:giving"
+   ],
+   "evidence": "platform:dhatu:hr-1u",
+   "en": "to take away, to carry off",
+   "pada": "A"
+  },
+  "हसति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:has-1p",
+   "en": "to laugh",
+   "pada": "P"
+  },
+  "हिनस्ति": {
+   "prompts": [],
+   "evidence": "platform:dhatu:hims-7p",
+   "en": "to injure",
+   "pada": "P"
+  },
+  "हृष्यति": {
+   "prompts": [
+    "verb:feeling"
+   ],
+   "evidence": "platform:dhatu:hrs-4p",
+   "en": "to rejoice, to be thrilled",
+   "pada": "P"
+  },
+  "ह्वयति": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:hve-1u",
+   "en": "to call",
+   "pada": "P"
+  },
+  "ह्वयते": {
+   "prompts": [
+    "verb:speaking"
+   ],
+   "evidence": "platform:dhatu:hve-1u",
+   "en": "to call",
+   "pada": "A"
+  }
+ },
+ "not_attested": [
+  {
+   "sa": "आलोचयति",
+   "prompts": [
+    "verb:knowing"
+   ]
+  },
+  {
+   "sa": "उड्डयते",
+   "prompts": [
+    "verb:motion"
+   ]
+  },
+  {
+   "sa": "उपाददाति",
+   "prompts": [
+    "verb:giving"
+   ]
+  },
+  {
+   "sa": "संविदते",
+   "prompts": [
+    "verb:knowing"
+   ]
+  }
+ ]
+}

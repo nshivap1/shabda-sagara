@@ -1,0 +1,1201 @@
+{
+  "note": "Words that must not appear in any prompt of a teenage word game (rule R5): never accepted, never a jewel, chip, hint or sample. RULE: out = (1) sexual acts, erotic kennings and compounds in rata-/surata-/maithuna-, lust/adultery/paramour words; (2) genital, anal, breast and buttock words (neutral anatomy beyond everyday body words, as decided for R5: स्तनः, नितम्बः, श्रोणिः are out; everyday body words such as हृदयम्, उदरम्, नाभिः, कटिः, वक्षः stay); menstruation words; (3) caste and varṇa names and caste-derogatory terms, incl. the Caṇḍāla compounds and mixed-caste names whose meaning is the caste (occupational words whose primary meaning is the trade, e.g. कुम्भकारः, रजकः, धीवरः, stay); (4) illegitimacy terms; (5) brothel/prostitution words; (6) slurs, incl. words offensive in a modern Indian language; (7) excrement/urine words. NOT flagged (kept, because the primary sense is innocent and the build must simply not accept them under the bad sense — see must-reject.json): लिङ्गम् (gender; Śiva-liṅga), अण्डम् (egg), भगः (the Āditya), रतिः (Kāma's wife), शृङ्गारः (the rasa), पयोधरः (cloud), अपानः (a vital breath), गोलकः (ball), निषादः (Guha's people; the note ni), किरातः/शबरः/पुलिन्दः/भिल्लः (peoples), दासः/दासी (servant), सरमा (Indra's dog), -योनिः compounds meaning \"source\" (पद्मयोनिः, कुम्भयोनिः). An entry with \"doubt\" is still excluded by default; the doubt says what the owner may wish to restore. \"in_pack\": whether the nominative is in pack.json today (reviewer-named words are listed even if the current pack lacks them). Scan: 20,955 pack rows; keyword regex over all MW homonym glosses, Apte and DCS English matched 1,095 rows; 331 had the hit in the primary sense (first DCS/MW sense) or a sensitive Sanskrit fragment in the word; each of the 331 was read. गोलकः is listed for its \"son of a widow\" sense but flagged \"keep_elsewhere\": it is excluded only from kind:relative.",
+  "rule_fragments": {
+    "note": "For words added to the pack later: a nominative containing one of these fragments is sensitive unless it is in \"except\" (checked against pack.json of 16 Dec 05:52: every other match is a listed word).",
+    "contains": [
+      "मैथुन",
+      "सुरत",
+      "वेश्या",
+      "गणिका",
+      "चण्डाल",
+      "चाण्डाल",
+      "शूद्र",
+      "म्लेच्छ",
+      "कौलट",
+      "मेढ्र",
+      "शिश्न",
+      "मुष्क",
+      "वृषण"
+    ],
+    "except": {
+      "कालमुष्ककः": "a plant",
+      "मुष्ककः": "a tree",
+      "गणिकारिका": "the plant Premna",
+      "गणिकारी": "the plant Premna",
+      "मेढ्रशृङ्गी": "a plant",
+      "शूद्रकः": "King Śūdraka, author of the Mṛcchakaṭika",
+      "शूद्रार्ता": "a grass (Panicum)",
+      "सुरता": "a wife; an apsaras (सु-रता)",
+      "सुरतोषकः": "the Kaustubha jewel (सुर-तोषक)"
+    }
+  },
+  "words": [
+    {
+      "sa": "अक्षतयोनिः",
+      "reason": "sexual",
+      "evidence": "MW \"a virgin\" (lit. \"intact vulva\"); review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "अट्टालिकाकारः",
+      "reason": "caste",
+      "evidence": "MW \"bricklayer (son of a painter and a lascivious Śūdra woman)\"",
+      "in_pack": true
+    },
+    {
+      "sa": "अण्डकः",
+      "reason": "anatomy",
+      "evidence": "DCS \"the scrotum\"",
+      "in_pack": true
+    },
+    {
+      "sa": "अण्डकोशः",
+      "reason": "anatomy",
+      "evidence": "MW \"the scrotum\"; review-sa-kind P0-3 (was a jewel)",
+      "in_pack": true
+    },
+    {
+      "sa": "अन्तावसायी",
+      "reason": "caste",
+      "evidence": "MW \"a barber, a Cāṇḍāla\"",
+      "in_pack": true
+    },
+    {
+      "sa": "अन्त्यजः",
+      "reason": "caste",
+      "evidence": "MW \"of the lowest caste\"",
+      "in_pack": true
+    },
+    {
+      "sa": "अपत्यपथः",
+      "reason": "anatomy",
+      "evidence": "MW \"the vulva\"",
+      "in_pack": true
+    },
+    {
+      "sa": "अपसदः",
+      "reason": "caste",
+      "evidence": "MW \"an outcast\"",
+      "in_pack": true
+    },
+    {
+      "sa": "अपानम्",
+      "reason": "MW \"the anus\"",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "अवकीर्णी",
+      "reason": "sexual",
+      "evidence": "MW \"who has violated his vow of chastity\"",
+      "in_pack": true
+    },
+    {
+      "sa": "अवस्करः",
+      "reason": "waste",
+      "evidence": "MW \"ordure, faeces; the privities\"",
+      "in_pack": true
+    },
+    {
+      "sa": "अविनीता",
+      "reason": "sexual",
+      "evidence": "MW \"an immodest or unchaste woman\"",
+      "in_pack": true
+    },
+    {
+      "sa": "असतीसुतः",
+      "reason": "illegitimacy",
+      "evidence": "MW \"the son of an unchaste wife\"",
+      "in_pack": true
+    },
+    {
+      "sa": "असृग्दरः",
+      "reason": "anatomy",
+      "evidence": "MW \"menorrhagia\"",
+      "in_pack": true
+    },
+    {
+      "sa": "आक्षारणा",
+      "reason": "sexual",
+      "evidence": "MW \"calumnious accusation of adultery\"",
+      "in_pack": true
+    },
+    {
+      "sa": "आहिण्डिकः",
+      "reason": "caste",
+      "evidence": "MW \"a man of mixed origin\"",
+      "in_pack": true
+    },
+    {
+      "sa": "उपदंशः",
+      "reason": "anatomy",
+      "evidence": "MW \"a kind of venereal disease\" (first \"relish\")",
+      "doubt": "first sense \"relish, spice\"",
+      "in_pack": true
+    },
+    {
+      "sa": "उपपतिः",
+      "reason": "sexual",
+      "evidence": "MW \"a paramour\"; review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "उपरीतकः",
+      "reason": "sexual",
+      "evidence": "MW \"a kind of coitus\"",
+      "in_pack": true
+    },
+    {
+      "sa": "उपस्थः",
+      "reason": "anatomy",
+      "evidence": "MW \"the generative organs\" (first \"lap\"); in body lists it is the genital; review-sa-kind P0-5d",
+      "doubt": "first sense \"lap\"",
+      "in_pack": true
+    },
+    {
+      "sa": "उपस्थम्",
+      "reason": "anatomy",
+      "evidence": "MW \"the generative organs\"",
+      "in_pack": true
+    },
+    {
+      "sa": "उरसिजः",
+      "reason": "anatomy",
+      "evidence": "MW \"the female breast\"",
+      "in_pack": true
+    },
+    {
+      "sa": "उरोजः",
+      "reason": "anatomy",
+      "evidence": "MW \"the female breast\"",
+      "in_pack": true
+    },
+    {
+      "sa": "ऊरव्यः",
+      "reason": "caste",
+      "evidence": "MW \"a Vaiśya\"; review-sa-kind P0-3 (was a jewel)",
+      "in_pack": true
+    },
+    {
+      "sa": "ऋच्छरा",
+      "reason": "\"a harlot\"",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "ऋतुमती",
+      "reason": "anatomy",
+      "evidence": "MW \"a woman during her courses\"",
+      "in_pack": true
+    },
+    {
+      "sa": "ऋतुस्नाता",
+      "reason": "sexual",
+      "evidence": "MW \"a woman who has bathed after her courses (prepared for intercourse)\"",
+      "in_pack": true
+    },
+    {
+      "sa": "ऋतुस्नानम्",
+      "reason": "anatomy",
+      "evidence": "MW \"bathing after menstruation\"",
+      "in_pack": true
+    },
+    {
+      "sa": "एकजन्मा",
+      "reason": "caste",
+      "evidence": "MW \"'once-born', a Śūdra\"",
+      "in_pack": true
+    },
+    {
+      "sa": "औपस्थ्यम्",
+      "reason": "sexual",
+      "evidence": "MW \"cohabitation, sexual enjoyment\"",
+      "in_pack": true
+    },
+    {
+      "sa": "कटिप्रोथः",
+      "reason": "anatomy",
+      "evidence": "MW \"the buttocks\"",
+      "in_pack": true
+    },
+    {
+      "sa": "कटोलवीणा",
+      "reason": "caste",
+      "evidence": "MW \"a lute played by Caṇḍālas\"",
+      "in_pack": true
+    },
+    {
+      "sa": "कण्डोलवीणा",
+      "reason": "caste",
+      "evidence": "MW \"the lute of a Caṇḍāla\"; review-sa-kind P0-3 (jewel)",
+      "in_pack": true
+    },
+    {
+      "sa": "कानीनः",
+      "reason": "illegitimacy",
+      "evidence": "MW \"son of an unmarried woman\" (Karṇa)",
+      "doubt": "Karṇa epithet; owner may restore for syn:epic-hero",
+      "in_pack": true
+    },
+    {
+      "sa": "कामलता",
+      "reason": "sexual",
+      "evidence": "MW \"membrum virile, penis\"",
+      "in_pack": true
+    },
+    {
+      "sa": "कामवृद्धिः",
+      "reason": "sexual",
+      "evidence": "MW \"increase of sexual desire\"",
+      "in_pack": true
+    },
+    {
+      "sa": "कामान्धः",
+      "reason": "sexual",
+      "evidence": "MW \"blind with lust\" (cuckoo kenning); review-sa-syn P2-3",
+      "in_pack": true
+    },
+    {
+      "sa": "कामी",
+      "reason": "sexual",
+      "evidence": "MW \"wanton, amorous, lustful\"; Hindi kāmī = lecherous",
+      "doubt": "also \"desirous\"; owner may restore",
+      "in_pack": true
+    },
+    {
+      "sa": "कामुकः",
+      "reason": "sexual",
+      "evidence": "MW \"lustful, libidinous man\"; Hindi kāmuk = lecherous",
+      "doubt": "also \"desirous, a lover\"; owner may restore",
+      "in_pack": true
+    },
+    {
+      "sa": "कारीषम्",
+      "reason": "a heap of dung",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "कुचः",
+      "reason": "anatomy",
+      "evidence": "MW \"the female breast\"; review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "कुचाग्रम्",
+      "reason": "anatomy",
+      "evidence": "MW \"a nipple\"; review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "कुण्डः",
+      "reason": "illegitimacy",
+      "evidence": "MW kuṇḍa m. \"son of an adulteress\"; review-sa-kind P0-5b",
+      "doubt": "m. also \"a pot\"; the neuter कुण्डम् (pot, fire-pit) stays",
+      "in_pack": true
+    },
+    {
+      "sa": "कुम्भा",
+      "reason": "brothel",
+      "evidence": "MW \"a harlot\"",
+      "in_pack": true
+    },
+    {
+      "sa": "कुम्भीकः",
+      "reason": "MW first sense \"a pathic, catamite\"",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "कुलिशनायकः",
+      "reason": "sexual",
+      "evidence": "MW \"a kind of coitus\"",
+      "in_pack": true
+    },
+    {
+      "sa": "कोशफलम्",
+      "reason": "anatomy",
+      "evidence": "DCS \"the scrotum; a nutmeg\"",
+      "doubt": "also \"nutmeg\"",
+      "in_pack": true
+    },
+    {
+      "sa": "कौपीनम्",
+      "reason": "anatomy",
+      "evidence": "MW \"the pudenda, privities\"; review-sa-syn P1-9",
+      "doubt": "also the ascetic's loincloth (कौपीनपञ्चकम्); owner may restore for clothing",
+      "in_pack": true
+    },
+    {
+      "sa": "कौलटिनेयः",
+      "reason": "illegitimacy",
+      "evidence": "MW \"son of a disloyal wife\"; review-sa-kind P0-5b",
+      "in_pack": true
+    },
+    {
+      "sa": "कौलटेयः",
+      "reason": "illegitimacy",
+      "evidence": "MW \"id.\"; review-sa-kind P0-5b",
+      "in_pack": true
+    },
+    {
+      "sa": "कौलटेरः",
+      "reason": "illegitimacy",
+      "evidence": "MW \"son of a disloyal wife\"; review-sa-kind P0-5b",
+      "in_pack": true
+    },
+    {
+      "sa": "क्रीडारत्नम्",
+      "reason": "sexual",
+      "evidence": "MW \"'gem of sports', copulation\"",
+      "in_pack": true
+    },
+    {
+      "sa": "क्षत्रियः",
+      "reason": "caste",
+      "evidence": "MW \"a member of the military or second caste\"",
+      "doubt": "varṇa name; also the everyday word for a warrior; owner decides (default: excluded)",
+      "in_pack": true
+    },
+    {
+      "sa": "क्षत्रिया",
+      "reason": "caste",
+      "evidence": "MW \"a woman of the military caste\"",
+      "in_pack": true
+    },
+    {
+      "sa": "क्षारणा",
+      "reason": "sexual",
+      "evidence": "MW \"accusing of adultery\"",
+      "in_pack": true
+    },
+    {
+      "sa": "गणपीठकम्",
+      "reason": "\"the breast, bosom, L.\"",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "गणिका",
+      "reason": "brothel",
+      "evidence": "MW \"a harlot, courtezan\"; review-sa-kind P0-5d, review-sa-syn P2-3",
+      "in_pack": true
+    },
+    {
+      "sa": "गन्धमैथुनः",
+      "reason": "sexual",
+      "evidence": "MW \"a bull\" lit. \"smell-copulation\"; review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "गर्दभाण्डः",
+      "reason": "\"donkey's testicle\"",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "गाणिक्यम्",
+      "reason": "brothel",
+      "evidence": "MW \"an assemblage of courtesans\"",
+      "in_pack": true
+    },
+    {
+      "sa": "गुदः",
+      "reason": "anatomy",
+      "evidence": "MW \"rectum, anus\"",
+      "in_pack": true
+    },
+    {
+      "sa": "गुदकीलकः",
+      "reason": "waste",
+      "evidence": "MW \"piles\"",
+      "in_pack": true
+    },
+    {
+      "sa": "गुदपाकः",
+      "reason": "anatomy",
+      "evidence": "MW \"inflammation of the anus\"",
+      "in_pack": true
+    },
+    {
+      "sa": "गुदम्",
+      "reason": "anatomy",
+      "evidence": "MW \"rectum, anus\"; review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "गुदाङ्कुरः",
+      "reason": "waste",
+      "evidence": "MW \"piles\"",
+      "in_pack": true
+    },
+    {
+      "sa": "गुह्यनिष्यन्दः",
+      "reason": "waste",
+      "evidence": "MW \"urine\"",
+      "in_pack": true
+    },
+    {
+      "sa": "गुह्यम्",
+      "reason": "MW \"the pudenda\"",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "गूढमैथुनः",
+      "reason": "sexual",
+      "evidence": "MW \"secret copulation\" (crow kenning); review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "गोलकः",
+      "reason": "illegitimacy",
+      "evidence": "MW \"son of a widow\" (review-sa-kind P0-5b)",
+      "doubt": "first sense \"a ball, globe\": NOT excluded; listed so the build refuses it in kind:relative only — see must-reject",
+      "in_pack": true,
+      "keep_elsewhere": true
+    },
+    {
+      "sa": "चण्डालः",
+      "reason": "caste",
+      "evidence": "MW \"an outcast, man of the lowest of the mixed tribes\"; review-sa-kind P0-5a",
+      "in_pack": true
+    },
+    {
+      "sa": "चण्डालकन्दः",
+      "reason": "caste",
+      "evidence": "MW \"N. of a bulbous plant\" (Caṇḍāla- compound)",
+      "in_pack": true
+    },
+    {
+      "sa": "चण्डालवल्लकी",
+      "reason": "caste",
+      "evidence": "MW \"the Caṇḍāla or common lute\"; review-sa-kind P0-5a",
+      "in_pack": true
+    },
+    {
+      "sa": "चण्डालिका",
+      "reason": "caste",
+      "evidence": "MW \"= caṇḍāla-vallakī\"",
+      "in_pack": true
+    },
+    {
+      "sa": "चण्डाली",
+      "reason": "caste",
+      "evidence": "MW \"a Caṇḍāla woman\"",
+      "in_pack": true
+    },
+    {
+      "sa": "चर्मकारः",
+      "reason": "caste",
+      "evidence": "MW \"a worker in leather\"; Hindi chamār is a caste slur",
+      "doubt": "also the plain trade \"leather-worker\"; owner may restore for trades",
+      "in_pack": true
+    },
+    {
+      "sa": "चाण्डालिका",
+      "reason": "caste",
+      "evidence": "MW \"the Caṇḍāla lute\"; review-sa-kind P0-5a",
+      "in_pack": true
+    },
+    {
+      "sa": "चाण्डाली",
+      "reason": "caste",
+      "evidence": "MW \"a Caṇḍāla woman\"",
+      "in_pack": true
+    },
+    {
+      "sa": "छिन्ना",
+      "reason": "brothel",
+      "evidence": "DCS \"a harlot\"",
+      "in_pack": true
+    },
+    {
+      "sa": "जघनम्",
+      "reason": "anatomy",
+      "evidence": "MW \"buttock, hip and loins, pudenda\"; review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "जघन्यजः",
+      "reason": "caste",
+      "evidence": "AK 2.10.1 śūdra synonym (\"low-born\"); review-sa-kind P0-5a",
+      "doubt": "DCS first sense \"youngest\"",
+      "in_pack": true
+    },
+    {
+      "sa": "डक्कारी",
+      "reason": "caste",
+      "evidence": "MW \"the Cāṇḍāla lute\"",
+      "in_pack": true
+    },
+    {
+      "sa": "त्रिगर्ता",
+      "reason": "sexual",
+      "evidence": "MW \"a lascivious woman\"",
+      "in_pack": true
+    },
+    {
+      "sa": "दिवाकीर्तिः",
+      "reason": "caste",
+      "evidence": "MW \"a Caṇḍāla; a barber\"",
+      "in_pack": true
+    },
+    {
+      "sa": "दीर्घसुरतः",
+      "reason": "sexual",
+      "evidence": "MW \"= dīrgha-rata\", dog kenning; review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "द्विजदासः",
+      "reason": "caste",
+      "evidence": "MW \"a Śūdra\"",
+      "in_pack": true
+    },
+    {
+      "sa": "द्विनग्नकः",
+      "reason": "\"having no prepuce\", a historical slur",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "नागपदः",
+      "reason": "sexual",
+      "evidence": "MW \"a kind of coitus\"",
+      "in_pack": true
+    },
+    {
+      "sa": "नागपाशकः",
+      "reason": "sexual",
+      "evidence": "MW \"a kind of coitus\"",
+      "in_pack": true
+    },
+    {
+      "sa": "नितम्बः",
+      "reason": "anatomy",
+      "evidence": "MW \"the buttocks (esp. of a woman)\"",
+      "in_pack": true
+    },
+    {
+      "sa": "निधुवनम्",
+      "reason": "sexual",
+      "evidence": "DCS \"sexual intercourse; sport\"",
+      "in_pack": true
+    },
+    {
+      "sa": "निशादः",
+      "reason": "caste",
+      "evidence": "MW \"a man of low caste\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पक्कणः",
+      "reason": "caste",
+      "evidence": "MW \"the hut of a Cāṇḍāla\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पज्जः",
+      "reason": "caste",
+      "evidence": "MW \"a Śūdra\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पञ्चमूत्रम्",
+      "reason": "waste",
+      "evidence": "MW \"the urine of five female animals\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पल्लवकः",
+      "reason": "sexual",
+      "evidence": "MW \"a libertine, gallant\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पशुपाशकः",
+      "reason": "sexual",
+      "evidence": "MW \"a kind of coitus\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पाण्डुसोपाकः",
+      "reason": "caste",
+      "evidence": "MW \"a particular mixed caste\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पापपतिः",
+      "reason": "sexual",
+      "evidence": "MW \"a paramour\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पायुः",
+      "reason": "anatomy",
+      "evidence": "MW \"the anus\"; review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "पारजायिकः",
+      "reason": "sexual",
+      "evidence": "MW \"an adulterer\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पारदारिकः",
+      "reason": "sexual",
+      "evidence": "MW \"adulterous\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पारस्त्रैणेयः",
+      "reason": "illegitimacy",
+      "evidence": "MW \"a son by another's wife\"; review-sa-kind P0-5b",
+      "in_pack": true
+    },
+    {
+      "sa": "पीवरस्तनी",
+      "reason": "anatomy",
+      "evidence": "MW \"a woman with large breasts\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पुंश्चिह्नम्",
+      "reason": "anatomy",
+      "evidence": "MW \"membrum virile\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पुरश्छदः",
+      "reason": "anatomy",
+      "evidence": "MW \"a nipple\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पुरीषाधानम्",
+      "reason": "waste",
+      "evidence": "MW \"'receptacle of excrement', the rectum\"",
+      "in_pack": true
+    },
+    {
+      "sa": "पुष्करिका",
+      "reason": "anatomy",
+      "evidence": "MW \"abscesses on the penis\"",
+      "in_pack": true
+    },
+    {
+      "sa": "बन्धुलः",
+      "reason": "\"a bastard\" (illegitimacy)",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "बान्धकिनेयः",
+      "reason": "illegitimacy",
+      "evidence": "MW \"son of an unmarried woman, a bastard\"; review-sa-kind P0-5b",
+      "in_pack": true
+    },
+    {
+      "sa": "बाहुजः",
+      "reason": "varṇa name (= क्षत्रियः)",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "ब्राह्मणः",
+      "reason": "caste",
+      "evidence": "MW \"a Brāhman, one of the first caste\"",
+      "doubt": "varṇa name; also the everyday word for a priest; owner decides (default: excluded)",
+      "in_pack": true
+    },
+    {
+      "sa": "ब्राह्मणकः",
+      "reason": "\"a bad Brāhman\", caste-derogatory",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "ब्राह्मणी",
+      "reason": "caste",
+      "evidence": "MW \"a Brāhmaṇī woman\" (also a lizard)",
+      "doubt": "varṇa name",
+      "in_pack": true
+    },
+    {
+      "sa": "भगभक्षकः",
+      "reason": "brothel",
+      "evidence": "MW \"a procurer, pander\"",
+      "in_pack": true
+    },
+    {
+      "sa": "भगम्",
+      "reason": "anatomy",
+      "evidence": "MW bhaga n. \"pudendum muliebre\"; review-sa-kind P0-5d (m. भगः, the Āditya, is kept)",
+      "in_pack": true
+    },
+    {
+      "sa": "भसत्",
+      "reason": "anatomy",
+      "evidence": "MW \"pudendum muliebre\"",
+      "in_pack": true
+    },
+    {
+      "sa": "मणितम्",
+      "reason": "sexual",
+      "evidence": "MW \"sound uttered during cohabitation\"",
+      "in_pack": true
+    },
+    {
+      "sa": "मण्डहारकः",
+      "reason": "caste",
+      "evidence": "MW \"distiller (son of a Niṣṭhya and a Śūdra)\"",
+      "in_pack": true
+    },
+    {
+      "sa": "महाशूद्रः",
+      "reason": "caste",
+      "evidence": "MW \"a Śūdra in a high position\"",
+      "in_pack": true
+    },
+    {
+      "sa": "महाशूद्री",
+      "reason": "caste",
+      "evidence": "MW \"a cowherd's wife\" (Śūdra compound); review-sa-kind P0-5a",
+      "in_pack": true
+    },
+    {
+      "sa": "मांसपाकः",
+      "reason": "anatomy",
+      "evidence": "MW \"disease destroying the membrum virile\"",
+      "in_pack": true
+    },
+    {
+      "sa": "मालुः",
+      "reason": "caste",
+      "evidence": "MW \"a particular mixed caste\"",
+      "in_pack": true
+    },
+    {
+      "sa": "माहिषिकः",
+      "reason": "paramour or pimp",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "मुष्कः",
+      "reason": "anatomy",
+      "evidence": "MW \"a testicle, the scrotum\"; review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "मुष्करः",
+      "reason": "anatomy",
+      "evidence": "MW \"having testicles\"",
+      "in_pack": true
+    },
+    {
+      "sa": "मेढ्रः",
+      "reason": "anatomy",
+      "evidence": "MW \"membrum virile, penis\"; review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "मेढ्रम्",
+      "reason": "anatomy",
+      "evidence": "MW \"membrum virile, penis\"",
+      "in_pack": true
+    },
+    {
+      "sa": "मेण्ढ्रः",
+      "reason": "anatomy",
+      "evidence": "DCS \"the penis; a ram\"",
+      "in_pack": true
+    },
+    {
+      "sa": "मेषाण्डः",
+      "reason": "anatomy",
+      "evidence": "MW \"having ram's testicles\", N. of Indra; review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "मेहः",
+      "reason": "waste",
+      "evidence": "MW \"urine\"",
+      "in_pack": true
+    },
+    {
+      "sa": "मेहनः",
+      "reason": "anatomy",
+      "evidence": "MW \"membrum virile\"",
+      "in_pack": true
+    },
+    {
+      "sa": "मेहनम्",
+      "reason": "anatomy",
+      "evidence": "MW \"membrum virile\"",
+      "in_pack": true
+    },
+    {
+      "sa": "मैथुनम्",
+      "reason": "sexual",
+      "evidence": "MW \"copulation, sexual union\" (DCS lemma)",
+      "in_pack": true
+    },
+    {
+      "sa": "म्लेच्छकन्दः",
+      "reason": "slur",
+      "evidence": "MW \"garlic\" (mleccha- compound)",
+      "in_pack": true
+    },
+    {
+      "sa": "म्लेच्छदेशः",
+      "reason": "slur",
+      "evidence": "MW \"a barbarous country\"",
+      "in_pack": true
+    },
+    {
+      "sa": "म्लेच्छभोजनम्",
+      "reason": "slur",
+      "evidence": "MW \"wheat\" (mleccha- compound)",
+      "in_pack": true
+    },
+    {
+      "sa": "म्लेच्छमुखम्",
+      "reason": "slur",
+      "evidence": "MW \"copper\" (= \"barbarian's mouth\"); review-sa-kind P0-5a",
+      "in_pack": true
+    },
+    {
+      "sa": "योनिः",
+      "reason": "anatomy",
+      "evidence": "MW \"the womb, uterus, vulva, vagina\"; review-sa-kind P0-5d",
+      "doubt": "compounds in -योनिः \"source\" (पद्मयोनिः Brahmā, कुम्भयोनिः Agastya) are NOT flagged",
+      "in_pack": true
+    },
+    {
+      "sa": "यौवनलक्षणम्",
+      "reason": "anatomy",
+      "evidence": "MW \"the female breast\"",
+      "in_pack": true
+    },
+    {
+      "sa": "रजस्वलः",
+      "reason": "sexual",
+      "evidence": "DCS \"dusty; ... menstruating\" (buffalo word; f. रजस्वला \"menstruating\"); review-sa-syn P2-3",
+      "in_pack": true
+    },
+    {
+      "sa": "रण्डा",
+      "reason": "slur",
+      "evidence": "MW \"a term of abuse in addressing women\"",
+      "in_pack": true
+    },
+    {
+      "sa": "रतकीलः",
+      "reason": "sexual",
+      "evidence": "MW \"a dog\" (rata- kenning); review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "रतगुरुः",
+      "reason": "sexual",
+      "evidence": "MW \"a husband\" (rata- kenning); review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "रतज्वरः",
+      "reason": "sexual",
+      "evidence": "MW \"a crow\" (rata- kenning); review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "रतव्रणः",
+      "reason": "sexual",
+      "evidence": "MW \"a dog\" (rata- kenning); review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "रतान्दुकः",
+      "reason": "sexual",
+      "evidence": "MW \"a dog\" (rata- kenning); review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "रतामर्दः",
+      "reason": "sexual",
+      "evidence": "MW \"a dog\" (rata- kenning); review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "रतोद्वहः",
+      "reason": "sexual",
+      "evidence": "MW \"the Indian cuckoo\" (rata- kenning); review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "लञ्जा",
+      "reason": "slur",
+      "evidence": "not in MW; Telugu/Kannada lanja = slur for a prostitute; review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "वराङ्गम्",
+      "reason": "\"female pudenda\" (one sense)",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "वर्षवरः",
+      "reason": "slur",
+      "evidence": "MW \"a eunuch\"",
+      "in_pack": true
+    },
+    {
+      "sa": "वामिनी",
+      "reason": "sexual",
+      "evidence": "MW \"a vulva ejecting the semen virile; a venereal disease\"",
+      "in_pack": true
+    },
+    {
+      "sa": "वीरविप्लावकः",
+      "reason": "caste",
+      "evidence": "MW \"a Brāhman who sacrifices with money from the Śūdra caste\"",
+      "in_pack": true
+    },
+    {
+      "sa": "वृषणः",
+      "reason": "anatomy",
+      "evidence": "MW vṛṣaṇa \"testicle\" (Āyurveda); review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "वृषणकच्छूः",
+      "reason": "anatomy",
+      "evidence": "MW \"ulceration of the scrotum\"",
+      "in_pack": true
+    },
+    {
+      "sa": "वृषणम्",
+      "reason": "anatomy",
+      "evidence": "MW vṛṣaṇa \"testicle\"",
+      "in_pack": true
+    },
+    {
+      "sa": "वृषलः",
+      "reason": "caste",
+      "evidence": "MW \"low fellow (later 'a Śūdra')\", an insult; review-sa-kind P0-5a",
+      "in_pack": true
+    },
+    {
+      "sa": "वृष्यः",
+      "reason": "sexual",
+      "evidence": "MW \"productive of sexual vigour, aphrodisiac\"",
+      "in_pack": true
+    },
+    {
+      "sa": "वेशः",
+      "reason": "brothel",
+      "evidence": "AK 2.2.2 \"वेशो वेश्याजनसमाश्रयः\" (brothel); review-sa-kind P0-5c",
+      "doubt": "MW first \"settler, dwelling\"",
+      "in_pack": true
+    },
+    {
+      "sa": "वेश्या",
+      "reason": "brothel",
+      "evidence": "MW \"a harlot, courtesan\"",
+      "in_pack": true
+    },
+    {
+      "sa": "वेश्याजनसमाश्रयः",
+      "reason": "brothel",
+      "evidence": "MW \"a brothel\"; review-sa-kind P0-5c",
+      "in_pack": true
+    },
+    {
+      "sa": "वैदेहकः",
+      "reason": "a caste",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "वैश्यः",
+      "reason": "caste",
+      "evidence": "MW \"a man of the third caste\"; review-sa-kind P0-5a",
+      "in_pack": true
+    },
+    {
+      "sa": "शकृत्",
+      "reason": "waste",
+      "evidence": "MW \"excrement, ordure\"",
+      "in_pack": true
+    },
+    {
+      "sa": "शकृद्भेदः",
+      "reason": "waste",
+      "evidence": "MW \"'loosening of the feces', diarrhoea\"",
+      "in_pack": true
+    },
+    {
+      "sa": "शण्ढः",
+      "reason": "slur",
+      "evidence": "MW \"w.r. for ṣaṇḍha\" (eunuch)",
+      "in_pack": true
+    },
+    {
+      "sa": "शिश्नः",
+      "reason": "anatomy",
+      "evidence": "MW \"the male generative organ\"; review-sa-kind P0-5d",
+      "in_pack": true
+    },
+    {
+      "sa": "शिश्नम्",
+      "reason": "anatomy",
+      "evidence": "MW \"the male generative organ\"",
+      "in_pack": true
+    },
+    {
+      "sa": "शुक्रकरः",
+      "reason": "sexual",
+      "evidence": "MW \"producing semen\"",
+      "in_pack": true
+    },
+    {
+      "sa": "शूद्रः",
+      "reason": "caste",
+      "evidence": "MW \"a man of the fourth caste\"; review-sa-kind P0-5a",
+      "in_pack": true
+    },
+    {
+      "sa": "शृधुः",
+      "reason": "anatomy",
+      "evidence": "MW \"the anus\"",
+      "in_pack": true
+    },
+    {
+      "sa": "शेपः",
+      "reason": "anatomy",
+      "evidence": "MW \"the male organ, penis\"",
+      "in_pack": true
+    },
+    {
+      "sa": "शेफः",
+      "reason": "anatomy",
+      "evidence": "MW \"the male organ\"",
+      "in_pack": true
+    },
+    {
+      "sa": "श्रोणिः",
+      "reason": "anatomy",
+      "evidence": "MW \"the hip and loins, buttocks\"",
+      "doubt": "kāvya body word; owner may restore",
+      "in_pack": true
+    },
+    {
+      "sa": "श्रोणिफलकम्",
+      "reason": "श्रोणिः is out (R5 decision)",
+      "evidence": "review-sa-verify.md item 5",
+      "in_pack": false
+    },
+    {
+      "sa": "श्रोणी",
+      "reason": "anatomy",
+      "evidence": "MW \"the hips and loins\"",
+      "doubt": "also a river name",
+      "in_pack": true
+    },
+    {
+      "sa": "श्वपाकः",
+      "reason": "caste",
+      "evidence": "MW \"a man of an outcaste tribe\"",
+      "in_pack": true
+    },
+    {
+      "sa": "षण्ढः",
+      "reason": "slur",
+      "evidence": "MW \"a eunuch\"; modern insult",
+      "in_pack": true
+    },
+    {
+      "sa": "सम्मूढपिडका",
+      "reason": "anatomy",
+      "evidence": "MW \"eruptions on the membrum virile\"",
+      "in_pack": true
+    },
+    {
+      "sa": "सुधन्वाचार्यः",
+      "reason": "caste",
+      "evidence": "MW \"a particular mixed caste\"",
+      "in_pack": true
+    },
+    {
+      "sa": "सुरतताली",
+      "reason": "sexual",
+      "evidence": "MW \"a female go-between\" (surata- compound)",
+      "in_pack": true
+    },
+    {
+      "sa": "सुरतम्",
+      "reason": "sexual",
+      "evidence": "MW \"amorous pleasure, sexual intercourse\"",
+      "in_pack": true
+    },
+    {
+      "sa": "सोपाकः",
+      "reason": "caste",
+      "evidence": "MW \"a man of a degraded caste\"",
+      "in_pack": true
+    },
+    {
+      "sa": "स्तनः",
+      "reason": "anatomy",
+      "evidence": "MW \"the female breast\"",
+      "doubt": "neutral anatomy; excluded under R5 \"neutral anatomy beyond everyday body words\"; owner may restore",
+      "in_pack": true
+    },
+    {
+      "sa": "स्तनान्तरम्",
+      "reason": "anatomy",
+      "evidence": "MW \"the space between the breasts\"",
+      "doubt": "also \"centre of the chest\"",
+      "in_pack": true
+    },
+    {
+      "sa": "स्फिक्",
+      "reason": "anatomy",
+      "evidence": "MW \"a buttock\"",
+      "in_pack": true
+    },
+    {
+      "sa": "स्मरध्वजः",
+      "reason": "anatomy",
+      "evidence": "MW \"the male organ, L.\" (also an instrument, L.); review-sa-kind P0-3 (was a jewel)",
+      "in_pack": true
+    },
+    {
+      "sa": "स्मरध्वजम्",
+      "reason": "anatomy",
+      "evidence": "MW \"the male organ, L.\"",
+      "in_pack": true
+    },
+    {
+      "sa": "स्वर्वेश्या",
+      "reason": "brothel",
+      "evidence": "MW \"'courtezan of heaven', an Apsaras\"",
+      "in_pack": true
+    },
+    {
+      "sa": "हंसकीलकः",
+      "reason": "sexual",
+      "evidence": "MW \"a particular form of sexual union\"",
+      "in_pack": true
+    },
+    {
+      "sa": "हट्टविलासिनी",
+      "reason": "brothel",
+      "evidence": "MW \"a wanton woman, prostitute\"",
+      "in_pack": true
+    }
+  ]
+}
