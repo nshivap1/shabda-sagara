@@ -38,7 +38,7 @@ These are not in the kosha pack. They are listed here from the titles in the gam
 | `verb:striking` (cutting, striking or harming) | only 2 answers a second-year learner knows; the floor is 4 |
 | `verb:prefixed`, `verb:ends-te` | a prefix or an ending is a grammatical form, not a kind of action: the grammar pack asks it (`upasarga`, `lakara`) |
 | a verb prompt of "making or doing" and one of "being or staying" | the Dhātupāṭha classes do not read as one kind of action; "feeling" (joy, love, fear, anger, shame, grief) is shipped |
-| `syn:eye`, `syn:ear`, `syn:ray`, `syn:joy` … as separate cards | each half alone has fewer than 20 verified answers once lexicographer-only senses are removed, so they stay unions (`syn:eye-or-ear` …) |
+| `syn:eye`, `syn:ear`, `syn:ray`, `syn:joy` … as separate cards | kept as paired cards (`syn:eye-or-ear`, `syn:ray-or-light`, `syn:joy-or-sorrow` …) so each bank stays deep once lexicographer-only senses are removed; paired cards stay under the cap of 35 % of the catalogue |
 | `shape:five-plus` (a word of five or more syllables) | not a crisp ask |
 | a number word above one hundred | the platform's number engine covers 1–100 and 1000 only |
 | the Upaniṣads as a card | no source prints the nominatives of a principal-Upaniṣad list; a few (ईशोपनिषत्) are answers of `lore:sacred-text` |
