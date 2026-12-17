@@ -289,7 +289,26 @@
   "lore:ramayana-place",
   "lore:mahabharata-place",
   "lore:pandava",
-  "lore:kaurava"
+  "lore:kaurava",
+  "syn:boat",
+  "syn:compassion",
+  "syn:dance",
+  "syn:iron",
+  "syn:spy",
+  "syn:ghee",
+  "syn:intellect",
+  "syn:heat",
+  "syn:lake",
+  "syn:girl",
+  "syn:crocodile",
+  "syn:effort",
+  "syn:hanuman",
+  "syn:sita",
+  "syn:bhishma",
+  "syn:yudhishthira",
+  "syn:draupadi",
+  "syn:brihaspati",
+  "syn:rahu"
  ],
  "retired": {
   "shape:five-plus": "dropped at the coordinator's request (16 Dec): not a crisp prompt",
@@ -316,15 +335,7 @@
   "syn:ear": "not split: the union stays (anger 15, fear 17 members)",
   "kind:snake": "round 6 (review-sa-v3 F): a near-duplicate of syn:snake (10 of its 11 easy answers shared; its \"kinds\" were synonyms)",
   "syn:poison": "round 6 (review-sa-v3 F): a near-duplicate of kind:poison (4 of the 5 easiest answers the same); kind:poison stays",
-  "syn:pot-or-vessel": "round 6 (review-sa-v3 F): a near-duplicate of kind:vessel (the same easy heads); kind:vessel stays",
-  "syn:marriage": "round 6 (review-sa-v3 P1-29): fell under the floor of 20 once two wrong-sense members were removed; not padded",
-  "syn:face": "round 6 (review-sa-v3): fell under the floor of 20 once the review rules removed dictionary rows without the first sense and wrong-sense members; not padded",
-  "syn:blood": "round 6 (review-sa-v3): fell under the floor of 20 once the review rules removed dictionary rows without the first sense and wrong-sense members; not padded",
-  "syn:shame": "round 6 (review-sa-v3): fell under the floor of 20 once the review rules removed dictionary rows without the first sense and wrong-sense members; not padded",
-  "syn:charioteer": "round 6 (review-sa-v3): fell under the floor of 20 once the review rules removed dictionary rows without the first sense and wrong-sense members; not padded",
-  "syn:cloth": "round 6 (review-sa-v3): fell under the floor of 20 once the review rules removed dictionary rows without the first sense and wrong-sense members; not padded",
-  "syn:leaf-or-flower": "round 6 (review-sa-v3): fell under the floor of 20 once the review rules removed dictionary rows without the first sense and wrong-sense members; not padded",
-  "syn:hunger-or-thirst": "round 6 (review-sa-v3): fell under the floor of 20 once the review rules removed dictionary rows without the first sense and wrong-sense members; not padded"
+  "syn:pot-or-vessel": "round 6 (review-sa-v3 F): a near-duplicate of kind:vessel (the same easy heads); kind:vessel stays"
  },
  "split": {
   "syn:peacock-or-cuckoo": [
@@ -589,20 +600,77 @@
   "note": "review-sa-v3 fix round: 11 round-5 cards retired (3 near-duplicates merged away, 8 under the floor after the review rules); no new ids",
   "retired": [
    "kind:snake",
-   "syn:blood",
-   "syn:charioteer",
-   "syn:cloth",
-   "syn:face",
-   "syn:hunger-or-thirst",
-   "syn:leaf-or-flower",
-   "syn:marriage",
    "syn:poison",
-   "syn:pot-or-vessel",
-   "syn:shame"
+   "syn:pot-or-vessel"
   ]
  },
  "round7": {
   "date": "2026-12-16",
   "note": "review-sa-v3-verify: syn:cowherd is back (the corrected dictionary rule restored its answers above the floor); no new ids, no id retired"
+ },
+ "round8": {
+  "date": "2026-12-16",
+  "note": "v4: names of epic persons and gods, Amarakośa / MW synonym cards (floors 12 / 15); retired round-5 cards that clear the new floor are back",
+  "added": [
+   "syn:boat",
+   "syn:compassion",
+   "syn:dance",
+   "syn:iron",
+   "syn:spy",
+   "syn:ghee",
+   "syn:intellect",
+   "syn:heat",
+   "syn:lake",
+   "syn:girl",
+   "syn:crocodile",
+   "syn:effort",
+   "syn:hanuman",
+   "syn:sita",
+   "syn:bhishma",
+   "syn:yudhishthira",
+   "syn:draupadi",
+   "syn:brihaspati",
+   "syn:rahu"
+  ],
+  "unretired": [
+   "syn:marriage",
+   "syn:face",
+   "syn:blood",
+   "syn:shame",
+   "syn:charioteer",
+   "syn:cloth",
+   "syn:leaf-or-flower",
+   "syn:hunger-or-thirst"
+  ],
+  "floors_note": "floors: the cards below the default floor (20 answers; verbs 15): names of one person 12, an Amarakośa / MW synonym card 15 (still 4 answers under rarity 200). 05_catalog.py checks this list against prompts.py; validate.py and gates.mts read it."
+ },
+ "floors": {
+  "syn:face": 15,
+  "syn:blood": 15,
+  "syn:shame": 15,
+  "syn:marriage": 15,
+  "syn:charioteer": 15,
+  "syn:cloth": 15,
+  "syn:leaf-or-flower": 15,
+  "syn:hunger-or-thirst": 15,
+  "syn:boat": 15,
+  "syn:compassion": 15,
+  "syn:dance": 15,
+  "syn:iron": 15,
+  "syn:spy": 15,
+  "syn:ghee": 15,
+  "syn:intellect": 15,
+  "syn:heat": 15,
+  "syn:lake": 15,
+  "syn:girl": 15,
+  "syn:crocodile": 15,
+  "syn:effort": 15,
+  "syn:hanuman": 12,
+  "syn:sita": 12,
+  "syn:bhishma": 12,
+  "syn:yudhishthira": 12,
+  "syn:draupadi": 12,
+  "syn:brihaspati": 12,
+  "syn:rahu": 12
  }
 }

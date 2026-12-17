@@ -1,0 +1,6487 @@
+[
+ {
+  "card": "kind:animal",
+  "word": "अश्वतरः",
+  "stem": "अश्वतर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L20095 aSvatara",
+   "quote": "a mule"
+  }
+ },
+ {
+  "card": "kind:animal",
+  "word": "कस्तूरीमृगः",
+  "stem": "कस्तूरीमृग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L46893 kastUrImfga",
+   "quote": "the musk-deer"
+  }
+ },
+ {
+  "card": "kind:animal",
+  "word": "खरः",
+  "stem": "खर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L61348 Kara",
+   "quote": "a donkey (so called from his cry), ; ; &c"
+  }
+ },
+ {
+  "card": "kind:army-term",
+  "word": "अतिरथः",
+  "stem": "अतिरथ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L2755 atiraTa",
+   "quote": "a great warrior (fighting from a car)"
+  }
+ },
+ {
+  "card": "kind:army-term",
+  "word": "अर्धरथः",
+  "stem": "अर्धरथ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L16239 arDaraTa",
+   "quote": "a warrior who fights on a car along with another, and"
+  }
+ },
+ {
+  "card": "kind:army-term",
+  "word": "केतुः",
+  "stem": "केतु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L55642 ketu",
+   "quote": "sign, mark, ensign, flag, banner, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:army-term",
+  "word": "चक्रव्यूहः",
+  "stem": "चक्रव्यूह",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L70530 cakravyUha",
+   "quote": "any circular array of troops, ; (cf. also 3108)"
+  }
+ },
+ {
+  "card": "kind:army-term",
+  "word": "पताका",
+  "stem": "पताका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L114799 patAkA",
+   "quote": "(ifc. ) a flag, pennon, banner, sign, emblem, ; ; &c. ({˚kAM-√ laB} or {hf}, ‘to win the palm’, ; )"
+  }
+ },
+ {
+  "card": "kind:army-term",
+  "word": "महारथः",
+  "stem": "महारथ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L160546 mahAraTa",
+   "quote": "a great warrior"
+  }
+ },
+ {
+  "card": "kind:army-term",
+  "word": "संशप्तकः",
+  "stem": "संशप्तक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L226535 saMSaptaka",
+   "quote": "a soldier or warrior sworn with others not to fly or give up fighting (till some object is gained), one bound by an oa"
+  }
+ },
+ {
+  "card": "kind:army-term",
+  "word": "स्कन्धावारः",
+  "stem": "स्कन्धावार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L254221 skanDAvAra",
+   "quote": "the king's camp or headquarters, royal residence, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:art-or-skill",
+  "word": "नेपथ्यम्",
+  "stem": "नेपथ्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L112189 nepaTya",
+   "quote": "(and , ) an ornament, decoration, costume (esp. of an actor), attire (ifc. ), ; &c. ({˚TyaM-√ kf}, or {grah} or {rac} "
+  }
+ },
+ {
+  "card": "kind:art-or-skill",
+  "word": "वादकः",
+  "stem": "वादक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L190719 vAdaka",
+   "quote": "a musician"
+  }
+ },
+ {
+  "card": "kind:building",
+  "word": "कोष्ठागारम्",
+  "stem": "कोष्ठागार",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L56889 kozWAgAra",
+   "quote": "a store-room, store, ; &c"
+  }
+ },
+ {
+  "card": "kind:building",
+  "word": "गेहः",
+  "stem": "गेह",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L66824 geha",
+   "quote": "(corrupted fr. {gfha/}), a house, dwelling, habitation, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:building",
+  "word": "नाट्यशाला",
+  "stem": "नाट्यशाला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L105347 nAwyaSAlA",
+   "quote": "dancing-room"
+  }
+ },
+ {
+  "card": "kind:building",
+  "word": "पाकशाला",
+  "stem": "पाकशाला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L121083 pAkaSAlA",
+   "quote": "‘cooking-room’, a kitchen"
+  }
+ },
+ {
+  "card": "kind:building",
+  "word": "यज्ञशाला",
+  "stem": "यज्ञशाला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L169399 yajYaSAlA",
+   "quote": "a sacrificial hall"
+  }
+ },
+ {
+  "card": "kind:building",
+  "word": "रङ्गशाला",
+  "stem": "रङ्गशाला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L173829 raNgaSAlA",
+   "quote": "a play-house, theatre, dancing-hall"
+  }
+ },
+ {
+  "card": "kind:celestial-being",
+  "word": "डाकिनी",
+  "stem": "डाकिनी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L81370 qAkinI",
+   "quote": "(of {˚ka}, ; ) a female imp attending Kālī (feeding on human flesh), ; ; ; ({qAginI}, , ) (cf. {SAk˚})"
+  }
+ },
+ {
+  "card": "kind:celestial-being",
+  "word": "मरुत्",
+  "stem": "मरुत्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L158299 marut",
+   "quote": "(prob. the ‘flashing or shining ones’; cf. {marIci} and Gk. μαρμαίρω) the storm-gods (Indra's companions and sometimes"
+  }
+ },
+ {
+  "card": "kind:clothing",
+  "word": "शाटकः",
+  "stem": "शाटक",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.1039-b SAwakaH",
+   "quote": "Cloth, garment, petticoat"
+  }
+ },
+ {
+  "card": "kind:deer",
+  "word": "कस्तूरीमृगः",
+  "stem": "कस्तूरीमृग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L46893 kastUrImfga",
+   "quote": "the musk-deer"
+  }
+ },
+ {
+  "card": "kind:deer",
+  "word": "चमूरुः",
+  "stem": "चमूरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L72119 camUru",
+   "quote": "a kind of deer (cf. {sam˚})"
+  }
+ },
+ {
+  "card": "kind:deer",
+  "word": "चित्रमृगः",
+  "stem": "चित्रमृग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L73829 citramfga",
+   "quote": "the spotted antelope, ; , Sch"
+  }
+ },
+ {
+  "card": "kind:direction",
+  "word": "दिशा",
+  "stem": "दिशा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L92608 diSA",
+   "quote": "direction, region, quarter or point of the compass, &c.; (cf. {antara-} and {avAntara-})"
+  }
+ },
+ {
+  "card": "kind:disease",
+  "word": "अजीर्णम्",
+  "stem": "अजीर्ण",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L2179 ajIrRa",
+   "quote": "indigestion"
+  }
+ },
+ {
+  "card": "kind:disease",
+  "word": "छर्दिः",
+  "stem": "छर्दि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L76113 Cardi",
+   "quote": "vomiting, sickness"
+  }
+ },
+ {
+  "card": "kind:disease",
+  "word": "पाण्डुरोगः",
+  "stem": "पाण्डुरोग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L121607 pARquroga",
+   "quote": "‘yellow disease’, jaundice"
+  }
+ },
+ {
+  "card": "kind:disease",
+  "word": "वातरोगः",
+  "stem": "वातरोग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L189554 vAtaroga",
+   "quote": "‘wind-disease’, any disease supposed to arise from a diseased state of the wind in the body (e.g. gout, rheumatism, pa"
+  }
+ },
+ {
+  "card": "kind:disease",
+  "word": "शिरःशूलम्",
+  "stem": "शिरःशूल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L217124 SiraHSUla",
+   "quote": "violent headache, ; &c"
+  }
+ },
+ {
+  "card": "kind:domestic-animal",
+  "word": "अश्वतरः",
+  "stem": "अश्वतर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L20095 aSvatara",
+   "quote": "() a mule, ; &c"
+  }
+ },
+ {
+  "card": "kind:domestic-animal",
+  "word": "कुक्कुटी",
+  "stem": "कुक्कुटी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L51322 kukkuwI",
+   "quote": "({I}), () a hen"
+  }
+ },
+ {
+  "card": "kind:domestic-animal",
+  "word": "खरः",
+  "stem": "खर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L61348 Kara",
+   "quote": "a donkey (so called from his cry), ; ; &c"
+  }
+ },
+ {
+  "card": "kind:domestic-animal",
+  "word": "छागः",
+  "stem": "छाग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L75751 CAga",
+   "quote": "= {Caga} (‘limping’ ?, of σκάζω &c.) a he-goat, : , ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:domestic-animal",
+  "word": "बलीवर्दः",
+  "stem": "बलीवर्द",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0791-a balIvardaH",
+   "quote": "A bull, an ox"
+  }
+ },
+ {
+  "card": "kind:domestic-animal",
+  "word": "वडवा",
+  "stem": "वडवा",
+  "gender": "f",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0940-b vaqavA",
+   "quote": "A mare"
+  }
+ },
+ {
+  "card": "kind:domestic-animal",
+  "word": "सूकरः",
+  "stem": "सूकर",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.1133-b sUkaraH",
+   "quote": "A hog, pig"
+  }
+ },
+ {
+  "card": "kind:drink",
+  "word": "क्वाथः",
+  "stem": "क्वाथ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L58713 kvATa",
+   "quote": "a decoction, any solution or infusion prepared with a continued or gentle heat"
+  }
+ },
+ {
+  "card": "kind:drink",
+  "word": "पानकम्",
+  "stem": "पानक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L120903 pAnaka",
+   "quote": "(ifc. ) a draught, drink, beverage, potion"
+  }
+ },
+ {
+  "card": "kind:drink",
+  "word": "सोमः",
+  "stem": "सोम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L252716 soma",
+   "quote": "juice, extract, (esp.) the juice of the Soma plant, (also) the Soma plant itself (said to be the climbing plant Sarcos"
+  }
+ },
+ {
+  "card": "kind:face-part",
+  "word": "कनीनिका",
+  "stem": "कनीनिका",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.6.92",
+   "quote": "paryāya under the head नेत्रकनीनिका (the pupil of the eye); ŚKD चक्षुस्तारा"
+  }
+ },
+ {
+  "card": "kind:face-part",
+  "word": "पक्ष्म",
+  "stem": "पक्ष्म",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L113261 pakzma",
+   "quote": "or an eyelash (in gen. pl. {˚mARAm}, )"
+  }
+ },
+ {
+  "card": "kind:face-part",
+  "word": "भालम्",
+  "stem": "भाल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L150134 BAla",
+   "quote": "( also m.; fr. √ {BA}?) the forehead, brow, ; &c"
+  }
+ },
+ {
+  "card": "kind:face-part",
+  "word": "वदनम्",
+  "stem": "वदन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L185528 vadana",
+   "quote": "the mouth, face, countenance, ; &c. ({˚naM √ kf}, to make a face or grimace, {˚nI-√ BU}, to become a face)"
+  }
+ },
+ {
+  "card": "kind:face-part",
+  "word": "श्मश्रु",
+  "stem": "श्मश्रु",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L222011 SmaSru",
+   "quote": "the beard, (esp.) moustache, the hairs of the beard (pl.), ; &c"
+  }
+ },
+ {
+  "card": "kind:feeling",
+  "word": "आलस्यम्",
+  "stem": "आलस्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L26775 Alasya",
+   "quote": "idleness, sloth, want of energy"
+  }
+ },
+ {
+  "card": "kind:feeling",
+  "word": "कृतज्ञता",
+  "stem": "कृतज्ञता",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L54239 kftajYatA",
+   "quote": "gratitude"
+  }
+ },
+ {
+  "card": "kind:feeling",
+  "word": "दैन्यम्",
+  "stem": "दैन्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L96773 dEnya",
+   "quote": "wretchedness, affliction, depression, miserable state"
+  }
+ },
+ {
+  "card": "kind:feeling",
+  "word": "निराशा",
+  "stem": "निराशा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L106789 nirASA",
+   "quote": "hopelessness, despair"
+  }
+ },
+ {
+  "card": "kind:feeling",
+  "word": "वैराग्यम्",
+  "stem": "वैराग्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L207596 vErAgya",
+   "quote": "disgust, aversion, distaste for or loathing of (loc. abl., or comp.), ; &c"
+  }
+ },
+ {
+  "card": "kind:feeling",
+  "word": "शङ्का",
+  "stem": "शङ्का",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L211435 SaNkA",
+   "quote": "doubt, uncertainty, hesitation, ; &c"
+  }
+ },
+ {
+  "card": "kind:feeling",
+  "word": "श्रमः",
+  "stem": "श्रम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L222402 Srama",
+   "quote": "(ifc. ) fatigue, weariness, exhaustion, &c. &c"
+  }
+ },
+ {
+  "card": "kind:fire-or-light",
+  "word": "उल्मुकम्",
+  "stem": "उल्मुक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L37521 ulmuka",
+   "quote": "() a firebrand, a piece of burning charcoal used for kindling a fire, ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:fire-or-light",
+  "word": "दवाग्निः",
+  "stem": "दवाग्नि",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma दवाग्निः",
+   "quote": "दावानलः (a forest fire)"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "कदम्बम्",
+  "stem": "कदम्ब",
+  "gender": "n",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0374-c kadaMbaH",
+   "quote": "A multitude, group; The flower of the Kadamba tree; A kind of grass ( ). {1} a fragrant breeze (cha"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "कर्णिकारम्",
+  "stem": "कर्णिकार",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L45036 karRikAra",
+   "quote": "the flower of Pterospermum acerifolium"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "कल्हारम्",
+  "stem": "कल्हार",
+  "gender": "n",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0389-a kalhAraM",
+   "quote": "A white water-lily"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "किंशुकम्",
+  "stem": "किंशुक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L50323 kiMSuka",
+   "quote": "the blossom of this tree, ; (cf. {palASa/} and {sukiMSuka/})"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "कुरबकः",
+  "stem": "कुरबक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52685 kurabaka",
+   "quote": "the blossom of red amaranth (or of a red kind of Barleria), ; ; &c"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "कुसुमम्",
+  "stem": "कुसुम",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L53586 kusuma",
+   "quote": "a flower, blossom, ; &c. (ifc. ), &"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "प्रसूनम्",
+  "stem": "प्रसून",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L138083 prasUna",
+   "quote": "(ifc. {A}) a flower, blossom, ; &c"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "बकुलम्",
+  "stem": "बकुल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L142359 bakula",
+   "quote": "the fragrant flower of Mimusops Elengi, ; &c"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "बन्धूकम्",
+  "stem": "बन्धूक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L142819 banDUka",
+   "quote": "Pentapetes Phoenicea ( its flower)"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "शिरीषम्",
+  "stem": "शिरीष",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L217238 SirIza",
+   "quote": "Acacia Sirissa ( its flower), &c. &c"
+  }
+ },
+ {
+  "card": "kind:flower",
+  "word": "सूर्यमुखी",
+  "stem": "सूर्यमुखी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L251626 sUryamuKI",
+   "quote": "Helianthus Annuus (the sunflower)"
+  }
+ },
+ {
+  "card": "kind:flower-or-creeper",
+  "word": "कदम्बम्",
+  "stem": "कदम्ब",
+  "gender": "n",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0374-c kadaMbaH",
+   "quote": "A multitude, group; The flower of the Kadamba tree; A kind of grass ( ). {1} a fragrant breeze (cha"
+  }
+ },
+ {
+  "card": "kind:flower-or-creeper",
+  "word": "कर्णिकारम्",
+  "stem": "कर्णिकार",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L45036 karRikAra",
+   "quote": "the flower of Pterospermum acerifolium"
+  }
+ },
+ {
+  "card": "kind:flower-or-creeper",
+  "word": "कल्हारम्",
+  "stem": "कल्हार",
+  "gender": "n",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0389-a kalhAra",
+   "quote": "A white water-lily"
+  }
+ },
+ {
+  "card": "kind:flower-or-creeper",
+  "word": "किंशुकम्",
+  "stem": "किंशुक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L50323 kiMSuka",
+   "quote": "the blossom of this tree (Butea frondosa)"
+  }
+ },
+ {
+  "card": "kind:flower-or-creeper",
+  "word": "नवमल्लिका",
+  "stem": "नवमल्लिका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L104527 navamallikA",
+   "quote": "Jasminum Sambac"
+  }
+ },
+ {
+  "card": "kind:flower-or-creeper",
+  "word": "पाटला",
+  "stem": "पाटला",
+  "gender": "f",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0691-a pAwalA",
+   "quote": "The trumpet-flower (the tree or its blossom)"
+  }
+ },
+ {
+  "card": "kind:flower-or-creeper",
+  "word": "शिरीषम्",
+  "stem": "शिरीष",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L217238 SirIza",
+   "quote": "Acacia Sirissa ( its flower), &c. &c"
+  }
+ },
+ {
+  "card": "kind:flower-or-creeper",
+  "word": "सोमलता",
+  "stem": "सोमलता",
+  "gender": "f",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma सोमलता",
+   "quote": "स्वनामख्याता लता (the creeper so called); MW the Soma plant"
+  }
+ },
+ {
+  "card": "kind:food-or-drink",
+  "word": "खाद्यम्",
+  "stem": "खाद्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L61816 KAdya",
+   "quote": "‘eatable, edible’, food, victuals"
+  }
+ },
+ {
+  "card": "kind:food-or-drink",
+  "word": "पिष्टकम्",
+  "stem": "पिष्टक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L124583 pizwaka",
+   "quote": "a cake or anything made of flour, pastry"
+  }
+ },
+ {
+  "card": "kind:fragrance",
+  "word": "अगरु",
+  "stem": "अगरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L814 agaru",
+   "quote": "Agallochum, Amyris Agallocha"
+  }
+ },
+ {
+  "card": "kind:fragrance",
+  "word": "अङ्गरागः",
+  "stem": "अङ्गराग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L1569 aNgarAga",
+   "quote": "scented cosmetic"
+  }
+ },
+ {
+  "card": "kind:fragrance",
+  "word": "अनुलेपनम्",
+  "stem": "अनुलेपन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L7164 anulepana",
+   "quote": "unguent so used"
+  }
+ },
+ {
+  "card": "kind:fragrance",
+  "word": "नलदम्",
+  "stem": "नलद",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L104403 nalada",
+   "quote": "Nardostachys Jatamansi, Indian spikenard"
+  }
+ },
+ {
+  "card": "kind:fragrance",
+  "word": "मलयजम्",
+  "stem": "मलयज",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L158794 malayaja",
+   "quote": "sandal"
+  }
+ },
+ {
+  "card": "kind:fruit",
+  "word": "तिन्दुकम्",
+  "stem": "तिन्दुक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L84964 tinduka",
+   "quote": "Diospyros embryopteris, () its fruit (yielding a kind of resin used as pitch for caulking vessels &c.), ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:fruit",
+  "word": "बीजपूरः",
+  "stem": "बीजपूर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L145427 bIjapUra",
+   "quote": "() ‘seed-filled’, a citron, Citrus Medica"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "आम्रम्",
+  "stem": "आम्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L25649 Amra",
+   "quote": "the mango tree, Mangifera Indica, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "क्रमुकः",
+  "stem": "क्रमुक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L57903 kramuka",
+   "quote": "the betel-nut tree (Areca)"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "खर्जूरम्",
+  "stem": "खर्जूर",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L61525 KarjUra",
+   "quote": "Phoenix sylvestris (the date tree)"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "गुवाकः",
+  "stem": "गुवाक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L66254 guvAka",
+   "quote": "the betel-nut tree"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "तिन्दुकः",
+  "stem": "तिन्दुक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L84964 tinduka",
+   "quote": "Diospyros embryopteris, its fruit"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "दाडिमम्",
+  "stem": "दाडिम",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L91544 dAqima",
+   "quote": "the pomegranate tree, ; ; ( also its fruit; {˚mAni danS}, to bite pomegranates, said of a hard or unwelcome task, )"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "नारङ्गः",
+  "stem": "नारङ्ग",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0615-c nAraMgaH",
+   "quote": "The orange tree"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "निम्बूकः",
+  "stem": "निम्बूक",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0625-a niMbUkaH",
+   "quote": "The common lime"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "बदरम्",
+  "stem": "बदर",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L142420 badara",
+   "quote": "the jujube tree, Zizyphus Jujuba"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "बीजपूरः",
+  "stem": "बीजपूर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L145427 bIjapUra",
+   "quote": "() ‘seed-filled’, a citron, Citrus Medica"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "मातुलुङ्गः",
+  "stem": "मातुलुङ्ग",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma मातुलुङ्गः",
+   "quote": "बीजपूरः (the citron)"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "राजादनः",
+  "stem": "राजादन",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L176757 rAjAdana",
+   "quote": "(and , ) N. of a kind of tree, ; &c. (accord. to , Buchanania Latifolia [ its nut]; Mimusops Kauki [ its fruit]; Butea"
+  }
+ },
+ {
+  "card": "kind:fruit-tree",
+  "word": "लकुचः",
+  "stem": "लकुच",
+  "gender": "m",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.4.60",
+   "quote": "paryāya under the head लिकुचः (Artocarpus lacucha); ŚKD वृक्षविशेषः"
+  }
+ },
+ {
+  "card": "kind:gem",
+  "word": "नीलमणिः",
+  "stem": "नीलमणि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L111585 nIlamaRi",
+   "quote": "a sapphire"
+  }
+ },
+ {
+  "card": "kind:gem",
+  "word": "प्रवालम्",
+  "stem": "प्रवाल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L136922 pravAla",
+   "quote": "coral, ; &c. (in this sense also written {pra-vAqa})"
+  }
+ },
+ {
+  "card": "kind:gem",
+  "word": "वैडूर्यम्",
+  "stem": "वैडूर्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L206800 vEqUrya",
+   "quote": "(rarely m.; cf. {vidUra-ja}) a cat's-eye gem (ifc. ‘a jewel’, = ‘anything excellent of its kind’), ; ; &c"
+  }
+ },
+ {
+  "card": "kind:gem-or-metal",
+  "word": "नीलमणिः",
+  "stem": "नीलमणि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L111585 nIlamaRi",
+   "quote": "a sapphire"
+  }
+ },
+ {
+  "card": "kind:gem-or-metal",
+  "word": "वैडूर्यम्",
+  "stem": "वैडूर्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L206800 vEqUrya",
+   "quote": "(rarely m.; cf. {vidUra-ja}) a cat's-eye gem (ifc. ‘a jewel’, = ‘anything excellent of its kind’), ; ; &c"
+  }
+ },
+ {
+  "card": "kind:gem-or-metal",
+  "word": "हिङ्गुलम्",
+  "stem": "हिङ्गुल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L262822 hiNgula",
+   "quote": "a preparation of mercury with sulphur, vermilion"
+  }
+ },
+ {
+  "card": "kind:grain",
+  "word": "आढकी",
+  "stem": "आढकी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L23283 AQakI",
+   "quote": "the pulse Cajanus Indicus Spreng"
+  }
+ },
+ {
+  "card": "kind:grain",
+  "word": "प्रियङ्गुः",
+  "stem": "प्रियङ्गु",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L140686 priyaNgu",
+   "quote": "panic seed, Panicum Italicum"
+  }
+ },
+ {
+  "card": "kind:grain",
+  "word": "राजमाषः",
+  "stem": "राजमाष",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L176541 rAjamAza",
+   "quote": "a kind of bean, Dolichos Catjang"
+  }
+ },
+ {
+  "card": "kind:grain",
+  "word": "सस्यम्",
+  "stem": "सस्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L239928 sasya",
+   "quote": "corn, grain, fruit, a crop of corn"
+  }
+ },
+ {
+  "card": "kind:grass",
+  "word": "उशीरम्",
+  "stem": "उशीर",
+  "gender": "n",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0343-b uSIraH",
+   "quote": "); A sort of grass, a small sort of Saccharum."
+  }
+ },
+ {
+  "card": "kind:grass",
+  "word": "कत्तृणम्",
+  "stem": "कत्तृण",
+  "gender": "n",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.4.166",
+   "quote": "paryāya under the head रोहिषाख्यतृणविशेषः"
+  }
+ },
+ {
+  "card": "kind:grass",
+  "word": "बल्वजः",
+  "stem": "बल्वज",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0791-b balvajaH",
+   "quote": "A kind of coarse grass"
+  }
+ },
+ {
+  "card": "kind:group",
+  "word": "कुटुम्बम्",
+  "stem": "कुटुम्ब",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L51647 kuwumba",
+   "quote": "a household, members of a household, family"
+  }
+ },
+ {
+  "card": "kind:group",
+  "word": "परिवारः",
+  "stem": "परिवार",
+  "gender": "m",
+  "source": {
+   "dict": "course",
+   "ref": "vocab:parivara",
+   "quote": "family"
+  }
+ },
+ {
+  "card": "kind:group",
+  "word": "परिषत्",
+  "stem": "परिषद्",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L118861 parizad",
+   "quote": "an assembly, meeting, group, circle, audience, council, ; ; ({˚zat-tva} , ), &c"
+  }
+ },
+ {
+  "card": "kind:group",
+  "word": "पुञ्जः",
+  "stem": "पुञ्ज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L125171 puYja",
+   "quote": "(mostly ifc.; ) a heap, mass, quantity, multitude, ; &c"
+  }
+ },
+ {
+  "card": "kind:group",
+  "word": "स्तबकः",
+  "stem": "स्तबक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L254421 stabaka",
+   "quote": "a quantity, multitude"
+  }
+ },
+ {
+  "card": "kind:herb-or-grass",
+  "word": "जटामांसी",
+  "stem": "जटामांसी",
+  "gender": "f",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma जटामांसी",
+   "quote": "सुगन्धिद्रव्यविशेषः (spikenard, Nardostachys jatamansi)"
+  }
+ },
+ {
+  "card": "kind:herb-or-grass",
+  "word": "बल्वजः",
+  "stem": "बल्वज",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0791-b balvajaH",
+   "quote": "A kind of coarse grass"
+  }
+ },
+ {
+  "card": "kind:herb-or-grass",
+  "word": "यष्टीमधु",
+  "stem": "यष्टीमधु",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L170992 yazwImaDu",
+   "quote": "liquorice"
+  }
+ },
+ {
+  "card": "kind:herb-or-grass",
+  "word": "शुण्ठी",
+  "stem": "शुण्ठी",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.9.38",
+   "quote": "paryāya under the head शुण्ठी (dry ginger); ŚKD शुष्कार्द्रकम्"
+  }
+ },
+ {
+  "card": "kind:house-part",
+  "word": "कुट्टिमम्",
+  "stem": "कुट्टिम",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L51704 kuwwima",
+   "quote": "(g. {arDarcAdi}) an inlaid or paved floor, pavement, ground paved with mosaic, ground smoothed and plastered, ; &c"
+  }
+ },
+ {
+  "card": "kind:house-part",
+  "word": "गर्भगृहम्",
+  "stem": "गर्भगृह",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L63990 garBagfha",
+   "quote": "an inner apartment, sleeping-room, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:house-part",
+  "word": "द्वाः",
+  "stem": "द्वार्",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L98312 dvAr",
+   "quote": "gate, door, entrance or issue, fig. expedient, means, opportunity (instr. {˚rA} ifc. by means of, by), ; ; ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:house-part",
+  "word": "पाकशाला",
+  "stem": "पाकशाला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L121083 pAkaSAlA",
+   "quote": "‘cooking-room’, a kitchen"
+  }
+ },
+ {
+  "card": "kind:house-part",
+  "word": "प्राङ्गणम्",
+  "stem": "प्राङ्गण",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L139122 prANgaRa",
+   "quote": "({pra-aNgaRa}) a court, yard, courtyard, ; ; &c. (also written {˚gana})"
+  }
+ },
+ {
+  "card": "kind:house-part",
+  "word": "शाला",
+  "stem": "शाला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L215993 SAlA",
+   "quote": "(ifc. also ) a house, mansion, building, hall, large room, apartment, shed, workshop, stable, &c. &c"
+  }
+ },
+ {
+  "card": "kind:house-part",
+  "word": "शौचालयः",
+  "stem": "शौचालय",
+  "gender": "m",
+  "source": {
+   "dict": "course",
+   "ref": "vocab:saucalaya",
+   "quote": "toilet"
+  }
+ },
+ {
+  "card": "kind:house-part",
+  "word": "स्नानगृहम्",
+  "stem": "स्नानगृह",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L256230 snAnagfha",
+   "quote": "a bathing-house, bath-room"
+  }
+ },
+ {
+  "card": "kind:house-part",
+  "word": "हर्म्यतलम्",
+  "stem": "हर्म्यतल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L261633 harmyatala",
+   "quote": "() the flat roof or upper room of any mansion or palace"
+  }
+ },
+ {
+  "card": "kind:household",
+  "word": "आसन्दी",
+  "stem": "आसन्दी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L27988 AsandI",
+   "quote": "({I/}), a chair or stool (generally made of basket work), ; ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:household",
+  "word": "करण्डः",
+  "stem": "करण्ड",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L44272 karaRqa",
+   "quote": "() a basket or covered box of bamboo wicker-work, ; &c"
+  }
+ },
+ {
+  "card": "kind:household",
+  "word": "कुम्भी",
+  "stem": "कुम्भी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52499 kumBI",
+   "quote": "({I/}), a small jar or pot, earthen cooking vessel, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:household",
+  "word": "तल्पः",
+  "stem": "तल्प",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L83580 talpa",
+   "quote": "(, ) (√ {tfp}) a couch, bed, sofa, ; ; &c. (ifc. , ; {˚lpam A-√ vas}, ‘to defile any one's marriage-bed’, ; {˚lpam-aDi"
+  }
+ },
+ {
+  "card": "kind:household",
+  "word": "तुला",
+  "stem": "तुला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L86113 tulA",
+   "quote": "a balance, weight"
+  }
+ },
+ {
+  "card": "kind:household",
+  "word": "दृषत्",
+  "stem": "दृषद्",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L95473 dfzad",
+   "quote": "a rock, large stone, mill-stone, esp. the lower mill-stone"
+  }
+ },
+ {
+  "card": "kind:insect",
+  "word": "उपदीका",
+  "stem": "उपदीका",
+  "gender": "f",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0321-c upadIkA",
+   "quote": "A kind of ant"
+  }
+ },
+ {
+  "card": "kind:insect",
+  "word": "चीरी",
+  "stem": "चीरी",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.5.28",
+   "quote": "paryāya under the head झिल्लिका"
+  }
+ },
+ {
+  "card": "kind:insect",
+  "word": "जलौका",
+  "stem": "जलौका",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 1.10.22",
+   "quote": "paryāya under the head जलूका (the leech); ŚKD जलजन्तुविशेषः"
+  }
+ },
+ {
+  "card": "kind:insect",
+  "word": "तैलपायिका",
+  "stem": "तैलपायिका",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.5.26",
+   "quote": "paryāya under the head तैलपायिका (the cockroach); ŚKD कीटविशेषः"
+  }
+ },
+ {
+  "card": "kind:insect",
+  "word": "शतपदी",
+  "stem": "शतपदी",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.5.13",
+   "quote": "paryāya under the head कर्णजलौका"
+  }
+ },
+ {
+  "card": "kind:instrument",
+  "word": "करतालः",
+  "stem": "करताल",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L44079 karatAla",
+   "quote": "a musical instrument, a cymbal"
+  }
+ },
+ {
+  "card": "kind:instrument",
+  "word": "कांस्यतालः",
+  "stem": "कांस्यताल",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L46926 kAMsyatAla",
+   "quote": "a cymbal"
+  }
+ },
+ {
+  "card": "kind:land",
+  "word": "वालुका",
+  "stem": "वालुका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L192176 vAlukA",
+   "quote": "sg. and pl. (more commonly written {bAlukA}; of doubtful derivation) sand, gravel, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:land",
+  "word": "शाद्वलम्",
+  "stem": "शाद्वल",
+  "gender": "n",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.1039-c SAdvala",
+   "quote": "A grass-plot, green, meadow"
+  }
+ },
+ {
+  "card": "kind:land",
+  "word": "सिकता",
+  "stem": "सिकता",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L244006 sikatA",
+   "quote": "(said to be fr. the above, but prob. fr. √ {sic}, p. 1214) sand, gravel (mostly pl. sg. also ‘a grain of sand’), &c. &"
+  }
+ },
+ {
+  "card": "kind:land",
+  "word": "स्थली",
+  "stem": "स्थली",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L255209 sTalI",
+   "quote": "soil, ground"
+  }
+ },
+ {
+  "card": "kind:limb-part",
+  "word": "कनिष्ठिका",
+  "stem": "कनिष्ठिका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L43049 kanizWikA",
+   "quote": "the little finger ({aNguli}), ; &c"
+  }
+ },
+ {
+  "card": "kind:limb-part",
+  "word": "करतलम्",
+  "stem": "करतल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L44069 karatala",
+   "quote": "the palm of the hand, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:limb-part",
+  "word": "पादतलम्",
+  "stem": "पादतल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L121912 pAdatala",
+   "quote": "sole of the foot"
+  }
+ },
+ {
+  "card": "kind:measure",
+  "word": "तोलकः",
+  "stem": "तोलक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L87260 tolaka",
+   "quote": "() a weight of gold or silver (in books = 16 Māṣas, in practise only = 12 M˚s)"
+  }
+ },
+ {
+  "card": "kind:measure",
+  "word": "नल्वः",
+  "stem": "नल्व",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L104472 nalva",
+   "quote": "a furlong, a measure of distance = 400 (or 104?) cubits, ; ; (w.r. {nala}, {nalla})"
+  }
+ },
+ {
+  "card": "kind:measure",
+  "word": "परिमाणम्",
+  "stem": "परिमाण",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L118246 parimARa",
+   "quote": "(also {-ka} , ) measure of any kind, e.g. circumference, length, size, weight, number, value, duration (ifc. ‘amountin"
+  }
+ },
+ {
+  "card": "kind:measure",
+  "word": "प्रमाणम्",
+  "stem": "प्रमाण",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L135796 pramARa",
+   "quote": "(ifc. ) measure, scale, standard"
+  }
+ },
+ {
+  "card": "kind:measure",
+  "word": "प्रादेशः",
+  "stem": "प्रादेश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L138844 prAdeSa",
+   "quote": "(ifc. ) the span of the thumb and forefinger (also a measure = 12 Aṅgulas), ; : &c"
+  }
+ },
+ {
+  "card": "kind:measure",
+  "word": "मणः",
+  "stem": "मण",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L154590 maRa",
+   "quote": "or (?) (fr. Arabic من) a partic. measure of grain"
+  }
+ },
+ {
+  "card": "kind:measure",
+  "word": "व्यामः",
+  "stem": "व्याम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L209866 vyAma",
+   "quote": "(prob. for {vi-yAma}, q.v.; cf. {vy-AyAma}, {sam-Ama}) the measure of the two extended arms (= 5 Aratnis), a fathom, ;"
+  }
+ },
+ {
+  "card": "kind:metal",
+  "word": "रसेन्द्रः",
+  "stem": "रसेन्द्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L175797 rasendra",
+   "quote": "‘chief of fluids’, quicksilver"
+  }
+ },
+ {
+  "card": "kind:ornament",
+  "word": "कण्ठाभरणम्",
+  "stem": "कण्ठाभरण",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L42524 kaRWABaraRa",
+   "quote": "an ornament for the neck, necklace"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "कच्छः",
+  "stem": "कच्छ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L41752 kacCa",
+   "quote": "a bank or any ground bordering on water, shore"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "कन्दरः",
+  "stem": "कन्दर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L43237 kandara",
+   "quote": "({as}, , ) (√ {kand} Comm. on ; {kaM}, {jalena dIryate}, ), ‘great cliff’, an artificial or natural cave, glen, defile"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "कासारः",
+  "stem": "कासार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L50118 kAsAra",
+   "quote": "[{am} , ] a pond, pool"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "कूपः",
+  "stem": "कूप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L53938 kUpa",
+   "quote": "a pit well, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "तटः",
+  "stem": "तट",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L81664 tawa",
+   "quote": "(exceptionally , ) a slope, declivity, any part of the body which has (as it were) sloping, sides (cf. {SroRi-}, {stan"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "तटी",
+  "stem": "तटी",
+  "gender": "f",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma तटी",
+   "quote": "तीरम् (a bank, shore)"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "दरी",
+  "stem": "दरी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L90371.7 darI",
+   "quote": "a hole in the ground, cave, ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "दीर्घिका",
+  "stem": "दीर्घिका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L93271 dIrGikA",
+   "quote": "an oblong lake or pond"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "पल्वलम्",
+  "stem": "पल्वल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L120341 palvala",
+   "quote": "(, ) a pool, small tank, pond"
+  }
+ },
+ {
+  "card": "kind:place-in-nature",
+  "word": "वापी",
+  "stem": "वापी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L190951 vApI",
+   "quote": "any pond (made by scattering or damming up earth), a large oblong pond, an oblong reservoir of water, tank, pool, lake"
+  }
+ },
+ {
+  "card": "kind:plant-part",
+  "word": "प्ररोहः",
+  "stem": "प्ररोह",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L136488 praroha",
+   "quote": "a bud, shoot, sprout, sprig, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:poison",
+  "word": "अहिफेनम्",
+  "stem": "अहिफेन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L21846 ahiPena",
+   "quote": "(= {a-Pena}, q.v.) ‘the saliva or venom of a snake’, opium"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "अथर्वा",
+  "stem": "अथर्वन्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L3547 aTarvan",
+   "quote": "(said to be fr. an obsolete word {aTar}, fire), a priest who has to do with fire and Soma"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "अनूचानः",
+  "stem": "अनूचान",
+  "gender": "m",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.7.10",
+   "quote": "paryāya under the head साङ्गवेदाध्येता"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "अर्चकः",
+  "stem": "अर्चक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L15703.1 arcaka",
+   "quote": "a worshipper"
+  },
+  "note": "named by the owner (16 Dec): the officiant of image worship, today the temple priest (ŚKD: पूजकः, अर्चनाकारकः, with the verse on the arcaka's tapas bringing the god into the image); MW and Apte \"a worshipper\""
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "आग्नीध्रः",
+  "stem": "आग्नीध्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L22691 AgnIDra",
+   "quote": "(= {agnID}) the priest who kindles the fire, ; &c"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "आचार्या",
+  "stem": "आचार्या",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L22937 AcAryA",
+   "quote": "a spiritual preceptress (also Amarakośa 2.6.14)"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "उन्नेता",
+  "stem": "उन्नेतृ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L33865 unnetf",
+   "quote": "the priest who pours the Soma juice into the receptacles, ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "उपदेष्टा",
+  "stem": "उपदेष्टृ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L34723 upadezwf",
+   "quote": "a Guru or spiritual guide"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "उपाध्याया",
+  "stem": "उपाध्याया",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.6.14",
+   "quote": "paryāya under the head स्वयंविद्योपदेशिनी (a woman who teaches); ŚKD अध्यापिका"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "कुलगुरुः",
+  "stem": "कुलगुरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52846 kulaguru",
+   "quote": "the head of a family, family preceptor"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "तपस्विनी",
+  "stem": "तपस्विनी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L82723 tapasvinI",
+   "quote": "a female devotee, poor wretched woman"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "तपोधनः",
+  "stem": "तपोधन",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L82773 tapoDana",
+   "quote": "rich in religious austerities, (m.) a great ascetic, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "तापसी",
+  "stem": "तापसी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L83936 tApasI",
+   "quote": "({I}), (g. {gOrAdi}, ) a female ascetic"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "दीक्षागुरुः",
+  "stem": "दीक्षागुरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L92707 dIkzAguru",
+   "quote": "a teacher of initiation"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "देवर्षिः",
+  "stem": "देवर्षि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L95995 devarzi",
+   "quote": "({deva} + {fzi}) a Ṛṣi, a saint of the celestial class, as Nārada, Atri &c., ( {sapta saptarzayaH} for {sapta devarz˚}"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "देशिकः",
+  "stem": "देशिक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L96585 deSika",
+   "quote": "a Guru or spiritual teacher"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "धर्माचार्यः",
+  "stem": "धर्माचार्य",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L100372 DarmAcArya",
+   "quote": "teacher of l˚ or customs"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "धर्मोपदेशकः",
+  "stem": "धर्मोपदेशक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L100466 DarmopadeSaka",
+   "quote": "teacher of the l˚, spiritual preceptor"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "नैयायिकः",
+  "stem": "नैयायिक",
+  "gender": "m",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.7.6",
+   "quote": "paryāya under the head न्यायशास्त्रज्ञः"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "पुरोधाः",
+  "stem": "पुरोधस्",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0710-b puroDas",
+   "quote": "A family-priest (particularly that of a king"
+  },
+  "note": "Amarakośa 2.8.5 paryāya of पुरोहितः (already a member)"
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "पूजकः",
+  "stem": "पूजक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L127378 pUjaka",
+   "quote": "honouring, respecting, worshipping, a worshipper (with gen. or ifc.), ; &c"
+  },
+  "note": "the performer of pūjā (ŚKD पूजाकर्त्ता, VCP पूजाकारके); modern usage the temple priest; MW \"a worshipper\""
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "प्रव्रजितः",
+  "stem": "प्रव्रजित",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L137417 pravrajita",
+   "quote": "a religious mendicant or a monk"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "ब्रह्मर्षिः",
+  "stem": "ब्रह्मर्षि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L146971 brahmarzi",
+   "quote": "(= and for {-fzi}) ‘Brāhmanical sage’, N. of a partic. class of sages supposed so belong to the Br˚ caste (as Vasiṣṭha"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "भिक्षुणी",
+  "stem": "भिक्षुणी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L150722 BikzuRI",
+   "quote": "a Buddhist female mendicant or nun, ; ()"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "महर्षिः",
+  "stem": "महर्षि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L159183 maharzi",
+   "quote": "a great Ṛṣi, any great sage or saint (accord. to ten Maharṣis were created by Manu Svāyambhuva, viz. Marīci, Atri, Aṅg"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "महामुनिः",
+  "stem": "महामुनि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L160420 mahAmuni",
+   "quote": "a gr˚ Muni or sage, (esp.) N. of a Buddha or Jina, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "मुनिवरः",
+  "stem": "मुनिवर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L165647 munivara",
+   "quote": "the best of Munis or sages"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "मेधावी",
+  "stem": "मेधाविन्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L167920 meDAvin",
+   "quote": "a learned man, teacher, Pandit"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "याजकः",
+  "stem": "याजक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L171277 yAjaka",
+   "quote": "a sacrificer, (ifc.) one who offers sacrifices or oblations for or to (cf. {grAma-}, {nakzatra-y˚}), ; &c. ({-tva} )"
+  },
+  "note": "Amarakośa 2.7.17 ṛtvij paryāya (ऋत्विक् is already a member); Apte \"a sacrificing priest\""
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "याज्ञिकः",
+  "stem": "याज्ञिक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L171314 yAjYika",
+   "quote": "a sacrificer, one versed in sacrificial ritual, &c. &c. (cf. g. {ukTAdi}; = {yAjaka} or {yajYa-kartf}, )"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "राजर्षिः",
+  "stem": "राजर्षि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L176591 rAjarzi",
+   "quote": "(for {-rizi}) a royal Ṛṣi or saint, Ṛṣi of royal descent, that holy and superhuman personage which a k˚ or man of the "
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "वाचंयमः",
+  "stem": "वाचंयम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L190148 vAcaMyama",
+   "quote": "a sage who practises silence"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "वानप्रस्थः",
+  "stem": "वानप्रस्थ",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0959-b vAnaprasTaH",
+   "quote": "An anchorite, a hermit. The Madhuka tree. The Palāśa tree."
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "विद्यागुरुः",
+  "stem": "विद्यागुरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L195708 vidyAguru",
+   "quote": "an instructor in science (esp. in sacred science)"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "वैखानसः",
+  "stem": "वैखानस",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L206685 vEKAnasa",
+   "quote": "a Brāhman in the third stage of his life, anchorite, hermit (= {vAnaprasTa}, q.v.)"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "वैयाकरणः",
+  "stem": "वैयाकरण",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L207426 vEyAkaraRa",
+   "quote": "a grammarian"
+  }
+ },
+ {
+  "card": "kind:priest-or-scholar",
+  "word": "श्रमणः",
+  "stem": "श्रमण",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L222438 SramaRa",
+   "quote": "a Buddhist monk or mendicant (also applied to Buddha himself, cf. &c.; also applied to a Jain ascetic now commonly cal"
+  }
+ },
+ {
+  "card": "kind:produce",
+  "word": "आढकी",
+  "stem": "आढकी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L23283 AQakI",
+   "quote": "the pulse Cajanus Indicus Spreng"
+  }
+ },
+ {
+  "card": "kind:produce",
+  "word": "कन्दः",
+  "stem": "कन्द",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L43194 kanda",
+   "quote": "a bulbous or tuberous root, a bulb"
+  }
+ },
+ {
+  "card": "kind:produce",
+  "word": "कपित्थम्",
+  "stem": "कपित्थ",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L43512 kapitTa",
+   "quote": "the fruit of Feronia Elephantum, ; &c"
+  }
+ },
+ {
+  "card": "kind:produce",
+  "word": "तिन्दुकम्",
+  "stem": "तिन्दुक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L84964 tinduka",
+   "quote": "Diospyros embryopteris, () its fruit (yielding a kind of resin used as pitch for caulking vessels &c.), ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:produce",
+  "word": "बिल्वम्",
+  "stem": "बिल्व",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L145301 bilva",
+   "quote": "the Bilva fruit"
+  }
+ },
+ {
+  "card": "kind:relative",
+  "word": "कलत्रम्",
+  "stem": "कलत्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L45706 kalatra",
+   "quote": "a wife, consort, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:relative",
+  "word": "दौहित्री",
+  "stem": "दौहित्री",
+  "gender": "f",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0583-b dOhitrI",
+   "quote": "A daughter's daughter"
+  }
+ },
+ {
+  "card": "kind:relative",
+  "word": "पुत्रवधूः",
+  "stem": "पुत्रवधू",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L125565 putravaDU",
+   "quote": "a son's wife, daughter-in-law"
+  }
+ },
+ {
+  "card": "kind:relative",
+  "word": "भ्रातृपुत्रः",
+  "stem": "भ्रातृपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L153722 BrAtfputra",
+   "quote": "a b˚'s son, nephew, (also {˚tuz-p˚}, g. {kaskAdi})"
+  }
+ },
+ {
+  "card": "kind:relative",
+  "word": "सपिण्डः",
+  "stem": "सपिण्ड",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L232419 sapiRqa",
+   "quote": "‘having the same Piṇḍa’, a kinsman connected by the offering of the Piṇḍa (q.v.) to certain deceased ancestors at the "
+  }
+ },
+ {
+  "card": "kind:relative",
+  "word": "सहोदरः",
+  "stem": "सहोदर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L240398 sahodara",
+   "quote": "uterine brother, ; &c"
+  }
+ },
+ {
+  "card": "kind:relative",
+  "word": "सोदरः",
+  "stem": "सोदर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L252601 sodara",
+   "quote": "(with or scil. {BrAtf}) an own brother, ; &c"
+  }
+ },
+ {
+  "card": "kind:reptile-or-insect",
+  "word": "जलौका",
+  "stem": "जलौका",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 1.10.22",
+   "quote": "paryāya under the head जलूका (the leech); ŚKD जलजन्तुविशेषः"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "अग्निहोत्रम्",
+  "stem": "अग्निहोत्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L1138 agnihotra",
+   "quote": "oblation to Agni (chiefly of milk, oil and sour gruel)"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "आचमनम्",
+  "stem": "आचमन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L22869 Acamana",
+   "quote": "sipping water from the palm of the hand (before religious ceremonies)"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "जपः",
+  "stem": "जप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L77155 japa",
+   "quote": "(; oxyt. g. {uYCAdi}) muttering prayers, repeating in a murmuring tone passages from scripture or charms or names of a"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "जपमाला",
+  "stem": "जपमाला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L77158 japamAlA",
+   "quote": "a rosary used for counting muttered prayers"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "पाद्यम्",
+  "stem": "पाद्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L122130 pAdya",
+   "quote": "(with or sc. udaka) water used for washing the feet; Amarakośa 2.7.33"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "रुद्राक्षः",
+  "stem": "रुद्राक्ष",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L178691 rudrAkza",
+   "quote": "a rosary (gender doubtful)"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "श्राद्धम्",
+  "stem": "श्राद्ध",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L222707 SrAdDa",
+   "quote": "a ceremony in honour and for the benefit of dead relatives observed with great strictness at various fixed periods and"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "सोमः",
+  "stem": "सोम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L252718 soma",
+   "quote": "a Soma sacrifice"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "स्तोत्रम्",
+  "stem": "स्तोत्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L254714 stotra",
+   "quote": "praise, eulogium, a hymn of praise, ode, &c. &c"
+  }
+ },
+ {
+  "card": "kind:ritual-thing",
+  "word": "हवनम्",
+  "stem": "हवन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L261898 havana",
+   "quote": "the act of offering an oblation with fire, sacrifice"
+  }
+ },
+ {
+  "card": "kind:ruler-or-officer",
+  "word": "अधिपः",
+  "stem": "अधिप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L4285 aDipa",
+   "quote": "a ruler, commander, regent, king"
+  }
+ },
+ {
+  "card": "kind:ruler-or-officer",
+  "word": "अधिपतिः",
+  "stem": "अधिपति",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L4286 aDipati",
+   "quote": "= adhi-pa (a ruler, commander, regent, king)"
+  }
+ },
+ {
+  "card": "kind:ruler-or-officer",
+  "word": "दौवारिकः",
+  "stem": "दौवारिक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L97249 dOvArika",
+   "quote": "door-keeper, warder, porter, ; ; (, )"
+  }
+ },
+ {
+  "card": "kind:ruler-or-officer",
+  "word": "पृथिवीपतिः",
+  "stem": "पृथिवीपति",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L128492 pfTivIpati",
+   "quote": "‘e˚-lord’, a prince, king, ; &c"
+  }
+ },
+ {
+  "card": "kind:ruler-or-officer",
+  "word": "महामात्यः",
+  "stem": "महामात्य",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L160371 mahAmAtya",
+   "quote": "({˚hAm˚}) the prime minister of a king"
+  }
+ },
+ {
+  "card": "kind:ruler-or-officer",
+  "word": "माण्डलिकः",
+  "stem": "माण्डलिक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L162141 mARqalika",
+   "quote": "the governor of a province"
+  }
+ },
+ {
+  "card": "kind:ruler-or-officer",
+  "word": "राजपुत्रः",
+  "stem": "राजपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L176434 rAjaputra",
+   "quote": "a k˚'s son, prince, &c. &c. ({-tA} , )"
+  }
+ },
+ {
+  "card": "kind:ruler-or-officer",
+  "word": "सभासत्",
+  "stem": "सभासद्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L232947 saBAsad",
+   "quote": "sitting at an assembly, an assistant at a meeting or assessor in a court"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "आदेशः",
+  "stem": "आदेश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L23987 AdeSa",
+   "quote": "rule, command, order, ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "आशीः",
+  "stem": "आशिस्",
+  "gender": "f",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma आशीः",
+   "quote": "आशीर्वादः (a blessing)"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "उपदेशः",
+  "stem": "उपदेश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L34694 upadeSa",
+   "quote": "specification, instruction, teaching, information, advice"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "कथनम्",
+  "stem": "कथन",
+  "gender": "n",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0373-b kaTana",
+   "quote": "narration, relation, description"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "गद्यम्",
+  "stem": "गद्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L62949 gadya",
+   "quote": "prose, composition not metrical"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "जल्पः",
+  "stem": "जल्प",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L78293 jalpa",
+   "quote": "(g. {uYCAdi}) talk, speech, discourse (also pl.)"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "नमस्कारः",
+  "stem": "नमस्कार",
+  "gender": "m",
+  "source": {
+   "dict": "course",
+   "ref": "vocab:namaskarah",
+   "quote": "greetings"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "निन्दा",
+  "stem": "निन्दा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L108667 nindA",
+   "quote": "blame, censure, reproach, reviling, defamation, controversy, injury, outrage, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "पद्यम्",
+  "stem": "पद्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L115456 padya",
+   "quote": "a verse, metre, poetry (opp. to {gadya}, prose), ; ; &c"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "प्रतिज्ञा",
+  "stem": "प्रतिज्ञा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L132327 pratijYA",
+   "quote": "admission, acknowledgment, assent, agreement, promise, vow"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "प्रशंसा",
+  "stem": "प्रशंसा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L137449 praSaMsA",
+   "quote": "praise, commendation, fame, glory (with Buddhists one of the 8 worldly conditions, ), &c. &c. (cf. {aprastuta-p˚}, {st"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "भाषणम्",
+  "stem": "भाषण",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L150481 BAzaRa",
+   "quote": "the act of speaking, talking, speech, talk"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "सन्देशः",
+  "stem": "सन्देश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L231452 saMdeSa",
+   "quote": "(ifc. ) communication of intelligence, message, information, errand, direction, command, order to (gen. or loc.; {-tas"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "सुभाषितम्",
+  "stem": "सुभाषित",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L248057 suBAzita",
+   "quote": "({am}), good or eloquent speech, witty saying, g˚ counsel, ; &c"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "सूक्तिः",
+  "stem": "सूक्ति",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L250886 sUkti",
+   "quote": "a good or friendly speech, wise saying"
+  }
+ },
+ {
+  "card": "kind:speech-word",
+  "word": "स्वरः",
+  "stem": "स्वर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L259869 svara",
+   "quote": "(ifc. ) sound, noise, &c. &c"
+  }
+ },
+ {
+  "card": "kind:spice",
+  "word": "अजमोदा",
+  "stem": "अजमोदा",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.4.145",
+   "quote": "paryāya under the head अजमोदा; ŚKD यवानिका"
+  }
+ },
+ {
+  "card": "kind:spice",
+  "word": "मेथिका",
+  "stem": "मेथिका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L167789 meTikA",
+   "quote": "Trigonella Foenum Graecum (fenugreek)"
+  }
+ },
+ {
+  "card": "kind:spice",
+  "word": "यवानी",
+  "stem": "यवानी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L170749 yavAnI",
+   "quote": "Ptychotis Ajowan (ajwain)"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "उपकरणम्",
+  "stem": "उपकरण",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L34121 upakaraRa",
+   "quote": "instrument, implement, machine, engine, apparatus, paraphernalia (as the vessels at a sacrifice &c.), ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "कशा",
+  "stem": "कशा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L46637 kaSA",
+   "quote": "(; ) a whip, ; ; ; ; &c. (also written {kazA}, ; )"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "कुञ्चिका",
+  "stem": "कुञ्चिका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L51456 kuYcikA",
+   "quote": "a key"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "कुद्दालः",
+  "stem": "कुद्दाल",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52058 kuddAla",
+   "quote": "a kind of spade or hoe"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "क्षुरः",
+  "stem": "क्षुर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L60158 kzura",
+   "quote": "(fr. √ {kzRu}?; cf. Gk. ξυρόν) a razor, ; ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "चालनी",
+  "stem": "चालनी",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.9.26",
+   "quote": "paryāya under the head चालनी (a sieve); ŚKD शस्यादिचालनपात्रम्"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "तर्कुः",
+  "stem": "तर्कु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L83406 tarku",
+   "quote": "(; √ 3. {kft}, , but cf. {niz-warkya/}, ἄτρακτος & torqueo &c. s.v. √ {tark}) a spindle"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "तुला",
+  "stem": "तुला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L86113 tulA",
+   "quote": "a balance, weight, ; ; &c. ({˚layA Df} or {˚lAM} with Caus. of {aDiruh}, ‘to hold in or put on a balance, weigh, compa"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "परश्वधः",
+  "stem": "परश्वध",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L116738 paraSvaDa",
+   "quote": "(ifc. ) a hatchet, axe, ; ; &c. (also written {parasv˚})"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "प्रतोदः",
+  "stem": "प्रतोद",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L133742 pratoda",
+   "quote": "a goad or long whip, &c. &c. (also {-yazwi} , )"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "बडिशम्",
+  "stem": "बडिश",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L142408 baqiSa",
+   "quote": "(also written {vaqiSa} and {valiSa}; cf. also {bariSI}) a hook, fishhook"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "मुद्गरः",
+  "stem": "मुद्गर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L165499 mudgara",
+   "quote": "(prob. fr. {mudga}) a hammer, mallet, any hammer-like weapon or implement, ; &c"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "यन्त्रम्",
+  "stem": "यन्त्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L170303 yantra",
+   "quote": "any instrument or apparatus, mechanical contrivance, engine, machine, implement"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "शाणः",
+  "stem": "शाण",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L215108 SARa",
+   "quote": "(or ; fr. √ {So} cf. {SAna}) a whetstone, grindstone, touchstone"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "शूर्पम्",
+  "stem": "शूर्प",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L220342 SUrpa",
+   "quote": "(and g. {arDarcAdi}; also written {sUrpa}) a winnowing basket or fan (i.e. a kind of wicker receptacle which, when sha"
+  }
+ },
+ {
+  "card": "kind:tool",
+  "word": "सन्दंशः",
+  "stem": "सन्दंश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L231382 saMdaMSa",
+   "quote": "a pair of tongs or pincers or nippers"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "कंसकारः",
+  "stem": "कंसकार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L41377 kaMsakAra",
+   "quote": "a worker in white copper or brass, bell-founder"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "कर्मारः",
+  "stem": "कर्मार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L45505 karmAra",
+   "quote": "an artisan, mechanic, artificer"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "कुलालः",
+  "stem": "कुलाल",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L53132 kulAla",
+   "quote": "a potter, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "गान्धिकः",
+  "stem": "गान्धिक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L64830 gAnDika",
+   "quote": "a vender of perfumes, perfumer"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "चित्रकः",
+  "stem": "चित्रक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L73969 citraka",
+   "quote": "a painter"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "तुन्नवायः",
+  "stem": "तुन्नवाय",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L85887 tunnavAya",
+   "quote": "a tailor"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "तैलिकः",
+  "stem": "तैलिक",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0546-c tElikaH",
+   "quote": "An oilman, an oil-grinder or manufacturer"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "दन्तकारः",
+  "stem": "दन्तकार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L90037 dantakAra",
+   "quote": "an ivory worker"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "न्यायाधीशः",
+  "stem": "न्यायाधीश",
+  "gender": "m",
+  "source": {
+   "dict": "course",
+   "ref": "vocab:nyayadhisa",
+   "quote": "judge"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "पादुकाकारः",
+  "stem": "पादुकाकार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L122119 pAdukAkAra",
+   "quote": "a shoemaker"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "मणिकारः",
+  "stem": "मणिकार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L154627 maRikAra",
+   "quote": "a lapidary, jeweller, ; (, )"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "रङ्गाजीवः",
+  "stem": "रङ्गाजीव",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L173836 raNgAjIva",
+   "quote": "‘living by colours or by the stage’, a painter or an actor"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "रथकारः",
+  "stem": "रथकार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L174508 raTakAra",
+   "quote": "a ch˚-maker, carriage-builder, wheelwright, carpenter (regarded as the son of a Māhiṣya by a Karaṇī), ; ; &c. (cf. )"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "लुब्धकः",
+  "stem": "लुब्धक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L183019 lubDaka",
+   "quote": "a hunter, ; &c"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "लेपकः",
+  "stem": "लेपक",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0932-c lepakaH",
+   "quote": "A plasterer, mason, white-washer"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "व्याधः",
+  "stem": "व्याध",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L208685 vyADa",
+   "quote": "‘one who pierces or wounds’, a hunter, one who lives by killing deer (said to be the son of a Kṣatriya by a low-caste "
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "शस्त्रमार्जः",
+  "stem": "शस्त्रमार्ज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L214596 SastramArja",
+   "quote": "‘w˚-cleaner’, an armourer"
+  }
+ },
+ {
+  "card": "kind:trade-or-craft",
+  "word": "सारथिः",
+  "stem": "सारथि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L242996 sAraTi",
+   "quote": "a charioteer, driver of a car, coachman (forming a mixed caste, commonly called Sārthī, and supposed to have sprung fr"
+  }
+ },
+ {
+  "card": "kind:tree",
+  "word": "अगरुः",
+  "stem": "अगरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L814 agaru",
+   "quote": "Agallochum, Amyris Agallocha"
+  }
+ },
+ {
+  "card": "kind:tree",
+  "word": "कदली",
+  "stem": "कदली",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L42878 kadalI",
+   "quote": "the plantain tree"
+  }
+ },
+ {
+  "card": "kind:tree",
+  "word": "कल्पवृक्षः",
+  "stem": "कल्पवृक्ष",
+  "gender": "m",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 1.1.50",
+   "quote": "paryāya under the head देववृक्षः (the trees of heaven); ŚKD कल्पस्य सङ्कल्पस्य दाता वृक्षः"
+  }
+ },
+ {
+  "card": "kind:vegetable",
+  "word": "कन्दः",
+  "stem": "कन्द",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L43195 kanda",
+   "quote": "the bulbous root of Amorphophallus Campanulatus"
+  }
+ },
+ {
+  "card": "kind:vegetable",
+  "word": "कलायः",
+  "stem": "कलाय",
+  "gender": "m",
+  "source": {
+   "dict": "course",
+   "ref": "vocab:kalaya",
+   "quote": "pea"
+  }
+ },
+ {
+  "card": "kind:vegetable",
+  "word": "गृञ्जनम्",
+  "stem": "गृञ्जन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L66415 gfYjana",
+   "quote": "(, ) a kind of onion or garlic or a small red variety of it (prohibited as food), ; ; ; &c"
+  }
+ },
+ {
+  "card": "kind:vegetable",
+  "word": "भिण्डकः",
+  "stem": "भिण्डक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L150724.1 BiRqaka",
+   "quote": "Abelmoschus Esculentus (okra)"
+  }
+ },
+ {
+  "card": "kind:vehicle",
+  "word": "तरणी",
+  "stem": "तरणी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L83084 taraRI",
+   "quote": "= {˚Ri}, a boat, (v.l. {˚riRI})"
+  }
+ },
+ {
+  "card": "kind:vessel",
+  "word": "उदकुम्भः",
+  "stem": "उदकुम्भ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L32066 udakumBa",
+   "quote": "a water-jar, a jar with water, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:vessel",
+  "word": "कलशम्",
+  "stem": "कलश",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L45762 kalaSa",
+   "quote": "(, ) a water-pot, pitcher, jar, dish, &c., ; &c. (the breasts of a woman are frequently compared to jars, cf. {stana-k"
+  }
+ },
+ {
+  "card": "kind:vessel",
+  "word": "कुम्भी",
+  "stem": "कुम्भी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52499 kumBI",
+   "quote": "({I/}), a small jar or pot, earthen cooking vessel, ; ; &c"
+  }
+ },
+ {
+  "card": "kind:vessel",
+  "word": "गडुकः",
+  "stem": "गडुक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L62506 gaquka",
+   "quote": "a water-pot"
+  }
+ },
+ {
+  "card": "kind:vessel",
+  "word": "चरुः",
+  "stem": "चरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L72388 caru",
+   "quote": "(g. {BImAdi}) a kind of vessel (in which a particular oblation is prepared), saucepan, pot"
+  }
+ },
+ {
+  "card": "kind:vessel",
+  "word": "जलपात्रम्",
+  "stem": "जलपात्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L77952 jalapAtra",
+   "quote": "a vessel for water"
+  }
+ },
+ {
+  "card": "kind:vessel",
+  "word": "द्रोणम्",
+  "stem": "द्रोण",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L98002 droRa",
+   "quote": "a wooden vessel, bucket, trough &c.; a Soma vessel [cf. Zd. draona], ; &c. (ifc. , )"
+  }
+ },
+ {
+  "card": "kind:vessel",
+  "word": "सम्पुटः",
+  "stem": "सम्पुट",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L236158 sampuwa",
+   "quote": "(ifc. ; cf. {puwa}) a hemispherical bowl or anything so shaped"
+  }
+ },
+ {
+  "card": "kind:water-bird",
+  "word": "जलकुक्कुटः",
+  "stem": "जलकुक्कुट",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L77792 jalakukkuwa",
+   "quote": "a water-fowl, and"
+  }
+ },
+ {
+  "card": "kind:water-creature-or-plant",
+  "word": "शैवलम्",
+  "stem": "शैवल",
+  "gender": "n",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.1055-b SEvalaH",
+   "quote": "A kind of aquatic plant, moss"
+  }
+ },
+ {
+  "card": "kind:wealth-kind",
+  "word": "भाटकम्",
+  "stem": "भाटक",
+  "gender": "n",
+  "source": {
+   "dict": "VCP",
+   "ref": "Vācaspatyam भाटक",
+   "quote": "परगृहयानादेरुपभोगार्थं देयम् (rent, hire)"
+  }
+ },
+ {
+  "card": "kind:weapon",
+  "word": "क्षुरप्रः",
+  "stem": "क्षुरप्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L60186 kzurapra",
+   "quote": "a sharp-edged arrow"
+  }
+ },
+ {
+  "card": "kind:weapon",
+  "word": "ढालः",
+  "stem": "ढाल",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L81500 QAla",
+   "quote": "‘a shield’, see {˚lin}"
+  }
+ },
+ {
+  "card": "kind:weapon",
+  "word": "वर्म",
+  "stem": "वर्मन्",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L187800 varman",
+   "quote": "(or , ; fr. √ 1. {vf}) ‘envelope’, defensive armour, a coat of mail, &c. &c"
+  }
+ },
+ {
+  "card": "kind:weapon",
+  "word": "शिरस्त्राणम्",
+  "stem": "शिरस्त्राण",
+  "gender": "n",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma शिरस्त्राणम्",
+   "quote": "शिरोरक्षणसन्नाहः (a helmet)"
+  }
+ },
+ {
+  "card": "kind:wild-beast",
+  "word": "केसरी",
+  "stem": "केसरिन्",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0424-b kesarin",
+   "quote": "A lion"
+  }
+ },
+ {
+  "card": "kind:wild-beast",
+  "word": "मृगः",
+  "stem": "मृग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L166792 mfga",
+   "quote": "a forest animal or wild beast, game of any kind"
+  }
+ },
+ {
+  "card": "lore:aditya-vasu-rudra",
+  "word": "प्रत्यूषः",
+  "stem": "प्रत्यूष",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0747-b pratyUza",
+   "quote": "N. of one of the eight Vasus"
+  }
+ },
+ {
+  "card": "lore:apsaras",
+  "word": "ऋतुस्थला",
+  "stem": "ऋतुस्थला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L38608 ftusTalA",
+   "quote": "N. of an Apsaras"
+  }
+ },
+ {
+  "card": "lore:astra",
+  "word": "अञ्जलिकम्",
+  "stem": "अञ्जलिक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L2330 aYjalika",
+   "quote": "N. of one of Arjuna's arrows"
+  }
+ },
+ {
+  "card": "lore:astra",
+  "word": "वज्रम्",
+  "stem": "वज्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L184795 vajra",
+   "quote": "‘the hard or mighty one’, a thunderbolt (esp. that of Indra, said to have been formed out of the bones of the Ṛṣi Dadh"
+  }
+ },
+ {
+  "card": "lore:asura",
+  "word": "भस्मासुरः",
+  "stem": "भस्मासुर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L149386 BasmAsura",
+   "quote": "N. of an Asura"
+  }
+ },
+ {
+  "card": "lore:deity",
+  "word": "परशुरामः",
+  "stem": "परशुराम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L116729 paraSurAma",
+   "quote": "‘Rama with the axe’, N. of one of the three Rāmas (son of Jamad-agni and sixth Avatāra of Viṣṇu, he was a typical Brāh"
+  }
+ },
+ {
+  "card": "lore:deity",
+  "word": "भद्रकाली",
+  "stem": "भद्रकाली",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L148329 BadrakAlI",
+   "quote": "N. of a goddess (later a form of Durgā), ; ; &c"
+  }
+ },
+ {
+  "card": "lore:deity",
+  "word": "भैरवः",
+  "stem": "भैरव",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L152992 BErava",
+   "quote": "N. of a form of Śiva (cf. ), ; ; (in the latter 8 Bh˚s are enumerated, viz. {mahA-}, {saMhAra-}, {asitANga-}, {ruru-},"
+  }
+ },
+ {
+  "card": "lore:deity",
+  "word": "शीतला",
+  "stem": "शीतला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L218490 SItalA",
+   "quote": "the goddess inflicting small-pox (cf. comp. and )"
+  }
+ },
+ {
+  "card": "lore:divine-animal",
+  "word": "नन्दिकेश्वरः",
+  "stem": "नन्दिकेश्वर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L103639 nandikeSvara",
+   "quote": "N. of one of Śiva's attendants, (= {nandi}, {˚ndin})"
+  }
+ },
+ {
+  "card": "lore:divine-animal",
+  "word": "शेषनागः",
+  "stem": "शेषनाग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L220917 SezanAga",
+   "quote": "the serpent Śeṣa (see above)"
+  }
+ },
+ {
+  "card": "lore:epic-city",
+  "word": "अवन्ती",
+  "stem": "अवन्ती",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L17637 avantI",
+   "quote": "(, Sch.) Oujein, N. &c"
+  }
+ },
+ {
+  "card": "lore:epic-city",
+  "word": "काम्पिल्यम्",
+  "stem": "काम्पिल्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L48414 kAmpilya",
+   "quote": "N. of a country"
+  }
+ },
+ {
+  "card": "lore:epic-city",
+  "word": "तक्षशिला",
+  "stem": "तक्षशिला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L81612 takzaSilA",
+   "quote": "(; g. {varaRAdi}) Τάξιλα city of the Gandhāras (residence of Takṣa, )"
+  }
+ },
+ {
+  "card": "lore:epic-place",
+  "word": "काम्पिल्यम्",
+  "stem": "काम्पिल्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L48414 kAmpilya",
+   "quote": "N. of a country"
+  }
+ },
+ {
+  "card": "lore:epic-place",
+  "word": "खाण्डवप्रस्थम्",
+  "stem": "खाण्डवप्रस्थ",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L61766 KARqavaprasTa",
+   "quote": "(= {indra-pr˚}) N. of a town situated in the Khāṇḍava forest (founded by the Pāṇḍavas)"
+  }
+ },
+ {
+  "card": "lore:epic-place",
+  "word": "तक्षशिला",
+  "stem": "तक्षशिला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L81612 takzaSilA",
+   "quote": "(; g. {varaRAdi}) Τάξιλα city of the Gandhāras (residence of Takṣa, )"
+  }
+ },
+ {
+  "card": "lore:epic-place",
+  "word": "नन्दिग्रामः",
+  "stem": "नन्दिग्राम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L103563 nandigrAma",
+   "quote": "N. of a village near Daulatābād (where Bharata resided during Rāma's banishment), ; &c"
+  }
+ },
+ {
+  "card": "lore:epic-woman",
+  "word": "गङ्गा",
+  "stem": "गङ्गा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L62220 gaNgA",
+   "quote": "(√ {gam}, ) ‘swift-goer’, the river Ganges (personified and considered as the eldest daughter of Himavat and Menā, ; a"
+  }
+ },
+ {
+  "card": "lore:goddess",
+  "word": "त्रिपुरसुन्दरी",
+  "stem": "त्रिपुरसुन्दरी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L88004 tripurasundarI",
+   "quote": "Durgā"
+  }
+ },
+ {
+  "card": "lore:goddess",
+  "word": "भैरवी",
+  "stem": "भैरवी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L153043 BEravI",
+   "quote": "N. of a partic. form of Durgā"
+  }
+ },
+ {
+  "card": "lore:goddess",
+  "word": "महासरस्वती",
+  "stem": "महासरस्वती",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L161055 mahAsarasvatI",
+   "quote": "the gr˚ Sarasvatī"
+  }
+ },
+ {
+  "card": "lore:goddess",
+  "word": "शीतला",
+  "stem": "शीतला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L218489 SItalA",
+   "quote": "small-pox"
+  }
+ },
+ {
+  "card": "lore:heaven-hell-world",
+  "word": "अमरावती",
+  "stem": "अमरावती",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L13932 amarAvatI",
+   "quote": "‘the abode of the immortals’, Indra's residence, ; &c"
+  }
+ },
+ {
+  "card": "lore:heaven-hell-world",
+  "word": "कैलासः",
+  "stem": "कैलास",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L56275 kElAsa",
+   "quote": "N. of a mountain (fabulous residence of Kubera and paradise of Śiva; placed in the Himālaya range and regarded as one "
+  }
+ },
+ {
+  "card": "lore:heaven-hell-world",
+  "word": "त्रिदिवम्",
+  "stem": "त्रिदिव",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L87798 tridiva",
+   "quote": "(, ) the 3rd or most sacred heaven, heaven (in general), & (with gen. {diva/s}), ; ; &c"
+  }
+ },
+ {
+  "card": "lore:heaven-hell-world",
+  "word": "सूकरमुखम्",
+  "stem": "सूकरमुख",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L250853 sUkaramuKa",
+   "quote": "‘hog's mouth’, N. of a partic. hell"
+  }
+ },
+ {
+  "card": "lore:janapada",
+  "word": "कर्णाटः",
+  "stem": "कर्णाट",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L45061 karRAwa",
+   "quote": "N. of a people and the country they inhabit (the modern Karnatic; the name, however, was anciently applied to the cent"
+  }
+ },
+ {
+  "card": "lore:king",
+  "word": "उग्रसेनः",
+  "stem": "उग्रसेन",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma उग्रसेनः",
+   "quote": "मथुरादेशस्य राजविशेषः"
+  }
+ },
+ {
+  "card": "lore:krishna-story",
+  "word": "अघासुरः",
+  "stem": "अघासुर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L1375 aGAsura",
+   "quote": "Agha, Kaṃsa's general"
+  }
+ },
+ {
+  "card": "lore:krishna-story",
+  "word": "गोपी",
+  "stem": "गोपी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L67870 gopI",
+   "quote": "(; cf. ) a cowherd's wife"
+  }
+ },
+ {
+  "card": "lore:krishna-story",
+  "word": "तृणावर्तः",
+  "stem": "तृणावर्त",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L86654 tfRAvarta",
+   "quote": "N. of a Daitya"
+  }
+ },
+ {
+  "card": "lore:mahabharata-character",
+  "word": "गङ्गा",
+  "stem": "गङ्गा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L62220 gaNgA",
+   "quote": "the river Ganges (personified), the mother of Bhīṣma"
+  }
+ },
+ {
+  "card": "lore:mahabharata-character",
+  "word": "रुक्मी",
+  "stem": "रुक्मिन्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L178314 rukmin",
+   "quote": "N. of the eldest son of Bhīṣmaka and adversary of Kṛṣṇa (he was slain by Bala-rāma; see {rukmiRI} above)"
+  }
+ },
+ {
+  "card": "lore:mahabharata-place",
+  "word": "काम्पिल्यम्",
+  "stem": "काम्पिल्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L48414 kAmpilya",
+   "quote": "N. of a country"
+  }
+ },
+ {
+  "card": "lore:mahabharata-place",
+  "word": "खाण्डवप्रस्थम्",
+  "stem": "खाण्डवप्रस्थ",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L61766 KARqavaprasTa",
+   "quote": "(= {indra-pr˚}) N. of a town situated in the Khāṇḍava forest (founded by the Pāṇḍavas)"
+  }
+ },
+ {
+  "card": "lore:mahabharata-place",
+  "word": "प्रभासः",
+  "stem": "प्रभास",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L135498.6 praBAsa",
+   "quote": "N. of a celebrated place of pilgrimage on the west coast of the Dekhan near Dvārakā, ; &c. (also {-kzetra} {-kzetra-tI"
+  }
+ },
+ {
+  "card": "lore:mahabharata-place",
+  "word": "विराटनगरम्",
+  "stem": "विराटनगर",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L199254 virAwanagara",
+   "quote": "the city of the Virāṭas, (cf. , Sch.)"
+  }
+ },
+ {
+  "card": "lore:metre",
+  "word": "पञ्चचामरम्",
+  "stem": "पञ्चचामर",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L113611 paYcacAmara",
+   "quote": "N. of 2 kinds of metre"
+  }
+ },
+ {
+  "card": "lore:mountain",
+  "word": "नीलगिरिः",
+  "stem": "नीलगिरि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L111505 nIlagiri",
+   "quote": "N. of a mountain"
+  }
+ },
+ {
+  "card": "lore:mountain",
+  "word": "प्रवर्षणः",
+  "stem": "प्रवर्षण",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L137341 pravarzaRa",
+   "quote": "N. of a mountain"
+  }
+ },
+ {
+  "card": "lore:mountain",
+  "word": "मलयाचलः",
+  "stem": "मलयाचल",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma मलयाचलः",
+   "quote": "मलयपर्वतः"
+  }
+ },
+ {
+  "card": "lore:mountain",
+  "word": "हिमगिरिः",
+  "stem": "हिमगिरि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L262985 himagiri",
+   "quote": "the Himālaya mountain, ; ; &c"
+  }
+ },
+ {
+  "card": "lore:nakshatra-or-rashi",
+  "word": "मृगशीर्षः",
+  "stem": "मृगशीर्ष",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L166957 mfgaSIrza",
+   "quote": "the Nakṣatra Mṛga-śiras"
+  }
+ },
+ {
+  "card": "lore:naraka",
+  "word": "तप्तसूर्मिः",
+  "stem": "तप्तसूर्मि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L82848 taptasUrmi",
+   "quote": "‘red-hot iron statue’, N. of a hell (in which the wicked are made to embrace red-hot images), (cf. 20 & )"
+  }
+ },
+ {
+  "card": "lore:naraka",
+  "word": "वज्रकण्टकशाल्मली",
+  "stem": "वज्रकण्टकशाल्मली",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L184837 vajrakaRwakaSAlmalI",
+   "quote": "‘having hard-thorned S˚-trees’, N. of a hell"
+  }
+ },
+ {
+  "card": "lore:poet",
+  "word": "अमरुः",
+  "stem": "अमरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L13953 amaru",
+   "quote": "N. of a king, the author of the {amaru-Sataka}, q.v"
+  }
+ },
+ {
+  "card": "lore:poet",
+  "word": "कुमारदासः",
+  "stem": "कुमारदास",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52325 kumAradAsa",
+   "quote": "N. of a poet"
+  }
+ },
+ {
+  "card": "lore:poet",
+  "word": "बाणभट्टः",
+  "stem": "बाणभट्ट",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L144264 bARaBawwa",
+   "quote": "N. of the author Bāṇa"
+  }
+ },
+ {
+  "card": "lore:poet",
+  "word": "भट्टिः",
+  "stem": "भट्टि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L148167 Bawwi",
+   "quote": "N. of a poet (also called Bhartṛsvāmin or -hari, or Bhaṭṭa-svāmin or Svāmi-bhaṭṭa)"
+  }
+ },
+ {
+  "card": "lore:poet",
+  "word": "भामहः",
+  "stem": "भामह",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L149878 BAmaha",
+   "quote": "N. of the author of the Alaṃkāra-śāstra and of the Prākṛta-manoramā (Comm. on the Prākṛta-prakāśa)"
+  }
+ },
+ {
+  "card": "lore:raga",
+  "word": "कानडा",
+  "stem": "कानडा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L47693 kAnaqA",
+   "quote": "a particular Rāgiṇī"
+  }
+ },
+ {
+  "card": "lore:raga",
+  "word": "भूपाली",
+  "stem": "भूपाली",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L151681 BUpAlI",
+   "quote": "N. of a partic. scale in the Hindū musical system"
+  }
+ },
+ {
+  "card": "lore:raga",
+  "word": "शङ्कराभरणम्",
+  "stem": "शङ्कराभरण",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L213180 SaMkarABaraRa",
+   "quote": "(in music) a partic. Rāga"
+  }
+ },
+ {
+  "card": "lore:rakshasa",
+  "word": "जटासुरः",
+  "stem": "जटासुर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L76566 jawAsura",
+   "quote": "({˚wAs˚}) N. of a Rakṣas (killed by Bhīma-sena)"
+  }
+ },
+ {
+  "card": "lore:ramayana-character",
+  "word": "मातलिः",
+  "stem": "मातलि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L162212 mAtali",
+   "quote": "N. of Indra's charioteer"
+  }
+ },
+ {
+  "card": "lore:ramayana-place",
+  "word": "प्रयागः",
+  "stem": "प्रयाग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L136148 prayAga",
+   "quote": "‘place of sacrifice’, N. of a celebrated place of pilgrimage (now called Allāhābād) at the confluence of the Gaṅgā and"
+  }
+ },
+ {
+  "card": "lore:ramayana-place",
+  "word": "प्रवर्षणः",
+  "stem": "प्रवर्षण",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L137341 pravarzaRa",
+   "quote": "N. of a mountain"
+  }
+ },
+ {
+  "card": "lore:river",
+  "word": "ताम्रपर्णी",
+  "stem": "ताम्रपर्णी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L84125 tAmraparRI",
+   "quote": "N. of a river (rising in Malaya; celebrated for its pearls; cf. ), ; ; ; (once metrically {˚rRi}, ), ; &c"
+  }
+ },
+ {
+  "card": "lore:sage",
+  "word": "ऋष्यशृङ्गः",
+  "stem": "ऋष्यशृङ्ग",
+  "gender": "m",
+  "source": {
+   "dict": "VCP",
+   "ref": "Vācaspatyam ऋष्यशृङ्ग",
+   "quote": "विभाण्डकमुनिपुत्रे; ŚKD मुनिविशेषः"
+  }
+ },
+ {
+  "card": "lore:sage",
+  "word": "बादरायणः",
+  "stem": "बादरायण",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L144309 bAdarAyaRa",
+   "quote": "(patr. fr. {badara}; cf. g. {naqAdi}) N. of sev. teachers and authors (esp. of a sage identified with Vyāsa, said to b"
+  }
+ },
+ {
+  "card": "lore:sage",
+  "word": "माण्डव्यः",
+  "stem": "माण्डव्य",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L162145 mARqavya",
+   "quote": "(patr. fr. {maRqu}, g. {gargAdi}) N. of a teacher (pl. his descendants), &c. &c"
+  }
+ },
+ {
+  "card": "lore:sage",
+  "word": "शाण्डिल्यः",
+  "stem": "शाण्डिल्य",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L215153 SARqilya",
+   "quote": "N. of various teachers, authors &c. (esp. of a Muni or sage from whom one of the three principal families of the Kanou"
+  }
+ },
+ {
+  "card": "lore:sage",
+  "word": "शुक्राचार्यः",
+  "stem": "शुक्राचार्य",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L219007 SukrAcArya",
+   "quote": "the sage Ś˚ (regent of the planet Venus and preceptor of the Daityas)"
+  }
+ },
+ {
+  "card": "lore:tirtha",
+  "word": "उज्जयिनी",
+  "stem": "उज्जयिनी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L30550 ujjayinI",
+   "quote": "the city Oujein (the Gk. Ὀζήνη, a city so called in Avanti or Mālava, formerly the capital of Vikramāditya; it is one "
+  }
+ },
+ {
+  "card": "lore:tirtha",
+  "word": "गङ्गासागरः",
+  "stem": "गङ्गासागर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L62280 gaNgAsAgara",
+   "quote": "the mouth of the Ganges where it enters the ocean (considered as a Tīrtha)"
+  }
+ },
+ {
+  "card": "lore:tirtha",
+  "word": "प्रभासः",
+  "stem": "प्रभास",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L135498.6 praBAsa",
+   "quote": "N. of a celebrated place of pilgrimage on the west coast of the Dekhan near Dvārakā, ; &c. (also {-kzetra} {-kzetra-tI"
+  }
+ },
+ {
+  "card": "lore:vanara-or-rakshasa",
+  "word": "रुमा",
+  "stem": "रुमा",
+  "gender": "f",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0915-b rumA",
+   "quote": "of the wife of Sugrīva."
+  }
+ },
+ {
+  "card": "lore:vedic-deity",
+  "word": "अहिर्बुध्न्यः",
+  "stem": "अहिर्बुध्न्य",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L21885 ahirbuDnya",
+   "quote": "N. of the Rudras (the Vedic Ahi Budhnya)"
+  }
+ },
+ {
+  "card": "lore:vidya",
+  "word": "अलङ्कारशास्त्रम्",
+  "stem": "अलङ्कारशास्त्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L16609 alaMkAraSAstra",
+   "quote": "a manual or text book of rhetoric"
+  }
+ },
+ {
+  "card": "lore:vidya",
+  "word": "इतिहासः",
+  "stem": "इतिहास",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L28785 itihAsa",
+   "quote": "({iti-ha-Asa}, ‘so indeed it was’), talk, legend, tradition, history, traditional accounts of former events, heroic hi"
+  }
+ },
+ {
+  "card": "lore:vidya",
+  "word": "काव्यशास्त्रम्",
+  "stem": "काव्यशास्त्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L49797 kAvyaSAstra",
+   "quote": "N. of a short work on poetics"
+  }
+ },
+ {
+  "card": "lore:vidya",
+  "word": "तर्कशास्त्रम्",
+  "stem": "तर्कशास्त्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L83385 tarkaSAstra",
+   "quote": "id. (= tarka-vidyā, logic)"
+  }
+ },
+ {
+  "card": "lore:vidya",
+  "word": "त्रयी",
+  "stem": "त्रयी",
+  "gender": "f",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0548-b trayI",
+   "quote": "The three Vedas taken collectively"
+  }
+ },
+ {
+  "card": "lore:vidya",
+  "word": "स्थापत्यवेदः",
+  "stem": "स्थापत्यवेद",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L255500 sTApatyaveda",
+   "quote": "‘science of architecture’, one of the four Upa-vedas (q.v.)"
+  }
+ },
+ {
+  "card": "lore:yajna",
+  "word": "दर्शपूर्णमासः",
+  "stem": "दर्शपूर्णमास",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L90591 darSapUrRamAsa",
+   "quote": "ceremonies on the days of new and full moon"
+  }
+ },
+ {
+  "card": "lore:yajna",
+  "word": "देवयज्ञः",
+  "stem": "देवयज्ञ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L95928 devayajYa",
+   "quote": "sacrifice to the gods (esp. the Homa or burnt s˚, one of the 5 great oblations), ; ?"
+  }
+ },
+ {
+  "card": "lore:yajna",
+  "word": "पञ्चमहायज्ञः",
+  "stem": "पञ्चमहायज्ञ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L113807 paYcamahAyajYa",
+   "quote": "the 5 great devotional acts of the Hindūs (see {mahA-y˚})"
+  }
+ },
+ {
+  "card": "lore:yajna",
+  "word": "पितृयज्ञः",
+  "stem": "पितृयज्ञ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L124091 pitfyajYa",
+   "quote": "= pitṛ-medha (the offering to the ancestors); ŚKD तर्पणम्"
+  }
+ },
+ {
+  "card": "lore:yajna",
+  "word": "ब्रह्मयज्ञः",
+  "stem": "ब्रह्मयज्ञ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L146922 brahmayajYa",
+   "quote": "‘Vedic offering’, recitation of portions of the Veda and sacred books at the Saṃdhyā, ; &c. (one of the 5 Mahā-yajñas "
+  }
+ },
+ {
+  "card": "lore:yajna",
+  "word": "भूतयज्ञः",
+  "stem": "भूतयज्ञ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L151920 BUtayajYa",
+   "quote": "the offering of food &c. to all created beings (see {mahA-yajYa} and {bali}, and cf. )"
+  }
+ },
+ {
+  "card": "lore:yajna",
+  "word": "मनुष्ययज्ञः",
+  "stem": "मनुष्ययज्ञ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L156962 manuzyayajYa",
+   "quote": "the act of devotion due to men"
+  }
+ },
+ {
+  "card": "lore:yajna",
+  "word": "सर्वमेधः",
+  "stem": "सर्वमेध",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L238591 sarvameDa",
+   "quote": "a universal sacrifice (a 10 days' Soma s˚), ; &c"
+  }
+ },
+ {
+  "card": "lore:yajna",
+  "word": "होमः",
+  "stem": "होम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L264521 homa",
+   "quote": "the act of making an oblation to the Devas or gods by casting clarified butter into the fire (see {deva-yajYa} and ), "
+  }
+ },
+ {
+  "card": "syn:actor",
+  "word": "कुशीलवः",
+  "stem": "कुशीलव",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L53468 kuSIlava",
+   "quote": "a bard, herald, actor, mime"
+  }
+ },
+ {
+  "card": "syn:anger-or-fear",
+  "word": "शङ्का",
+  "stem": "शङ्का",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L211434 SaNkA",
+   "quote": "(ifc. ) apprehension, care, alarm, fear, distrust, suspicion of (abl. loc., or {prati} with acc., or comp.; {brahma-ha"
+  }
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "गाण्डीवधन्वा",
+  "stem": "गाण्डीवधन्वन्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L64738 gARqIvaDanvan",
+   "quote": "‘having Gāṇḍīva for his bow’, Arjuna"
+  }
+ },
+ {
+  "card": "syn:ascetic",
+  "word": "तपस्विनी",
+  "stem": "तपस्विनी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L82723 tapasvinI",
+   "quote": "a female devotee, poor wretched woman"
+  }
+ },
+ {
+  "card": "syn:ascetic",
+  "word": "वाचंयमः",
+  "stem": "वाचंयम",
+  "gender": "m",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.7.42",
+   "quote": "paryāya under the head मौनव्रतिः"
+  }
+ },
+ {
+  "card": "syn:ascetic",
+  "word": "वानप्रस्थः",
+  "stem": "वानप्रस्थ",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0959-b vAnaprasTaH",
+   "quote": "An anchorite, a hermit. The Madhuka tree. The Palāśa tree."
+  }
+ },
+ {
+  "card": "syn:ascetic",
+  "word": "वैखानसः",
+  "stem": "वैखानस",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L206685 vEKAnasa",
+   "quote": "a Brāhman in the third stage of his life, anchorite, hermit (= {vAnaprasTa}, q.v.)"
+  }
+ },
+ {
+  "card": "syn:ascetic",
+  "word": "संयमी",
+  "stem": "संयमिन्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L225689 saMyamin",
+   "quote": "an ascetic, saint, Ṛṣi"
+  }
+ },
+ {
+  "card": "syn:ascetic",
+  "word": "साधुः",
+  "stem": "साधु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L241626 sADu",
+   "quote": "a holy man, saint, sage, seer"
+  }
+ },
+ {
+  "card": "syn:beauty",
+  "word": "चारुता",
+  "stem": "चारुता",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L73168 cArutA",
+   "quote": "loveliness, beauty"
+  }
+ },
+ {
+  "card": "syn:beauty",
+  "word": "श्रीः",
+  "stem": "श्री",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L222861 SrI",
+   "quote": "light, lustre, radiance, splendour, glory, beauty, grace, loveliness"
+  }
+ },
+ {
+  "card": "syn:beauty",
+  "word": "सुषमा",
+  "stem": "सुषमा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L250207 suzamA",
+   "quote": "({A}), exquisite beauty, splendour"
+  }
+ },
+ {
+  "card": "syn:bed-or-seat",
+  "word": "आसन्दः",
+  "stem": "आसन्द",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0268-c AsaMdaH",
+   "quote": "A small couch or oblong chair; an arm-chair; ; A raised seat in a hall or assembly."
+  }
+ },
+ {
+  "card": "syn:bed-or-seat",
+  "word": "आसन्दी",
+  "stem": "आसन्दी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L27988 AsandI",
+   "quote": "({I/}), a chair or stool (generally made of basket work), ; ; ; ; &c"
+  }
+ },
+ {
+  "card": "syn:bed-or-seat",
+  "word": "विष्टरः",
+  "stem": "विष्टर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L202365 vizwara",
+   "quote": "any seat or couch, chair, stool &c., ; &c"
+  }
+ },
+ {
+  "card": "syn:bee",
+  "word": "भृङ्गराजः",
+  "stem": "भृङ्गराज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L152654 BfNgarAja",
+   "quote": "‘bee-king’, a species of large bee, the humble bee"
+  }
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "गङ्गापुत्रः",
+  "stem": "गङ्गापुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L62256 gaNgAputra",
+   "quote": "(= {-ja}) N. of Bhīṣma"
+  }
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "तालकेतुः",
+  "stem": "तालकेतु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L84525 tAlaketu",
+   "quote": "‘palm-bannered’, Bhīṣma"
+  }
+ },
+ {
+  "card": "syn:birth",
+  "word": "सम्भवः",
+  "stem": "संभव",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L236948.10 samBava",
+   "quote": "birth, production, origin, source, the being produced from (abl.; ifc. = ‘arisen or produced from, made of, grown in’)"
+  }
+ },
+ {
+  "card": "syn:blame",
+  "word": "भर्त्सनम्",
+  "stem": "भर्त्सन",
+  "gender": "n",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0809-c BartsanaM",
+   "quote": "Threatening, reviling"
+  }
+ },
+ {
+  "card": "syn:boar-or-buffalo",
+  "word": "वाहद्विषत्",
+  "stem": "वाहद्विषत्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L192716 vAhadvizat",
+   "quote": "‘horse-hater’, a buffalo"
+  }
+ },
+ {
+  "card": "syn:boat",
+  "word": "उडुपः",
+  "stem": "उडुप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L30633 uqupa",
+   "quote": "a raft or float, ; &c"
+  }
+ },
+ {
+  "card": "syn:brahma",
+  "word": "कमलयोनिः",
+  "stem": "कमलयोनि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L43840 kamalayoni",
+   "quote": "‘lotus-born’, N. of Brahmā"
+  }
+ },
+ {
+  "card": "syn:brahma",
+  "word": "विश्वसृट्",
+  "stem": "विश्वसृज्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L201378 viSvasfj",
+   "quote": "N. of Brahmā"
+  }
+ },
+ {
+  "card": "syn:brihaspati",
+  "word": "देवगुरुः",
+  "stem": "देवगुरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L95608 devaguru",
+   "quote": "the father or preceptor of the gods, i.e. Kaśyapa (; ) or Bṛhaspati ()"
+  }
+ },
+ {
+  "card": "syn:brihaspati",
+  "word": "देवेज्यः",
+  "stem": "देवेज्य",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L96280 devejya",
+   "quote": "‘teacher of the g˚’, N. of Bṛhas-pati i.e. the planet Jupiter"
+  }
+ },
+ {
+  "card": "syn:cave-or-hole",
+  "word": "गर्तः",
+  "stem": "गर्त",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L63890 garta",
+   "quote": "(= {karta/}, q.v.) a hollow, hole, cave, grave, ; ; ; ; ; &c"
+  }
+ },
+ {
+  "card": "syn:cave-or-hole",
+  "word": "दरी",
+  "stem": "दरी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L90371.7 darI",
+   "quote": "a hole in the ground, cave, ; ; ; &c"
+  }
+ },
+ {
+  "card": "syn:child",
+  "word": "कुमारकः",
+  "stem": "कुमारक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52360 kumAraka",
+   "quote": "a little boy, boy, youth, ; ; ; &c"
+  }
+ },
+ {
+  "card": "syn:child",
+  "word": "कुमारी",
+  "stem": "कुमारी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52291 kumArI",
+   "quote": "({I/}), a young girl, one from ten to twelve years old, maiden, daughter, ; &c"
+  }
+ },
+ {
+  "card": "syn:child",
+  "word": "बाला",
+  "stem": "बाला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L144488 bAlA",
+   "quote": "({A}), a female child, girl, young woman (esp. one under 16 years), ; &c"
+  }
+ },
+ {
+  "card": "syn:cloth",
+  "word": "दुकूलम्",
+  "stem": "दुकूल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L93500 dukUla",
+   "quote": "very fine cloth or raiment made of the inner bark of this plant, ; ; ; &c. (different from {kzOma}, , opp. to {valkala"
+  }
+ },
+ {
+  "card": "syn:cloth",
+  "word": "पटम्",
+  "stem": "पट",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L114264 pawa",
+   "quote": "(, ; ifc. ) woven cloth, cloth, a blanket, garment, veil, screen, ; &c. (cf. {marut-}, {vAta-})"
+  }
+ },
+ {
+  "card": "syn:cow-or-bull",
+  "word": "कपिला",
+  "stem": "कपिला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L43539 kapilA",
+   "quote": "({A}), a brown cow, ; &c"
+  }
+ },
+ {
+  "card": "syn:cow-or-bull",
+  "word": "बहुला",
+  "stem": "बहुला",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L143988 bahulA",
+   "quote": "({A}), a cow"
+  }
+ },
+ {
+  "card": "syn:cow-or-bull",
+  "word": "शाक्करः",
+  "stem": "शाक्कर",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.1038-c SAkkaraH",
+   "quote": "An ox"
+  }
+ },
+ {
+  "card": "syn:cowherd",
+  "word": "गोधुक्",
+  "stem": "गोधुक्",
+  "gender": "m",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.9.57",
+   "quote": "paryāya under the head गोपालः"
+  }
+ },
+ {
+  "card": "syn:cowherd",
+  "word": "गोरक्षः",
+  "stem": "गोरक्ष",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L67453 gorakza",
+   "quote": "a cowherd"
+  }
+ },
+ {
+  "card": "syn:dawn",
+  "word": "अरुणोदयः",
+  "stem": "अरुणोदय",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L15471 aruRodaya",
+   "quote": "break of day, dawn"
+  }
+ },
+ {
+  "card": "syn:dawn",
+  "word": "प्रातः",
+  "stem": "प्रात",
+  "gender": "m",
+  "source": {
+   "dict": "course",
+   "ref": "vocab:pratah",
+   "quote": "in the morning"
+  }
+ },
+ {
+  "card": "syn:dawn",
+  "word": "प्रातःकालः",
+  "stem": "प्रातःकाल",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L139822 prAtaHkAla",
+   "quote": "morning time, early m˚, daybreak"
+  }
+ },
+ {
+  "card": "syn:dawn",
+  "word": "ब्राह्ममुहूर्तः",
+  "stem": "ब्राह्ममुहूर्त",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L147305 brAhmamuhUrta",
+   "quote": "a partic. period of the day (that included between the 4th Ghaṭikā and the 2nd before sunrise), dawn, (cf. )"
+  }
+ },
+ {
+  "card": "syn:death-or-killing",
+  "word": "कदनम्",
+  "stem": "कदन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L42780 kadana",
+   "quote": "destruction, killing, slaughter, ; ; &c"
+  }
+ },
+ {
+  "card": "syn:death-or-killing",
+  "word": "प्रमीतिः",
+  "stem": "प्रमीति",
+  "gender": "f",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0755-c pramIti",
+   "quote": "Death, destruction"
+  }
+ },
+ {
+  "card": "syn:deceit",
+  "word": "छद्म",
+  "stem": "छद्म",
+  "gender": "n",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 1.7.30",
+   "quote": "paryāya under the head कपटः"
+  }
+ },
+ {
+  "card": "syn:deceit",
+  "word": "वञ्चना",
+  "stem": "वञ्चना",
+  "gender": "f",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma वञ्चना",
+   "quote": "प्रतारणा (deception)"
+  }
+ },
+ {
+  "card": "syn:demon",
+  "word": "देवारिः",
+  "stem": "देवारि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L96236 devAri",
+   "quote": "‘foe of the g˚’, an Asura"
+  }
+ },
+ {
+  "card": "syn:draupadi",
+  "word": "द्रुपदात्मजा",
+  "stem": "द्रुपदात्मजा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L97894 drupadAtmajA",
+   "quote": "patr. of Kṛṣṇā or Draupadī (cf. above), who is sometimes identified with Umā"
+  }
+ },
+ {
+  "card": "syn:dust-or-mud",
+  "word": "चिखल्लम्",
+  "stem": "चिखल्ल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L73439 ciKalla",
+   "quote": "(g. {pfzodarAdi}, , Sch.) mud, mire, , Sch"
+  }
+ },
+ {
+  "card": "syn:dust-or-mud",
+  "word": "मलः",
+  "stem": "मल",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L158636 mala",
+   "quote": "(in later language also ; prob. fr. √ {mlE}) dirt, filth, dust, impurity (physical and moral), &c. &c"
+  }
+ },
+ {
+  "card": "syn:dust-or-mud",
+  "word": "मलम्",
+  "stem": "मल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L158636 mala",
+   "quote": "(in later language also ; prob. fr. √ {mlE}) dirt, filth, dust, impurity (physical and moral), &c. &c"
+  }
+ },
+ {
+  "card": "syn:dust-or-mud",
+  "word": "मृत्तिका",
+  "stem": "मृत्तिका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L167243 mfttikA",
+   "quote": "earth, clay, loam, &c. &c. (ibc. also {a})"
+  }
+ },
+ {
+  "card": "syn:effort",
+  "word": "श्रमः",
+  "stem": "श्रम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L222403 Srama",
+   "quote": "exertion, labour, toil, exercise, effort"
+  }
+ },
+ {
+  "card": "syn:elephant",
+  "word": "गजराजः",
+  "stem": "गजराज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L62386 gajarAja",
+   "quote": "‘king of elephants’, a noble elephant"
+  }
+ },
+ {
+  "card": "syn:elephant",
+  "word": "वारणेन्द्रः",
+  "stem": "वारणेन्द्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L191666 vAraRendra",
+   "quote": "‘elephant-chief’, a large and excellent elephant"
+  }
+ },
+ {
+  "card": "syn:eye-or-ear",
+  "word": "श्रोत्रेन्द्रियम्",
+  "stem": "श्रोत्रेन्द्रिय",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L223887 Srotrendriya",
+   "quote": "the sense or organ of hearing"
+  }
+ },
+ {
+  "card": "syn:fish-or-frog",
+  "word": "शफरः",
+  "stem": "शफर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L212589 SaPara",
+   "quote": "(ifc. ; also written {saPara} and said to be connected with {SaPa}) Cyprinus Saphore (a kind of bright little fish tha"
+  }
+ },
+ {
+  "card": "syn:fisherman",
+  "word": "मत्स्यबन्धः",
+  "stem": "मत्स्यबन्ध",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L155129 matsyabanDa",
+   "quote": "fish-catcher, a fisherman"
+  }
+ },
+ {
+  "card": "syn:food",
+  "word": "अन्नाद्यम्",
+  "stem": "अन्नाद्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L8552 annAdya",
+   "quote": "food in general, proper food"
+  }
+ },
+ {
+  "card": "syn:food",
+  "word": "पक्वान्नम्",
+  "stem": "पक्वान्न",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L113457 pakvAnna",
+   "quote": "cooked or dressed food, ; &c"
+  }
+ },
+ {
+  "card": "syn:food",
+  "word": "भोज्यम्",
+  "stem": "भोज्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L153316 Bojya",
+   "quote": "what is enjoyed or eaten, eatable (food); ŚKD भोजनीयद्रव्यम्"
+  }
+ },
+ {
+  "card": "syn:forest-or-garden",
+  "word": "निष्कुटः",
+  "stem": "निष्कुट",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L110831 nizkuwa",
+   "quote": "a pleasure-grove near a house"
+  }
+ },
+ {
+  "card": "syn:friend-or-enemy",
+  "word": "अमित्रम्",
+  "stem": "अमित्र",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L14103 amitra",
+   "quote": "an enemy, adversary, foe, &c"
+  }
+ },
+ {
+  "card": "syn:friend-or-enemy",
+  "word": "द्वेषी",
+  "stem": "द्वेषिन्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L98990 dvezin",
+   "quote": "foe, enemy"
+  }
+ },
+ {
+  "card": "syn:friend-or-enemy",
+  "word": "प्रतिपक्षः",
+  "stem": "प्रतिपक्ष",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L131563 pratipakza",
+   "quote": "an adversary, opponent, foe, (ifc. = a rival in, match for, equal, similar, )"
+  }
+ },
+ {
+  "card": "syn:friend-or-enemy",
+  "word": "सहचरः",
+  "stem": "सहचर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L240135 sahacara",
+   "quote": "a companion, friend, follower"
+  }
+ },
+ {
+  "card": "syn:goat-or-sheep",
+  "word": "छगलः",
+  "stem": "छगल",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0499-1 CagalaH",
+   "quote": "A goat"
+  }
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "पवनसुतः",
+  "stem": "पवनसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS lemma pavanasuta",
+   "quote": "name of Hanuman"
+  }
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "वातात्मजः",
+  "stem": "वातात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L189609 vAtAtmaja",
+   "quote": "'son of the Wind', patr. of Hanumat"
+  }
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "वायुसुतः",
+  "stem": "वायुसुत",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L191367 vAyusuta",
+   "quote": "= vāyu-putra (son of the wind: Hanumat)"
+  }
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "हनूमान्",
+  "stem": "हनूमत्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L260538 hanUmat",
+   "quote": "= hanu-mat (Hanumān)"
+  }
+ },
+ {
+  "card": "syn:head-or-hair",
+  "word": "अलकः",
+  "stem": "अलक",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0171-c alakaH",
+   "quote": "A curl, lock of hair, hair in general"
+  }
+ },
+ {
+  "card": "syn:head-or-hair",
+  "word": "वालः",
+  "stem": "वाल",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L192080 vAla",
+   "quote": "the hair of any animal's tail, any hair"
+  }
+ },
+ {
+  "card": "syn:heat",
+  "word": "आतपः",
+  "stem": "आतप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L23358 Atapa",
+   "quote": "({as}), (ifc. , ; ) heat (especially of the sun), sunshine, ; &c"
+  }
+ },
+ {
+  "card": "syn:heat",
+  "word": "प्रतापः",
+  "stem": "प्रताप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L131346 pratApa",
+   "quote": "glowing heat, heat, warmth"
+  }
+ },
+ {
+  "card": "syn:heat",
+  "word": "संतापः",
+  "stem": "संताप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L231274 saMtApa",
+   "quote": "(ifc. ) becoming very hot, great or burning heat, glow, fire, &c. &c"
+  }
+ },
+ {
+  "card": "syn:horse",
+  "word": "अत्यः",
+  "stem": "अत्य",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L3391 atya",
+   "quote": "(2, 3) {as}, a courser, steed"
+  }
+ },
+ {
+  "card": "syn:house",
+  "word": "आवसथः",
+  "stem": "आवसथ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L27030 AvasaTa",
+   "quote": "() dwelling-place, abode, habitation, night's lodging, ; ; ; ; ; ; &c"
+  }
+ },
+ {
+  "card": "syn:house",
+  "word": "वसतिः",
+  "stem": "वसति",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L189107 vasati",
+   "quote": "(accord. to some) dwelling, abiding (with {vasAm}), fixing one's residence (?)"
+  }
+ },
+ {
+  "card": "syn:hunger-or-thirst",
+  "word": "क्षुधा",
+  "stem": "क्षुधा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L60092 kzuDA",
+   "quote": "id. (= kṣudh, hunger); the course word for hunger"
+  }
+ },
+ {
+  "card": "syn:indra",
+  "word": "बलारिः",
+  "stem": "बलारि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L143242 balAri",
+   "quote": "id. (= bala-sūdana, Indra)"
+  }
+ },
+ {
+  "card": "syn:indra",
+  "word": "स्वाराट्",
+  "stem": "स्वाराज्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L259254 svArAj",
+   "quote": "(for 1. See p. 1277, col. 3) ‘king of heaven’, N. of Indra"
+  }
+ },
+ {
+  "card": "syn:insult",
+  "word": "तिरस्कारः",
+  "stem": "तिरस्कार",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0532-a tiraskAra",
+   "quote": "Contempt, disrespect"
+  }
+ },
+ {
+  "card": "syn:insult",
+  "word": "धिक्कारः",
+  "stem": "धिक्कार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L101195 DikkAra",
+   "quote": "reproach, contempt, scoffing"
+  }
+ },
+ {
+  "card": "syn:intellect",
+  "word": "मेधा",
+  "stem": "मेधा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L167897 meDA",
+   "quote": "mental vigour or power, intelligence, prudence, wisdom"
+  }
+ },
+ {
+  "card": "syn:joy-or-sorrow",
+  "word": "अर्तिः",
+  "stem": "अर्ति",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L15836 arti",
+   "quote": "= {Arti}, pain"
+  }
+ },
+ {
+  "card": "syn:joy-or-sorrow",
+  "word": "आर्तिः",
+  "stem": "आर्ति",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L25998 Arti",
+   "quote": "painful occurrence, pain, injury, mischief; sickness"
+  }
+ },
+ {
+  "card": "syn:kama",
+  "word": "पुष्पबाणः",
+  "stem": "पुष्पबाण",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L127083 puzpabARa",
+   "quote": "‘f˚-arrowed’, the god of love"
+  }
+ },
+ {
+  "card": "syn:king",
+  "word": "अधिपः",
+  "stem": "अधिप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L4285 aDipa",
+   "quote": "a ruler, commander, regent, king"
+  }
+ },
+ {
+  "card": "syn:king",
+  "word": "अवनीपतिः",
+  "stem": "अवनीपति",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma अवनीपतिः",
+   "quote": "राजा"
+  }
+ },
+ {
+  "card": "syn:king",
+  "word": "जनाधिपः",
+  "stem": "जनाधिप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L76828 janADipa",
+   "quote": "= jana-nātha (a king)"
+  }
+ },
+ {
+  "card": "syn:king",
+  "word": "पृथ्वीपतिः",
+  "stem": "पृथ्वीपति",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L128693 pfTvIpati",
+   "quote": "‘e˚-lord’, a prince, king, sovereign"
+  }
+ },
+ {
+  "card": "syn:king",
+  "word": "मनुजेन्द्रः",
+  "stem": "मनुजेन्द्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L156895 manujendra",
+   "quote": "‘lord of men’, a prince, king, ({˚jendra-putra} {˚jendra-putrI} a prince, princess, )"
+  }
+ },
+ {
+  "card": "syn:lake",
+  "word": "जलाशयः",
+  "stem": "जलाशय",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L78201 jalASaya",
+   "quote": "a reservoir, pond, lake, ocean"
+  }
+ },
+ {
+  "card": "syn:lake",
+  "word": "पद्माकरः",
+  "stem": "पद्माकर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L115726 padmAkara",
+   "quote": "(ifc. ) a lotus-pool or an assemblage of lotuses"
+  }
+ },
+ {
+  "card": "syn:lake",
+  "word": "वापी",
+  "stem": "वापी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L190951 vApI",
+   "quote": "any pond (made by scattering or damming up earth), a large oblong pond, an oblong reservoir of water, tank, pool, lake"
+  }
+ },
+ {
+  "card": "syn:lakshmi",
+  "word": "पद्मवासा",
+  "stem": "पद्मवासा",
+  "gender": "f",
+  "source": {
+   "dict": "VCP",
+   "ref": "Vācaspatyam पद्मवासा",
+   "quote": "पद्मालयायाम् (Lakṣmī)"
+  }
+ },
+ {
+  "card": "syn:lion",
+  "word": "मृगद्विट्",
+  "stem": "मृगद्विष्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L166851 mfgadviz",
+   "quote": "a lion"
+  }
+ },
+ {
+  "card": "syn:lotus",
+  "word": "कोकनदम्",
+  "stem": "कोकनद",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L56354 kokanada",
+   "quote": "the flower of the red water-lily"
+  }
+ },
+ {
+  "card": "syn:lotus",
+  "word": "नीलोत्पलम्",
+  "stem": "नीलोत्पल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L111696 nIlotpala",
+   "quote": "a blue lotus, Nymphaea Cyanea, ; &c"
+  }
+ },
+ {
+  "card": "syn:lotus",
+  "word": "शतदलम्",
+  "stem": "शतदल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L211917.1 Satadala",
+   "quote": "a lotus-flower"
+  }
+ },
+ {
+  "card": "syn:love",
+  "word": "वात्सल्यम्",
+  "stem": "वात्सल्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L190637 vAtsalya",
+   "quote": "affection or tenderness (esp. towards offspring), fondness or love for (gen. loc. or comp.), ; &c"
+  }
+ },
+ {
+  "card": "syn:merchant-or-farmer",
+  "word": "कीनाशः",
+  "stem": "कीनाश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L50751 kInASa",
+   "quote": "(√ {kliS}, ) a cultivator of the soil, ; ; &c"
+  }
+ },
+ {
+  "card": "syn:merchant-or-farmer",
+  "word": "वणिजः",
+  "stem": "वणिज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L185335 vaRija",
+   "quote": "= {vaRij}, a merchant, trader"
+  }
+ },
+ {
+  "card": "syn:moon",
+  "word": "तारापतिः",
+  "stem": "तारापति",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L84364 tArApati",
+   "quote": "= tārādhipa (lord of the stars, the moon)"
+  }
+ },
+ {
+  "card": "syn:moon",
+  "word": "निशाकान्तः",
+  "stem": "निशाकान्त",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L110471 niSAkAnta",
+   "quote": "‘the beloved of Night’, N. of the moon"
+  }
+ },
+ {
+  "card": "syn:moon",
+  "word": "रजनीशः",
+  "stem": "रजनीश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L173957 rajanISa",
+   "quote": "= rajanī-pati (the moon)"
+  }
+ },
+ {
+  "card": "syn:mother",
+  "word": "मातृका",
+  "stem": "मातृका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L162410 mAtfkA",
+   "quote": "a mother (also fig. = source, origin)"
+  }
+ },
+ {
+  "card": "syn:mountain",
+  "word": "कुधरः",
+  "stem": "कुधर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L51253 kuDara",
+   "quote": "‘earth-supporter’, a mountain"
+  }
+ },
+ {
+  "card": "syn:mountain",
+  "word": "कुभृत्",
+  "stem": "कुभृत्",
+  "gender": "m",
+  "source": {
+   "dict": "Apte",
+   "ref": "Apte 1890 p.0410-b kuBft",
+   "quote": "A mountain or a king"
+  }
+ },
+ {
+  "card": "syn:mountain",
+  "word": "धरणीधरः",
+  "stem": "धरणीधर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L99814 DaraRIDara",
+   "quote": "a mountain, &c"
+  }
+ },
+ {
+  "card": "syn:mountain",
+  "word": "पर्वतराजः",
+  "stem": "पर्वतराज",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma पर्वतराजः",
+   "quote": "हिमालयगिरिः (king of mountains)"
+  }
+ },
+ {
+  "card": "syn:mountain",
+  "word": "शैलेन्द्रः",
+  "stem": "शैलेन्द्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L221166 SElendra",
+   "quote": "the chief or lord of mountains"
+  }
+ },
+ {
+  "card": "syn:multitude",
+  "word": "उत्करः",
+  "stem": "उत्कर",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L30889 utkara",
+   "quote": "a heap, multitude, ; ; &c"
+  }
+ },
+ {
+  "card": "syn:multitude",
+  "word": "कुलम्",
+  "stem": "कुल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52810 kula",
+   "quote": "(ifc. ) a herd, troop, flock, assemblage, multitude, number, &c. (of quadrupeds, birds, insects, &c., or of inanimate "
+  }
+ },
+ {
+  "card": "syn:multitude",
+  "word": "पूगः",
+  "stem": "पूग",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L127353 pUga",
+   "quote": "(ifc. ; cf. {puYja}) any assemblage or combination or body of persons, a multitude, number, mass, quantity (in one pla"
+  }
+ },
+ {
+  "card": "syn:multitude",
+  "word": "यूथम्",
+  "stem": "यूथ",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L172237 yUTa",
+   "quote": "(in the older language only ; fr. √ 2. {yu}) a herd, flock, troop, band, host, multitude, number, large quantity (ifc."
+  }
+ },
+ {
+  "card": "syn:multitude",
+  "word": "संस्त्यायः",
+  "stem": "संस्त्याय",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L227170 saMstyAya",
+   "quote": "assemblage, collection, multitude"
+  }
+ },
+ {
+  "card": "syn:night",
+  "word": "रात्री",
+  "stem": "रात्री",
+  "gender": "f",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma रात्री",
+   "quote": "निशा"
+  }
+ },
+ {
+  "card": "syn:ocean",
+  "word": "जलराशिः",
+  "stem": "जलराशि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L78045 jalarASi",
+   "quote": "a lake, ocean"
+  }
+ },
+ {
+  "card": "syn:ocean",
+  "word": "वाराशिः",
+  "stem": "वाराशि",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma वाराशिः",
+   "quote": "समुद्रः"
+  }
+ },
+ {
+  "card": "syn:parvati",
+  "word": "नगनन्दिनी",
+  "stem": "नगनन्दिनी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L103024 naganandinI",
+   "quote": "‘m˚-daughter’, N. of Durgā (d˚ of Himālaya)"
+  }
+ },
+ {
+  "card": "syn:play",
+  "word": "परिहासः",
+  "stem": "परिहास",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L119131 parihAsa",
+   "quote": "jesting, joking"
+  }
+ },
+ {
+  "card": "syn:play",
+  "word": "विलासः",
+  "stem": "विलास",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L199656 vilAsa",
+   "quote": "sport, play, pastime, pleasure, diversion (esp. with women &c.; but also applied to any playful action or gesture), ; "
+  }
+ },
+ {
+  "card": "syn:praise",
+  "word": "श्लाघा",
+  "stem": "श्लाघा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L224018 SlAGA",
+   "quote": "flattery, praise, commendation, ; &c. (cf. , )"
+  }
+ },
+ {
+  "card": "syn:rama",
+  "word": "कौसल्येयः",
+  "stem": "कौसल्येय",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L57563 kOsalyeya",
+   "quote": "metron. fr. {˚lyA}, N. of Rāma-candra"
+  }
+ },
+ {
+  "card": "syn:ravana",
+  "word": "रक्षोनाथः",
+  "stem": "रक्षोनाथ",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L173157 rakzonATa",
+   "quote": "‘lord of the R˚s’, N. of Rāvaṇa"
+  }
+ },
+ {
+  "card": "syn:river",
+  "word": "प्रवाहः",
+  "stem": "प्रवाह",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L136864 pravAha",
+   "quote": "(ifc. ) a stream, river, current, running water ({˚he-mUtrita} ‘making water in a river’, doing a useless action, , Sc"
+  }
+ },
+ {
+  "card": "syn:sacrifice",
+  "word": "अर्चनम्",
+  "stem": "अर्चन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L15711 arcana",
+   "quote": "homage paid to deities and to superiors"
+  }
+ },
+ {
+  "card": "syn:sacrifice",
+  "word": "आराधनम्",
+  "stem": "आराधन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L26175 ArADana",
+   "quote": "gratifying, propitiation, homage, worship, adoration, ; ; ; &c"
+  }
+ },
+ {
+  "card": "syn:sacrifice",
+  "word": "उपासना",
+  "stem": "उपासना",
+  "gender": "f",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 2.7.35",
+   "quote": "paryāya under the head उपासनम् (worship); ŚKD सेवा"
+  }
+ },
+ {
+  "card": "syn:sacrifice",
+  "word": "नैवेद्यम्",
+  "stem": "नैवेद्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L112380 nEvedya",
+   "quote": "an offering of eatables presented to a deity or idol, (cf. )"
+  }
+ },
+ {
+  "card": "syn:sacrifice",
+  "word": "यजनम्",
+  "stem": "यजन",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L169132 yajana",
+   "quote": "the act of sacrificing or worshipping, ; &c. ({tava yajanAya}, to worship thee, )"
+  }
+ },
+ {
+  "card": "syn:sacrifice",
+  "word": "हविः",
+  "stem": "हविस्",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L261988 havis",
+   "quote": "an oblation or burnt offering, anything offered as an oblation with fire (as clarified butter, milk, Soma, grain; {hav"
+  }
+ },
+ {
+  "card": "syn:servant-or-thief",
+  "word": "दासी",
+  "stem": "दासी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L91928 dAsI",
+   "quote": "({I/}), a female servant or slave, ; ; ; &c"
+  }
+ },
+ {
+  "card": "syn:servant-or-thief",
+  "word": "भृतकः",
+  "stem": "भृतक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L152508 Bftaka",
+   "quote": "a hired labourer, servant, ; &c"
+  }
+ },
+ {
+  "card": "syn:shiva",
+  "word": "गौरीशः",
+  "stem": "गौरीश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L68362 gOrISa",
+   "quote": "= gaurī-nātha (Śiva)"
+  }
+ },
+ {
+  "card": "syn:shiva",
+  "word": "भैरवः",
+  "stem": "भैरव",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L152992 BErava",
+   "quote": "N. of a form of Śiva (cf. ), ; ; (in the latter 8 Bh˚s are enumerated, viz. {mahA-}, {saMhAra-}, {asitANga-}, {ruru-},"
+  }
+ },
+ {
+  "card": "syn:shiva",
+  "word": "शिपिविष्टः",
+  "stem": "शिपिविष्ट",
+  "gender": "m",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 3.3.34",
+   "quote": "paryāya under the head शिवः"
+  }
+ },
+ {
+  "card": "syn:sita",
+  "word": "जनकनन्दिनी",
+  "stem": "जनकनन्दिनी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L76877 janakanandinI",
+   "quote": "= janaka-tanayā (Sītā, daughter of Janaka)"
+  }
+ },
+ {
+  "card": "syn:sita",
+  "word": "जनकसुता",
+  "stem": "जनकसुता",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L76882 janakasutA",
+   "quote": "= janaka-tanayā (Sītā, daughter of Janaka)"
+  }
+ },
+ {
+  "card": "syn:sita",
+  "word": "जनकात्मजा",
+  "stem": "जनकात्मजा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L76883 janakAtmajA",
+   "quote": "id. (= janaka-tanayā, Sītā)"
+  }
+ },
+ {
+  "card": "syn:sita",
+  "word": "भूसुता",
+  "stem": "भूसुता",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L151764 BUsutA",
+   "quote": "'daughter of the earth', N. of Sītā"
+  }
+ },
+ {
+  "card": "syn:sky",
+  "word": "आकाशम्",
+  "stem": "आकाश",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L22104 AkASa",
+   "quote": "the ether, sky or atmosphere, ; ; &c"
+  }
+ },
+ {
+  "card": "syn:sky",
+  "word": "दिवम्",
+  "stem": "दिव",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L92237 diva",
+   "quote": "heaven, sky"
+  }
+ },
+ {
+  "card": "syn:son",
+  "word": "कुमारः",
+  "stem": "कुमार",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L52276 kumAra",
+   "quote": "son, ; &c"
+  }
+ },
+ {
+  "card": "syn:son",
+  "word": "दायादः",
+  "stem": "दायाद",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L91415 dAyAda",
+   "quote": "a son or distant descendant or kinsman"
+  }
+ },
+ {
+  "card": "syn:sound",
+  "word": "क्रोशः",
+  "stem": "क्रोश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L58306 kroSa",
+   "quote": "a cry, yell, shriek, shout, ; (cf. {karRa-k˚})"
+  }
+ },
+ {
+  "card": "syn:speech",
+  "word": "वाक्",
+  "stem": "वाच्",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L189809 vAc",
+   "quote": "speech, voice, talk, language (also of animals), sound (also of inanimate objects as of the stones used for pressing, "
+  }
+ },
+ {
+  "card": "syn:stone-or-gem",
+  "word": "अद्रिः",
+  "stem": "अद्रि",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L3857 adri",
+   "quote": "(√ {ad}, ), a stone, a rock, a mountain"
+  }
+ },
+ {
+  "card": "syn:stone-or-gem",
+  "word": "वैडूर्यम्",
+  "stem": "वैडूर्य",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L206800 vEqUrya",
+   "quote": "(rarely m.; cf. {vidUra-ja}) a cat's-eye gem (ifc. ‘a jewel’, = ‘anything excellent of its kind’), ; ; &c"
+  }
+ },
+ {
+  "card": "syn:strength",
+  "word": "वर्चः",
+  "stem": "वर्चस्",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L187252 varcas",
+   "quote": "(√ {ruc}) vital power, vigour, energy, activity, (esp.) the illuminating power of fire or the sun i.e. brilliance, lus"
+  }
+ },
+ {
+  "card": "syn:sun",
+  "word": "दिनपतिः",
+  "stem": "दिनपति",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L92166 dinapati",
+   "quote": "‘day-lord’, the sun"
+  }
+ },
+ {
+  "card": "syn:teacher-or-pupil",
+  "word": "अध्यापिका",
+  "stem": "अध्यापिका",
+  "gender": "f",
+  "source": {
+   "dict": "course",
+   "ref": "vocab:adhyapika",
+   "quote": "teacher (female)"
+  }
+ },
+ {
+  "card": "syn:teacher-or-pupil",
+  "word": "छात्रा",
+  "stem": "छात्रा",
+  "gender": "f",
+  "source": {
+   "dict": "course",
+   "ref": "vocab:chatra-f",
+   "quote": "student (female)"
+  }
+ },
+ {
+  "card": "syn:teacher-or-pupil",
+  "word": "देशिकः",
+  "stem": "देशिक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L96585 deSika",
+   "quote": "a Guru or spiritual teacher"
+  }
+ },
+ {
+  "card": "syn:teacher-or-pupil",
+  "word": "ब्रह्मचारी",
+  "stem": "ब्रह्मचारिन्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L146661 brahmacArin",
+   "quote": "practising sacred study as an unmarried student, observing chastity, &c. &c"
+  }
+ },
+ {
+  "card": "syn:teacher-or-pupil",
+  "word": "विद्यार्थी",
+  "stem": "विद्यार्थिन्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L195833.1 vidyArTin",
+   "quote": "a student, pupil"
+  }
+ },
+ {
+  "card": "syn:teacher-or-pupil",
+  "word": "शिक्षिका",
+  "stem": "शिक्षिका",
+  "gender": "f",
+  "source": {
+   "dict": "course",
+   "ref": "vocab:siksika",
+   "quote": "teacher (female)"
+  }
+ },
+ {
+  "card": "syn:teacher-or-pupil",
+  "word": "शैक्षः",
+  "stem": "शैक्ष",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L220974 SEkza",
+   "quote": "a young Brāhman pupil studying with his preceptor, one who has recently begun to repeat the Veda"
+  }
+ },
+ {
+  "card": "syn:town",
+  "word": "खेटकम्",
+  "stem": "खेटक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L62034 Kewaka",
+   "quote": "a small village, residence of agricultural peasants"
+  }
+ },
+ {
+  "card": "syn:town",
+  "word": "ग्रामकः",
+  "stem": "ग्रामक",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L68969 grAmaka",
+   "quote": "a small village"
+  }
+ },
+ {
+  "card": "syn:vishnu",
+  "word": "चक्रधरः",
+  "stem": "चक्रधर",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma चक्रधरः",
+   "quote": "विष्णुः"
+  }
+ },
+ {
+  "card": "syn:vishnu",
+  "word": "मधुसूदनः",
+  "stem": "मधुसूदन",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L156127 maDusUdana",
+   "quote": "‘destroyer of the demon Madhu’, N. of Viṣṇu-Kṛṣṇa, ; &c"
+  }
+ },
+ {
+  "card": "syn:war",
+  "word": "मृधः",
+  "stem": "मृध",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L167414 mfDa",
+   "quote": "fight, battle, war, ; &c"
+  }
+ },
+ {
+  "card": "syn:welfare",
+  "word": "आशीः",
+  "stem": "आशिस्",
+  "gender": "f",
+  "source": {
+   "dict": "SKD",
+   "ref": "Śabdakalpadruma आशीः",
+   "quote": "आशीर्वादः (a blessing)"
+  }
+ },
+ {
+  "card": "syn:welfare",
+  "word": "कौशलम्",
+  "stem": "कौशल",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L57445 kOSala",
+   "quote": "well-being, welfare, good fortune, prosperity"
+  }
+ },
+ {
+  "card": "syn:welfare",
+  "word": "शर्म",
+  "stem": "शर्मन्",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L214009 Sarman",
+   "quote": "joy, bliss, comfort, delight, happiness"
+  }
+ },
+ {
+  "card": "syn:welfare",
+  "word": "श्रेयः",
+  "stem": "श्रेयस्",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L223733 Sreyas",
+   "quote": "good (as opp. to evil), welfare, bliss, fortune, happiness"
+  }
+ },
+ {
+  "card": "syn:welfare",
+  "word": "सम्पत्तिः",
+  "stem": "सम्पत्ति",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L235992 sampatti",
+   "quote": "prosperity, welfare, good fortune, success, accomplishment, fulfilment, turning out well (instr. = ‘at random’), ; &c"
+  }
+ },
+ {
+  "card": "syn:welfare",
+  "word": "सुभूतिः",
+  "stem": "सुभूति",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L248094 suBUti",
+   "quote": "({su/-}), well-being, welfare"
+  }
+ },
+ {
+  "card": "syn:welfare",
+  "word": "स्वस्ति",
+  "stem": "स्वस्ति",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L259493 svasti",
+   "quote": "well-being, fortune, luck, success, prosperity"
+  }
+ },
+ {
+  "card": "syn:wise-person",
+  "word": "मेधावी",
+  "stem": "मेधाविन्",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L167920 meDAvin",
+   "quote": "a learned man, teacher, Pandit"
+  }
+ },
+ {
+  "card": "syn:wise-person",
+  "word": "विशारदः",
+  "stem": "विशारद",
+  "gender": "m",
+  "source": {
+   "dict": "AK",
+   "ref": "Amarakośa 3.3.95",
+   "quote": "paryāya under the head विद्वान्"
+  }
+ },
+ {
+  "card": "syn:woman",
+  "word": "वरानना",
+  "stem": "वरानना",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L186970 varAnanA",
+   "quote": "a lovely-faced woman"
+  }
+ },
+ {
+  "card": "syn:yama",
+  "word": "जीवितेशः",
+  "stem": "जीवितेश",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L79945 jIviteSa",
+   "quote": "Yama"
+  }
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "कौन्तेयः",
+  "stem": "कौन्तेय",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L57177 kOnteya",
+   "quote": "metron. fr. Kuntī, N. of Yudhiṣṭhira, Bhīma-sena, and Arjuna"
+  }
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "धर्मात्मजः",
+  "stem": "धर्मात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L100375 DarmAtmaja",
+   "quote": "= dharma-suta (son of Dharma: Yudhiṣṭhira)"
+  }
+ },
+ {
+  "card": "syn:heat",
+  "word": "उष्णता",
+  "stem": "उष्णता",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L37778 uzRa-tA",
+   "quote": "uṣṇa-tā f. (with -tva n.) heat, warmth"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:lake",
+  "word": "पुष्करिणी",
+  "stem": "पुष्करिणी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L126883 puzkariRI",
+   "quote": "a lotus pool, any pool or pond"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:lake",
+  "word": "दीर्घिका",
+  "stem": "दीर्घिका",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L93271 dIrGikA",
+   "quote": "an oblong lake or pond"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:lake",
+  "word": "सरोवरम्",
+  "stem": "सरोवर",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L237695 saro-vara",
+   "quote": "n. (accord. to some also m.) a lake or large pond"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:girl",
+  "word": "तरुणी",
+  "stem": "तरुणी",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L83308 taruRI",
+   "quote": "a young woman, girl"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:girl",
+  "word": "युवती",
+  "stem": "युवती",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L172193 yuvatI",
+   "quote": "yuvatī f. = yuvati, a girl, young woman"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:effort",
+  "word": "परिश्रमः",
+  "stem": "परिश्रम",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L118826 pariSrama",
+   "quote": "fatigue, exertion, labour"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:brihaspati",
+  "word": "अमरगुरुः",
+  "stem": "अमरगुरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L13883 amara-guru",
+   "quote": "'teacher of the gods', Bṛhaspati"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:brihaspati",
+  "word": "त्रिदशगुरुः",
+  "stem": "त्रिदशगुरु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L87756 tri-daSa-guru",
+   "quote": "'thirty-god-preceptor', Bṛhaspati"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:rahu",
+  "word": "अभ्रपिशाचः",
+  "stem": "अभ्रपिशाच",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L13697 aBra-piSAca",
+   "quote": "N. of Rāhu (ŚKD अभ्रपिशाचः … राहुः)"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P1-6"
+ },
+ {
+  "card": "syn:dance",
+  "word": "रासः",
+  "stem": "रास",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW rAsa (2nd row); ŚKD रासः \"गोपानां क्रीडाभेदः\"",
+   "quote": "N. of a partic. rustic dance practised by cowherds, (esp.) the dance practised by Kṛṣṇa and the Gopīs"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P0-5"
+ },
+ {
+  "card": "syn:dance",
+  "word": "हल्लीशम्",
+  "stem": "हल्लीश",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW hallISa n. (Kāvyād.)",
+   "quote": "a circular dance (performed by women under the direction of a man)"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P0-5"
+ },
+ {
+  "card": "syn:dance",
+  "word": "हल्लीसकम्",
+  "stem": "हल्लीसक",
+  "gender": "n",
+  "source": {
+   "dict": "MW",
+   "ref": "MW hallIsaka m. n. (Pañcad.)",
+   "quote": "id. (= hallīśa, a circular dance)"
+  },
+  "note": "round 10 (stream A): review-sa-v4 P0-5"
+ }
+]

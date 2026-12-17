@@ -104,7 +104,9 @@
   },
   "अतिथिः": {
    "id": "vocab:atithi",
-   "prompts": []
+   "prompts": [
+    "syn:guest"
+   ]
   },
   "अतीव": {
    "id": "vocab:ativa",
@@ -564,7 +566,8 @@
   "आश्चर्यम्": {
    "id": "vocab:ascarya",
    "prompts": [
-    "kind:feeling"
+    "kind:feeling",
+    "syn:wonder"
    ]
   },
   "आश्रमः": {
@@ -738,7 +741,9 @@
   },
   "उत्सवः": {
    "id": "vocab:utsava",
-   "prompts": []
+   "prompts": [
+    "syn:festival"
+   ]
   },
   "उत्साहः": {
    "id": "vocab:utsaha",
@@ -760,7 +765,9 @@
   },
   "उद्योगः": {
    "id": "vocab:udyoga",
-   "prompts": []
+   "prompts": [
+    "syn:effort"
+   ]
   },
   "उन्नतः": {
    "id": "vocab:unnata",
@@ -818,7 +825,8 @@
   "उष्ट्रः": {
    "id": "vocab:ustra",
    "prompts": [
-    "kind:animal"
+    "kind:animal",
+    "syn:camel"
    ]
   },
   "उष्णः": {
@@ -957,7 +965,9 @@
   },
   "औषधम्": {
    "id": "vocab:ausadha",
-   "prompts": []
+   "prompts": [
+    "syn:medicine"
+   ]
   },
   "औषधालयः": {
    "id": "vocab:ausadhalaya",
@@ -997,7 +1007,8 @@
    "id": "vocab:kacchapa",
    "prompts": [
     "kind:reptile-or-insect",
-    "kind:water-creature-or-plant"
+    "kind:water-creature-or-plant",
+    "syn:tortoise"
    ]
   },
   "कञ्चुकः": {
@@ -1093,7 +1104,8 @@
    "id": "vocab:kanya",
    "prompts": [
     "syn:child",
-    "syn:daughter"
+    "syn:daughter",
+    "syn:girl"
    ]
   },
   "कपाटः": {
@@ -1118,7 +1130,8 @@
   "कपोतः": {
    "id": "vocab:kapota",
    "prompts": [
-    "kind:bird"
+    "kind:bird",
+    "syn:pigeon"
    ]
   },
   "कपोलः": {
@@ -1165,14 +1178,16 @@
   "करुणा": {
    "id": "vocab:karuna",
    "prompts": [
-    "kind:feeling"
+    "kind:feeling",
+    "syn:compassion"
    ]
   },
   "कर्णः": {
    "id": "vocab:karna",
    "prompts": [
     "kind:body-part",
-    "syn:ear"
+    "syn:ear",
+    "syn:karna"
    ]
   },
   "कर्तरी": {
@@ -1442,7 +1457,8 @@
    "id": "vocab:kurma",
    "prompts": [
     "kind:reptile-or-insect",
-    "kind:water-creature-or-plant"
+    "kind:water-creature-or-plant",
+    "syn:tortoise"
    ]
   },
   "कूष्माण्डः": {
@@ -1464,7 +1480,8 @@
   "कृपा": {
    "id": "vocab:krpa",
    "prompts": [
-    "kind:feeling"
+    "kind:feeling",
+    "syn:compassion"
    ]
   },
   "कृशः": {
@@ -1563,7 +1580,8 @@
   "क्षमा": {
    "id": "vocab:ksama",
    "prompts": [
-    "kind:feeling"
+    "kind:feeling",
+    "syn:patience"
    ]
   },
   "क्षम्यताम्": {
@@ -1589,7 +1607,8 @@
   "क्षेत्रम्": {
    "id": "vocab:ksetra",
    "prompts": [
-    "kind:land"
+    "kind:land",
+    "syn:field"
    ]
   },
   "खगः": {
@@ -1643,7 +1662,8 @@
   "गर्दभः": {
    "id": "vocab:gardabha",
    "prompts": [
-    "kind:animal"
+    "kind:animal",
+    "syn:donkey"
    ]
   },
   "गर्वः": {
@@ -1698,7 +1718,8 @@
    "id": "vocab:guru-m",
    "prompts": [
     "kind:priest-or-scholar",
-    "syn:teacher-or-pupil"
+    "syn:teacher-or-pupil",
+    "syn:brihaspati"
    ],
    "ids": [
     "vocab:guru-m",
@@ -1792,7 +1813,8 @@
   "ग्रामः": {
    "id": "vocab:grama",
    "prompts": [
-    "syn:town"
+    "syn:town",
+    "syn:village"
    ]
   },
   "ग्रामीणः": {
@@ -1836,7 +1858,8 @@
   "घृतम्": {
    "id": "vocab:ghrta",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "syn:ghee"
    ]
   },
   "च": {
@@ -1936,7 +1959,8 @@
   "चिकित्सकः": {
    "id": "vocab:cikitsaka",
    "prompts": [
-    "kind:trade-or-craft"
+    "kind:trade-or-craft",
+    "syn:physician"
    ]
   },
   "चिकित्सालयः": {
@@ -2016,7 +2040,8 @@
   "छत्रम्": {
    "id": "vocab:chatra-n",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "syn:umbrella"
    ]
   },
   "छात्रः": {
@@ -2044,7 +2069,9 @@
   },
   "जगत्": {
    "id": "vocab:jagat",
-   "prompts": [],
+   "prompts": [
+    "syn:world"
+   ],
    "ids": [
     "vocab:jagat",
     "shabda:jagat-n"
@@ -2069,7 +2096,8 @@
   "जनकः": {
    "id": "vocab:janaka",
    "prompts": [
-    "kind:relative"
+    "kind:relative",
+    "syn:father"
    ]
   },
   "जननी": {
@@ -2121,7 +2149,8 @@
   "जलयानम्": {
    "id": "vocab:jalayana",
    "prompts": [
-    "kind:vehicle"
+    "kind:vehicle",
+    "syn:boat"
    ]
   },
   "जानु": {
@@ -2163,7 +2192,9 @@
   },
   "ज्ञानम्": {
    "id": "vocab:jnana",
-   "prompts": [],
+   "prompts": [
+    "syn:knowledge"
+   ],
    "ids": [
     "vocab:jnana",
     "shabda:jnana-n"
@@ -2215,7 +2246,8 @@
   "तडागः": {
    "id": "vocab:tadaga",
    "prompts": [
-    "kind:place-in-nature"
+    "kind:place-in-nature",
+    "syn:lake"
    ]
   },
   "तण्डुलः": {
@@ -2262,7 +2294,9 @@
   },
   "तरङ्गः": {
    "id": "vocab:taranga",
-   "prompts": []
+   "prompts": [
+    "syn:wave"
+   ]
   },
   "तरुणः": {
    "id": "vocab:taruna",
@@ -2295,7 +2329,8 @@
   "तारा": {
    "id": "vocab:tara",
    "prompts": [
-    "kind:sky-thing"
+    "kind:sky-thing",
+    "syn:star"
    ]
   },
   "तावत्": {
@@ -2412,7 +2447,8 @@
   "दन्तः": {
    "id": "vocab:danta",
    "prompts": [
-    "kind:body-part"
+    "kind:body-part",
+    "syn:tooth"
    ]
   },
   "दन्तकूर्चः": {
@@ -2424,7 +2460,8 @@
   "दया": {
    "id": "vocab:daya",
    "prompts": [
-    "kind:feeling"
+    "kind:feeling",
+    "syn:compassion"
    ]
   },
   "दरिद्रः": {
@@ -2494,7 +2531,8 @@
    "prompts": [
     "kind:fire-or-light",
     "kind:household",
-    "kind:ritual-thing"
+    "kind:ritual-thing",
+    "syn:lamp"
    ]
   },
   "दीर्घः": {
@@ -2580,14 +2618,16 @@
   "देवालयः": {
    "id": "vocab:devalaya",
    "prompts": [
-    "kind:building"
+    "kind:building",
+    "syn:temple"
    ]
   },
   "देवी": {
    "id": "vocab:devi",
    "prompts": [
     "kind:celestial-being",
-    "syn:god"
+    "syn:god",
+    "syn:queen"
    ],
    "ids": [
     "vocab:devi",
@@ -2726,7 +2766,9 @@
   },
   "धूमः": {
    "id": "vocab:dhuma",
-   "prompts": []
+   "prompts": [
+    "syn:smoke"
+   ]
   },
   "धूलिः": {
    "id": "vocab:dhuli",
@@ -2779,13 +2821,15 @@
    "id": "vocab:nakra",
    "prompts": [
     "kind:reptile-or-insect",
-    "kind:water-creature-or-plant"
+    "kind:water-creature-or-plant",
+    "syn:crocodile"
    ]
   },
   "नक्षत्रम्": {
    "id": "vocab:naksatra",
    "prompts": [
-    "kind:sky-thing"
+    "kind:sky-thing",
+    "syn:star"
    ]
   },
   "नखः": {
@@ -2870,7 +2914,8 @@
   "नवनीतम्": {
    "id": "vocab:navanita",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "syn:ghee"
    ]
   },
   "नागरिकः": {
@@ -2941,7 +2986,9 @@
   },
   "निद्रा": {
    "id": "vocab:nidra",
-   "prompts": []
+   "prompts": [
+    "syn:sleep"
+   ]
   },
   "निमेषः": {
    "id": "vocab:nimesa",
@@ -3020,7 +3067,8 @@
   "नौः": {
    "id": "vocab:nau",
    "prompts": [
-    "kind:vehicle"
+    "kind:vehicle",
+    "syn:boat"
    ],
    "ids": [
     "vocab:nau",
@@ -3030,7 +3078,8 @@
   "नौका": {
    "id": "vocab:nauka",
    "prompts": [
-    "kind:vehicle"
+    "kind:vehicle",
+    "syn:boat"
    ]
   },
   "न्यायाधीशः": {
@@ -3339,7 +3388,8 @@
   "पिता": {
    "id": "vocab:pitr",
    "prompts": [
-    "kind:relative"
+    "kind:relative",
+    "syn:father"
    ],
    "ids": [
     "vocab:pitr",
@@ -3538,7 +3588,8 @@
   "पोतः": {
    "id": "vocab:pota",
    "prompts": [
-    "kind:vehicle"
+    "kind:vehicle",
+    "syn:boat"
    ]
   },
   "पौत्रः": {
@@ -3657,7 +3708,8 @@
   "प्रासादः": {
    "id": "vocab:prasada",
    "prompts": [
-    "kind:building"
+    "kind:building",
+    "syn:palace"
    ]
   },
   "प्रियः": {
@@ -3774,7 +3826,8 @@
   "बालिका": {
    "id": "vocab:balika",
    "prompts": [
-    "syn:child"
+    "syn:child",
+    "syn:girl"
    ],
    "ids": [
     "vocab:balika",
@@ -3790,18 +3843,22 @@
   "बिडालः": {
    "id": "vocab:bidala",
    "prompts": [
-    "kind:animal"
+    "kind:animal",
+    "syn:cat"
    ]
   },
   "बीजम्": {
    "id": "vocab:bija",
    "prompts": [
-    "kind:plant-part"
+    "kind:plant-part",
+    "syn:seed"
    ]
   },
   "बुद्धिः": {
    "id": "vocab:buddhi",
-   "prompts": [],
+   "prompts": [
+    "syn:intellect"
+   ],
    "ids": [
     "vocab:buddhi",
     "shabda:buddhi-f"
@@ -3960,7 +4017,8 @@
   "भिषक्": {
    "id": "shabda:bhishaj-m",
    "prompts": [
-    "kind:trade-or-craft"
+    "kind:trade-or-craft",
+    "syn:physician"
    ]
   },
   "भीतः": {
@@ -4028,7 +4086,8 @@
   "भ्राता": {
    "id": "vocab:bhratr",
    "prompts": [
-    "kind:relative"
+    "kind:relative",
+    "syn:brother"
    ],
    "ids": [
     "vocab:bhratr",
@@ -4045,7 +4104,8 @@
    "id": "vocab:makara",
    "prompts": [
     "kind:reptile-or-insect",
-    "kind:water-creature-or-plant"
+    "kind:water-creature-or-plant",
+    "syn:crocodile"
    ]
   },
   "मक्षिका": {
@@ -4084,7 +4144,9 @@
   },
   "मतिः": {
    "id": "shabda:mati-f",
-   "prompts": []
+   "prompts": [
+    "syn:intellect"
+   ]
   },
   "मत्स्यः": {
    "id": "vocab:matsya",
@@ -4169,7 +4231,8 @@
    "id": "vocab:mandira",
    "prompts": [
     "kind:building",
-    "syn:house"
+    "syn:house",
+    "syn:temple"
    ]
   },
   "मम": {
@@ -4347,13 +4410,15 @@
   "मार्जारः": {
    "id": "vocab:marjara",
    "prompts": [
-    "kind:animal"
+    "kind:animal",
+    "syn:cat"
    ]
   },
   "माला": {
    "id": "vocab:mala-f",
    "prompts": [
-    "kind:ornament"
+    "kind:ornament",
+    "syn:garland"
    ],
    "ids": [
     "vocab:mala-f",
@@ -4407,7 +4472,8 @@
   "मुकुटम्": {
    "id": "vocab:mukuta",
    "prompts": [
-    "kind:ornament"
+    "kind:ornament",
+    "syn:crown"
    ]
   },
   "मुखम्": {
@@ -4459,7 +4525,8 @@
   "मूषकः": {
    "id": "vocab:musaka",
    "prompts": [
-    "kind:animal"
+    "kind:animal",
+    "syn:rat"
    ]
   },
   "मृगः": {
@@ -4558,7 +4625,9 @@
   },
   "यशः": {
    "id": "shabda:yashas-n",
-   "prompts": []
+   "prompts": [
+    "syn:fame"
+   ]
   },
   "या": {
    "id": "vocab:ya",
@@ -4642,7 +4711,8 @@
    "prompts": [
     "kind:gem-or-metal",
     "kind:wealth-kind",
-    "kind:metal"
+    "kind:metal",
+    "syn:silver"
    ]
   },
   "रज्जुः": {
@@ -4663,7 +4733,8 @@
   "रथः": {
    "id": "vocab:ratha",
    "prompts": [
-    "kind:vehicle"
+    "kind:vehicle",
+    "syn:chariot"
    ]
   },
   "रमा": {
@@ -4719,7 +4790,8 @@
   "राज्ञी": {
    "id": "vocab:rajni",
    "prompts": [
-    "kind:ruler-or-officer"
+    "kind:ruler-or-officer",
+    "syn:queen"
    ]
   },
   "राज्यम्": {
@@ -4871,7 +4943,9 @@
   },
   "लोकः": {
    "id": "vocab:loka",
-   "prompts": []
+   "prompts": [
+    "syn:world"
+   ]
   },
   "लोकयानम्": {
    "id": "vocab:lokayana",
@@ -4883,7 +4957,8 @@
    "id": "vocab:lobha",
    "prompts": [
     "kind:feeling",
-    "syn:desire"
+    "syn:desire",
+    "syn:greed"
    ]
   },
   "लोहकारः": {
@@ -4966,13 +5041,15 @@
   "वर्षम्": {
    "id": "vocab:varsa-n",
    "prompts": [
-    "kind:time"
+    "kind:time",
+    "syn:year"
    ]
   },
   "वर्षा": {
    "id": "vocab:varsa-f",
    "prompts": [
-    "lore:month-or-season"
+    "lore:month-or-season",
+    "syn:rain"
    ]
   },
   "वसनम्": {
@@ -5100,7 +5177,9 @@
   },
   "विद्या": {
    "id": "vocab:vidya",
-   "prompts": [],
+   "prompts": [
+    "syn:knowledge"
+   ],
    "ids": [
     "vocab:vidya",
     "shabda:vidya-f"
@@ -5230,7 +5309,9 @@
   },
   "वृद्धः": {
    "id": "vocab:vrddha-m",
-   "prompts": [],
+   "prompts": [
+    "syn:old-man"
+   ],
    "ids": [
     "vocab:vrddha-m",
     "vocab:vrddha-adj"
@@ -5267,7 +5348,9 @@
   },
   "वृष्टिः": {
    "id": "vocab:vrsti",
-   "prompts": []
+   "prompts": [
+    "syn:rain"
+   ]
   },
   "वेगः": {
    "id": "vocab:vega",
@@ -5296,7 +5379,8 @@
   "वैद्यः": {
    "id": "vocab:vaidya",
    "prompts": [
-    "kind:trade-or-craft"
+    "kind:trade-or-craft",
+    "syn:physician"
    ]
   },
   "वैशाखः": {
@@ -5321,7 +5405,8 @@
   "व्याघ्रः": {
    "id": "vocab:vyaghra",
    "prompts": [
-    "kind:animal"
+    "kind:animal",
+    "syn:tiger"
    ]
   },
   "शकटम्": {
@@ -5434,7 +5519,8 @@
   "शान्तिः": {
    "id": "vocab:santi",
    "prompts": [
-    "kind:feeling"
+    "kind:feeling",
+    "syn:peace"
    ]
   },
   "शाला": {
@@ -5547,7 +5633,8 @@
   "शुकः": {
    "id": "vocab:suka",
    "prompts": [
-    "kind:bird"
+    "kind:bird",
+    "syn:parrot"
    ]
   },
   "शुक्रवासरः": {
@@ -5732,7 +5819,8 @@
   "संवत्सरः": {
    "id": "vocab:samvatsara",
    "prompts": [
-    "kind:time"
+    "kind:time",
+    "syn:year"
    ]
   },
   "सः": {
@@ -5781,7 +5869,9 @@
   },
   "सत्यम्": {
    "id": "vocab:satya-truth",
-   "prompts": []
+   "prompts": [
+    "syn:truth"
+   ]
   },
   "सदा": {
    "id": "vocab:sada",
@@ -5861,7 +5951,8 @@
   "सरः": {
    "id": "vocab:saras",
    "prompts": [
-    "kind:place-in-nature"
+    "kind:place-in-nature",
+    "syn:lake"
    ]
   },
   "सरलः": {
@@ -6214,7 +6305,8 @@
   "स्रक्": {
    "id": "shabda:sraj-f",
    "prompts": [
-    "kind:ornament"
+    "kind:ornament",
+    "syn:garland"
    ]
   },
   "स्वच्छः": {
@@ -6223,7 +6315,9 @@
   },
   "स्वप्नः": {
    "id": "vocab:svapna",
-   "prompts": []
+   "prompts": [
+    "syn:sleep"
+   ]
   },
   "स्वयम्": {
    "id": "vocab:svayam",
@@ -6368,7 +6462,9 @@
   },
   "हिमम्": {
    "id": "vocab:hima",
-   "prompts": []
+   "prompts": [
+    "syn:snow"
+   ]
   },
   "हृदयम्": {
    "id": "vocab:hrdaya",

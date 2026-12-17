@@ -80,6 +80,7 @@ def rule_nom(stem, g):
     if len(stem) >= 4 and stem.endswith('an') and stem not in ('ahan', 'akzan', 'asTan', 'daDan', 'sakTan', 'asan', 'Asan', 'yUzan', 'dozan', 'yakan', 'Sakan', 'udan'):      # 6.1.63: the padādi substitutes have no nominative      # 7.1.75: akṣan, asthan, dadhan, sakthan have no nominative (akṣi …)          # राजन् -> राजा, कृतवर्मन् -> कृतवर्मा; n. नामन् -> नाम, पर्वन् -> पर्व
         return stem[:-1] if g == 'n' else stem[:-2] + 'A'
     if len(stem) >= 4 and re.search(r'[mv]at$', stem) and g == 'm': return stem[:-2] + 'An'       # हनुमत् -> हनुमान्, इरावत् -> इरावान्
+    if g == 'm' and re.search(r'(?:vidvas|mIQvas|dASvas|[iI]vas)$', stem): return stem[:-2] + 'An'       # round 9: perfect participles in -vas: विद्वस् -> विद्वान् (7.1.70), not *विद्वाः
     if len(stem) >= 4 and stem.endswith('as') and stem not in ('uSanas', 'anehas', 'purudaMsas'):   # विश्रवस् -> विश्रवाः, उषस् f. -> उषाः; n. मनस् -> मनः
         return stem[:-1] + 'H' if g == 'n' else stem[:-2] + 'AH'
     if len(stem) >= 4 and stem[-2:] in ('is', 'us'): return stem[:-1] + 'H'                         # हविस् -> हविः, धनुस् -> धनुः

@@ -43,7 +43,7 @@ prompt that the dive log keeps hidden until asked for.
    - A word one named slip from exactly one answer earns a **question** ("Did you mean …?"); yes scores one tier lower.
    - Anything else is **refused** and the round stays open: only time is lost. A real word that belongs to
      another card is told where ("Filed under Trees.").
-   - Hint (meaning, then first akṣara and length) and pass (two taps) are on the status row.
+   - Hint (a word's skeleton, typed into the entry, then more of it: see Hints) and pass (two taps) are on the status row.
 4. **Reveal.** Tier, word, points, and the diver sinks by 100 yojanas per point. The word's meaning is printed
    only when it is the word's own (a member whose gloss is the prompt's own gloss is printed alone). A kośa-only
    word carries a small "kośa" mark, followed by its source only when a reader can look it up: a numbered locus
@@ -123,21 +123,63 @@ and `:`. Each key is transliterated on the whole word, so the entry always holds
 
 ### Glide (swipe) typing
 
-- **Input.** A finger or mouse drawn over the keys of a word enters the whole word. A press that never leaves
-  its key is a tap and types that key, exactly as before. The strip above the keys shows up to three candidates;
-  tapping one swaps the word. ⌫ straight after a swipe removes the whole word. A swipe only fills the entry.
+- **Input (v4, 16 Dec: swipes add).** A finger or mouse drawn over keys types them. A swipe *adds* to the entry;
+  it never clears or replaces it, so a word can be built a piece at a time (swipe रा, then मा, then यणम्), and
+  taps and swipes mix freely (tap ग, swipe च्छति). On an empty entry one swipe still gives a whole word, as
+  before. A press that never leaves its key is a tap and types that key, exactly as before; Roman typing on a
+  physical keyboard is unchanged.
+- **Decoding in context.** The candidates of a swipe are the key runs that, typed after the entry, give a
+  dictionary word or the beginning of one (a prefix tree of the dictionary, searched from the entry). They are
+  scored by how well the path fits their keys (location and shape, as before) and the word's familiarity; a
+  candidate that only *begins* a word costs 1 more (3 more past three akṣaras), so a whole word wins whenever the
+  path fits it about as well. Akṣara boundaries inside a cluster are typed as the keyboard types them: after a
+  consonant + virāma (पुस्) a swipe may go on with a consonant (a conjunct: पुस्तकम्) or a vowel, which replaces
+  the virāma with its sign (राम् + आय → रामाय); after an anusvāra a stop finds the words the dictionary spells
+  with that stop's nasal (सं + कल्पः → संकल्पः, the same spelling as सङ्कल्पः for the matcher).
+- **A swipe that cannot continue the entry (v4.1, after the UX review)** is never glued on and never dropped
+  (`readSwipe`). The path is also read as a fresh word: (a) if that word begins with the entry and fits better
+  than any continuation, the player re-traced the whole word (after a hint typed वि, or after tapping letters):
+  it goes in (वि + वित्तम् → वित्तम्); (b) if nothing continues the entry, or a whole new word fits far better
+  (by 4 in cost) than the best continuation, then when the entry is itself a whole word and the path is a whole
+  word, the player is trying again and the new word **replaces** it (रामः, then सीता → सीता; ⌫ → रामः); otherwise
+  the entry is kept and the new words are **offered** in the strip, marked ↺ (a tap replaces, ⌫ restores).
+  Chosen because "a swipe never clears my building" must hold for pieces, while after a finished word nothing can
+  be built any more and a phone keyboard's retry habit applies; ⌫ always undoes it. In the re-read cases the
+  strip keeps the best piece reading in its last place (क + कु → कु, ककु offered). Measured (synthetic, clean /
+  low / moderate): pieces still read as pieces 99.6–100 %; a word after a word 97–99 / 97–98 / 94–98 %; the whole
+  word after its first akṣara 97.5–99 / 96.6–98 / 93–96 %.
+- **A swipe that matches nothing** turns the trail red and says "no word on that path" in the strip for 1.6 s.
+- **Slide to a neighbour.** Press a key, slide to a neighbouring key (same row, row above or below, diagonal;
+  under 2.5 key widths of path), release: the key under the finger is typed, as a phone keyboard does — not two
+  letters (म→य types य). Unless the slide reads as a whole word within 0.5 of the path (धन, सम + यः), which it then
+  is; 13 dictionary words have such a path. Whole-word swipes of three keys or more are never slides.
+- **Strip and ⌫.** The strip above the keys shows up to three readings of the *last* swipe, each as the whole
+  entry it would make; a beginning of a word ends in "…" (पुस्तकाभ्…). When the buttons do not fit (IAST, narrow
+  screens), the keyboard measures and shortens them: first the beginning all candidates share is left out but
+  for one akṣara (…stakam | …stakaḥ), then only the last akṣaras, down to one (…kam | …kaḥ | …kābh…); labels never
+  become identical; the button's aria-label is the whole word. The best is already in the entry; tapping another
+  swaps only what that swipe did. ⌫ straight after a swipe takes back everything the swipe did (as a phone
+  keyboard takes back a swiped word); after any other key, or a second ⌫, it removes one sign. Chosen over "one
+  akṣara" because a swipe is one action and a wrong piece is wanted gone whole.
+- **Refused word or open question.** While the entry shows a refused word or "Did you mean …?", a swipe starts a
+  new word (as any key does): the game passes `swipeBase=""`.
+- **Quick swipes.** A swipe that ends where it began (आ-च-आ), made right after another, is never taken for a tap
+  whose click went missing (the Chromium tap repair no longer clicks after a swipe).
 - **Dictionary.** One list for every prompt: all kośa words (weight = a quarter of the word's lowest rarity in
   any prompt) and all platform spellings (weight = their rank in the lexicon). The keyboard cannot see the
-  current prompt, so the strip cannot give answers away.
+  current prompt, so the strip cannot give answers away; beginnings are beginnings of dictionary words, never
+  of a prompt's answers.
 - **Thresholds** (key units = the median letter-key width): less than 0.4 of travel is a tap; a flick under
   60 ms that stays within 0.8 is a tap; anything starting on ⌫ or ⏎ is never a swipe; first and last key within
-  0.75; a best candidate farther than 0.70 from the path is offered but not inserted, farther than 1.15 nothing
-  is offered; a runner-up within 1.0 of the best cost marks the strip as ambiguous.
+  0.75; a key farther than 2.0 from the whole path is on no candidate's path; a best whole word farther than
+  0.70 from the path (a best beginning farther than 0.60) is offered but not inserted, farther than 1.15
+  nothing is offered; a runner-up within 1.0 of the best cost marks the strip as ambiguous.
 - **Off switch.** "Swipe typing" (a switch) on the title screen, kept in the game's store (`glide`). Off: the plain keyboard, no strip.
 - **Known weakness.** Words one neighbouring key apart: -थः/-तः, -थाम्/-ताम्, इ/ई, ए/ऐ, final -म् against -ः.
   The right word is nearly always in the strip, but the first guess between such twins is decided by
-  familiarity. The accuracy figures in `glide-report.md` come from simulated swipes, not from people; only
-  Chromium was driven.
+  familiarity. A piece whose path is also the path of a whole word (शिखि against शिखा) becomes the word
+  first; the piece is in the strip. The accuracy figures (`glide-report.md`, `glide-v4.md`) come from
+  simulated swipes, not from people; only Chromium was driven.
 
 ## Content
 
@@ -149,7 +191,7 @@ and `:`. Each key is transliterated on the whole word, so the entry always holds
 | `syn` | one referent, many words | Name a word for water · Name a name of Viṣṇu | kośa catalogue |
 | `kind` | one class, many things | Name a bird · Name a part of the body | kośa catalogue |
 | `lore` | one world, many named individuals | Name a character of the Rāmāyaṇa | kośa catalogue |
-| `shape` | one word shape, any meaning | Name a word ending in -कः | kośa catalogue |
+| `shape` | one word shape, any meaning; the word is longer than the ending, prefix or cluster the title names (D4: त्वम् is no answer to -त्वम्, पतिः none to -पतिः) | Name a word ending in -कः | kośa catalogue |
 | `verb` | one kind of action, many verbs | Name a verb of motion (he/she form) | kośa catalogue |
 | grammar | one grammatical slot, many forms | Name any instrumental form | platform packs, as in version 1 |
 
@@ -195,8 +237,8 @@ base's, without its bracket, with the condition joined by a no-break space ("Nam
 gzip. A word is never "filed under" a filter card or, on a filter card, under its base: `filterMiss(typed, id)` gives
 the condition instead: the card says "Doesn't start with ध." or "Doesn't end in -करः.". In IAST the letter is a quoted
 consonant or vowel with a hyphen, on the card and in that line ("Name a mountain starting with ‘m-’"; "starting with
-ma" read as an article and as if only ma- words counted; review v3 UX P1-3). Hints on a filter card point at a member with a meaning of its own
-(not the base's gloss), and stage 2 of a "starting with" card shows the first two akṣaras. The Mixed pack and the daily
+ma" read as an article and as if only ma- words counted; review v3 UX P1-3). A hint on a filter or shape card goes past the
+letters its title gives and never spells a word with them (see Hints). The Mixed pack and the daily
 hold at most one filter **or shape** card (both are word puzzles), never with its base card, never first; free play
 draws only the filter cards marked for the daily (review v3 P1-51).
 
@@ -318,6 +360,56 @@ meet them: a prompt to avoid (a plain set passed as `avoid`); at most one meanin
 prompt has; no two banks sharing more than half; at most `MAX_HARD_DAILY` prompts with no member under rarity 100.
 Never relaxed: one puzzle card, and never a filter card with its base.
 
+### Hints (v4, 16 Dec)
+
+The owner: "The hints right now don't really work or aren't helpful." The first stage used to be the meaning of a
+possible answer, which on a synonym, lore, shape or filter card was the card's own title ("Name a word for the sun" →
+"sun"; "Name a sage" → "a sage": 72 % of synonym, 93 % of lore and 37 % of filter hints at levels 1–4), and the letters
+came only on a second tap (`.e2e/hints-compare.ts --stats`). A hint is now a **word's skeleton**, after the letter
+cues of the memory research (accumulating cues: Finley et al. 2011; vanishing cues: Glisky, Schacter & Tulving 1986)
+and the "reveal a letter" and first-letter hints of word games (Spelling Bee's grid and two-letter list):
+
+- **💡, first tap** (costs one of the level's hints): `💡 [picture] [meaning ·] पा _ _` — the first akṣara of a word,
+  typed into the entry, and one blank per akṣara still hidden. The meaning is shown only when it says something the
+  card's title, label and gloss do not ("🥤 drink, drinking water" for पानीयम् on the water card, "🥥 coconut" on the
+  tree card; nothing on "Name a word for the sun"); a gloss that spells the word in Roman letters ("Hanumān",
+  "rose apple (jambu)") or names another answer ("= चन्दनः") is not shown. A grammar card shows the form's case and
+  number without what the card already shows (`grammarClue`, UX review v4 P2-6): "प्रथमा एकवचनम्" on the card of राम,
+  "प्रथमपुरुषः एकवचनम् of पठ्" on the present-tense card (its chip लट् and the root's English dropped).
+- **💡, second tap** (free; the button shows **+** while there is more, **✓** once this card's hint is all shown, the
+  dive's count otherwise; UX review v4 P2-4): about half the word (`ceil(n / 2)` akṣaras, at least one more than the
+  first stage) — `पानी _` — also typed into the entry. A word of two akṣaras has no second stage.
+- **Never the whole word.** At least one akṣara stays hidden that neither the hint nor the card's title gives. On a
+  puzzle card the title's own letters ("starting with श", "महा-", "-करः") count as given: the first stage goes on to the
+  first akṣara with a letter the title does not give (`सा _ _` on "starting with स"), and an ending the title gives is
+  never completed by the hint. Nor does a hint type an answer of its own: letters the card would take as they stand
+  (भूप is भूपः's stem on the king card; वि is विः on "a bird starting with व") are cut back an akṣara at a time
+  (`safePlan`; a word that loses its letter so gives way to the next, and a first stage left with no letter at all shows
+  the second stage's at once: never a bare `_ _ _`, UX review v4 P2-5).
+- **The entry.** The letters shown are typed into the entry when it is empty, holds a refused word, or holds fewer of
+  those letters; a word of the player's own is left alone (✕ clears). The keyboard is new to many players, and the
+  swipe adds to what is there.
+- **Which word** (`hintTarget`, in this order): a taught word (rarity under 300, never a kośa-only tail word, never a
+  word already used); not the card's chip, a one-akṣara word or a word the title spells ("-पतिः" → पतिः); of the
+  player's level; whose first stage shows a letter the card does not; of the lowest tier, foam and shell counted as
+  one; a course word (a platform item stands behind it); the **easiest spelling** — its conjuncts (at most 2) plus one
+  for five akṣaras or more; with a meaning or a picture to show; then the most familiar. (UX review v4 P1-1: the first
+  v4 ranking preferred a word with a second stage and often hinted the hardest word on the card — उच्चैःश्रवाः,
+  हस्तिनापुरम्, साङ्ख्यम्. On the 415 daily cards at level 2 the hinted word has a conjunct on 72 cards instead of 197
+  and five akṣaras or more on 11 instead of 21; a same-band word with fewer conjuncts was passed over on 12 cards
+  instead of 92, each time for a course word or a word whose first stage shows a new letter; `.e2e/hints-diff.ts`,
+  `.e2e/ux4-hints3.ts`.) The lore lists have no measure of fame (their rarity is the list's order): a fame rank from the
+  data build would let the hint prefer गायत्री to बृहती.
+- **Where.** In the card, under its title. On short phones held upright (portrait, height ≤ 620 px: 375 × 548,
+  320 × 568) the card has no room for it without scrolling its title away, so the same line sits in the bar's status
+  slot beside 💡, over the entry it types into (a refusal or a "Did you mean" takes the slot while it shows; UX review v4
+  P1-4).
+- **Scoring.** A hinted word scores its own tier, as it would unhinted: the hint costs a hint, not points. Hints lead
+  only to familiar words — on the catalogue of 17 Dec every hinted word at levels 1–4 is foam (84 %) or shell —
+  so a hint can never make a dive deep, and a learner reaches a word they half knew instead of a blank.
+- The budget per dive stays 3 / 2 / 1 / 1 / 0 (table above): with a hint that helps, it is the budget that keeps them
+  rare.
+
 ### Packs (endless and practice)
 
 Mixed · Synonyms · Kinds · Epics · Shapes · Verbs · Grammar. A pack of one kind is offered when the catalogue
@@ -419,11 +511,11 @@ help sheet does not open by itself (both from the manifest's `titleScreen`). Pla
   an empty sea or the crash screen. Reload resumes the stored dive once the lists can be had.
 - **Words shown unasked** (decision of round 3, after the Sanskrit reviews): the dive log's per-tier samples and
   the result list's example for a missed prompt are taught words only (rarity under 300); the jewel tier shows the
-  prompt's jewel only. A kośa-only (tail) word is shown only when the player typed it. Hints already point only at
+  prompt's jewel only. A kośa-only (tail) word is shown only when the player typed it. Hints point only at
   taught words. The swipe strip offers only words that some prompt holds (a pack row the data build withdrew from
   every prompt is never offered); tail words stay in its dictionary, so a rare answer can still be swiped.
 - **A prompt without a gloss** (`gloss: -1` in the catalogue) is accepted: its members without a gloss of their
-  own show no meaning (the hint then falls back to the platform sense behind the word, if any).
+  own show no meaning (a hint's meaning then falls back to the platform sense behind the word, if any).
 - Banks, near-miss tables and the word list are built in steps of a few milliseconds between frames while the
   title screen is idle; a caller that cannot wait finishes the same steps at once.
 - The suggestion strip keeps 38 px above the keys. Worst case at 360 × 640: ⏎ ends at 622 px (`.e2e/ui2-fit.mjs`).
@@ -509,21 +601,34 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 22a. **(2.1, D6)** Over ≥ 1,000 seeds no daily holds more than `MAX_HARD_DAILY` (2) prompts whose `easy` is 0.
 23. Packs: `packsFor(1)` has no `grammar`; `packsFor(2)` has it; `grammar` gives only grammar families and respects `minLevel`; an unoffered pack falls back to `all`.
 23a. **(2.1, D9)** A pack of one kind is offered iff the catalogue has ≥ `MIN_PACK` (5) prompts of it; its dive holds every prompt of that kind when there are fewer than seven, is topped up to seven distinct open prompts, and holds only that kind when there are seven or more.
-24. Hints point only at answers with rarity under 300; `canHint` is false when none is left or no hints remain; `hintView` shows the answer's `gloss`.
+24. **(v4)** Hints point only at answers with rarity under 300, in the order of PRD → Hints; `canHint` is false when none is left or no hints remain, and after the first stage when there is no more to show; the skeleton never shows a whole word (with the title's own letters) and never types an answer of the card, and on ≥ 95 % of prompt × level pairs its first stage shows a letter the card does not; a hinted word is never deeper than shell and scores its own tier.
 25. `toResult`: mastery events only for answers with `senses` (a `headId`), none for a tail word, `correct: false` for a corrected spelling; review notes use the prompt's `label` (an unanswered prompt: "<label> · missed", with a taught word or else the jewel as its example, never a tail word); a review `en` is empty when the answer's gloss is the prompt's own; `share` is seven emoji with no level suffix.
 25a. **(2.1, round 3)** `logRows(...).samples`: over ≥ 300 dives no sample outside tier 5 is a tail word; tier 5 holds at most the prompt's first jewel; a tier whose answers are all tails has an empty sample list (its count is still given).
-25b. **(2.1)** `hintView` stage 1 shows the answer's gloss, or its first sense's gloss when the answer has none.
+25b. **(v4)** `hintView` gives the meaning (the answer's gloss, or its first sense's) only when it has a word the title, label and gloss lack and does not spell the word in Roman letters; `head` / `hidden` / `size` / `more` are the skeleton.
 25c. **(2.1)** `swipeWords()` yields no pack word that no catalogue member holds.
 26. Stars (on the plan's first 200 days): the bot table of this document holds within a tolerance (foam-only 1★ in every dive at every level; at levels 2–5 random known word median 2★ and rarest of three 3★ in 40–70 % of dives; at level 1 random known word 2★ or more in ≥ 20 % and rarest of three in ≥ 40 %; copying only the printed examples 1★ in ≥ 95 % of dives at every level; jewel bot 700 and 3★).
 27. Daily persistence: save, restore and replay as in version 1; a record with `v: 1` restores to null; `idle()` needs no pack.
 28. Simulation: full sessions for levels 1–5 over ≥ 25 seeds in each mode and pack (win, lose, pass, timeout, suggestion taken).
 29. `probe(state, typable)` returns a jewel, a foam word, a `tailWord` that is a non-jewel tail answer, an `elsewhere` word that is not an answer, and a typo that earns a suggestion.
 
-**`glide.test.ts`** (owned by the swipe engineer) — unchanged; its dictionary fixture should be regenerated from `swipeWords()`.
+**`glide.test.ts`** (owned by the swipe engineer; v4 additive swipes, 16 Dec)
+- Whole words on an empty entry keep the accuracy floors of version 3; with beginnings offered the first
+  candidate is unchanged for every clean and low-noise swipe, and a beginning displaces a word only by fitting
+  the path better.
+- A swipe continues the entry: every candidate is the entry plus keys and a dictionary word or the beginning of
+  one; pieces of 1–3 akṣaras and the rest of a word after any cut (akṣara boundary or after a virāma) meet floors
+  at four noise levels.
+- Cluster boundaries: पुस् + तकम्, गच् + छति, राम् + आय → रामाय, सं + कल्पः → संकल्पः (anusvāra kept), an
+  anusvāra inside the entry; an entry that begins no word reads the swipe as a new beginning.
+- The strip: candidates are whole entries that keep the entry; a pick swaps only the last swipe's part; ⌫ straight
+  after a swipe (or a pick) restores the entry before it, after another key it is an ordinary ⌫; a refused word's
+  empty base starts a new word; long results are labelled "…" + their last five akṣaras.
+- Decoding stays fast (60,000-word index: p50 under 10 ms, p95 under 30 ms in the unit run, starting and
+  continuing swipes mixed).
 
 **`e2e.spec.ts`** (done; 21 tests)
 30. Daily: seven jewels on the akṣara keyboard reach the log, 700 points, 3 stars, a seven-emoji share with no suffix; the first prompt is a `kind` prompt; the dive has a `syn` and a `kind` card and exactly one filter or shape card; every card is one sentence beginning "Name"; the dive log's share text carries the title screen's dive number (one number).
-31. Refusals cost nothing: unknown; known elsewhere ("Filed under …" or "Not on this card."); reuse; a slip earns a question and a yes scores one tier lower; hint in two stages; pass in two taps; the jewel is shown only on request.
+31. Refusals cost nothing: unknown; known elsewhere ("Filed under …" or "Not on this card."); reuse; a slip earns a question and a yes scores one tier lower; a hint types its letters into the empty entry and shows a blank per hidden akṣara, a second free tap shows more when there is more; pass in two taps; the jewel is shown only on request.
 32. Time up submits the entry; an empty entry scores nothing.
 33. A reload resumes the prompt and its clock; a finished dive is read-only, its Back goes to the title screen, and Dive there shows the log again.
 34. Two sessions get the same seven ids; level 1 and level 5 get the same seven ids, with 60 s / 25 s clocks and 3 / 0 hints.
@@ -542,7 +647,7 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 
 **Logic additions (2.2), for `logic.test.ts`** — 22b. `pickPrompts(..., true, avoid)` never returns an id in `avoid` when the pool allows (relaxation order: avoid first, then small bank, jewel, overlap, hard cap); without `avoid` the result is unchanged. 22c. `dailyHistorySteps(seeds, before)` run to its end equals `dailyHistory`; its result is the union of the last `RECENT_DAYS` draws; deterministic. 22d. Over 150 consecutive days drawn as `Game.tsx` draws them (anchor every `ANCHOR_DAYS` from `firstDay`), every 30-day window holds ≥ 110 distinct prompts. 22e. `restoreDaily(raw, …, avoid)` restores a dive saved without the exclusion. 15c. `infoSteps()` run to its end makes `koshaInfos()`/`grammarInfos()` equal to a cold call.
 
-**Filter cards and the daily plan (2.3, v3)** — `kosha.test.ts`: 3c. `firstLetter`/`matchesFilter`: क्षमा starts with क्ष and not क, क्रोधः with क, श्रीः with श्र, अ is not आ; -पतिः matches वाचस्पतिः and सेनापतिः, not पतिः or a bare stem; -ईशः matches गिरीशः and गणेशः, not ईशः. 3d. `installKosha(pack, catalog, filters)` expands a record into a `filter` prompt whose members are the base's own rows at `pick`. 3e. A stale or broken filter file (another `built`, word count, changed or missing base, a pick out of range or out of order, a jewel outside the pick, a duplicate id, no condition, a base that is not a meaning card) is refused with an error that says why; with `strict` false the pack loads without filter cards and the error is logged. 3f. The shipped file: every pick meets its condition and every base member that meets it is picked; the floors of the build step; ids locked. `content.test.ts`: 15d. a filter prompt is built from its base's rows (same rarity, source, gloss), tiers by absolute counts, jewels last, its info names the base. `logic.test.ts`: 22f. 730 planned days keep every daily rule (one puzzle card, never first, never with its base, exactly one lore card, ≤ 2 hard, no overlap, a jewel of its own, a `kind` card first). 22g. Spacing over 730 days: a meaning card after ≥ 10 days (median ≥ 18), a lore card after ≥ 30 (median ≥ 35), a filter or shape card after ≥ 80 (median ≥ 100); cards of one group within a week on ≤ 5 % of days where the group has room; never two of one group, nor two that share a chip or an easiest answer, on one day; every daily card is dealt. 22h. The plan is the same at every level, for every seed (which orders cards 2–7 only), through the shell's history call and in steps; a fresh process works out day 3,650 to the same seven cards in under 1.5 s, no step over 40 ms (typically about 220 ms, steps under 10 ms). 22k. Free play draws only daily filter cards. 15e. `filterMiss`, `Prompt.filter`, `filedUnder` never naming the base; the chip answer is foam. 22i. `daily.ts` alone: a block deals every card once, two showings are ≥ ⌊`SPACING` · n⌋ apart, a family is spread over the block; a group's swaps keep the rules on a synthetic pool. 22j. A save with `ids` restores on them under another plan; unknown ids are ignored; a dive drawn without a plan still restores. Gate: `node --import tsx src/games/shabda-sagara/kosha/build/gates_filters.mts` after `05b_filters.py`.
+**Filter cards and the daily plan (2.3, v3)** — `kosha.test.ts`: 3c. `firstLetter`/`matchesFilter`: क्षमा starts with क्ष and not क, क्रोधः with क, श्रीः with श्र, अ is not आ; -पतिः matches वाचस्पतिः and सेनापतिः, not पतिः or a bare stem; -ईशः matches गिरीशः and गणेशः, not ईशः. 3d. `installKosha(pack, catalog, filters)` expands a record into a `filter` prompt whose members are the base's own rows at `pick`. 3e. A stale or broken filter file (another `built`, word count, changed or missing base, a pick out of range or out of order, a jewel outside the pick, a duplicate id, no condition, a base that is not a meaning card) is refused with an error that says why; with `strict` false the pack loads without filter cards and the error is logged. 3f. The shipped file: every pick meets its condition and every base member that meets it is picked; the floors of the build step; ids locked. `content.test.ts`: 15d. a filter prompt is built from its base's rows (same rarity, source, gloss), tiers by absolute counts, jewels last, its info names the base. `logic.test.ts`: 22f. 730 planned days keep every daily rule (one puzzle card, never first, never with its base, exactly one lore card, ≤ 2 hard, no overlap, a jewel of its own, a `kind` card first). 22g. Spacing over 730 days: a meaning card after ≥ 10 days (median ≥ 18), a lore card after ≥ 30 (median ≥ 35), a filter or shape card after ≥ 80 (median ≥ 100); cards of one group within a week on ≤ 3 % of days where the group has room (its cards need under ¾ of the days a week apart); never two of one group, nor two that share a chip or an easiest answer, on one day; every daily card is dealt. 22h. The plan is the same at every level, for every seed (which orders cards 2–7 only), through the shell's history call and in steps; a fresh process works out day 3,650 to the same seven cards in under 1.5 s, no step over 40 ms (typically about 220 ms, steps under 10 ms). 22k. Free play draws only daily filter cards. 15e. `filterMiss`, `Prompt.filter`, `filedUnder` never naming the base; the chip answer is foam. 22i. `daily.ts` alone: a block deals every card once, two showings are ≥ ⌊`SPACING` · n⌋ apart, a family is spread over the block; a group's swaps keep the rules on a synthetic pool. 22j. A save with `ids` restores on them under another plan; unknown ids are ignored; a dive drawn without a plan still restores. Gate: `node --import tsx src/games/shabda-sagara/kosha/build/gates_filters.mts` after `05b_filters.py`.
 
 **Platform (`src/sdk/share.test.ts`, owned by the platform; recommended)** — `dailyNumber` counts from `firstDay` when given (#1 on that day, never below 1) and equals `puzzleNumber` without it; `shareText` ends with the app link unless `standaloneGame()` names the game, then with the page's own address; `validateManifest` rejects a `firstDay` that is not YYYY-MM-DD.
 

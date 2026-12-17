@@ -209,6 +209,13 @@
 .g-shabda-sagara .g-shabda-sagara__prompt.has-note .g-shabda-sagara__prompt-top { padding-right: 34px; }
 .g-shabda-sagara .g-shabda-sagara__note { margin: 6px 0 0; font-size: var(--fs-xs); line-height: 1.35; color: var(--ink-2); }
 .g-shabda-sagara .g-shabda-sagara__faint { margin: 4px 0 0; font-size: var(--fs-sm); line-height: 1.35; color: var(--ink-2); animation: g-shabda-sagara-in var(--t-med) var(--ease) both; }
+/* the hint's skeleton of a word: the akṣaras shown in ink, then a blank for each hidden one ("पा _ _") */
+.g-shabda-sagara .g-shabda-sagara__skel { color: var(--ink); white-space: nowrap; }
+.g-shabda-sagara .g-shabda-sagara__skel .g-shabda-sagara__sa { font-size: 1.15em; }
+.g-shabda-sagara .g-shabda-sagara__blanks { margin-left: 0.25em; font-weight: 700; letter-spacing: 0.15em; color: var(--ink-2); }
+/* the hint's copy in the bar's status slot: shown instead of the card's on short phones held upright (below) */
+.g-shabda-sagara .g-shabda-sagara__hint--bar { display: none; flex: 1 1 auto; min-width: 0; padding: 6px 10px; border-radius: var(--r-md); background: var(--surface); border: 2px solid var(--line); color: var(--ink-2); font-weight: 400; line-height: 1.25; animation: g-shabda-sagara-in var(--t-med) var(--ease) both; }
+.g-shabda-sagara .g-shabda-sagara__status:has(.g-shabda-sagara__hint--bar) { padding: 0; }
 .g-shabda-sagara .g-shabda-sagara__gauge { flex: none; position: relative; width: 22px; }
 .g-shabda-sagara .g-shabda-sagara__gauge-in { position: absolute; inset: 12px 0; }
 .g-shabda-sagara .g-shabda-sagara__gauge-track { position: absolute; top: 0; bottom: 0; right: 9px; width: 3px; border-radius: 2px; background: color-mix(in srgb, var(--g-on-sea) 36%, transparent); }
@@ -399,6 +406,9 @@
 /* ── short phones held upright (iPhone SE in Safari ≈ 375 × 548, 320 × 568): the card kept its two-line title under
    the 💡/⏭ bar. Lower keys and no world name in the top line (the gauge beside the card names it) give it ≈ 47 px. ── */
 @media (orientation: portrait) and (max-height: 620px) {
+  /* the hint goes to the bar, beside 💡 and over the entry it types into: the card keeps its title (UX review v4 P1-4) */
+  .g-shabda-sagara .g-shabda-sagara__hint--card { display: none; }
+  .g-shabda-sagara .g-shabda-sagara__hint--bar { display: block; }
   .g-shabda-sagara .sk-kbd { padding: 4px; }
   .g-shabda-sagara .sk-kbd .sk-key { height: 38px; }
   .g-shabda-sagara .g-shabda-sagara__depth > .g-shabda-sagara__zone { display: none; }

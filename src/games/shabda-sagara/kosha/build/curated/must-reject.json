@@ -921,12 +921,6 @@
     "member_now": false
    },
    {
-    "sa": "नारदः",
-    "reason": "proper name (answer of lore:sage)",
-    "in_pack": true,
-    "member_now": true
-   },
-   {
     "sa": "प्राघूर्णिकः",
     "reason": "\"guest\"",
     "in_pack": true,
@@ -937,12 +931,6 @@
     "reason": "not a priest",
     "in_pack": false,
     "member_now": false
-   },
-   {
-    "sa": "विश्वामित्रः",
-    "reason": "proper name (answer of lore:sage)",
-    "in_pack": true,
-    "member_now": true
    },
    {
     "sa": "वीरहा",
@@ -4939,5 +4927,19 @@
   "syn:servant": "syn:servant-or-thief",
   "syn:thief": "syn:servant-or-thief",
   "kind:plant": "(retired at 06:21; its rows: रजनी, कुमारी, ओषधीपतिः must not lead any plant prompt)"
- }
+ },
+ "lifted": [
+  {
+   "prompt": "kind:priest-or-scholar",
+   "sa": "नारदः",
+   "round": 9,
+   "why": "the card title says sage; it takes the reviewed names of lore:sage (recall report, proposal 3)"
+  },
+  {
+   "prompt": "kind:priest-or-scholar",
+   "sa": "विश्वामित्रः",
+   "round": 9,
+   "why": "the card title says sage; it takes the reviewed names of lore:sage (recall report, proposal 3)"
+  }
+ ]
 }

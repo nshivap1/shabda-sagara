@@ -1248,19 +1248,30 @@ function rightlyOffered(c: Corruption): boolean {
   return taught(c.prompt, v.answer) && !taught(c.prompt, c.answer) && (near.get(v.answer) ?? NO_SLIP) <= (near.get(c.answer) ?? NO_SLIP);
 }
 
-test('property (PRD): for 2,000 seeded single named slips the verdict is a question about the original answer or a refusal — never an acceptance, never another answer', () => {
+/** The question is about another answer of the card that the typed text is strictly nearer to than to its own answer. */
+function nearerOther(c: Corruption): boolean {
+  const v = c.verdict;
+  if (v.kind !== 'suggest' || v.answer === c.answer) return false;
+  const near = close(c.prompt, c.typed, c.level).within;
+  return (near.get(v.answer) ?? NO_SLIP) < (near.get(c.answer) ?? NO_SLIP);
+}
+
+test('property (PRD): for 2,000 seeded single named slips the verdict is a question about the original answer or a refusal — never an acceptance, and another answer only when the slip is nearer to it', () => {
   const wrong: string[] = [];
   let original = 0;
   let head = 0;
+  let nearer = 0;
   for (const c of namedRun()) {
     const v = c.verdict;
     if (LEX.has(spellingKey(c.typed))) continue; // the slip made another pack word: that is a word, not a slip (previous test)
     if (v.kind === 'refused') continue;
     if (v.kind === 'suggest' && v.answer === c.answer) original++;
     else if (rightlyOffered(c)) head++; // a kośa-only word was mistyped into reach of a taught one: the taught word is asked about
+    else if (nearerOther(c)) nearer++; // the slip landed nearer another answer of the card (क्रषकः: a slip of कर्षकः, nearer कृषकः)
     else wrong.push(`${c.prompt.id} L${c.level}: ${c.answer.sa} typed as ${c.typed} (${c.slip.row}) → ${describe(v)}`);
   }
   assert.deepEqual(wrong, []);
+  assert.ok(nearer <= 20, `${nearer} of 2,000 slips were nearer another answer than their own`);
   assert.ok(original > 800, `only ${original} suggestions of the original`);
   assert.ok(head <= original / 20, `${head} slips of kośa-only words were answered with a taught word`);
 });

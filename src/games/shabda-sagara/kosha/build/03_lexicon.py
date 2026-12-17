@@ -8,7 +8,8 @@ from kosha_lib import *
 W = os.environ.get('KOSHA_WORK', '/home/claude/kosha-work'); t0 = time.time()
 R = json.load(open(W + '/tmp/sources.json')); D = json.load(open(W + '/tmp/dcs_lemma.json'))['lemmas']; SB = json.load(open(W + '/tmp/sembank.json'))
 DD = R['dcsdict']; dd = collections.defaultdict; C = collections.Counter; stat = C()
-def lk2(s): return re.sub(r'r([kgcjwqtdpbmyvlRnSz])\1', r'r\1', lkey(s))
+_ASP9 = dict(zip('kgcjwqtdpb', 'KGCJWQTDPB')); _DBL9 = re.compile(r'r([kgcjwqtdpbmyvlRnSzsNYh])(\1|[KGCJWQTDPB])')
+def lk2(s): return _DBL9.sub(lambda m: 'r' + m.group(2) if m.group(2) == m.group(1) or _ASP9.get(m.group(1)) == m.group(2) else m.group(0), lkey(s))      # round 9: every doubled consonant after r, aspirates too (अर्त्थ = अर्थ, मूर्च्छा = मूर्छा)
 # ---------------- sembank
 child = SB['child']; lexi = SB['lex']; nm = SB['names']
 def desc(cid, rels):

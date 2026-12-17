@@ -1181,6 +1181,557 @@
    "stem": "प्राभृत"
   },
   {
+   "gender": "n",
+   "headword_in": [
+    "amara",
+    "hal",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:shore",
+   "mw_gloss_keyword": "bank",
+   "nominative": "पुलिनम्",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "पुलिन"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:banner",
+   "mw_gloss_keyword": "flag",
+   "nominative": "केतुः",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "केतु"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "dcs"
+   ],
+   "list": "familiar:syn:boat",
+   "mw_gloss_keyword": "raft",
+   "nominative": "प्लवः",
+   "nominative_by": "dcs+rule+shabda+skd",
+   "stem": "प्लव"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "hal",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:rain",
+   "mw_gloss_keyword": "rain",
+   "nominative": "वर्षः",
+   "nominative_by": "ap90+dcs+rule+shabda",
+   "stem": "वर्ष"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "hal",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:year",
+   "mw_gloss_keyword": "year",
+   "nominative": "वर्षः",
+   "nominative_by": "ap90+dcs+rule+shabda",
+   "stem": "वर्ष"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "dcs"
+   ],
+   "list": "familiar:syn:brother",
+   "mw_gloss_keyword": "brother",
+   "nominative": "सहोदरः",
+   "nominative_by": "dcs+rule+skd",
+   "stem": "सहोदर"
+  },
+  {
+   "gender": "n",
+   "headword_in": [
+    "mw",
+    "dcs"
+   ],
+   "list": "familiar:syn:iron",
+   "mw_gloss_keyword": "iron",
+   "nominative": "लौहम्",
+   "nominative_by": "dcs+rule",
+   "stem": "लौह"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:heat",
+   "mw_gloss_keyword": "heat",
+   "nominative": "दाहः",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "दाह"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "dcs"
+   ],
+   "list": "familiar:syn:lake",
+   "mw_gloss_keyword": "lake",
+   "nominative": "ह्रदः",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "ह्रद"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "dcs"
+   ],
+   "list": "familiar:syn:queen",
+   "mw_gloss_keyword": "queen",
+   "nominative": "महिषी",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "महिषी"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:queen",
+   "mw_gloss_keyword": "queen",
+   "nominative": "देवी",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "देवी"
+  },
+  {
+   "gender": "n",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:palace",
+   "mw_gloss_keyword": "palace",
+   "nominative": "हर्म्यम्",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "हर्म्य"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:girl",
+   "mw_gloss_keyword": "girl",
+   "nominative": "बाला",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "बाला"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "dcs"
+   ],
+   "list": "familiar:syn:village",
+   "mw_gloss_keyword": "village",
+   "nominative": "पल्ली",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "पल्ली"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "dcs"
+   ],
+   "list": "familiar:syn:honour",
+   "mw_gloss_keyword": "respect",
+   "nominative": "मानः",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "मान"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:honour",
+   "mw_gloss_keyword": "respect",
+   "nominative": "आदरः",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "आदर"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:effort",
+   "mw_gloss_keyword": "effort",
+   "nominative": "यत्नः",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "यत्न"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:effort",
+   "mw_gloss_keyword": "effort",
+   "nominative": "प्रयत्नः",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "प्रयत्न"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:effort",
+   "mw_gloss_keyword": "exertion",
+   "nominative": "उद्यमः",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "उद्यम"
+  },
+  {
+   "gender": "n",
+   "headword_in": [
+    "mw",
+    "hal",
+    "skd",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:wonder",
+   "mw_gloss_keyword": "wonder",
+   "nominative": "अद्भुतम्",
+   "nominative_by": "dcs+rule+skd",
+   "stem": "अद्भुत"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "dcs"
+   ],
+   "list": "familiar:syn:hanuman",
+   "mw_gloss_keyword": "Hanumat",
+   "nominative": "हनुमान्",
+   "nominative_by": "hw+rule",
+   "stem": "हनुमत्"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "vcp"
+   ],
+   "list": "familiar:syn:hanuman",
+   "mw_gloss_keyword": "Hanumat",
+   "nominative": "आञ्जनेयः",
+   "nominative_by": "ap90+rule+skd",
+   "stem": "आञ्जनेय"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:sita",
+   "mw_gloss_keyword": "Sītā",
+   "nominative": "सीता",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "सीता"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:sita",
+   "mw_gloss_keyword": "Sītā",
+   "nominative": "वैदेही",
+   "nominative_by": "dcs+rule+shabda+skd",
+   "stem": "वैदेही"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "mw",
+    "skd"
+   ],
+   "list": "familiar:syn:sita",
+   "mw_gloss_keyword": "Sitā",
+   "nominative": "भूमिजा",
+   "nominative_by": "rule+skd",
+   "stem": "भूमिजा"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:karna",
+   "mw_gloss_keyword": "Karṇa",
+   "nominative": "राधेयः",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "राधेय"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "dcs"
+   ],
+   "list": "familiar:syn:bhishma",
+   "mw_gloss_keyword": "Bhīṣma",
+   "nominative": "भीष्मः",
+   "nominative_by": "dcs+rule+skd",
+   "stem": "भीष्म"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "hal",
+    "skd",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:bhishma",
+   "mw_gloss_keyword": "Bhīṣma",
+   "nominative": "गाङ्गेयः",
+   "nominative_by": "dcs+rule+skd",
+   "stem": "गाङ्गेय"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "dcs"
+   ],
+   "list": "familiar:syn:bhima",
+   "mw_gloss_keyword": "Bhīma-sena",
+   "nominative": "भीमः",
+   "nominative_by": "dcs+rule+shabda+skd",
+   "stem": "भीम"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:yudhishthira",
+   "mw_gloss_keyword": "Yudhiṣṭhira",
+   "nominative": "युधिष्ठिरः",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "युधिष्ठिर"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:yudhishthira",
+   "mw_gloss_keyword": "Yudhiṣṭhira",
+   "nominative": "धर्मराजः",
+   "nominative_by": "dcs+rule+shabda+skd",
+   "stem": "धर्मराज"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:yudhishthira",
+   "mw_gloss_keyword": "Yudhiṣṭhira",
+   "nominative": "अजातशत्रुः",
+   "nominative_by": "dcs+rule+skd",
+   "stem": "अजातशत्रु"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "dcs"
+   ],
+   "list": "familiar:syn:draupadi",
+   "mw_gloss_keyword": "Draupadī",
+   "nominative": "पाञ्चाली",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "पाञ्चाली"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:parashurama",
+   "mw_gloss_keyword": "Jāmadagnya",
+   "nominative": "जामदग्न्यः",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "जामदग्न्य"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:narada",
+   "mw_gloss_keyword": "Nārada",
+   "nominative": "नारदः",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "नारद"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "skd",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:narada",
+   "mw_gloss_keyword": "Nārada",
+   "nominative": "देवर्षिः",
+   "nominative_by": "dcs+rule+skd",
+   "stem": "देवर्षि"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "ap90",
+    "dcs"
+   ],
+   "list": "familiar:syn:vyasa",
+   "mw_gloss_keyword": "Vyāsa",
+   "nominative": "बादरायणः",
+   "nominative_by": "ap90+dcs+rule",
+   "stem": "बादरायण"
+  },
+  {
    "dcs_lemma_in_epic": {
     "H": 115,
     "M": 617,

@@ -20,13 +20,14 @@ import prompts as PR
 R5SET = set(getattr(PR, 'R5_IDS', ()))      # round 5: the cards added in round 5 (prompts.py); they do not change the older cards
 W = os.environ.get('KOSHA_WORK', '/home/claude/kosha-work'); KDIR = os.path.dirname(HERE)
 C = collections.Counter; dd = collections.defaultdict
-def lk2(s): return re.sub(r'r([kgcjwqtdpbmyvlRnSz])\1', r'r\1', lkey(s))
+_ASP9 = dict(zip('kgcjwqtdpb', 'KGCJWQTDPB')); _DBL9 = re.compile(r'r([kgcjwqtdpbmyvlRnSzsNYh])(\1|[KGCJWQTDPB])')
+def lk2(s): return _DBL9.sub(lambda m: 'r' + m.group(2) if m.group(2) == m.group(1) or _ASP9.get(m.group(1)) == m.group(2) else m.group(0), lkey(s))      # round 9: every doubled consonant after r, aspirates too (अर्त्थ = अर्थ, मूर्च्छा = मूर्छा)
 def dkey(dv):
     s = deva2slp(dv.replace('-', ''))
     return lk2(s) if s else None
 LJ = json.load(open(W + '/tmp/lex.json')); P = json.load(open(W + '/tmp/platform2.json')); AKS = json.load(open(W + '/tmp/aksharas.json'))
 ROUTES = json.load(open(HERE + '/routes.json')); OVR = json.load(open(HERE + '/overrides.json'))
-ALLOW = {r for r, v in ROUTES['routes'].items() if v.get('use')} | {'mw:first'}
+ALLOW = {r for r, v in ROUTES['routes'].items() if v.get('use')} | {'mw:first', 'mw:bearer'}      # round 8: + the names of a person (MW)
 NL = LJ['NL']; HINFO = LJ['headinfo']
 LX = {(e['k'], e['g']): e for e in LJ['lex']}
 def aks(dv): return AKS.get(dv, {}).get('ak') or []          # the platform's akṣara split (04_aksharas.mts)
@@ -201,7 +202,33 @@ def headnoun_index():
 def kw_alts(kw):
     inner = re.sub(r'\\b|\^|\(a \)\?|\(the \)\?', '', kw or '')
     return sorted({a for a in re.split(r'[|()]', inner) if re.fullmatch(r'[a-z][a-z ]*[a-z]', a)})
+BEARROWS = None
+def bearer_rows():
+    """round 8: every MW row among a word's first six that reads "N. of / epithet of / patr. of / metron. of X" (not L. only), once"""
+    global BEARROWS
+    if BEARROWS is None:
+        pre = re.compile(r"^(?:\([^)]*\)\s*)?(?:‘[^’]*’,?\s*)?(?:(?:a |an )?(?:N\.|name|epithet|patr\.|metron\.|title|surname)\s+(?:of|for)\s+)")
+        BEARROWS = []
+        for k, rows in mw_rows_all().items():
+            cur = ''
+            for i, r_ in enumerate(rows[:6]):
+                lx = cur if r_[3] == 'inh' else r_[3]; cur = lx
+                if not r_[1] and pre.search(r_[0]): BEARROWS.append((k, i, r_[0], {x.split('#')[0] for x in lx.split(':') if x}))
+    return BEARROWS
+def bearer_hits(rx, g):
+    pat = re.compile(r"^(?:\([^)]*\)\s*)?(?:‘[^’]*’,?\s*)?(?:(?:a |an )?(?:N\.|name|epithet|patr\.|metron\.|title|surname)\s+(?:of|for)\s+(?:the\s+)?(?:" + rx + r"))(?![\w'’-])")      # round 10 (review-sa-v4 P0-1): not a possessive
+    seen = set()
+    for k, i, gl, parts in bearer_rows():
+        if k in seen or not pat.search(gl) or (parts and g not in parts): continue
+        seen.add(k); yield k, i, gl
 def collect(bank, p):
+    if p.get('bearer'):      # round 8: the names of a person: MW "N. of / epithet of <the bearer>" (rank 0: a primary answer)
+        g8 = p.get('bearer_g', 'm')
+        for k, rank, gl in bearer_hits(p['bearer'], g8):
+            if (k, g8) not in OK:
+                e_ = LX.get((k, g8)); rn = rule_nom(e_['stem'], g8) if e_ else None
+                if e_ and 'mw' in e_['att'] and rn and not UNTYPABLE.search(disp(rn) or '') and slp2deva(rn): OK[(k, g8)] = dict(e_, nom=undouble(rn), ok=True, ns=['mw', 'rule']); FIRST_ADDED.append(disp(rn))
+            if (k, g8) in OK: bank.hit(k, g8, 'mw:bearer', 'MW', L=False, rank=rank, ev='MW: ' + gl[:60])
     if p['kind'] == 'syn' and p.get('kw'):                                   # round 4: the first-sense route
         for alt in kw_alts(p['kw']):
             for k, L in headnoun_index().get(alt, []):
@@ -305,11 +332,19 @@ def platformize(mem, p):
             if sp: m.update(hid=f"shabda:{sp['id']}:1.1", band=band(sp['level']), place=950)
 evidence = []; unconfirmed = []
 MWR = None
+APR9 = dd(list)      # round 9: Apte entries by stem key
 def mw_rows_all():
     global MWR
     if MWR is None:
         MWR = dd(list)
-        for r in json.load(open(W + '/tmp/sources.json'))['mw']: MWR[lk2(r['k1'])].append((r['gl'], bool(r.get('L_only')), str(r.get('ls') or ''), str(r.get('lex') or '')))      # round 6: + the grammar label
+        SRC_ = json.load(open(W + '/tmp/sources.json'))
+        for r in SRC_['mw']: MWR[lk2(r['k1'])].append((r['gl'], bool(r.get('L_only')), str(r.get('ls') or ''), str(r.get('lex') or '')))      # round 6: + the grammar label
+        for r in SRC_['ap90']:      # round 9: Apte 1890, by stem (saMBavaH -> saMBava), for rule (a)'s second opinion
+            k1_ = r['k1']; ks_ = {lk2(k1_)}
+            for suf_, to_ in (('aH', 'a'), ('aM', 'a'), ('am', 'a'), ('iH', 'i'), ('uH', 'u'), ('H', '')):
+                if k1_.endswith(suf_): ks_.add(lk2(k1_[:-len(suf_)] + to_))
+            for kk_ in ks_: APR9[kk_].append((k1_, r['gl']))
+        del SRC_
     return MWR
 class _G:
     def get(self, k, d=None): return [r_[0] for r_ in mw_rows_all().get(k, [])] or d
@@ -339,6 +374,15 @@ def acc_targets(pid):
     return sorted(i for i in ALLIDS if i.startswith(k + ':') and slug in i.split(':')[1].split('-or-') + i.split(':')[1].split('-'))[:1]
 MUSTACC = dd(list)
 for pid_, lst_ in sorted(PR.DE_EXTRA.items()): MUSTACC[pid_] += lst_      # the data engineer's additions (not part of the curated gate)
+# ---- v4 (notes/v4-spec.md, the contract with the coverage engineer): curated/recall-accept.json lists answers a learner gives that
+# the build refused, each with its source. Every entry becomes a member of its card (its row is added to the pack if needed), is exempt
+# from the round-6 rules like a must-accept answer, and has its rarity computed as for any member. gates.mts fails an entry whose card
+# does not exist, whose word cannot be typed, or which is sensitive, refused by must-reject.json or missing from the final card.
+RECALLJ = [x for f_ in ('recall-accept.json', 'kin-names.json') if os.path.exists(HERE + '/curated/' + f_) for x in json.load(open(HERE + '/curated/' + f_, encoding='utf-8'))]      # round 9: + kin-names.json (stream A, same contract)
+RECALL_REF = {'AK': 'AK', 'MW': 'MW', 'Apte': 'MW', 'SKD': 'ŚKD', 'VCP': 'VCP', 'DCS': 'DCS', 'course': 'pack:vocab'}
+for x_ in RECALLJ:
+    src_ = x_.get('source') or {}
+    MUSTACC[x_['card']].insert(0, {'sa': x_['word'], 'evidence': 'recall-accept: %s %s "%s"' % (src_.get('dict', ''), src_.get('ref', ''), src_.get('quote', '')), 'recall': x_})
 for pid_, v_ in sorted(MUSTJ['prompts'].items()):
     for x in v_.get('accept', []):
         for t in acc_targets(pid_): MUSTACC[t].append(x)
@@ -372,7 +416,16 @@ def must_accept(p, mem):
         if len(aks(sa)) > 14 or aksharas(deva2slp(sa) or '') > 14: ACC_UNRESOLVED.append({'prompt': p['id'], 'sa': sa, 'reason': 'longer than 14 akṣaras'}); continue
         if p['kind'] == 'shape' and not T(p['test'], sa, 'mfnx'): ACC_UNRESOLVED.append({'prompt': p['id'], 'sa': sa, 'reason': 'does not have the shape the title states (curated entry conflicts with the card)'}); continue
         deep = 500 if x.get('doubt') else 0
-        kgs = sorted(nomIdx.get(k, []))
+        if x.get('recall'):      # v4: a recall-accept entry -- its own stem and gender, rarity as for any member
+            r_ = x['recall']; g_ = r_.get('gender') or 'm'; g_ = g_ if set(g_) <= set('mfnx') and g_ else 'm'
+            kg_ = sorted(kg for kg in nomIdx.get(k, []) if kg[1] in g_) or sorted(nomIdx.get(k, []))
+            ref_ = RECALL_REF.get((r_.get('source') or {}).get('dict'), 'MW')
+            v_ = next((v for v in P['vocab'] if v['sa'] == sa and ' ' not in sa), None)
+            if kg_: e_ = OK[kg_[0]]; add_lex(mem, e_, lex_tail_rar(e_), ref_, True, {'recall', 'curated'}, None, False, x['evidence'], sprim=False)
+            elif v_ is not None: w_ = word(sa, sa if vocab_gender(v_) == 'x' else (v_['stem'] or sa), vocab_gender(v_), 0, True); mem[w_] = new_member(w_, 299, 'pack:vocab', k, fam=True, famorder=10 ** 5, routes={'recall', 'curated'}, ev=x['evidence'])
+            else: w_ = word(sa, r_.get('stem') or sa, g_, 0, True); mem[w_] = new_member(w_, 650, ref_, k, routes={'recall', 'curated'}, ev=x['evidence'], sprim=False)
+            have.add(k); ACC_ADDED.append(p['id'] + ' ' + sa + ' (recall-accept)'); continue
+        kgs = sorted(nomIdx.get(k, []), key=lambda kg: (-len(OK[kg]['att']), -OK[kg]['n'], kg))      # round 9: one nominative, two genders: the better-attested row (अध्वर्युः m. the priest, not f. his wife)
         v = next((v for v in P['vocab'] if v['sa'] == sa and ' ' not in sa), None)
         if x.get('closed') and not x.get('doubt'):
             e = OK[kgs[0]] if kgs else None
@@ -539,7 +592,9 @@ def finish(p, mem, cat, rep):
         elif ms[i]['rar'] < ms[i - 1]['rar']: ms[i]['rar'] = ms[i - 1]['rar']
     n = len(ms); easy = sum(1 for m in ms if m['rar'] < 200)
     rep.update(n=n, heads=sum(1 for m in ms if m['hid']), easy=easy, first=[f"{words[m['w']][0]}:{m['rar']}{'*' if m['hid'] else ''}" for m in ms[:10]])
-    floor = 15 if p['kind'] == 'verb' else 20                          # D3: the verb floor is 15
+    floor = p.get('floor') or (15 if p['kind'] == 'verb' else 20)      # D3: the verb floor is 15; round 8: a names card 12, an Amarakośa synonym card 15
+    nprim = sum(1 for m in ms if m['rar'] < 800)
+    if p.get('minprim') and nprim < p['minprim']: rep['dropped'] = 'round 8: fewer than %d primary-sense answers (%d)' % (p['minprim'], nprim); return ms, None
     if n < floor or easy < 4:
         rep['dropped'] = ' and '.join(x for x in (('fewer than %d members (%d)' % (floor, n)) if n < floor else '', ('fewer than 4 answers with rarity < 200 (%d)' % easy) if easy < 4 else '') if x)
         return ms, None
@@ -868,7 +923,7 @@ for tid, sources in sorted(PR.FEEDS.items()):
     if tmem is None: continue
     for sid in sources:
         if sid in BUILTMS: feed(tmem, sid, [m for m in BUILTMS[sid] if tid not in PR.FEED_HEADS_ONLY or m['rar'] < 300])
-        elif sid in BUILT_LORE: feed(tmem, sid, [m for m in BUILT_LORE[sid].values() if m['cur'] is not None or m['rar'] < 800])
+        elif sid in BUILT_LORE: feed(tmem, sid, [m for m in BUILT_LORE[sid].values() if (m['cur'] is not None or m['rar'] < 800) and (sid not in getattr(PR, 'FEED_LORE_HEADS', ()) or m['rar'] < 300)])      # round 9: lore:sage gives the priest card its reviewed names only
         elif sid in KMEM and sid != tid: feed(tmem, sid, [KMEM[sid][w] for w in sorted(KMEM[sid])])
 # R8: a colour word is also a neuter noun where the sources list the neuter (नीलम्, श्वेतम्, रक्तम्)
 if 'kind:colour' in KMEM:
@@ -980,7 +1035,17 @@ def iast6(slp): t = ''.join(IAST6.get(c, c) for c in slp); return t[:1].upper() 
 def norm7(t): return ''.join(c_ for c_ in unicodedata.normalize('NFD', t) if not unicodedata.combining(c_))      # Durgā -> Durga, MW's Sitā -> Sita
 XREF6 = re.compile(r'^(?:=|id\b|id\.|see\b|cf\b|\{\{Lbody)', re.I)
 STUB7 = re.compile(r'^[,;.\s&c]*(see\b.*)?$', re.I)
-def first_sense6(k, g=None, depth=0):
+TAIL9 = re.compile(r'^(?:(?:see\s+)?(?:above|below)|q\.?\s*v\.?)[\s.,;]*$', re.I)      # round 9: "= {X} above" is a pointer, not a sense
+def expand9(abbr, k):
+    """round 9: MW's abbreviated pointer against the headword: avani-p˚ (under avanIpati) -> avanipati, ˚vika (under AjIvaka) -> AjIvika"""
+    a = re.sub(r'[^A-Za-z˚]', '', abbr)
+    if a.count('˚') != 1 or len(a) < 3: return None
+    if a.endswith('˚'):
+        p = a[:-1]; js = [j for j in range(max(1, len(p) - 2), len(k)) if k[j - 1] == p[-1]]
+        return p + k[js[0]:] if js else None
+    sfx = a[1:]; ii = [i for i in range(1, len(k)) if k[i] == sfx[0]]
+    return k[:ii[-1]] + sfx if ii else None
+def first_sense6(k, g=None, depth=0, ptr9=True, one=False):
     """round 7: what MW says first about the headword: its first two sense rows, and for a noun also the first two rows of its own
     gender (अघोरः "not terrific", m. "a title of Śiva"). A stub ("See below") is skipped; a cross-reference ("= {X}") is followed once.
     None: nothing to judge ("id", "= {˚ka}", an article printed elsewhere, a noun whose own sense is such a pointer)."""
@@ -990,10 +1055,12 @@ def first_sense6(k, g=None, depth=0):
     def ok_(i): return i < len(gls) and not STUB7.match(gls[i]) and (len(gls[i]) >= 3 or bool(XREF6.match(gls[i])))      # "id" is a pointer, not a stub
     def resolve(t):
         mm = re.match(r'^=\s*\{([^}]+)\}[,;]?\s*(.*)$', t)
-        if mm and len(mm.group(2)) > 2 and not re.match(r'^q\.?\s*v', mm.group(2)): return mm.group(2)
-        if mm and '˚' not in mm.group(1) and not mm.group(1).startswith('-') and depth < 2:
-            t2 = lk2(re.sub(r'[^A-Za-z]', '', mm.group(1)))
-            if t2 != k and t2 in mw_rows_all(): return first_sense6(t2, g, depth + 1)
+        if mm and len(mm.group(2)) > 2 and not re.match(r'^q\.?\s*v', mm.group(2)) and not (ptr9 and TAIL9.match(mm.group(2))): return mm.group(2)
+        tgt = mm.group(1) if mm else None
+        if tgt and ptr9 and '˚' in tgt: tgt = expand9(tgt, k)      # round 9: {avani-p˚} under avanIpati is avani-pati
+        if tgt and '˚' not in tgt and not tgt.startswith('-') and depth < 2:
+            t2 = lk2(re.sub(r'[^A-Za-z]', '', tgt))
+            if t2 != k and t2 in mw_rows_all(): return first_sense6(t2, g, depth + 1, ptr9, one)
         return None
     i0 = next((i for i in range(len(gls)) if ok_(i)), None)
     if i0 is None: return None
@@ -1007,18 +1074,72 @@ def first_sense6(k, g=None, depth=0):
     lead = pick if pick is not None else i0
     if XREF6.match(gls[lead]) and resolve(gls[lead]) is None: return None      # the word's own sense is a pointer we cannot follow
     out = []
-    for i in [i0, i0 + 1] + ([pick, pick + 1] if pick is not None else []):
+    for i in ([lead] if one else [i0, i0 + 1] + ([pick, pick + 1] if pick is not None else [])):      # one: the word's own first row (round 9, rule (b))
         if not ok_(i): continue
         t = resolve(gls[i]) if XREF6.match(gls[i]) else gls[i]
         if t and t not in out: out.append(t)
     return ' | '.join(out) or None
 LORE_RX6 = {'lore:deity': r'god|goddess|deity|divine|Śiva|Viṣṇu|Kṛṣṇa|Brahmā|Indra|Durgā|Pārvatī|Umā|Lakṣmī|Sarasvatī|Gaṇeśa|Skanda|Kārttikeya|Kāma|Yama|Kubera|Varuṇa|Agni|Sūrya|Rāma|Bala-?rāma|Gaṅgā|Garuḍa|Buddha|sun|moon|fire'}
-def sense6(p, m):
-    """True when the FIRST MW sense of the member's headword names the card; None when there is no first sense to judge"""
+EN9 = json.load(open(HERE + '/curated/sense-en.json', encoding='utf-8'))['en']      # round 9: the cards' English head nouns (stream B's spec.EN)
+EN9_STOP = r'(?=$|\s*[,;.:(]|\s+(?:of|or|and|in|for|with|who|which|that|to|on|at|from|by|used|made|esp|i\.\s*e|e\.\s*g)\b)'
+def en9(p, fs):
+    """round 9: the first sense starts with one of the card's head nouns (a, an, the, kind of; up to two modifiers before it)"""
+    rx = EN9.get(p['id'])
+    if not rx or not fs: return False
+    if rx.startswith('N\\.'): return bool(re.search(rx, fs))
+    for seg in re.split(r'\s*[|;]\s*', fs):
+        seg = re.sub(r'^\([^)]*\)\s*', '', seg.strip()); seg = re.sub(r'^‘[^’]*’[,;]?\s*', '', seg)
+        for part in re.split(r',\s*', seg)[:4]:
+            if re.match(r'^(?:(?:a|an|the|any|one|kind of|sort of|species of)\s+)*(?:[\w‘’\'-]+\s+){0,2}(?:' + rx + r')(?:s|es)?(?![-\w])' + EN9_STOP, part.strip(), re.I): return True
+    return False
+APG9 = {'m': ('aH',), 'n': ('am', 'aM'), 'f': ('A', 'I')}
+def apte_first9(k, g=None):
+    """round 9: Apte's first sense of the headword (one entry, one sense): the entry of the word's gender (its nominative headword or
+    its label), or the noun's own section of an adjective entry ("a. Worshipping. {#--kaH#} A worshipper", "{%--n.%} Honey")"""
+    mw_rows_all()
+    for k1, t in [x for x in APR9.get(k, []) if not x[1].lstrip().startswith('{{')][:3]:      # {{Lbody=...}}: a continuation stub
+        lab = re.match(r'^\s*\{%([^%]*)%\}', t); lab = lab.group(1).strip().rstrip('.') if lab else ''
+        eg = next((x for x, ends in APG9.items() if k1.endswith(ends)), None) or (lab if lab in ('m', 'f', 'n') else 'a' if lab in ('a', 'p. p', 'pot. p', 'pres. p') else None)
+        body = t
+        if g and eg != g and eg is not None:
+            sub = re.search(r'\{%--' + g + r'\.%\}|\{#--\w*' + {'m': r'[aiu]?H', 'f': r'[AI]', 'n': r'[aiu]?[Mm]'}[g] + r'#\}', t)
+            if not sub: continue
+            body = t[sub.end():]
+        body = re.sub(r'^\s*(?:\{%[^%]*%\}\s*)*(?:\[[^\]]*\]\s*)?(?:\([^)]*\)\s*)?(?:\{@1@\}\s*)?', '', body)
+        t1 = re.split(r'\{[#@%]', body, 1)[0]; t1 = re.sub(r'\b(?:[A-Z][a-zṇṣśā]*\.\s*)+\d[\d.\s]*', '', t1).strip(' ;,.')
+        t1 = re.sub(r'^Ved\.\s*', '', t1)
+        if len(t1) >= 3: return t1
+        return None
+    return None
+def apte_ok9(p, afs):
+    """round 9: Apte's first sense names the card -- by the card's head nouns only (Apte's capitals and parenthetical notes set aside),
+    or, on a card of names, when it is itself a name ("N. of", "An epithet of") of the card's bearer"""
+    if not afs: return False
+    a = re.sub(r'\([^)]*\)?', '', afs).strip(); a = a[:1].lower() + a[1:]
+    if en9(p, a): return True
+    if p['kind'] == 'lore' or getattr(PR, 'BEARERS', {}).get(p['id']) or p.get('ep'):
+        nm = re.match(r'^(?:n\.\s*of|an? epithet of|a name of|a title of|a form of)\s+[^,;.]*', a)      # "N. of the god of love", not "N. of a region ... Śekhara"
+        return bool(nm) and judge6(p, nm.group(0), None)
+    return False
+R9ALL = frozenset(('ptr', 'en', 'apte'))
+def sense6(p, m, r9=R9ALL, rule='a'):
+    """True when the FIRST MW sense of the member's headword names the card; None when there is no first sense to judge.
+    Round 9 (recall): the card's English head nouns also count (en: for rule (a) on the first two rows; for rule (b), a familiar word,
+    on the word's first row only, and Apte must not say otherwise), Apte's first sense is a second opinion (apte), and MW's
+    "= {X} above" pointers are followed (ptr)."""
     if m['hid'] or m['cur'] is not None or m['fam'] or m['akprim'] or words[m['w']][0] in MA6.get(p['id'], ()): return True      # a curated must-accept answer stays
     k = m['lex'][0] if m['lex'] else m['nk']; g = m['lex'][1] if m['lex'] else None
-    fs = first_sense6(k, g)
+    fs = first_sense6(k, g, ptr9='ptr' in r9)
     if not fs: return None
+    if judge6(p, fs, k): return True
+    afs = apte_first9(k, g) if r9 & {'en', 'apte'} else None
+    if 'en' in r9:
+        if rule == 'a' and en9(p, fs): return True
+        f1 = first_sense6(k, g, ptr9='ptr' in r9, one=True)
+        if rule == 'b' and f1 and en9(p, f1) and apte_ok9(p, afs): return True      # a familiar word: both dictionaries
+    if 'apte' in r9 and apte_ok9(p, afs): return True
+    return False
+def judge6(p, fs, k):
     if p['kind'] == 'lore':
         b7 = getattr(PR, 'BEARERS', {}).get(p['id'])
         if b7 and re.search(b7, norm7(fs), re.I): return True
@@ -1033,14 +1154,25 @@ def sense6(p, m):
     if p.get('ep') and re.search('|'.join(re.escape(iast6(e_)[:4]) for e_ in p['ep']), fs): return True      # an epithet card: the first sense names its bearer (जनकतनया "Sītā")
     toks = {w for w in re.findall(r'[a-zāīūṛṣśṇṭḍ]+', p['gloss'].lower()) if len(w) > 2 and w not in ('name', 'word', 'kind', 'thing', 'used', 'the', 'and', 'for', 'any', 'his', 'her')} | set(kw_alts(p.get('kw')))
     return any(re.search(r'\b' + re.escape(t), fs.lower()) for t in toks)
-R6_REMOVED = {}; R6_DROPPED = []
+R6_REMOVED = {}; R6_DROPPED = []; R9_SPARED = []; R9_NEWLY = []
 for c_ in list(catalog):
     p_ = PBYID6.get(c_['id'])
     if p_ is None or c_['id'] not in BUILTMS: continue
     gone = {}
     for m in BUILTMS[c_['id']]:
-        if m['rar'] >= 950 and pretty_ref(m['ref']) == 'dictionary' and sense6(p_, m) is False: gone[m['w']] = 'a'
-        elif m['rar'] >= 800 and FAM6.get(m['w']) and grp6(c_['id']) not in {grp6(x_) for x_ in FAM6[m['w']]} and not any(c_['id'] in getattr(PR, 'PARENT6', {}).get(x_, ()) for x_ in FAM6[m['w']]) and sense6(p_, m) is False: gone[m['w']] = 'b'      # familiar on a card of the same group (कुररः, a bird of prey) is not "elsewhere"
+        ra_ = m['rar'] >= 950 and pretty_ref(m['ref']) == 'dictionary'
+        rb_ = m['rar'] >= 800 and FAM6.get(m['w']) and grp6(c_['id']) not in {grp6(x_) for x_ in FAM6[m['w']]} and not any(c_['id'] in getattr(PR, 'PARENT6', {}).get(x_, ()) for x_ in FAM6[m['w']])      # familiar on a card of the same group (कुररः, a bird of prey) is not "elsewhere"
+        if not (ra_ or rb_): continue
+        rl_ = 'a' if ra_ else 'b'; v_ = sense6(p_, m, rule=rl_)
+        if v_ is False:
+            gone[m['w']] = rl_
+            if sense6(p_, m, frozenset(), rule=rl_) is not False:      # round 9: judged only now (a pointer followed to its target)
+                k_ = m['lex'][0] if m['lex'] else m['nk']; g_ = m['lex'][1] if m['lex'] else None
+                R9_NEWLY.append({'card': c_['id'], 'rule': rl_, 'sa': words[m['w']][0], 'rar': m['rar'], 'mw': first_sense6(k_, g_, ptr9=True) or ''})
+        elif sense6(p_, m, frozenset(), rule=rl_) is False:      # round 9: kept only by the recall changes; which one
+            why_ = next((c9 for c9 in ('ptr', 'en', 'apte') if sense6(p_, m, frozenset([c9]), rule=rl_) is not False), 'two together')
+            k_ = m['lex'][0] if m['lex'] else m['nk']; g_ = m['lex'][1] if m['lex'] else None
+            R9_SPARED.append({'card': c_['id'], 'rule': 'a' if ra_ else 'b', 'by': why_, 'sa': words[m['w']][0], 'rar': m['rar'], 'mw': first_sense6(k_, g_, ptr9=True) or '', 'mw_before': first_sense6(k_, g_, ptr9=False) or '', 'apte': apte_first9(k_, g_) or ''})
     if not gone: continue
     R6_REMOVED[c_['id']] = {r: sorted(words[w][0] for w, r_ in gone.items() if r_ == r) for r in ('a', 'b')}
     BUILTMS[c_['id']] = [m for m in BUILTMS[c_['id']] if m['w'] not in gone]
@@ -1053,13 +1185,13 @@ for c_ in list(catalog):
         elif mr_[i][1] < mr_[i - 1][1]: mr_[i][1] = mr_[i - 1][1]
     rr_ = {m_[0]: m_[1] for m_ in mr_}
     for m in BUILTMS[c_['id']]: m['rar'] = rr_[m['w']]
-    if len(c_['members']) < 20:
+    if len(c_['members']) < (p_.get('floor') or 20):      # round 8: the card's own floor
         R6_DROPPED.append(c_['id']); catalog.remove(c_); BUILTMS.pop(c_['id'], None); JEWEL_RULE.pop(c_['id'], None)
-        next(r_ for r_ in reports if r_['id'] == c_['id'])['dropped'] = 'round 6: fewer than 20 members (%d) after the review rules' % len(c_['members'])
+        next(r_ for r_ in reports if r_['id'] == c_['id'])['dropped'] = 'round 6: fewer than %d members (%d) after the review rules' % (p_.get('floor') or 20, len(c_['members']))
 LIVE6 = {m_[0] for c_ in catalog for m_ in c_['members']}
 for w in [w for w in ROWINFO if w not in LIVE6]: del ROWINFO[w]
 for w in [w for w in R5ROW if w not in LIVE6]: del R5ROW[w]
-json.dump({'note': 'round 6: members removed by rule (a) dictionary rows at 950+ without the first sense, and (b) familiar words in a secondary sense', 'removed': R6_REMOVED, 'dropped': R6_DROPPED, 'taken': TAKEN, 'take_missing': TAKE_MISSING}, open(W + '/tmp/r6_removed.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
+json.dump({'note': 'round 6: members removed by rule (a) dictionary rows at 950+ without the first sense, and (b) familiar words in a secondary sense', 'removed': R6_REMOVED, 'dropped': R6_DROPPED, 'r9_spared': R9_SPARED, 'r9_newly_removed': R9_NEWLY, 'taken': TAKEN, 'take_missing': TAKE_MISSING}, open(W + '/tmp/r6_removed.json', 'w'), ensure_ascii=False, indent=1, sort_keys=True)
 # ---- verbs: class = the FIRST meaning word of the Dhatupatha entry
 DH = json.load(open(W + '/src/ashtadhyayi-data/dhatu/data.txt', encoding='utf-8'))['data']; DF = json.load(open(W + '/src/ashtadhyayi-data/dhatu/dhatuforms_vidyut_shuddha_kartari.txt', encoding='utf-8'))
 formAtt = C()
@@ -1133,8 +1265,16 @@ for p in PR.VERB:
 def aks(dv): return AKS.get(dv, {}).get('ak') or []
 NUMPRE = ('द्वि', 'त्रि', 'चतुर्', 'चतुष्', 'चतुस्', 'चतुश्', 'चतुः', 'पञ्च'); DURPRE = ('दुर्', 'दुष्', 'दुस्', 'दुश्', 'दुः')
 SHAPE_REJECT = {x['sa'] for pid_, lst in MREJ.items() if pid_.startswith('shape:') for x in lst}      # refused on a spelling card = not a word a learner may give at all (जः, दः): out of every shape card
+def title_forms9(title):
+    """round 9 (lead's decision on D4): the ending, prefix or cluster the title names, as written (and दुर्- as दुष्-, दुस्-, दुश्-, दुः-)"""
+    plain = re.sub(r'\([^()]*\)', ' ', title)
+    if re.search(r'\bof one akṣara\b|\bending in a consonant\b', plain): return set()
+    runs = [r.strip('-') for r in re.findall(r'-?[\u0900-\u097f]+-?', plain)]
+    if re.search(r'\bstarting with\b', plain): runs = [y for r in runs for y in ([r] + [r[:-2] + x for x in ('ष्', 'स्', 'श्', 'ः')] if r.endswith('र्') else [r])]
+    return set(runs)
+SHAPE_SELF = {p['test']: title_forms9(p['title']) for p in PR.SHAPE}      # round 9 (D4): a shape card asks for a word with that ending, so the word is longer than it: त्वम् is no answer to -त्वम्, पतिः none to -पतिः, महा none to महा-
 def T(name, nom, g):
-    if not nom or nom in SHAPE_REJECT: return False
+    if not nom or nom in SHAPE_REJECT or nom in SHAPE_SELF.get(name, ()): return False
     if name == 'ends_tvam': return nom.endswith('त्वम्')
     if name == 'ends_ta': return 'f' in g and nom.endswith('ता')
     if name == 'starts_maha': return nom.startswith('महा')
@@ -1206,6 +1346,10 @@ for c in sorted(catalog, key=lambda c: (c['id'] in R5SET, len(c['members']), c['
     taken.update(pick); c['jewels'] = pick; repById[c['id']]['jewels'] = [words[w][0] for w in pick]
 NOJEWEL = [c['id'] for c in catalog if len(c['jewels']) == 0]
 assert not NOJEWEL, NOJEWEL
+# round 8: a card below the default floor (20; verbs 15) ships only at the floor prompts.py gives it, and ids.lock.json "floors" records it for the gates
+_FL8 = json.load(open(HERE + '/ids.lock.json', encoding='utf-8')).get('floors', {}); _SH8 = {c['id'] for c in catalog}
+_PF8 = {p['id']: p['floor'] for p in PR.SYN + PR.KIND + PR.LOREP + PR.SHAPE + PR.VERB if p.get('floor') and p['id'] in _SH8}
+assert _PF8 == _FL8, ('ids.lock.json floors differ from prompts.py', sorted(set(_PF8.items()) ^ set(_FL8.items())))
 used = sorted({m[0] for c in catalog for m in c['members']}); remap = {w: i for i, w in enumerate(used)}
 for c in catalog:
     for m in c['members']: m[0] = remap[m[0]]

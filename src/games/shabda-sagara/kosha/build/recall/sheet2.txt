@@ -1,0 +1,2105 @@
+## kind:animal
+?A  खड्गः 663 Ab rule (| (fr. √ {Kaq} for {KaRq}?) a sword, scymitar, ; & / a lar
+A शुकः 555 P (prob. fr. √ 1. , and orig. ‘the brigh ~A parrot;   ; {#tuMqEr
+A अहिः 510 P a snake, &c ~Killing; pervaded, per
+A खरः 484 P hard, harsh, rough, sharp, pungent, ac ~(opp. )  Hard, rough, 
+A चित्रकः 482 P a painter ~Bright, lovely, agreea
+A कूर्मः 354 P a tortoise, turtle, ; &c. ~A tortoise;   {#rakzed
+A कच्छपः 134 P a turtle, torto
+A लोमशः 126 P hairy, woolly, shaggy, bristly, covere ~Hairy, woolly, shaggy.
+A गोधा 107 P See s.v ~A leathern fence faste
+A अश्वतरः 70 NP See below s.v ~Swift, speedy.    A mu
+A शावकः 31 P the young of any animal, (rarely appli ~The young of any anima
+A कृकलासः 30 P a lizard, chameleon, ; ; &c ~A lizard, chameleon.
+A गोधिका 3 P a kind of lizard or alligator ~A kind of lizard.
+A कस्तूरीमृगः 0 NP the musk-deer Comm. on
+## kind:army-term
+A* गजः 1518 P an elephant, ; &c.
+A शङ्खः 1336 P a shell,  the conch-shell (used fo ~The conch-shell, a she
+A हस्ती 702 P having hands, clever or dexterous with ~( )   Having hands.  H
+A केतुः 432 P bright appearance, clearness ~A flag, banner;    A c
+A पताका 310 P See next ~A flag, banner (fig. a
+A दुन्दुभिः 308 P a sort of large kettledrum, ; ; ; &c ~A sort of large kettle
+A* अतिरथः 86 NP a great warrior
+A* स्कन्धावारः 19 NP the king's camp or headquarters, royal
+A* अर्धरथः 12 NP a warrior who fights on a car along wi
+A महारथः 2 P a gr˚ chariot
+A* चक्रव्यूहः 1 NP any circular array of troops
+A क्रौञ्चव्यूहः 0 NP 
+A गरुडव्यूहः 0 NP 
+C* अस्त्रः 2252 P a missile
+C* अस्त्रम् 2252 P a missile
+C* ध्वजम् 1075 NP a ban
+C* आयुधः 952 P a weapon, ; ; ; ; ; ; &c
+C* आयुधम् 952 P a weapon, ; ; ; ; ; ; &c
+C* कुञ्जरः 461 P an elephant, ; &c
+C* द्विपः 380 P elephant (lit. drinking twice, sc. wit
+C* मातंगः 267 P an elephant, ; &c. (ifc. = the chief o
+C* पालः 224 NP a guard, protector, keeper
+C* हनुः 175 P ‘anything which destroys or injures li
+C* संशप्तकः 107 P a soldier or warrior sworn with others
+## kind:art-or-skill
+A कालः 8383 P black, of a dark colour, dark-blue, ;  ~( )  Black, of a dark 
+A भावः 2996 P becoming, being, existing, occurring,  ~Being, existing, exist
+A समयः 1143 P P.  , to level, reg ~Time in general.  Occa
+A कला 1026 P See  below ~A small part of anythi
+A श्रुतिः 890 P hearing, listening (, ‘feigning ~Hearing;  ;  The ear; 
+A मुद्रा 316 NP See  below ~A seal, an instrument 
+A नायकः 244 P a guide, leader, chief, lord, principa ~Guiding, leading, cond
+A उपकरणम् 229 NP &c. See  √ 1. ~Doing service or favou
+A* शिल्पम् 193 NP the art of variegating
+A चित्रम् 88 P conspicuous, excellent, distinguished ~Bright, clear.  Varieg
+A प्रेक्षकः 44 P looking at, viewing or intending to vi ~A spectator, looker on
+A नायिका 32 NP See ~A mistress.  A wife.  
+A नेपथ्यम् 13 NP an ornament, decoration, costume (esp. ~Decoration, an ornamen
+A वादकः 8 P making a speech, speaking, a speaker ~A musician.  A speaker
+A प्रहसनम् 1 P laughter, mirth, mockery, derision, ;  ~Loud or violent laught
+A* भूतकालः 0 P past time or the preterite tense, ; , 
+A रङ्गमञ्चः 0 NP 
+## kind:bird
+A भरद्वाजः 346 P ‘bearing speed or strength (of flig ~N. of one of the seven
+A भारद्वाजः 294 P coming from or relating to Bharad-vāja ~N. of Droṇa, the milit
+A भासः 106 P light, lustre, brightness ~Brightness, light, lus
+A शतपत्रः 42 NP a h˚ leaves
+A लावकः 12 P w.r. for ~A cutter, divider.  A 
+## kind:bird-of-prey
+A गरुडः 444 P (√ 2. , ,  because Garuḍa was per ~N. of the king of bird
+A कङ्कः 165 P a heron (the firs ~A heron.  A variety of
+A क्रौञ्चः 152 P with  = ~A curlew, heron;  ; {@
+A पत्रिणः 0 NP 
+A श्येनपक्षी 0 NP 
+## kind:body-part
+A तलम् 1839 P surface, level, flat roof (of a h ~A surface;  ; sometime
+A भगः 680 P See p. 743, col. 2 ~One of the twelve form
+A धमनी 9 P a sort of perfume ~{{Lbody=15960}}
+A स्थूलः 6 NP large, thick, stout, massive, bulky, b ~(compar. , superl. )  
+C* अंसम् 370 NP the shoulder, shoulder-blade
+## kind:building
+A नगरम् 1061 P ( only, ; ifc. , ; prob. not fr.  + ~A town, city (opp. );
+A विमानम् 718 P devoid of honour, disgra ~Disrespect, dishonour.
+A* स्तम्भः 572 P a post, pillar, column, stem (as of a 
+A* द्वाः 492 P gate, door, entrance or issue, fig. ex
+A कुशलः 256 P  ~Right, proper, good, a
+A राजधानी 108 P id., ; &c
+A वीथिः 92 P a row, line, |ap A road, way; ;  A row ~A road, way; ;  A row,
+A* कोष्ठागारम् 41 NP a store-room, store, ; &c
+A प्रकोष्ठः 31 P the forearm ~The fore-arm, the part
+A गजशाला 0 NP 
+A* नाट्यशाला 0 NP dancing-room
+A* पाकशाला 0 NP a kitchen
+A* यज्ञशाला 0 NP a sacrificial hall
+A* रङ्गशाला 0 NP a play-house, theatre, dancing-hall
+A सम्यक् 0 P in one or the same direction, in the s
+C* गेहः 207 NP a house, dwelling, habi
+## kind:celestial-being
+A रुद्रः 3385 P crying, howling, roaring, dreadful, te ~Dreadful, terrific, fr
+A वसुः 1973 P excellent, good, ben ~Sweet.  Dry.  Ved. Wea
+A* मरुत् 1456 P (prob. the ; cf. {marI
+A साध्यः 257 NP to be subdued or mastered or won or ma ~To be effected or acco
+A डाकिनी 35 NP a female imp attending Kālī (feed ~A kind of female imp, 
+A कुष्माण्डः 22 P a kind of pumpkin-gourd , ({ ~A kind of pumpkin gour
+A अश्विनौ 0 P |ak aSvinIkumArO
+A विश्वेदेवाः 0 NP 
+C* मन्युः 672 P spirit, mind, mood, mettle (as of hors
+C* दासः 405 P fiend, demon
+C* पलाशः 350 P a Rākṣasa
+C* अध्यात्मम् 266 NP the Supreme Spirit
+## kind:clothing
+A अजिनम् 329 P  ~The (hairy) skin o
+A कार्पासम् 107 NP made of cotton, cottony, ; ; &c ~( )  Made of cotton.  
+A वेष्टनम् 47 P the act of surrounding or encompassing ~Encompassing, encircli
+A शाटकः 31 P = , ; &c ~Cloth, garment, pettic
+A पटवासः 6 NP a tent
+A प्रच्छदः 5 P a cover, coverlet, wrapper, blanket ~A cover, wrapper, cove
+A कुप्पासः 0 NP 
+A धौतवस्त्रम् 0 NP 
+A शिरोवस्त्रम् 0 NP 
+C* वस्त्रः 1647 NP cloth, clothes, garme
+C* चन्दनः 808 P sandal (Sirium myrtifolium, either the
+C* चन्दनम् 808 P sandal (Sirium myrtifolium, either the
+C* कम्बलम् 120 NP a woollen blanket or
+## kind:colour
+A श्वेता 69 P one of the seven tongues of Fire ~A cowrie.  Hog-weed.  
+A नारङ्गम् 15 P the orange-tree , &c. (also ~The orange tree.  A le
+A कपोतवर्णः 0 NP pigeon-coloured, lead-grey
+C* रामः 3758 P (prob.  and in most meanings fr.
+C* रामम् 3758 NP (prob.  and in most meanings fr.
+C* फल्गुनः 334 P reddish, red
+C* फल्गुनम् 334 NP reddish, red
+C* पलितः 275 NP grey, hoary, old, aged, &c. &c
+C* पलितम् 275 NP grey, hoary, old, aged, &c. &c
+C* कुङ्कुमम् 250 P saffron (Crocus sativus, the plant and
+C* तिमिरः 234 P dark, gloomy
+C* तिमिरम् 234 P dark, gloomy
+C* कपिलम् 211 NP (√ , ; more probably connected with
+## kind:deer
+A* चमूरुः 2 P a kind of deer
+A* चित्रमृगः 1 NP the spotted antelope, ; , Sch
+A कस्तूरीमृगः 0 NP the musk-deer Comm. on
+## kind:direction
+A ईशानः 505 P owning, possessing, wealthy ~Owning, possessing, ma
+A आग्नेयः 40 P belonging or relating or consecrated t ~( )   Belonging to Agn
+A* दिशा 24 NP direction, region, quarter or point of
+C* पार्श्वः 1204 P the
+C* पार्श्वम् 1204 P the
+C* दिष्टिः 383 P direction, prescription
+C* मुक्ता 308 P the quarter or cardinal po
+C* लोकधातुः 297 NP a region or part of the world
+C* देशना 110 NP direction, instruction
+## kind:disease
+A* छर्दिः 352 NP vomiting, sickness
+A* शीतः 296 P cold, cool, chilly, frigid (with ind.p
+?A  तिमिरम् 234 b rule (| dark, gloomy / = {-nayana}, , Sch |ap Dark;  ;   {#-- |
+A अजीर्णम् 182 NP not decomposed ~Undigested; undecompos
+A* शिरःशूलम् 2 NP violent headache, ; &c
+A अन्धत्वम् 0 NP }
+A* पाण्डुरोगः 0 NP jaundice
+A मूर्च्छा 0 NP |ap Fainting, swooning;  Spiritual ign ~Fainting, swooning;  S
+A वातरोगः 0 NP any disease supposed to arise fr
+## kind:domestic-animal
+A* गजः 1518 P an elephant, ; &c.
+A* शुकः 555 P (prob. fr. √ 1. , and orig. ‘the brigh
+A खरः 484 P hard, harsh, rough, sharp, pungent, ac ~(opp. )  Hard, rough, 
+A छागः 156 P =   a he-goat ~( ) Relating to a goat
+A सूकरः 98 P (prob. fr.  + , making the sound ~A hog, pig; see .  A s
+A अश्वतरः 70 NP See below s.v ~Swift, speedy.    A mu
+A बलीवर्दः 44 P |ap A bull, an ox; |ak vfzaBaH ~A bull, an ox;
+A* कुक्कुटी 25 NP a hen
+A वडवा 0 P |ap A mare.  The nymph Aśvinī who in t ~A mare.  The nymph Aśv
+A हस्ती 0 P 
+## kind:drink
+A* सोमः 5819 P juice, extract,  the juice of the Soma
+A वारि 793 P = , water, rain, fluid, fluidity, ; &c ~Water;     A f
+A क्वाथः 657 NP boiling, , Sch ~A decoction, solution 
+A कषायः 625 P astringent, and ~Astringent;  Fragrant;
+A पानकम् 54 P a draught, drink, beverage, potion ~A drink, beverage, pot
+A शर्बतम् 0 NP 
+C* सोमम् 5819 NP juice, extract,  the juice of the Soma
+C* क्षीरः 2352 P (fr. √ ?; fr. √ , or √ , ; fr. √
+C* उदकम् 2015 P water, ; ; ; ; &c
+C* तोयम् 1199 P water, ; , ; &c. ( with gen.
+C* अम्बु 949 P water, ; &c
+C* अम्भः 815 P water, &c., the celestial waters
+C* मन्युः 672 P spirit, mind, mood, mettle (as of hors
+C* उदम् 373 P wat
+C* अध्यात्मम् 266 NP the Supreme Spirit
+C* मेधः 186 NP the juice of meat, broth, nourishing o
+C* नीरम् 148 P water, ; &c.
+C* पीथः 124 NP a drink, draught (cf. , , {soma-
+C* पीथम् 124 P a drink, draught (cf. , , {soma-
+## kind:drum
+A तबला 0 NP 
+A नगाडः 0 NP 
+## kind:face-part
+A शङ्खः 1336 P a shell,  the conch-shell (used fo ~The conch-shell, a she
+A* कण्ठः 990 P the throat, the neck (cf. {A-kaRWa-
+A वदनम् 745 P the act of speaking, talking, sounding ~The face;   ; so {#suv
+A ग्रीवा 528 P the back part of the neck, nape, neck  ~The neck, the back par
+A मन्दिरम् 313 P any waiting or abiding-place, habitati ~A dwelling house, habi
+A श्मश्रु 251 P  ~The beard; {#jyotizkaR
+A तारका 144 P a star, ; ; ; &c. ~A star.  A meteor, fal
+A कनीनिका 27 P } |ak netrakanInikA
+A देवालयः 27 P heaven
+A* भालम् 16 P the forehead, brow, ; &c
+A पक्ष्म 6 P or an eyelash
+## kind:feeling
+A रतिः 775 P rest, repose ~Pleasure, delight, sat
+A* श्रमः 727 P fatigue, weariness, exhaustion, &c. &c
+A शङ्का 252 NP See below ~Doubt, uncertainty.  H
+A वैराग्यम् 216 NP change or loss of colour, growing pale ~Absence of worldly des
+A उद्वेगः 150 NP going swiftly ~Going swiftly (as an e
+A दैन्यम् 143 NP wretchedness, affliction, depression,  ~{{Lbody=15673}}
+A आलस्यम् 134 P idleness, sloth, want of energy, ; ; ; ~Idle, slothful, apathe
+A* कृतज्ञता 0 NP gratitude
+A निराशा 0 NP hopelessness, despair
+## kind:fire-or-light
+A भस्म 1593 NP chewing, devouring, consuming, pulveri ~Ashes; ()   Sacred ash
+A* उल्मुकम् 146 NP a firebrand, a piece of burning charco
+A दवाग्निः 6 NP = , ; ; ;  &c
+A* लघुः 3 P light, quick, swi
+A बडवानलः 0 NP 
+A मशालः 0 NP 
+A वडवाग्निः 0 NP 
+## kind:fish
+A राजीवः 55 P living at a king's expense ( ~A kind of deer.  A cra
+A शिलीन्ध्रः 3 P  ~A kind of fish.  A kin
+## kind:flower
+A* कुसुमम् 606 P a flower, blossom, ; &c. , &
+A अशोकम् 261 P not causing sorrow N ~Without sorrow, not fe
+A कदम्बम् 155 NP Nauclea Cadamba (a tree with orange-co ~A kind of tree (said t
+A किंशुकम् 153 NP &c. See ~A kind of tree having 
+A शिरीषम् 142 NP Acacia Sirissa , &c. &c ~N. of a tree.  A flowe
+A कर्णिकारम् 97 NP Pterospermum acerifolium, ; &c ~N. of a tree;  ; ,  Th
+A बकुलम् 73 P a kind of tree, Mimusops ~A kind of tree, Mimuso
+A प्रसूनम् 52 P born, produced ~Produced, born. .  A f
+A बन्धूकम् 38 P Pentapetes Phoenicea ~N. of a tree;   ; {
+A पाटलम् 33 P pale red, pink, pallid ~Palered, of a pink or 
+A सिन्दुवारः 20 P Vitex Negundo ~{{Lbody=30303}}
+A कुरबकः 17 P red amaranth , ; ; &c ~{{Lbody=11190}}
+A कल्हारम् 11 P v.l. for , q.v |ap A white water-lily. ~A white water-lily.
+A* शतपत्री 4 NP a kind of rose
+A सुमनः 2 P very charming, beautiful, h
+A कुरवकः 0 NP |ap } ~{{Lbody=11190}}
+A गुलाबः 0 NP 
+A सूर्यमुखी 0 P Helianthus Annuus
+## kind:flower-or-creeper
+A अशोकम् 261 P not causing sorrow N ~Without sorrow, not fe
+A दूर्वा 160 P bent grass, panic grass, Dūrb grass ~Bent grass, panic gras
+A कदम्बम् 155 NP Nauclea Cadamba (a tree with orange-co ~A kind of tree (said t
+A किंशुकम् 153 NP &c. See ~A kind of tree having 
+A शिरीषम् 142 NP Acacia Sirissa , &c. &c ~N. of a tree.  A flowe
+A कर्णिकारम् 97 NP Pterospermum acerifolium, ; &c ~N. of a tree;  ; ,  Th
+A पाटला 78 P Bignonia Suaveolens ~The red .  The trumpet
+A मन्दारः 69 P the co ~The coral tree, one of
+A सौगन्धिकम् 51 P sweet-scented, fragrant ~( or  ) Sweetscented, 
+A नागकेसरः 19 P Mesua Roxburghii
+A कुब्जकः 15 P hump-backed, crooked ~N. of a tree; ,
+A सोमलता 13 P the Soma plant
+A नवमल्लिका 7 P Jasminum Sambac
+A शतपत्री 4 NP a kind of rose
+A सुमनः 2 P very charming, beautiful, h
+A कुरवकः 0 NP |ap } ~{{Lbody=11190}}
+A गुलाबः 0 NP 
+A सुवर्णकेतकी 0 NP a kind of plant,  a Ketakī made of gol
+## kind:food-or-drink
+A वारि 793 P = , water, rain, fluid, fluidity, ; &c ~Water;     A f
+A खण्डः 704 NP broken, having chasms or gaps or break ~Broken, divided, torn 
+A* मधुरः 33 P sweet, pleasant, charming, delightful,
+A* पिष्टकम् 22 NP a cake or anything made of flour, past
+A* खाद्यम् 8 P food, victuals
+A लाजाः 0 NP 
+A सक्तवः 0 NP 
+## kind:fragrance
+A कुष्ठम् 1315 P the plant Costus s ~Leprosy (of which ther
+A अनुलेपनम् 249 P anointing the body ~{{Lbody=1863}}
+A लोध्रम् 177 NP = , Symplocos Racemosa, ; &c |ap } |ak ~{{Lbody=24764}}
+A पादुका 111 P See next
+A* अगरु 66 NP Agallochum, Amyris Agallocha
+A अङ्गरागः 48 NP application of unguents or cosmetics t
+A नलदम् 37 P Nardostachys Jatamansi, Indian spikena
+A मलयजम् 19 P growing on the M˚ m˚
+## kind:fruit
+A उदुम्बरम् 268 P Ved. for , q.v., the tree Ficus Glomer ~See .  =  q. v.
+A तिथिः 208 P a lunar day (30th part of a whole luna ~or    A lunar day;  ; 
+A मातुलुङ्गः 207 NP and = prec. and ~{{Lbody=22940}}
+A* बीजपूरः 78 P a citron, Citrus Medica
+A तिन्दुकम् 45 NP Diospyros embryopteris,  its fruit (yi ~{{Lbody=14663}}
+A करमर्दः 18 P Carissa Carandas, ; &c
+A आमलकी 0 P cf |ap } |ak AmalakI ~{{Lbody=6561}}
+A आम्रफलम् 0 NP 
+A जम्बुफलम् 0 NP 
+A दिनाङ्कः 0 P 
+A पनसफलम् 0 NP 
+A राजादनम् 0 P N. of a kind of tree, ; &c. (accord. t
+## kind:fruit-tree
+A तिथिः 208 P a lunar day (30th part of a whole luna ~or    A lunar day;  ; 
+A मातुलुङ्गः 207 NP and = prec. and ~{{Lbody=22940}}
+A आम्रम् 148 P the mango tree, Mangifera Indica, ; ;  ~The mango-tree.  The f
+A पूगः 134 P any assemblage or combinati ~{1} A multitude, heap,
+A मधूकः 133 P a bee ~A bee.  N. of a tree. 
+A* बीजपूरः 78 P a citron, Citrus Medica
+A* बदरम् 69 P the jujube tree, Zizyphus Jujuba
+A खर्जूरम् 57 P Phoenix sylvestris, ; ; &c ~Date-tree.  A scorpion
+A लकुचः 52 P } |ap } |ak likucaH ~{{Lbody=24382}}
+A तिन्दुकः 45 P Diospyros embryopteris,  its fruit (yi ~{{Lbody=14663}}
+A सहकारः 44 P acting wit
+A क्रमुकः 35 P the betel-nut tree ~{{Lbody=11699}}
+A नारङ्गः 15 P the orange-tree , &c. (also ~The orange tree.  A le
+A निम्बूकः 11 P } |ap The common lime. ~The common lime.
+A गुवाकः 5 P the betel-nut tree ~The betel-nut tree.
+A कदलीफलम् 0 P 
+A दाडिमम् 0 P the pomegranate tree, ; ; ( also its f ~The pomegranate tree; 
+A दिनाङ्कः 0 P 
+A राजादनः 0 P N. of a kind of tree, ; &c. (accord. t
+## kind:gem
+A* वैडूर्यम् 274 NP a cat's-eye gem (if
+A प्रवालम् 237 P (prob. fr. √ , but also written ~{{Lbody=20457}}
+A विद्रुमम् 141 NP treeless ~The coral tree (bearin
+A स्यमन्तकः 39 P N. of a celebrated jewel (worn by Kṛṣṇ ~A kind of valuable {{j
+A चिन्तामणिः 35 P a fabulous gem supposed to yield
+A* नीलमणिः 2 NP a sapphire
+C* वैडूर्यः 274 P a cat's-eye gem (if
+## kind:gem-or-metal
+A अञ्जनम् 702 P a kind of domestic lizard ~A kind of lizard.  N. 
+A* वैडूर्यम् 274 NP a cat's-eye gem (if
+A हिङ्गुलम् 209 NP a preparation of mercury with sulphur, ~Vermilion.
+A नीलम् 205 P of a dark colour,  d˚-blue or d˚-green ~( ; the former in rela
+A विद्रुमम् 141 NP treeless ~The coral tree (bearin
+A* नीलमणिः 2 NP a sapphire
+A हरितालम् 1 NP a kind of pigeon of a yellowish green  ~&c. See under .
+## kind:grain
+A अन्नम् 4692 P eaten ~[; according to Yāska,
+A* बीजम् 2244 P 
+A ओदनम् 467 P grain mashed and cooked with m ~Food, boiled rice;  , 
+A* सस्यम् 264 P (of unknown derivation; also written ;
+A* प्रियङ्गुः 177 P panic seed, Panicum Italicum
+A आढकी 34 P the pulse Cajanus Indicus Spreng
+A निष्पावः 34 NP id ~Certain.   Winnowing, 
+A* राजमाषः 13 NP a kind of bean, Dolichos Catjang
+?B  पाटलः 33 A rule (| pale red, pink, pallid / a pale red hue, rose colour |ap P
+## kind:grass
+A कुमारी 357 P a young girl, one from ten to twelve y ~{{Lbody=11159}}
+A शतावरी 201 P Asparagus Racemosus
+A आर्द्रकम् 167 P wet, moist ~( ) Born under the con
+A उशीरम् 167 P the fragrant root of the plant Andropo ~The fragrant root of t
+A अश्वगन्धा 106 P the plant Physalis Flexuosa, Comm. on
+A ब्राह्मी 106 P see ~The personified female
+A पूतीकः 43 P a species of plant serving as a substi
+A कत्तृणम् 12 P &c. See 2.  |ak rohizAKyatfRaviS
+A बल्वजः 0 NP See  |ap A kind of coarse grass; |ak b ~A kind of coarse grass
+## kind:group
+A जातिः 1035 P birth, production, ; ;  &c ~Birth, production; ;  
+A सङ्ख्या 689 NP P. , to reckon or count up, sum up, en ~{c2c} P.  To count, en
+A माला 681 P See col. 3 ~A garland, wreath, cha
+A परिवारः 245 NP &c. See ~Train, retinue, attend
+A कुटुम्बम् 119 NP a household, members of a household, f ~A household, a family;
+A परिषद् 104 P P. , ; , ; (C. also ~An assembly, a meeting
+A* पुञ्जः 76 P a heap, mass, quantity, multitud
+A स्तबकः 55 P (accord. to also ; ifc. ; also written ~A bunch, cluster;  , ;
+A कक्षा 22 P painful boils in the armpit
+A झुण्डः 0 NP 
+A मण्डलम् 0 P circular, round ~Round, circular.   A c
+## kind:herb-or-grass
+A गुल्मः 922 P a cluster or clump of trees, thi ~A clump or cluster of 
+A शुण्ठी 207 P See next ~{{Lbody=28082}}
+A क्षुपः 54 P a bush, shrub (a small tree with short ~A tree with small root
+A यष्टीमधु 21 NP liquorice
+A जटामांसी 8 P =
+A बल्वजः 0 NP See  |ap A kind of coarse grass; |ak b ~A kind of coarse grass
+## kind:house-part
+A तलम् 1839 P surface, level, flat roof (of a h ~A surface;  ; sometime
+A* द्वाः 492 P gate, door, entrance or issue, fig. ex
+A कोष्ठः 372 P (√ ?; probably related to  and {ko/ ~Own.   Any one of the 
+A शाला 325 P see below ~An apartment, a room, 
+A* कोणः 158 P a corner, angle
+A कुट्टिमम् 45 NP plastered or inlaid with small stones  ~Paved with small stone
+A जालकम् 27 P a net, woven texture, web (also fig.,  ~A net.  A multitude, c
+A अट्टः 23 P high, lofty ~High, lofty; loud.  Fr
+A* प्राङ्गणम् 18 NP a court, yard, courtyard, ; ; &c.
+A* गर्भगृहम् 17 NP an inner apartment, sleeping-room, ; ;
+A छादनम् 2 NP Barleria caerulea ~A cover, screen (fig. 
+A स्नानगृहम् 1 NP a bathing-house, bath-room
+A अर्गला 0 NP |ap } ~{{Lbody=4121}}
+A चित्रमन्दिरम् 0 P 
+A न्यायालयः 0 P 
+A* पाकशाला 0 NP a kitchen
+A भोजनालयः 0 P 
+A शौचालयः 0 NP 
+A* हर्म्यतलम् 0 NP the flat roof or upper room of any man
+B द्वा 1 NP old nom. du. of , substituted for  in 
+C* पदम् 3654 P a step, pace, stride
+C* क्रमः 1426 P a step, ; ; &c
+C* यूपः 665 P (prob. fr. √ ; but according to , fr. 
+C* द्रुपदम् 422 NP a wooden pillar, a post (to which capt
+C* परिघः 283 P an iron bar or beam used for locking o
+C* आगारम् 260 P apartment, dwelling, house, &
+C* खलः 142 NP a threshing-floor, granary
+C* खलम् 142 NP a threshing-floor, granary
+C* अभ्यन्तरः 113 NP interior, being inside of, included in
+C* अभ्यन्तरम् 113 P interior, being inside of, included in
+C* छद्म 102 NP a roof
+## kind:household
+A तालः 592 P the palmyra tree or fan-palm (Borassus ~The palmyra tree; ;  A
+A तालकम् 316 NP N. of a venomous insect ~Yellow orpiment.  A fr
+A तुला 253 P a balance, weight, ; ; &c. ( or ~A balance or the beam 
+A उपकरणम् 229 NP &c. See  √ 1. ~Doing service or favou
+A व्यञ्जनम् 178 P manifesting, indicating ~Making clear, indicati
+A दोला 107 P See below ~A litter, palanquin.  
+A दृषत् 106 P a rock, large stone, mill-stone, esp. ~A rock, large stone, o
+A* करण्डः 15 NP a basket or covered box of bamboo wick
+A पेषणी 7 NP See below
+A मिष्टान्नम् 6 P sweet or savoury food, ; &c
+A अर्गला 0 NP |ap } ~{{Lbody=4121}}
+A पत्रपेटिका 0 NP 
+A वक्षः 0 P 
+C* गुणः 6105 P a single thread or strand of a cord
+C* दण्डम् 2066 NP (= δένδρο-ν -v, hence cognate with  an
+C* द्रोणम् 2056 NP a wooden vessel, bucket, trough &c.; a
+C* कपालः 1196 P a cup, jar, dish (used especially
+C* कपालम् 1196 P a cup, jar, dish (used especially
+C* रश्मिः 895 P a string, ro
+C* चरुः 848 P a kind of vessel (in which a parti
+C* उरः 625 P the chest, breast, bosom, ; ; ; ; &c.
+C* सदः 568 P a seat, residence, abode
+C* सदाः 568 P a seat, residence, abode
+C* शुल्बः 370 NP a string, cor
+C* शुल्बम् 370 P a string, cor
+C* तन्तुः 354 NP a thread, cord, string, line, wire, wa
+C* सम्पुटः 354 NP a hemispherical bowl or anyt
+C* कलशम् 349 NP a water-pot, pitcher, jar, dish, &c., 
+C* स्थालीपाकः 289 P a dish of barley or rice boiled
+C* गर्तः 268 P a high seat, throne , (‘a h
+?C* तल्पः 192 MA rule (| (, ) (√ {tfp}) a couch, bed, sofa, ; ; &c. (ifc. / the s
+C* रशना 176 P (prob. connected with  and  and der
+C* हिरण्यकशिपुः 150 P a golden cushion or seat or clothing
+C* उलूखलः 148 NP a wooden mortar, ; ; ; ; &c
+C* आसन्दी 144 NP a chair or stool (generally made of ba
+C* कम्बलम् 120 NP a woollen blanket or
+C* अम्बरीषः 110 P a frying pan
+C* धिषणा 107 P a sort of Soma-vessel, a cup, goblet, 
+C* कुम्भी 104 P a small jar or pot, earthen cooking ve
+C* रथोपस्थः 102 NP the seat of a ch˚, driving-box (as low
+## kind:insect
+A नागः 2837 P a sn ~( )  Serpentine, forme
+A सर्पः 1059 P creeping, crawling, stealing along, (c ~Serpentine or winding 
+A वल्मीकः 236 P an ant-hill, mole-hill, a hillo ~An ant-hill, a hillock
+A दंशः 162 P see ~Biting, stinging;    T
+A भुजङ्गः 158 P see  and ~A serpent, snake;  {#k
+A गोधा 107 P See s.v ~A leathern fence faste
+A* वृश्चिकः 84 P a scorpion, &c. &c
+A इन्द्रगोपः 62 P or  Ved. having Indra as one's protect
+A जलौका 47 P id
+A कृकलासः 30 P a lizard, chameleon, ; ; &c ~A lizard, chameleon.
+A शतपदी 18 P id
+A कुम्भीरः 16 P a crocodile of the Ganges (the long-no ~A shark.
+A गृहगोधिका 5 P id.
+A चीरी 5 P =
+A वरटा 5 P the seed of Carthamus Tinctorius
+A तैलपायिका 1 P =
+A उपदीका 0 NP |ap A kind of ant. ~A kind of ant.
+## kind:instrument
+?A  पुष्करम् 522 r rule (| (rather fr. {puzka} + {ra} than fr. {puz} + {kar / the
+A उपकरणम् 229 NP &c. See  √ 1. ~Doing service or favou
+A तुरी 9 NP id., and ~Ved. Great strength.
+A* कांस्यतालः 4 NP a cymbal
+A* करतालः 0 NP a musical instrument, a cymbal
+A किन्नरी 0 P 
+A तबला 0 NP 
+A नगाडः 0 NP 
+A नादस्वरम् 0 NP 
+## kind:land
+A सीता 1061 P (less correctly written ; cf. , {s ~A furrow, track or lin
+A वालुका 284 NP sg. and pl. (more commonly written ; o ~Sand, gravel; .  Powde
+A* सिकता 225 P (said to be fr. the above, but prob. f
+A शाद्वलम् 78 NP abounding in fre ~Grassy.  Abounding in 
+A स्थली 75 NP an eminence, tableland (also applied t ~Dry ground, firm land.
+A जाङ्गलम् 46 NP arid, sparingly grown with trees and p ~( )   Rural, picturesq
+A प्रान्तरम् 2 P a long desolate road ~A long, lonesome or so
+A कृष्टभूमिः 0 NP 
+## kind:limb-part
+A तलम् 1839 P surface, level, flat roof (of a h ~A surface;  ; sometime
+A* वत्सः 1495 P (prob. originally,  fr. a lost word {
+A कक्षः 240 P lurking-place, hiding- ~A lurking or hidingpla
+A* कनिष्ठिका 32 NP the little finger , ; &c
+A* करतलम् 0 NP the palm of the hand, ; ; &c
+A* पादतलम् 0 NP sole of the foot
+A पादाङ्गुली 0 NP 
+## kind:measure
+A* पादः 3838 P the foot
+A* चरणः 850 P a foot, ; ; ; &c.
+A परिमाणम् 213 NP measuring, meting out ~Measuring, measure (of
+A* प्रादेशः 205 P the span of the thumb and forefinger (
+A* व्यामः 55 P (prob. for , q.v.; cf. , {sam
+A धरणम् 42 NP bearing, supporting ~( )  Bearing, preservi
+A शतमानम् 33 NP h˚-fold
+A* तोलकः 25 NP a weight of gold or silver (in books =
+A मणः 21 NP or   a partic. measure of grai
+A धनुः 16 P or  2.   a bow ~A bow (perhaps for  q.
+A नल्वः 10 P a furlong, a measure of distance = 400 ~A measure of distance 
+A कलञ्जः 1 P Calamus Rotang ~A bird.  A deer or any
+A सेरः 1 NP used in explaining  |ap A kind of meas ~A kind of measure (Mar
+C* प्रमाणः 1485 NP measure, scale, standard
+C* प्रमाणम् 1485 P measure, scale, standard
+C* चरणम् 850 P a foot, ; ; ; &c.
+C* अङ्घ्रिः 176 P a foot
+## kind:metal
+A धातुः 1548 P layer, stratum ~A constituent or essen
+?B  रसः 10112 A rule (| (ifc. ) the sap or juice of plants, juice of fru / water,
+?B  सूतः 3505 AM rule (| urged, impelled &c. (cf. 3. {sUta}, p. 1241, col / (for 
+?B  नागः 2837 A rule (| (prob. neither fr. {na-ga} nor fr. {nagna}) a sn / (, ) a
+?B  चन्द्रः 1574 A rule (| glittering, shining (as gold), having the brilli / the
+B राः 488 P cl. 1. P.  , to bark, bark at ~{c1c} P. ()  To sound.
+?B  श्वेतम् 91 A rule (| white, dressed, in white, bright (with {pa/rvata / white
+?B  खर्जूरम् 57 A rule (| Phoenix sylvestris, ; ; &c / a scorpion |ap Date-tree. 
+C* तीरः 605 NP tin
+C* रसेन्द्रः 292 NP quicksilver
+## kind:ornament
+A रत्नम् 2494 P a gift, present, goods, wealth, rich ~A gem, jewel, a precio
+A कौस्तुभः 78 P N. of a celebrated jewel (obtained wit ~N. of a celebrated gem
+A कण्ठहारः 0 NP 
+A कण्ठाभरणम् 0 NP an ornament for the neck, necklace
+A नासाभरणम् 0 NP 
+C* कुण्डलः 512 P a ring, ea
+C* रास्ना 168 P a girdle
+C* मुकुटः 146 NP a tiara, diadem, crown (said to be cre
+## kind:place-in-nature
+A क्षेत्रम् 1033 P landed property, land, soil ({kze/t ~A field, ground, soil;
+A काष्ठम् 600 P N. of one of Kubera's attendants ~A piece of wood, espec
+A संगमः 416 NP coming together, meet ~Meeting, union; ; ,  A
+A* वसन्तः 372 P spring (
+A कूपः 344 P a hole, hollow, cave, ; ; &c ~A well;  {#Gawo gfhRAt
+A कुशलः 256 P  ~Right, proper, good, a
+A आवर्तः 248 NP &c. See ~Turning round, winding
+A* वापी 165 P any pond (made by scattering or dammin
+A अनूपः 72 P situated near the water, watery ~, ] Situated near wate
+A* दीर्घिका 40 P an oblong lake or pond
+A दरी 38 P a hole in the ground, cave, ; ; ; &c ~{{Lbody=15226}}
+A* पल्वलम् 37 P a pool, small tank, pond
+A* कच्छः 30 P a bank or any ground bordering on wate
+A तटी 19 NP id
+A कासारः 9 P [ , ] a pond, pool ~A pond, pool, lake;  ;
+A कन्दरः 0 P (√  Comm. on ; , {jalena d ~A cave, a valley;   ; 
+A* तटः 0 NP a slope, declivity, any part
+A वित्तकोषः 0 P 
+A सम्यक् 0 P in one or the same direction, in the s
+## kind:plant-part
+A* रसः 10112 P the sap or juice of plants, juice of f
+A धान्यम् 751 P consisting or made of grain ~Graint corn, rice; (fo
+A* पाषाणः 295 P (ifc. ; according to , Sch. fr. √ ; cf
+A केसरः 242 P the hair ~The mane (as of a lion
+A निर्यासः 127 NP exudation of trees or ~Exudation of trees or 
+A विटपः 73 NP a keeper of catamites ~A branch, bough (of a 
+A प्ररोहः 59 NP germinating, sprouting, growing or sho ~Sprouting, shooting or
+A गुच्छः 17 P a bush, shrub ~A bundle, bunch (in ge
+## kind:poison
+A गरः 145 NP See {aja- ~( )  Swallowing.   Any
+A धत्तूरः 82 P the white thorn-apple, Datura Alba (us ~The white thorn-apple;
+A अहिफेनम् 19 P ‘the saliva or venom of a sna
+A सर्पविषम् 0 NP 
+?B  रसः 10112 A rule (| (ifc. ) the sap or juice of plants, juice of fru / water,
+## kind:priest-or-scholar
+A विप्रः 3246 NP stirred or excited , inspired, wise (s ~A Brāhmaṇa; see the qu
+A* राजर्षिः 349 NP a royal Ṛṣi or saint, Ṛṣi of royal
+A ब्रह्मर्षिः 196 NP N. of a p
+A* देवर्षिः 134 P a Ṛṣi, a saint of the celestial
+A वानप्रस्थः 122 P a Brāhman in the third stage of life ( ~A Brāhmaṇa in the thir
+A पुरोधाः 100 P } |ap A family-priest (particularly th ~A family-priest (parti
+A* याजकः 90 P a sacrificer,  one who offers sacrific
+A वैखानसः 58 NP a Brāhman in the third stage of his li ~( ) Relating to a herm
+A याज्ञिकः 25 P relating or belonging to sacrifice, sa ~( )  Belonging to a sa
+A पौराणिकः 21 P id ~( )   Belonging to the
+A देशिकः 20 P familiar with a place, a guide ~Local, pertaining to a
+A दीक्षितः 17 P consecrated, initiated into (dat. loc. ~Consecrated, initiated
+A यजमानः 9 P sacrificing, worshipping &c ~Sacrificing, worshippi
+A नैयायिकः 7 P knowing the Nyāya philosophy ~A logician, a follower
+A मीमांसकः 5 P as examiner, investigator, prover (cf. ~One who investigates o
+A वैयाकरणः 4 NP relating to grammar, grammatical ~( )  Grammatical.  A g
+A सन्तः 2 NP = ~The two hands opened a
+A* महर्षिः 1 P a great Ṛṣi, any great sage or saint (
+A अर्चकः 0 NP honouring, worshipping ~Worshipping, adoring. 
+A उपदेष्टा 0 P 
+A पूजकः 0 NP honouring, respecting, worshipping, a  ~( )  Honouring, adorin
+A ब्रह्मा 0 P 
+A महात्मा 0 P 
+A वेदान्ती 0 NP 
+A शास्त्री 0 NP 
+B धर्मः 12492 P (rarely g. ; the older form of the is ~Religion the customary
+B भावः 2996 P becoming, being, existing, occurring,  ~Being, existing, exist
+B तीर्थम् 2573 P a passage, way, road, ford, stairs f ~A passage, road, way, 
+B वृद्धिः 1090 P cutting off, abscission ~Growth, increase, augm
+B यज्वा 84 NP worshipping, a worshipper, sacrificer, ~( )  Sacrificing, wors
+B व्रती 67 P observing a vow, engaged in a religiou ~Observing a vow, pract
+B सोमपः 48 NP drinking or entitled to drink Soma-jui
+B वर्णी 7 NP having a partic. colour, coloured ~(At the end of comp.) 
+B धीरः 5 P intelligent, wise, skilful, clever, fa ~Brave, bold, courageou
+B वाचंयमः 3 NP restraining speech or voice, silent, ; ~Holding the tongue, ma
+B अनूचानः 0 NP one so well versed in the Vedas and Ve ~or    One de
+B इज्याशीलः 0 NP |ak yajanaSIlaH
+B छान्दसः 0 NP having the sacred text of the Veda  a ~( )   Vedic, peculiar 
+B मन्त्रव्याख्याकृत् 0 NP |ak mantravyAKyAkart
+B यष्टा 0 P worshipping, a worshipper, ; &c ~A worshipper, sacrific
+B यायजूकः 0 P constantly sacrificing, devout ~A performer of frequen
+B सोमपीथी 0 NP drinking S˚, ; &c |ak somayAjiH
+C* विधिः 3078 P a worshipper, one wh
+C* वेदिः 743 P a wise man, teacher, Paṇḍit
+C* अग्नीत् 239 NP the priest who kindles the fire, ; ; [
+C* अथर्वा 232 P 
+C* ब्राह्मणाच्छंसी 149 NP a
+C* तपस्विनी 107 P a female devotee, poor wretched woman
+## kind:produce
+A बीजम् 2244 P  ~Seed(fig. also), seedc
+A कन्दः 538 P See p. 252, col. 1 ~A bulbous root.  A bul
+A बिल्वम् 378 P Aegle Marmelos ~A species of tree, Aeg
+A मधूकम् 133 NP a bee ~A bee.  N. of a tree. 
+A कपित्थम् 98 P Feroni ~The wood-apple tree.  
+A तिन्दुकम् 45 NP Diospyros embryopteris,  its fruit (yi ~{{Lbody=14663}}
+A आढकी 34 P the pulse Cajanus Indicus Spreng
+A कदली 9 P the plantain tree
+## kind:relative
+A परिवारः 245 NP &c. See ~Train, retinue, attend
+A सपिण्डः 61 NP &c. See s.v ~‘Having the same  or f
+A सोदरः 50 NP born from the same womb, co-uterine, o ~Born from the same wom
+A सहोदरः 22 NP co-uterine, born of the same womb, ; &
+A दौहित्री 6 NP a d˚'s d˚ ~A daughter's daughter.
+A पितृव्यपत्नी 0 NP 
+A* पुत्रवधूः 0 NP a son's wife, daughter-in-law
+A भ्रातृपुत्रः 0 NP a b˚'s son, nephew, (also , g. {kaskAd
+C* पाण्डवः 3671 P a son or descendant of Pāṇḍu or a part
+C* आज्यः 2152 NP a descendant of Aja
+C* दैत्यः 1269 P a son of Diti, a demon, ; &c
+C* राघवः 1137 P a descendant of Raghu patr. of Aja, of
+C* नारायणः 1058 P the son of the origina
+C* आत्रेयः 340 NP a descendant of Atri, , &c
+C* पुत्रकः 329 P a little son, boy, child (often used a
+C* सूतपुत्रः 326 P the son of a ch˚
+C* काकुत्स्थः 271 P a descendant of Kakutstha
+C* शिवा 227 P Śiva's wife  See  below
+C* कैकेयी 195 P the daughter of a prince of the Kekaya
+C* अम्बिका 152 P mother, good woman (as a term
+C* ऐरावतः 134 P a descendant of Irā-vat
+C* अभिजनः 125 P family, race
+?C* कलत्रम् 124 MA rule (| a wife, consort, ; ; &c / the female of an animal |ak 
+C* वनिता 114 P a loved wife, mistress, any woman (als
+C* इन्द्राणी 105 P the wife of Indra, ; ; ; ; &c
+## kind:reptile-or-insect
+A जलौका 47 P id
+## kind:ritual-thing
+A सोमः 5819 P juice, extract,  the juice of the Soma ~N. of a plant, the mos
+A घृतम् 3132 P sprinkled ~Sprinkled.  Illumined.
+A तीर्थम् 2573 P a passage, way, road, ford, stairs f ~A passage, road, way, 
+A पुष्पम् 2385 P a flower, blossom (ifc. , in name ~A flower, blossom.  Th
+A पिण्डः 1090 P any round or roundish mass or heap, a ~( )   Solid ().  Compa
+A श्राद्धम् 805 P faithful, true, loyal, believing ~Faithful, believing.  
+A अग्निहोत्रम् 803 P sacrificing to Agni
+A माला 681 P See col. 3 ~A garland, wreath, cha
+A जपः 485 NP see ~Muttering, whispering.
+A स्तोत्रम् 476 P praise, eulogium, a hymn of praise, od ~Praise, eulogium.  A h
+A स्रक् 399 P turning, twisting, winding (ifc. nom.  ~A chaplet, wreath or g
+A कुङ्कुमम् 250 P saffron (Crocus sativus, the plant and ~Saffron;  (); ; ; ; , 
+A दर्वी 199 P = , a ladle ~A ladle, spoon.  The e
+A तिलकम् 165 P Clerodendrum phlomoides (Symploco ~A species of tree with
+A पाद्यम् 148 P relating or belonging to the foot, ; ( ~Belonging to the foot.
+A आचमनम् 98 P sipping water from the palm of the han ~Rinsing the mouth, sip
+A हवनम् 55 P fire or Agni the go ~Offering an oblation w
+A रुद्राक्षः 21 P Elaeocarpus Ganitrus or its berry (us
+A अक्षताः 0 NP 
+A अर्चना 0 NP 
+A आरती 0 NP 
+A जपमाला 0 NP a rosary used for counting muttered pr
+## kind:ruler-or-officer
+A ईश्वरः 2797 P able to do, capable of (with gen. of V ~( )   Powerful, able, 
+A अधिपतिः 802 P = ~= .  A part of the hea
+A नायकः 244 P a guide, leader, chief, lord, principa ~Guiding, leading, cond
+A सभासद् 68 P an assistant at a meeting
+A* दौवारिकः 38 P door-keeper, warder, porter
+A राजपुत्रः 11 NP a k˚'s son, prince, &c. &c.
+A माण्डलिकः 2 NP relating to a province ~( ) Relating to, or ru
+A गुप्तचरः 0 NP Bala-rāma
+A पट्टमहिषी 0 NP }
+A प्रधानमन्त्री 0 NP 
+A* महामात्यः 0 NP the prime minister of a king
+A राजकुमारी 0 NP 
+C* अधिपः 952 NP a ruler, commander, regent, king
+C* महेश्वरः 928 P a great lord, sovereign, chief, ; &c. 
+C* विराक् 645 NP king of birds
+C* परमेश्वरः 569 P the supreme lord, Supreme Being, God
+C* गान्धारी 279 P a princess of the Gāndhāri
+C* पृथिवीपतिः 246 P a prince, king, ; &c
+C* यज्ञपतिः 186 P lord of s˚ (applied to any one who
+C* दम्पतिः 148 NP the lord of the house (
+C* शचीपतिः 120 P lord of might or help (applied to In
+C* सुरेश्वरः 107 P a lord of the gods
+C* स्वस्तिकः 104 P a kind of bard (who utters words of we
+## kind:sky-thing
+A ग्रहणम् 900 NP ifc. seizing, holding ~Seizing, catching, sei
+A* वृष्टिः 855 NP rain, &c. &c. (ifc. often = a show
+A राशिः 440 P ( also ; once m.c. in ; derivation dou ~A heap, mass, collecti
+A वर्षा 292 P See p. 927, col. 2 ~(Usually  )  The rainy
+A ज्योतिष्कम् 57 NP Premna spinosa ~{{Lbody=14110}}
+A पक्षी 0 P 
+A सप्तर्षयः 0 NP 
+## kind:speech-word
+A पत्रम् 2199 P the wi ~A leaf (of a tree);   
+A सन्धिः 1022 NP containing a conjunction or transition ~Union, junction, conbi
+A स्वरः 827 P &c. See p. 1285 ~Sound, noise.  Voice; 
+A उपदेशः 431 NP pointing out to, reference to, ; ; ; & ~Instruction, teaching,
+A प्रतिज्ञा 360 P P. Ā. , , to admit, own, ackno ~{c9c} A.  To promise, 
+A समासः 206 NP throwing or putting toge ~Aggregation, union, co
+A आदेशः 197 NP advice, instruction, &c.; ; ; ; &c ~An order, command;  ; 
+A व्यञ्जनम् 178 P manifesting, indicating ~Making clear, indicati
+A निन्दा 167 P blame, censure, reproach, reviling, de ~{{Lbody=16760}}
+A नमस्कारः 150 P the exclamation  adoration, homage, ; 
+A कथनम् 146 P telling, talkative ~Telling, talkative.  n
+A उपसर्गः 139 P . See col. 2 ~{{Lbody=8972}}
+A सन्देशः 111 NP communication of intelligence, message ~Information, news, tid
+A विभक्तिः 96 NP separation, partition, division, disti ~Separation, division, 
+A पुस्तकम् 92 NP or a protuberant ornament, boss ~A book, manuscript.
+A* प्रशंसा 91 P praise, commendation, fame, glory (wit
+A आशीः 76 NP See , p. 158, col. 3 ~Milk &c. that is being
+A भाषणम् 60 NP the act of speaking, talking, speech,  ~Speaking, talking, say
+A* जल्पः 27 NP talk, speech, discourse
+A सुभाषितम् 23 P spoken well or eloquently
+A पद्यम् 21 NP relating or belonging to a foot ~Consisting of Padas or
+A गद्यम् 11 NP to be spoken or uttered ~To be spoken or uttere
+A सूक्तिः 6 NP a good or friendly speech, wise saying
+A नमः 2 P pasture-ground
+## kind:spice
+A त्वक् 1361 P cl. 6. , to cover ~{c6c} P. () To cover.
+A लवणम् 826 P saline, salt, briny, brini ~Saline, saltish, briny
+A केसरम् 242 P the hair ~The mane (as of a lion
+A यवानी 57 NP Ptychotis Ajowan, ; &c ~{{Lbody=23719}}
+A अजमोदा 48 P } |ak ajamodA
+A कटुकम् 29 NP sharp, pungent, bitter ~Sharp, pungent.  Impet
+A मेथिका 10 P See next ~A kind of grass.
+A तेजपत्रम् 1 P See
+A दालचीनी 0 NP 
+?B  कृष्णा 587 A rule (| ({A}), a kind of leech / a kind of venomous insect |ak p
+B कुस्तुम्बरु 0 NP N. of one of Kubera's attendants |ak D
+B बल्हीकम् 0 NP |ak hiNguvfkzaniryAs
+B बाह्लीकम् 0 NP } |ak kuNkumam
+## kind:time
+A काष्ठा 175 P a place for running, race-ground, cour ~A quarter or region of
+A लवः 140 P the act of cutting, reaping (of corn ~Plucking, mowing.  Rea
+A घटिका 90 NP a water-jar ~A small water-jar, buc
+A दशकम् 28 NP consisting of 10, having 10 parts ~Consisting of ten, ten
+A वयः 2 P one who weaves, a weaver ~A weaver.
+A सुप्रभातम् 1 P beautifully illuminated by dawn
+A अथ 0 NP an auspicious an |ap     A particle us ~(Ved. )    A particle 
+A शताब्दी 0 NP 
+A शुभरात्रिः 0 NP 
+## kind:tool
+A* पाशः 1123 P a snare, trap, noos
+A यन्त्रम् 961 NP See col. 3 ~That which restrains o
+A मूषा 946 P See below ~A female rat.  A cruci
+A जालम् 848 P watery ~A net, snare.  () A we
+A* नखः 752 P a finger-nail, toe-nail, claw
+A भारः 719 P a burden, load, weight, &c. &c ~A load, burden, weight
+A चमसः 486 P a vesse ~A vessel (can, ladle &
+A* तुला 253 P a balance, weight, ; ; &c. ( or
+A उपकरणम् 229 NP &c. See  √ 1. ~Doing service or favou
+A रज्जुः 212 P (ifc. sometimes ; in earlier language  ~A rope, cord, string. 
+A दर्वी 199 P = , a ladle ~A ladle, spoon.  The e
+A शङ्कुः 194 P fear, terror ~A dart, spear, spike, 
+A* शूर्पम् 137 P a win
+A* मुद्गरः 131 P a hammer, mallet, any hammer
+A भस्त्रा 87 NP a leathern bottle or vessel (used for  ~{{Lbody=22043}}
+A* प्रतोदः 71 P a goad or long whip, &c. &c.
+A सन्दंशः 61 P compression ~A pair of tongs.  Too 
+A* कशा 57 NP a whip, ; ; ; ; &c. (also written
+A कीलः 52 P a sharp piece of wood, stake, pin, peg ~A wedge, a pin;   A la
+A कुद्दालः 21 P id ~{{Lbody=11116}}
+A* कुञ्चिका 14 P a key
+A चालनी 11 P id., , , Sch
+A* तर्कुः 2 NP (; √ 3. , , but cf. , ἄτρακτος
+A खनित्री 0 NP 
+A निःश्रेणिः 0 P } |ak kAzwAdikftAvaroh
+A* बडिशम् 0 P (also written  and ; cf. also {b
+A वेमा 0 P 
+C* पाशम् 1123 NP a snare, trap, noos
+C* नखम् 752 P a finger-nail, toe-nail, claw
+C* नखी 752 P a finger-nail, toe-nail, claw
+C* तन्त्रम् 631 P a loom
+C* अङ्कः 434 P a hook, , &c
+C* क्षुरः 264 P a razor
+C* वादित्रम् 181 P a musical instrument
+C* रशना 176 P (prob. connected with  and  and der
+C* अङ्कुशम् 169 NP a hook, especially an elephant-driver'
+C* शूर्पः 137 P a win
+C* परश्वधः 123 P a hatchet, axe, ; ; &c. (also written 
+C* शाणः 100 NP a whetstone, grinds
+## kind:trade-or-craft
+A गुरुः 3617 P heavy ~()   compar. ; superl.
+A आचार्यः 1265 P a sp ~A teacher or preceptor
+A* सारथिः 582 P a charioteer, driver of a car, coachma
+A* व्याधः 149 P a hunter, one who l
+A सूदः 103 P a well ~Destroying, destructio
+A* कुलालः 53 NP a potter, ; ; &c
+A रथकारः 36 P a ch˚-maker, carriage-builder, wheelwr
+A* कर्मारः 31 P an artisan, mechanic, artificer
+A* कैवर्तः 24 P a fisherman (born of a prostitute by a
+A* शौण्डिकः 19 P a distiller and vendor of spirituous l
+A कौलिकः 9 P belonging to a family or race, ancestr ~( )  ]  Belonging to a
+A तैलिकः 5 P an oil-miller ~An oilman, an oil-grin
+A मणिकारः 4 P a lapidary, jeweller
+A* तुन्नवायः 3 NP a tailor
+A गान्धिकः 1 P a vender of perfumes, perfumer (kind o ~A vendor of perfumes, 
+A दन्तकारः 1 NP an ivory worker
+A कंसकारः 0 P a worker in white copper or brass, bel
+A न्यायाधीशः 0 P 
+A* पादुकाकारः 0 P a shoemaker
+A* रङ्गाजीवः 0 NP a painter o
+A लेपकः 0 P = ~A plasterer, mason, wh
+A* शस्त्रमार्जः 0 P an armourer
+C* विषः 2723 P a servant, attendant
+C* त्वष्टा 484 P a carpenter, maker of carriages
+C* चित्रकः 482 P a painter
+C* धात्री 379 P a nurse, ; &c
+C* दासी 329 P a female servant or slave, ; ; ; &c
+C* उपाध्यायः 236 P a teacher, preceptor (who subsists by 
+C* पालः 224 NP a guard, protector, keeper
+C* तोदः 144 P a driver
+C* लुब्धकः 123 P a hunter, ; &c
+C* संशप्तकः 107 P a soldier or warrior sworn with others
+C* स्वस्तिकः 104 P a kind of bard (who utters words of we
+## kind:tree
+?A  अर्जुनः 2023 Abr rule (| white, clear (the colour of the day, ; of the da / m
+A अर्कः 1709 P Ved. a ray, flash of lightning, &c ~Fit to be worshipped (
+?A  अक्षः 781 Ab rule (| an axle, axis (in this sense also , ) / a wheel, car, ca
+A रक्तचन्दनः 78 NP red sandal
+A अगरुः 66 NP Agallochum, Amyris Agallocha ~Agallochum, Amyris Aga
+A कल्पवृक्षः 40 P =
+A* कदली 9 P the plantain tree
+A अतिमुक्तः 8 P entirely liberated ~Entirely free from wor
+A अमलकः 0 NP 
+A बिभीतकः 0 NP 
+## kind:vegetable
+A* मूलम् 3549 P (or g. ; ifc. ; prob. for 3.
+A कन्दः 538 P See p. 252, col. 1 ~A bulbous root.  A bul
+A कलायः 35 P a sort of pea or pulse, ; &c ~N. of a leguminous see
+A* गृञ्जनम् 16 P a kind of onion or garlic or a small r
+A भिण्डकः 1 NP Abelmoschus Esculentus
+A पालङ्की 0 NP gum olibanum, incense
+## kind:vehicle
+A अश्वः 3640 P ifc. a horse, stall ~A horse; the horses ar
+A* पात्रम् 2528 P a drinking-vessel, goblet, bowl, cup, 
+A गजः 1518 P an elephant, ; &c. ~An elephant;   The num
+A नावः 2 NP a shout of joy or triumph
+A तरणी 1 P = , a boat
+A अग्निरथः 0 NP 
+A डोलिका 0 NP 
+A धूमशकटम् 0 NP 
+A वायुयानम् 0 NP 
+A हस्तियानम् 0 NP 
+C* द्रोणम् 2056 NP a wooden vessel, bucket, trough &c.; a
+C* चरुः 848 P a kind of vessel (in which a parti
+C* अनुपानम् 206 P a fluid vehicle in medicine
+C* उपभृत् 206 P a sacrificial vessel or ladle made of 
+C* धिषणा 107 P a sort of Soma-vessel, a cup, goblet, 
+## kind:vessel
+A दर्वी 199 P = , a ladle ~A ladle, spoon.  The e
+A व्यञ्जनम् 178 P manifesting, indicating ~Making clear, indicati
+A* उदकुम्भः 20 NP a water-jar, a jar with water, ; ; &c
+A मिष्टान्नम् 6 P sweet or savoury food, ; &c
+A कोषः 5 P See ~{{Lbody=11583}}
+A* गडुकः 3 P a water-pot
+A जलपात्रम् 0 NP a vessel for water
+B स्रुक् 549 P (nom. ; prob. connected with √  and ~A sort of wooden ladle
+B जहूः 0 NP |ak yajYapAtram
+C* द्रोणम् 2056 NP a wooden vessel, bucket, trough &c.; a
+C* कपालः 1196 P a cup, jar, dish (used especially
+C* कपालम् 1196 P a cup, jar, dish (used especially
+C* चरुः 848 P a kind of vessel (in which a parti
+C* सम्पुटः 354 NP a hemispherical bowl or anyt
+C* कलशम् 349 NP a water-pot, pitcher, jar, dish, &c., 
+C* स्थालीपाकः 289 P a dish of barley or rice boiled
+C* आधिः 145 P a receptacle
+C* आमाशयः 120 P the receptacle of the undigested food,
+C* अम्बरीषः 110 P a frying pan
+C* धिषणा 107 P a sort of Soma-vessel, a cup, goblet, 
+C* कुम्भी 104 P a small jar or pot, earthen cooking ve
+## kind:water-bird
+A प्लवः 164 P &c. See col. 2 ~Swimming, floating.  J
+A* जलकुक्कुटः 5 NP a water-fowl, and
+## kind:water-creature-or-plant
+A हंसः 754 P a g ~(said to be derived fr
+A बिसम् 144 P a shoot or ~The fibre of a lotus. 
+A शैवलम् 58 NP Blyxa Octandra (a kind of d ~A kind of aquatic plan
+## kind:wealth-kind
+A धर्मः 12492 P (rarely g. ; the older form of the is ~Religion the customary
+A भागः 3425 NP a part, portion, share, allotment, inh ~A part, portion, share
+A अंशः 2408 P (probably fr. √ 1. , perf. , and n ~A share, part, portion
+A दानम् 2407 P the act of giving, ; ; &c ~Giving, granting, teac
+A दक्षिणा 1745 P ‘able to calve and give mil ~On the right or south 
+A वृद्धिः 1090 P cutting off, abscission ~Growth, increase, augm
+A मुद्रा 316 NP See  below ~A seal, an instrument 
+A उपहारः 138 P offering, oblation ~An oblation.  A gift, 
+A दायः 101 P giving, presenting ~A gift, present, donat
+A निक्षेपः 84 P putting down ~Throwing or casting on
+A कुसीदम् 38 NP lazy, inert ~Lazy, slothful.  (also
+A भाटकम् 5 NP = prec |ap } ~{{Lbody=22081}}
+A पारितोषिकम् 1 NP gratifying, satisfactory ~( )  Pleasing, gratify
+A प्रधानाचार्यः 0 P 
+A समीचीनम् 0 P tending in a common direction, going w ~Good, right.  True, co
+## kind:weapon
+A दण्डः 2066 P (= δένδρο-ν -v, hence cognate with  an ~A stick, staff, rod, m
+A मुसलः 306 P a ~A mace, club.  A pestl
+A यष्टिः 199 NP sacrificing, , Sch. ~A stick, staff.  A cud
+A हलम् 83 P a plough (also as a weapon, and as a l ~A plough;   {#ha
+A क्षुरप्रः 72 P sharp-edged like a razor
+A शिरस्त्राणम् 31 NP = prec
+A निषङ्गः 12 P clinging to, attachment ~Attachment, clinging t
+A गोफणा 8 NP a bandage hollowed out to fit the chin
+A ढालः 0 NP see  |ap A shield. ~A shield.
+A भिण्डिपालः 0 NP 
+C* नमः 5090 P bow, obeisance, reverential salutation
+?C* सेना 1090 M rule (| a missile, dart, spear / N. of Indra's wife (or his thund
+C* अङ्कः 434 P a hook, , &c
+C* वर्म 401 P defensive arm
+C* वर्मा 401 NP defensive arm
+C* हनुः 175 P ‘anything which destroys or injures li
+C* अङ्कुशम् 169 NP a hook, especially an elephant-driver'
+## kind:wild-beast
+A* गजः 1518 P an elephant, ; &c.
+A मृगः 1514 P a forest animal or wil ~() A quadruped, an ani
+A* वानरः 1218 P a m
+A खड्गः 663 P a sword, scymitar, ; & ~A sword;   ;
+A* कपिः 620 P an ape, monkey, ; ; ; &c
+A चित्रकः 482 P a painter ~Bright, lovely, agreea
+A महिषः 349 P great, powerful ~A buffalo; (considered
+A हरिणः 138 P fawn-co ~( )   Pale, whitish.  
+A लोमशः 126 P hairy, woolly, shaggy, bristly, covere ~Hairy, woolly, shaggy.
+A* शरभः 112 P a kind of deer or  a fabulous an
+A* मर्कटः 68 P a monkey, ape, &c. &c
+A केसरी 0 P 
+A वन्यगजः 0 NP 
+A हस्ती 0 P 
+## syn:actor
+A कुशीलवः 40 NP = ~A bard, singer; ,  An 
+A अभिनेत्री 0 NP 
+## syn:anger-or-fear
+A शङ्का 252 NP See below ~Doubt, uncertainty.  H
+## syn:arjuna
+A रामः 3758 P (prob.  and in most meanings fr. ~Pleasing, delighting, 
+A पाण्डवः 3671 P a son or descendant of Pāṇḍu or a part ~‘A son or descendant o
+A भारतः 2199 NP descended from Bharata or the Bharatas ~( )  Belonging to or
+A राघवः 1137 P a descendant of Raghu patr. of Aja, of ~A descendant of Raghu,
+A दाशरथिः 98 P a descendant of Daśa-ratha patr. of Rā ~{{Lbody=15397}}
+C* गाण्डीवधन्वा 125 NP Arjuna
+## syn:army
+A दण्डः 2066 P (= δένδρο-ν -v, hence cognate with  an ~A stick, staff, rod, m
+A चक्रम् 1935 P (Ved. rarely ; g. ; fr. √ ?; √ 1 ~The wheel of a carriag
+## syn:arrow
+A अस्त्रम् 2252 P a missile ~A missile; a weapon in
+A तीरः 605 NP tin ~A shore, bank; ,  &c. 
+A शरव्यम् 2 NP capable of wounding or injuring ~A butt or mark (for ar
+B वाजी 831 P swift, spirited, impetuous, heroic, wa ~Swift, quick.  Strong.
+B स्वरुः 83 P a large piece of wood c ~Sunshine.  A part of a
+B पीलुः 64 P a species of tree (Careya Arborea or S ~An arrow.  An atom.  A
+B प्रदरः 54 P See ~Rending, tearing.  () 
+B किंशारुः 6 NP See ~The beard of corn.  A 
+C* पुङ्खः 232 NP the shaft or feathered part of an arro
+## syn:ascetic
+A ऋषिः 5380 P (√ 2.  Comm. on ; {fzati jYAnena saMsA ~An inspired poet or sa
+A साधुः 141 P straight, right ~( or  ; compar. ; supe
+A वानप्रस्थः 122 P a Brāhman in the third stage of life ( ~A Brāhmaṇa in the thir
+A वैखानसः 58 NP a Brāhman in the third stage of his li ~( ) Relating to a herm
+A महात्मा 0 P 
+A संयमी 0 NP 
+B वाचंयमः 3 NP restraining speech or voice, silent, ; ~Holding the tongue, ma
+C* तपस्विनी 107 P a female devotee, poor wretched woman
+## syn:balarama
+A कृष्णः 2809 P black, dark, dark-blue (opposed to , { ~Black, dark, dark-blue
+A वासुदेवः 1106 P See below ~Any descendant of Vasu
+A केशवः 951 P having long or much or handsome hair ~Having much, fine or l
+A माधवः 582 P relating to spring, vernal ~( )   Honey-like sweet
+A गोविन्दः 443 P ‘=  (or fr. Prākṛt gov'-inda
+A गोपालः 113 P a cowherd, ; ; ; &c.
+A मुरारिः 46 P N. of Kṛṣṇa or Viṣṇu ~Author of the Anargha-
+A देवकीनन्दनः 7 P N. of Kṛṣṇa
+A पार्थसारथिः 1 P N. of Kṛṣṇa
+A गिरिधरः 0 P N. of a copyist of the 17th century
+A नन्दनन्दनः 0 P =
+A मुरलीधरः 0 P N. of Kṛṣṇa
+A यशोदानन्दनः 0 P metron. of Kṛṣṇa.
+B कुलम् 3410 P a herd, troop, flock, assemblage, mult ~A race, family;   The 
+## syn:beauty
+A रूपम् 9014 NP (perhaps connected with , ; ifc. ~Form, figure, appearan
+A श्रीः 4488 P cl. 9. P. Ā.  ,  (Gr. also ~{c9c} U. () To cook, d
+A आभा 39 P P.  (Impv. 2. sg. , ; pf. {-baBO ~{c2c} P.  To shine, bl
+A* सुषमा 6 P exquisite beauty, splendour
+A चारुता 0 NP =
+B छाया 790 P σκιά, shade, shadow, a shady place (‘a ~Shade,  shadow (change
+B त्विट् 116 P (cl. 1. , , ; aor.  [cf. ~{c1c} U. () To shine, 
+B अभिख्या 22 P (Subj. 1. 2. 3. sg. ,  and {-Kya/s ~{c2c} P. Ved.  To see,
+C* चेतः 1152 P splendour
+C* द्युम्नम् 169 P splendour, glory, majesty, power, stre
+C* आभासः 136 NP splendour, light
+C* अवभासः 118 NP splendour, lustre, light
+## syn:bed-or-seat
+A* आसन्दी 144 NP a chair or stool (generally made of ba
+A विष्टरः 78 P anything spread out, a handful of rush ~A seat (a stool, chair
+A आसन्दः 0 P N. of Viṣṇu ~Viṣṇu or Vāsudeva.    
+B औशीरम् 1 P made of Uśīra ~The handle of a fan or
+C* गर्तः 268 P a high seat, throne , (‘a h
+C* रथोपस्थः 102 NP the seat of a ch˚, driving-box (as low
+## syn:bee
+B मधुलिहः 0 NP |ak BramaraH
+C* भृङ्गराजः 100 P a species of large bee, the humble b
+## syn:bird
+A खेचरः 181 P moving in the air, flying, ; &c ~See .
+A खचरः 18 P moving in the air, flying
+A गगनेचरः 4 P going in the air
+B पतन् 0 NP flying, falling, descending &c ~( ) Flying, descending
+C* वचा 360 P a kind of talking bird, Turdus Salica 
+C* चक्रवाकः 151 P the Cakra bird (Anas Casarca; the coup
+## syn:birth
+?A  सम्भवः 1104 Ab rule (| &c. See p. 1179, col. 1 / (or {sa/m-Bava}) (ifc. ) bei
+A प्रभवः 462 P &c. See under ~Excellent, distinguish
+B भावः 2996 P becoming, being, existing, occurring,  ~Being, existing, exist
+C* प्रकरणम् 141 NP production, creation
+## syn:blame
+A भर्त्सनम् 9 P threatening, a threat, menace, curse ~Threatening, reviling.
+B घृणा 75 P through heat or sunshine ~Compassion, pity, tend
+B कुः 15 P a pronom. base appearing in ~The earth.  The base o
+## syn:blood
+B कीलालम् 41 P a sweet beverage (also a heavenly drin ~A heavenly drink simil
+## syn:boar-or-buffalo
+B* वाहद्विषत् 1 NP a buffalo
+## syn:body
+A पुरम् 1740 P in comp. for ~Full of, filled with. 
+A क्षेत्रम् 1033 P landed property, land, soil ({kze/t ~A field, ground, soil;
+A शवः 168 P (ifc. ; prob. fr. √ 1. , or  and orig. ~A corpse, dead body;  
+A कुणपः 36 NP [ g. ] a dead body, corpse ~( )  Smelling like a d
+B आत्मा 13568 NP (variously derived fr. , to breathe; , ~The soul, the individu
+B करणम् 1084 P doing, making, effecting, cau ~Making, doing, effecti
+B धाम 900 P dwelling-place, house, abode, domain,  ~A dwelling-place, abod
+B अजिरम् 142 P agile, quick, rapid ~Quick, swift ()   A so
+?B  उत्सेधः 128 A rule (| height, elevation, altitude / thickness, bigness, ; ; ;
+C* यजुर्वेदः 101 P the collective body of s
+## syn:bow
+A खड्गः 663 P a sword, scymitar, ; & ~A sword;   ;
+A असिः 493 P a sword, scimitar, knife (used for ~A sword.  A knife used
+A गाण्डीवम् 240 P = ~{{Lbody=12451}}
+A शार्ङ्गम् 81 P made of horn, horny, corneous ~( strictly)  Made of h
+A पिनाकम् 62 P a staff or bow,  the staff or bow of R ~The bow of Śiva.  A tr
+A कृपाणः 33 P a sword ~A sword;   ; {#kfpaRas
+## syn:brahma
+A विष्टरश्रवाः 6 P or  N. of Viṣṇu-Kṛṣṇa
+A* कमलयोनिः 4 NP N. of Brahmā
+A सरोजयोनिः 0 NP 
+B आत्मा 13568 NP (variously derived fr. , to breathe; , ~The soul, the individu
+B कः 110 P the first consonant of the alphabet, a ~The first consonant of
+B विश्वसृट् 47 NP all-creatin
+B रजोमूर्ती 0 NP |ak brahmA
+## syn:cave-or-hole
+A गर्तः 268 P a high seat, throne , (‘a h ~A hollow, hole, cave; 
+A* दरी 38 P a hole in the ground, cave, ; ; ; &c
+B अन्तरम् 1880 P being in the interior, interior ~Being in the inside, i
+B अवधिः 109 P attention ~Application, attention
+C* गजपुटः 233 NP a small hole in the ground for a fire 
+C* चात्वालः 215 NP a hole in the ground for constructin
+C* चात्वालम् 215 NP a hole in the ground for constructin
+## syn:charioteer
+B सादी 145 P any one sitting or riding on ~Sitting down.  Exhaust
+B क्षन्त्रा 0 NP |ak sAraTiH
+## syn:child
+A* कुमारी 357 P a young girl, one from ten to twelve y
+B गर्भः 2770 P  ~The womb, the belly;  
+B अनुबन्धः 240 P binding, connection, attachment ~Binding or fastening o
+C* बाला 163 P a female child, girl, young woman (esp
+C* कुमारकः 132 P a little boy, boy, youth, ; ; ; &c
+## syn:cloth
+B नेत्रम् 1251 P a leader, guide (with gen. ; mostly if ~Leading, conducting.  
+B वासम् 811 NP perfuming, perfume ~Perfume.  Living, dwel
+## syn:cloud
+B अब्दः 371 P giving water ~Giving water.   A c
+## syn:cow-or-bull
+A वत्सः 1495 P (prob. originally,  fr. a lost word { ~A calf, the young of a
+A बलदः 3 P a partic. form of Agni
+A गावः 0 NP 
+A शाक्करः 0 NP See , col. 3 |ap An ox. ~An ox.
+B इडा 659 P (not to be confounded with the inst. c ~The earth;   Speech.  
+B इला 60 P (closely connected with  and , qq.v. ~{{Lbody=7322}}
+B* बहुला 12 P a cow
+C* दक्षिणा 1745 P ‘able to calve and give mil
+C* भद्रा 139 P a cow
+C* कपिला 125 P a brown cow, ; &c
+## syn:cowherd
+A गोरक्षः 12 P id
+A गोधुक् 0 NP |ak gopAlaH
+B गोविन्दः 443 P ‘=  (or fr. Prākṛt gov'-inda
+## syn:crow-or-owl
+B बलः 8036 P power, strength, might, vigo ~Strength, power, might
+B द्रोणः 2056 P a wooden vessel, bucket, trough &c.; a ~A lake 400 poles long.
+## syn:cuckoo
+A मयूरः 255 P a peacock, ; ; &c ~A peacock;   ;   {
+?A  ताम्राक्षः 4 b rule (| = {˚mra-netra}, ; (ifc.) / a crow
+A शिखी 3 P a kind of magic
+A केकी 0 P 
+A बर्ही 0 P 
+## syn:darkness-or-day
+A* तिथिः 208 P a lunar day (30th part of a whole luna
+C* पौर्णमासी 377 P a day or night of f˚ m˚
+C* चतुर्दशी 215 P the 14th day in a lunar fortnigh
+C* अष्टमी 187 P the eighth day  in
+C* द्वादशी 137 P the 12th day of th
+C* एकादशी 119 P the eleventh day of a fortnight (on wh
+## syn:daughter
+B सूनूः 0 NP |ap A daughter. |ak putrI ~A daughter.
+C* कैकेयी 195 P the daughter of a prince of the Kekaya
+## syn:dawn
+A प्रातःकालः 4 P morning time, early m˚, daybreak
+A अरुणोदयः 3 NP break of day, dawn
+A ब्राह्ममुहूर्तः 1 NP a partic. period of the day (that incl
+A सुप्रभातम् 1 P beautifully illuminated by dawn
+A उषःकालः 0 NP 
+A प्रातः 0 P id
+## syn:death-or-killing
+A संस्थानम् 230 P standing together ~A collection, heap, qu
+A प्रमीतिः 0 NP ruin, destruction |ap Death, destructi ~Death, destruction, de
+B साधनम् 620 P leading straight to a goal, guiding we ~( )  Accomplishing, ef
+C* संक्षयः 251 P complete destruction or consumption, w
+C* ब्रह्महत्या 190 NP murder of a Brāhman (or any crime equa
+C* असंभवः 108 NP destruction
+C* कदनम् 107 P destruction, killing, slaughter, ; ; &
+## syn:deceit
+A माया 1747 P See below ~Deceit, fraud, trick, 
+A छद्म 0 NP in comp. for  |ak kapawaH
+A वञ्चना 0 NP lost labour or time ~{{Lbody=24882}}
+B गह्वरम् 60 P deep, impervious, impenetrable ~( or  ). Deep, impervi
+B निह्नवः 20 P begging pardon, making amends or repar ~Denial, concealment of
+B छद्मम् 0 NP in comp. for  |ak kapawaH
+C* व्याजम् 128 NP (rarely ifc. ; fr. , to smear over; cf
+## syn:demon
+A* पलाशः 350 P a Rākṣasa
+A यातुः 56 NP one who goes, a traveller ~A traveller, a wayfare
+A* देवारिः 2 NP an Asura
+C* दासः 405 P fiend, demon
+## syn:desire
+A रुचिः 389 P light, lustre, splendour, beauty, &c ~Light, lustre, splendo
+A अभिलाषा 0 NP 
+A शुभाशयः 0 NP of virtuous disposition
+A शुभाशयाः 0 NP 
+B छन्दः 2221 P see ~Wish, desire, fancy, w
+B श्रद्धा 624 P see below ~{c3c} U. To confide, b
+B प्रतियत्नः 3 P care bestowed upon anything, effort, e ~Troubling about.  Acti
+C* कान्तिः 419 P desire, wish
+C* शुश्रूषा 218 P desire or wish to hear
+C* वेनः 113 P yearning, longing, eager, anxious, lov
+C* वेनम् 113 NP yearning, longing, eager, anxious, lov
+## syn:dust-or-mud
+A* मलम् 1210 P dir
+A मृत्तिका 301 P earth, clay, loam, &c. &c. ~Clay, earth;  Fresh ea
+A कलिलम् 9 NP mixed with ~Covered with, full of.
+A* चिखल्लम् 1 NP mud, mire, , Sch
+B परागः 25 P the pollen of a flower ~The pollen of a flower
+C* मलः 1210 P dir
+## syn:earth
+A जगत् 2378 P moving, movable, lo ~( )  Moving, moveable;
+B भूतम् 4688 P become, been, gone, past , &c. &c ~Become, being, existin
+B इडा 659 P (not to be confounded with the inst. c ~The earth;   Speech.  
+B रोदः 232 P See p. 889, cols. 1, 2 ~(in dual),   Heaven an
+B रोदसी 133 P See p. 889, cols. 1, 2
+B इरा 70 P (closely allied to  and {iL ~The earth.  Speech.  T
+C* कङ्कुष्ठः 101 NP a medicinal earth (described as of two
+## syn:elephant
+A* गजराजः 0 NP a noble elephant
+A नागेन्द्रः 0 NP serpent-chief
+A वारणेन्द्रः 0 NP a large and excellent elephant
+B पीलुः 64 P a species of tree (Careya Arborea or S ~An arrow.  An atom.  A
+B वासिता 0 P See ~See .
+## syn:epic-hero
+A कर्णः 3261 P the ear, ; ; ; ({a/pi ~Ved.  Having long ears
+A युधिष्ठिरः 2696 P N. of ~‘Firm in battle’, N. o
+A भीष्मः 2347 P terrible, dreadful, &c. &c ~Terrible, dreadful, fr
+A भीमः 1571 P fearful, terrific, terrible, awful, fo ~Fearful, terrific, ter
+A भीमसेनः 1305 P N. of a
+A हनुमान् 531 P &c. See below ~N. of a powerful monke
+## syn:eye-or-ear
+A अक्ष 781 P an axle, axis ~An axis, axle, pivot; 
+A राधेयः 275 P metr. of Karṇa ~An epithet of Karṇa.
+A अरित्रम् 14 NP propelling, driving ~Ved.  Propelling, urgi
+?A  सुशाकः 3 r rule (| ‘good herb’, N. of various plants (Abelmoschus E / = next
+A सूततनयः 3 NP 
+A राधासुतः 2 NP =
+A कर्णपुटः 0 NP the auditory passage of the ear
+A कर्णशष्कुली 0 NP id
+A घटोत्कचान्तकः 0 P Karṇa
+A चम्पाधिपः 0 NP a prince of Campā =
+A राधातनयः 0 NP N. of Karṇa
+A श्रोत्रेन्द्रियम् 0 NP the sense or organ of hearing
+A सूतपुत्रकः 0 NP N. of Karṇa
+## syn:fire
+A ज्वाला 290 P id ~A blaze, flame, illumi
+A शिखी 224 P having a tuft or lock of hair on the t ~Pointed.  Crested, tuf
+B वसुः 1973 P excellent, good, ben ~Sweet.  Dry.  Ved. Wea
+B त्रेता 219 P and triad, triplet ~A triad, triplet.  The
+B विरोचनः 81 P shining upon, brightening, illuminatin ~The sun.  The moon.  F
+?B  तमोनुत् 1 A rule (| dispersing darkness / light |ak agniH
+B तमोपहः 0 P removing darkness
+C* दक्षिणाग्निः 125 P the southern fire of the altar (= {anv
+C* शुष्मः 117 P fire, flame
+C* शुष्मम् 117 P fire, flame
+## syn:fish-or-frog
+A मकरः 221 P a kind of sea-monster (sometimes confo ~A kind of sea-animal, 
+A जलचरः 19 P an aquatic animal
+A शफरः 13 P (ifc. ; also written  and said to be c ~( )  A kind of small g
+A शकुली 0 P See below ~{{Lbody=27525}}
+B हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+B अनिमिषः 5 P not winking, looking steadily, vigilan ~Ved. Without winking, 
+## syn:fisherman
+A मत्स्यबन्धः 6 NP fish-catcher, a fisherman
+A मत्स्यजीवी 0 NP 
+## syn:food
+A भोज्यम् 207 NP See p. 767 ~.   To be eaten.  To b
+A पक्वान्नम् 0 P cooked or dressed food, ; &c
+C* अन्नाद्यम् 717 NP food in general, proper food
+C* पुष्यम् 165 NP nourishment
+## syn:forest-or-garden
+A काष्ठम् 600 P N. of one of Kubera's attendants ~A piece of wood, espec
+A निष्कुटः 18 P a pleasure-grove near a house (also {- ~A pleasure-grove near 
+B सत्रम् 434 P incorrect for ~(usually written )  A 
+?B  दवः 31 AA rule (| (√ 2. {du}) a wood on fire / fire, , Sch |ap A wood, forest
+## syn:friend-or-enemy
+?A  प्रतिपक्षः 56 b rule (| the opposite side, hostile party, opposition, ;  / an
+A सहचरः 32 NP going with, accompanying, associating 
+A द्वेषी 0 NP 
+B वृत्रः 919 P or  ‘coverer, inv ~N. of a demon killed b
+B भ्रातृव्यः 666 NP a father's brother's son, cousin ~A brother's son, nephe
+B* अमित्रम् 602 NP an e
+B द्वेषणः 5 NP hating, disliking ~Hating, disliking.  An
+C* अर्यमा 328 P a bosom friend, play-fellow, companion
+## syn:ganesha
+A कुमारः 1219 P (fr. 1.  + , √  ? ~A son, boy; a youth;  
+A स्कन्दः 298 P anything which jumps or hops (in ~Leaping.  Quicksilver.
+A गुहः 124 P N. of ~An epithet of Kārtikey
+A सुब्रह्मण्यः 104 P very kind or dear to Brāhmans
+A कार्तिकेयः 69 P N. of a son of Śiva and Pārvatī (popul ~N. of Skanda (so calle
+A षण्मुखः 57 P having six mouths or faces
+A षडाननः 12 P six mouths or six faces
+A मुरुगः 0 NP 
+A मूषकवाहनः 0 NP 
+A विघ्नहर्ता 0 NP 
+A शरवणभवः 0 P N. of Kār
+## syn:ganga
+A देवापगा 0 NP 
+## syn:garuda
+B अहिभुजः 0 NP |ak garuqaH
+## syn:gift
+A पारितोषिकम् 1 NP gratifying, satisfactory ~( )  Pleasing, gratify
+B सातिः 138 NP gaining, obtaining, acquisition, winni ~Giving, a gift, donati
+B निर्यातनम् 11 P giving back, returning, restoring, del ~Returning, restoring, 
+## syn:goat-or-sheep
+A अविः 251 P favourable, kindly disposed ~Ved.  Favourable, kind
+A छगलः 16 NP id ~A goat.  N. of the sag
+## syn:god
+A अनिमिषः 5 P not winking, looking steadily, vigilan ~Ved. Without winking, 
+B विवस्वान् 234 P shining forth, diffusing light, matuti ~The sun;   , ; ,  N. o
+B ऋभवः 2 NP |ak devaH
+B निर्जराः 0 NP |ak devaH
+C* मरुत् 1456 P (prob. the ; cf. {marI
+## syn:gold
+B चन्द्रः 1574 P glittering, shining , having the brill ~Ved.  Glittering, brig
+B राः 488 P cl. 1. P.  , to bark, bark at ~{c1c} P. ()  To sound.
+B रजतम् 366 P whitish, silver-coloured, silvery ({˚t ~Silvery, made of silve
+B भूरिः 14 P much, many, abundant, frequent, numero ~Much, abundant, numero
+## syn:hand-or-foot
+A पदम् 3654 P a step, pace, stride ~A foot (said to be  al
+A बाहुः 3410 P (fr. √ , ; for 2.  See col ~The arm;   ; so {
+A भुजः 993 P the arm, ; &c. (, the b ~The arm;  {#rakzati mO
+A पत् 0 NP cl. 4. Ā.  , to be master, reign, ru ~{vI.v} {c1c} P. ()  To
+## syn:head-or-hair
+A कपालम् 1196 P a cup, jar, dish (used especially ~The skull, skull-bone;
+A अलकः 87 P a curl, lock, &c ~A curl, lock of hair, 
+B अस्रः 611 P throwing ~A corner, an angle.  H
+C* वारः 1180 P the hair of any a
+C* वालः 177 NP (later form of 1. ; also written , q
+## syn:horse
+A हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+?A  अत्यः 76 r rule (| (2, 3) {as}, a courser, steed / rapid, swift |ap A courser
+## syn:house
+A वसतिः 158 P staying , dwelling, abiding, s ~Dwelling, residing, ab
+?A  आवसथः 133 Abr rule (| () dwelling-place, abode, habitation, night's lo / a dw
+A धर्मशाला 0 P court of justice, tribunal
+B गृहः 3861 NP an assistant, servant ~A house, dwelling, hab
+B कुलम् 3410 P a herd, troop, flock, assemblage, mult ~A race, family;   The 
+B क्षयः 2531 P See √ 1. 2. and 4. ~See under .
+B पुरम् 1740 P in comp. for ~Full of, filled with. 
+## syn:hunter
+A किरातः 115 P N. of a degraded mountain-tribe (inhab ~N. of a degraded mount
+A शबरः 110 NP vari ~A mountaineer, barbari
+A आखेटकः 8 P = ~Hunting, frightening (
+A जालिकः 5 P deceptive ~A fisherman.  A fowler
+## syn:indra
+A हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+A ऐरावतवाहनः 0 NP 
+A बलारिः 0 NP id.
+?B  कौशिकः 635 A rule (| ‘having paws’, an owl, ; ; &c / an ichneumon |ap ( )   I
+?B  पर्जन्यः 355 A rule (| (√ {pfc}, or {pfj} ?) a rain-cloud, cloud, &c. & / rai
+B स्वाराट् 1 NP = ~An epithet of Indra.
+## syn:insult
+A तिरस्कारः 17 P placing aside, concealment ~,   Contempt, disrespe
+A धिक्कारः 5 P reproach, contempt, scoffing ~Reproach, contempt, di
+A अपमाननम् 0 NP 
+A अवहेलना 0 NP |ap } ~{{Lbody=4943}}
+A निरादरः 0 NP showing no respect, disrespectful
+## syn:joy-or-sorrow
+A आर्तिः 617 NP painful occurrence, pain, injury, misc ~Distress, affliction, 
+B भोगः 1169 P any winding or curve, coil (of a se ~Eating, consuming.  En
+B अघम् 308 P bad, dangerous ~Bad, sinful, evil, wic
+B अत्ययः 212 P See s.v ~() Passing away, lapse
+B व्यलीकम् 36 P very false or untruthful, lying, hypoc ~False, untrue.  Offens
+B अर्तिः 34 P = , pain ~Pain, sorrow, grief;  
+B प्रगाढम् 0 P &c. See  below ~A strophe, a combinati
+B भेद्यगामी 0 NP |ak duHKam
+C* रणः 2658 P delight, pleasure, gladness, joy
+C* आरामः 203 P delight, pleasure
+## syn:kama
+A पुष्पबाणः 4 NP the god of love
+## syn:kartikeya
+A विनायकः 93 P &c. See under ~A remover (of obstacle
+A गणेशः 76 P N. of the god of wisdom and of ob
+A गणपतिः 48 P the leader of a c
+A गजाननः 23 P =
+A लम्बोदरः 13 P having a large or protuberant belly, p
+A हेरम्बः 7 P N. of Gaṇeśa, ; &c. ~N. of Gaṇeśa.  A buffa
+A विघ्नेश्वरः 6 P =
+A एकदन्तः 5 P N. of Gaṇeśa
+A विघ्नराजः 3 P id
+A मुरुगः 0 NP 
+## syn:king
+A* अधिपः 952 NP a ruler, commander, regent, king
+A दूतः 754 P a messenger ~A messenger, an envoy,
+A अमात्यः 645 P inmate of the sam ~(, Vārt.)  One living 
+A राजन्यः 485 P kingly, princely, royal, &c. &c ~Royal, kingly.   A man
+A जनाधिपः 191 NP =
+?A  भूभृत् 112 Abr rule (| ‘earth-supporter’, a mountain, ; ; &c / a term for the
+A मूर्धाभिषिक्तः 46 P having the head sprinkled, anointed, c
+?A  अवनीपतिः 21 r rule (| = {avani-p˚} above / = {avani-p˚} above
+A प्रजापालः 19 P N. of Kṛṣṇa
+A राजपुत्रः 11 NP a k˚'s son, prince, &c. &c.
+A* पृथ्वीपतिः 10 P a prince, king, sovereign
+A धरणीपतिः 0 NP 
+A* मनुजेन्द्रः 0 NP a prince, king, (
+A महीशः 0 NP 
+A राजकुमारः 0 P a king's son, prince
+B सुतः 3830 P impelled, urged ~Poured out.  Extracted
+B हालः 0 P = , a plough ~A plough.  N. of Balar
+C* विराक् 645 NP king of birds
+## syn:krishna
+A हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+A सङ्कर्षणः 135 P drawing out, extraction ~The act of drawing tog
+A बलभद्रः 71 P strong, powerful
+A रौहिणेयः 67 P a calf ~A calf.  N. of Balarām
+A श्यामः 23 P black, dark- ~Black, dark-blue, dark
+A हलधरः 16 P N. of Bala-rāma (as carrying a
+A कन्हैया 0 NP 
+A द्वारकाधीशः 0 NP 
+A बलरामः 0 P N. of the elder brother of Kṛṣṇa and t
+A राधावल्लभः 0 NP N. of a man
+## syn:kubera-or-varuna
+A कालः 8383 P black, of a dark colour, dark-blue, ;  ~( )  Black, of a dark 
+A यमः 1966 P a rein, curb, bridle ~Twin, twinborn.  Coupl
+A धर्मराजः 597 P a just or righteous king
+A अन्तकः 415 P border, boundary ~Causing death, making 
+A वैवस्वतः 219 P coming from or belonging to the sun ~N. of the seventh Manu
+A कृतान्तः 116 P causing an end, bringing to an end, le
+A शमनः 88 P calming, tranquillizing, soothing, all ~Quelling, allaying, su
+A अपाम्पतिः 9 P the ocean N. of Varuṇa
+A यमराजः 2 P id
+A समवर्ती 0 P 
+B पुण्यम् 643 P (perhaps fr. √ 2. , according to from  ~Holy, sacred, pure;  ;
+B जम्बुकः 93 P a jackal, ; ; &c ~( )  A jackal.  A low 
+## syn:lakshmi
+A सरस्वती 1015 P see s.v ~N. of the goddess of s
+A वाणी 196 P See below ~Speech, words, languag
+A शारदा 12 P see below
+?A  चञ्चला 2 b rule (| lightning / a river |ak taqit
+A पद्मवासा 1 NP =
+A समुद्रतनया 0 NP 
+B क्षीरसागरकन्यका 1 NP |ak lakzmI
+C* ता 6037 P Lakṣmī
+## syn:leaf-or-flower
+B प्रसवः 546 P See  √ 3.  and  √ 1. 2. ~Begetting, generation,
+B पीलुः 64 P a species of tree (Careya Arborea or S ~An arrow.  An atom.  A
+## syn:liberation
+B अक्षरम् 1747 P imperishable ~Imperishable, indestru
+## syn:lion
+A केशरी 0 NP 
+B मृगदृष्टिः 1 NP |ak siMhaH
+B* मृगद्विट् 1 NP a lion
+B मृगारिपुः 1 NP |ak siMhaH
+## syn:lotus
+A कोकनदम् 16 P N. of a people ~]  The red lotus; {#ki
+A कञ्जम् 10 P the hair ~The hair.  N. of Brahm
+A* शतदलम् 0 NP a lotus-flower
+C* नीलोत्पलम् 118 P a blue lotus, Nymphaea Cyanea, ; &c
+## syn:love
+A भक्तिः 1500 P distribution, partition, separation, ; ~Separation, partition,
+A रागः 1252 P the act of colouring or dyeing (cf. ~() Colouring, dyeing, 
+?A  प्रणयः 214 Ab rule (| &c. See {pra-RI} / a leader, ({jyotizAm}, ) |ap Espousi
+A* वात्सल्यम् 30 NP affection or tenderness
+## syn:merchant-or-farmer
+A हलधरः 16 P N. of Bala-rāma (as carrying a
+A वणिजः 3 P = , a merchant, trader ~A merchant, trader.  T
+A क्षेत्रजीवः 0 NP 
+B* कीनाशः 34 P a cultivator of the soil, ; ; &c
+B क्रयविक्रयकः 0 NP |ak vaRik
+## syn:milk-or-honey
+## syn:mind
+B आत्मा 13568 NP (variously derived fr. , to breathe; , ~The soul, the individu
+B संज्ञा 1392 P P. Ā. , ,  to agree togeth ~{c9c} A.  To know, und
+B प्रधानम् 743 P a chief thing or person, the most impo ~Chief, principal, pree
+C* सुमतिः 208 P good mind or disposition, benevolence,
+## syn:minister-or-envoy
+A चारः 276 P = , a spy ~Going, walking, gait, 
+A प्रणिधिः 64 P watching, observing, spying ~Observing, spying out.
+## syn:monkey
+A हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+A हनुमान् 531 P &c. See below ~N. of a powerful monke
+?A  शालावृकः 21 Ar rule (| ‘h˚-wolf’, a dog, cat, jackal &c., (cf. {sAlAvfk / ‘h˚
+## syn:moon
+A तारापतिः 12 P =
+A चन्द्रमा 3 P N. of a river
+A उडुराजः 0 NP 
+A निशाकान्तः 0 NP N. of the moon
+A रजनीशः 0 NP =
+B राजा 19993 P (ifc. mostly , esp. in Tat-puruṣas; ;  ~A king, ruler, prince,
+B हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+B विरोचनः 81 P shining upon, brightening, illuminatin ~The sun.  The moon.  F
+B तमोनुत् 1 P dispersing darkness
+B तमोपहः 0 P removing darkness
+C* पूर्णमासः 204 NP full moon
+## syn:mother
+A मातृका 93 NP See next
+## syn:mountain
+A शृङ्गी 57 P see s.v ~Gold used for ornament
+A धरणीधरः 44 P bearing or sustaining the earth
+A शैलेन्द्रः 35 NP the chief or lord of m˚ (esp. as N. of
+A हिमालयः 33 P the Himālaya range of mountains
+?A  अगः 14 Abr rule (| a snake [in this sense perhaps rather {a-ga}] / the sun |a
+A पर्वतराजः 7 P id
+A* कुधरः 1 NP a mountain
+A कुभृत् 0 P = ~A mountain or a king.
+B अविः 251 P favourable, kindly disposed ~Ved.  Favourable, kind
+C* वल्मीकः 236 P an ant-hill, mole-hill, a hillo
+C* वल्मीकम् 236 P an ant-hill, mole-hill, a hillo
+C* उपलः 190 P a rock, stone, ; ; &c
+C* दृषत् 106 P a rock, large stone, mill-stone, esp.
+## syn:multitude
+A* कुलम् 3410 P a herd, troop, flock, assemblage, mult
+A जालम् 848 P watery ~A net, snare.  () A we
+A सङ्ख्या 689 NP P. , to reckon or count up, sum up, en ~{c2c} P.  To count, en
+A* यूथम् 226 P a h
+A उत्करः 189 P &c. See ~See under .
+?A  कलापः 138 b rule (| ({kalApa}, fr. √ {Ap}) ‘that which holds single  / a bund
+B ग्रामः 1174 P an inhabited place, village, hamlet, , ~A village, hamlet;   ;
+B* पूगः 134 P any assemblage or combinati
+B वार्धकम् 26 P an old man ~Old age; {#kimityapAsy
+B* संस्त्यायः 0 P assemblage, collection, multitude
+B सन्नयः 0 P |ak paScAdavasTAyiba
+C* पूगम् 134 NP any assemblage or combinati
+## syn:night
+A रात्रः 1514 NP . See below
+A रात्री 0 NP in comp |ap } ~{{Lbody=24106}}
+A शुभरात्रिः 0 NP 
+B वसतिः 158 P staying , dwelling, abiding, s ~Dwelling, residing, ab
+B श्यामा 158 P a woman with peculiar marks or charact ~Night, particularly a 
+C* अमावास्या 294 P (scil. ; fr. √ 5. , ‘to
+C* ज्योत्स्ना 117 P a moonlight night
+## syn:ocean
+A क्षीरसागरः 10 NP =
+A जलराशिः 0 NP any running water
+A वाराशिः 0 NP 
+## syn:parvati
+A* नगनन्दिनी 0 NP N. of Durgā
+B वृषाकपायी 1 P the wife of Vṛṣā-kapi , (by the Comm. ~An epithet of Lakṣmī. 
+## syn:path
+A इतः 0 NP ifc. gone ~Gone to;   Returned.  
+B सहाः 916 P powerful, mighty, victorious ~The month called Mārga
+B* व्रजः 342 P a way, road
+B वीवधः 15 P } ~A yoke for carrying bu
+B विवधः 7 P a should ~A yoke for carrying bu
+C* सारः 950 P course, motion
+C* दुरितम् 181 P bad course, difficulty, danger, disc
+C* अवनिः 125 P course, bed of a river
+## syn:peacock
+A कोकिलः 161 P the Kokila or Koïl (black o ~The (Indian or black) 
+A पिकः 23 P the Indian cuckoo, Cuculus Indicus, ;  ~The(Indian) cuckoo;   
+A चन्द्रकी 0 NP 
+A भुजगभुक् 0 NP 
+B अहिभुजः 0 NP |ak garuqaH
+## syn:person
+A लोकः 13745 P (connected with ; in the oldest texts  ~The world, a division 
+A साधुः 141 P straight, right ~( or  ; compar. ; supe
+?A  चर्षणिः 136 r rule (| (√ {kfz}), ‘cultivating’, active, agile, swift / () |ap
+A वृद्धः 127 NP cut, cut off, destroyed ~(compar.  or , superl.
+A मनुष्यकः 0 NP 
+A युवकः 0 P See col. 3
+A युवा 0 NP in comp. for 1.
+A साक्षात् 0 P with the eyes, with one' ~In the presence of, be
+B विट् 1620 P } ~{c6c} P. (, )  To ente
+B क्षेत्रज्ञः 197 P knowing localities
+B धवः 74 P Grislea Tomentosa or Anogeissus Latifo ~Shaking, trembling.  A
+B पुमाम्सः 0 NP |ak puruzaH
+C* वेदिः 743 P a wise man, teacher, Paṇḍit
+C* सूरिः 226 P a learned man, sage (often ifc. after 
+C* व्रात्यः 106 NP a man of the mendicant or vagrant clas
+C* दुर्जनः 100 P a bad man, villain, scoundrel, ; &c
+## syn:play
+A कौतुकम् 212 P curiosity, interest in anything, vehem ~Desire, curiosity, wis
+A विलासः 171 NP shining forth, appearance, manifestati ~Sport, play, pastime. 
+A परिहासः 52 NP jesting, joking, laughing at, ridiculi ~Joking, jesting, jest,
+?A  खेलनम् 1 b rule (| moving to and fro, shaking / quivering motion (of the eyes
+B देवनम् 30 P lamentation, wailing, grief, sorrow ~A die.   Beauty, splen
+## syn:praise
+A कीर्तनम् 103 P mentioning, repeating, saying, telling ~Telling, narrating.  P
+A श्लाघा 26 P vaunt, boasting ~Praise, eulogy, commen
+A वर्णनम् 0 NP the act of painting, colouring &c. del ~Painting.  Description
+B वर्णः 3646 P  ~A colour, hue;   A pai
+C* प्रस्तावः 123 P introductory eulogy, the introduction 
+## syn:pride
+A मानः 745 P See p. 809, col. 3 ~Respect, honour, regar
+A दम्भः 125 P deceit, fraud, feigning, hypocrisy, ;  ~Deceit, fraud, tricker
+B आमोदः 92 P gladdening, cheering up ~Gladdening, cheering u
+B चित्तोद्रेकः 1 NP |ak madaH
+## syn:rama
+A पार्थः 2420 P patr. of Tānva ~A metronymic of Yudhiṣ
+A अर्जुनः 2023 P white, clear (the colour of the day, ; ~( ).  White, clear, br
+A कौन्तेयः 691 P metron. fr. Kuntī, N. of Yudhiṣṭhira,  ~‘Son of Kuntī’, an epi
+A जिष्णुः 147 P victorious, triumphant, winning ~Victorious, triumphant
+A फाल्गुनः 83 P relating to the Nakṣatra Phalgunī ~N. of a Hindu month (c
+A कोदण्डपाणिः 0 NP 
+A कौसल्येयः 0 NP metron. fr. , N. of Rāma-candra
+A रघुकुलतिलकः 0 NP 
+## syn:ravana
+A पौलस्त्यः 54 P relating to or descended from Pulasti  ~An epithet of Rāvaṇa; 
+A* रक्षोनाथः 0 NP N. of Rāvaṇa
+A राक्षसराजः 0 NP 
+## syn:ray-or-light
+A धाम 900 P dwelling-place, house, abode, domain,  ~A dwelling-place, abod
+A विद्युद्दीपः 0 P 
+B पादः 3838 P the foot ~The foot (whether of m
+B हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+B शिखा 451 P see below ~A lock of hair left on
+B महः 214 P greatness, might, power, glory (instr. ~{{Lbody=22859}}
+B हायनः 70 P quitting, leaving ~A year.   A kind of ri
+B वर्चः 1 P N. of an ancient sage
+C* चेतः 1152 P splendour
+C* उषाः 608 P (nom. pl.  and ; instr. pl. {u
+C* वस्तुः 544 NP becoming light, dawn
+C* चक्षः 176 P radiance, clearness
+C* द्युम्नम् 169 P splendour, glory, majesty, power, stre
+C* आभासः 136 NP splendour, light
+C* अवभासः 118 NP splendour, lustre, light
+## syn:river
+A नदः 89 P a roarer, bellower, thunderer, crier,  ~A river. great river (
+A प्रवाहिणी 0 NP 
+B भोगवती 32 P a s˚-nymph
+C* धारा 886 NP stream or current of water
+C* सिरा 468 P a stream, water
+C* प्रवाहः 103 NP a stream, river, current, running wate
+## syn:sacrifice
+A* हविः 2066 P an oblation or burnt offering, anythin
+A अर्चनम् 381 P ifc. honouring, praising ~Worshipping, praising.
+?A  मेधः 186 Ab rule (| the juice of meat, broth, nourishing or strength / marrow
+A आराधनम् 145 P propitiating, rendering favourable to  ~Pleasing, satisfaction
+A यजनम् 99 P the act of sacrificing or worshipping, ~The act of sacrificing
+A उपासना 0 P |ap } |ak upAsanam ~{{Lbody=9131}}
+B स्तोमः 966 P praise, eulogium, a hymn ~Praise, eulogium, hymn
+B स्वरुः 83 P a large piece of wood c ~Sunshine.  A part of a
+?B  संस्तरः 52 A rule (| . See {saM-√ stf} / (ifc. ) a layer (of grass or leaves)
+C* अश्वमेधः 577 P the horse-sacrifice (a celebrated cere
+C* प्रयाजः 241 P preliminary offering (cf. {anu-
+C* नैवेद्यम् 101 P an offering of eatables presented to a
+## syn:sarasvati
+A श्रीः 4488 P cl. 9. P. Ā.  ,  (Gr. also ~{c9c} U. () To cook, d
+A लक्ष्मीः 718 P (nom. , rarely ; also ifc. as , but ;  ~Fortune, prosperity, w
+A कमला 37 P N. of Lakṣmi ~An epithet of Lakṣmī. 
+A रमा 27 P See s.v ~A wife, mistress.  N. 
+A विद्यादेवी 1 NP a female divinity peculia
+A हंसवाहिनी 0 NP 
+## syn:servant-or-thief
+A* दासी 329 P a female servant or slave, ; ; ; &c
+A भृतकः 37 P brought, fetched ~Hired, paid.  A hired 
+A किङ्करी 6 NP the wife of a servant
+B एकागारिकः 0 NP |ak coraH
+C* खर्परः 184 NP a thief
+## syn:shiva
+A भैरवः 336 P frightful, terrible, horrible, formida ~( )   Terrible, fright
+A गौरीशः 5 NP =
+A कैलासवासी 0 NP 
+A नटराजः 0 NP 
+A भोलेनाथः 0 NP 
+B अजः 754 P a drove, troop ~Unborn, existing from 
+B शिपिविष्टः 1 NP pervaded by rays (applied to Rudra
+## syn:sin-or-merit
+A गुणः 6105 P a single thread or strand of a cord ~A quality (good or bad
+B कुशलम् 256 P  ~Right, proper, good, a
+B उपनिषत् 162 P P.  to sit do ~[said to be from  ‘kno
+B उष्णः 153 P hot, warm ~Hot, warm;  &c.  Sharp
+B कुः 15 P a pronom. base appearing in ~The earth.  The base o
+C* किल्बिषः 314 NP fault, offence, sin, guilt, ; ; &c. (o
+## syn:sky
+A आकाशम् 1309 NP or   a free or open space ~The sky;  ;  &c.
+B रोदः 232 P See p. 889, cols. 1, 2 ~(in dual),   Heaven an
+B रोदसी 133 P See p. 889, cols. 1, 2
+C* दिवसः 879 P heaven
+C* दिवसम् 879 P heaven
+C* दिवम् 226 P heaven, sky
+## syn:snake
+A विलेशयः 0 NP 
+B भोगः 1169 P any winding or curve, coil (of a se ~Eating, consuming.  En
+B भोगधरः 1 NP |ak sarpaH
+C* पुष्पकः 104 P a kind of serpent
+## syn:son
+A वत्सः 1495 P (prob. originally,  fr. a lost word { ~A calf, the young of a
+A कुमारः 1219 P (fr. 1.  + , √  ? ~A son, boy; a youth;  
+A दायादः 208 P id.
+A* दौहित्रः 79 P a daughter's son, ; &c
+C* पाण्डवः 3671 P a son or descendant of Pāṇḍu or a part
+C* दैत्यः 1269 P a son of Diti, a demon, ; &c
+C* नारायणः 1058 P the son of the origina
+C* सूतपुत्रः 326 P the son of a ch˚
+## syn:sound
+?B  रणः 2658 A rule (| delight, pleasure, gladness, joy / battle (as an object of
+B प्रत्ययः 843 P belief, firm conviction, trust, faith, ~Conviction, settled be
+B तुमुलम् 44 P tumultuous, noisy, ; &c ~Tumultuous, noisy; ; ,
+C* शब्दम् 3412 NP (in also ifc. perhaps connected with √
+C* सिंहनादः 219 P a lion's roar, ; ; &c
+C* हिङ्कारः 176 P the sound or cry
+C* क्रोशः 116 P a cry, yell, shriek, shout
+## syn:speech
+A* वाक् 5642 P speech, voice, talk, language
+A शब्दः 3412 P (in also ifc. perhaps connected with √ ~Sound (the object of t
+A अव्ययम् 121 P made of sheep's skin (as the woollen S ~() Not liable to chang
+A उदितम् 0 NP risen, ascended ~Risen, ascended;  most
+B इडा 659 P (not to be confounded with the inst. c ~The earth;   Speech.  
+B इरा 70 P (closely allied to  and {iL ~The earth.  Speech.  T
+B इला 60 P (closely connected with  and , qq.v. ~{{Lbody=7322}}
+C* मन्त्रम् 3508 NP speec
+C* स्वाहाकारः 122 P utterance of or consecration by utteri
+## syn:stone-or-gem
+?B  वसु 1973 A rule (| (for 2. See p. 932, col. 3) excellent, good, ben / sweet |
+C* अद्रिः 526 P a stone, a rock, a mountain
+C* वैडूर्यः 274 P a cat's-eye gem (if
+C* वैडूर्यम् 274 NP a cat's-eye gem (if
+## syn:strength
+A द्युम्नम् 169 P splendour, glory, majesty, power, stre ~Splendour, glory, lust
+A तेजः 19 P sharpness ~Pungency.  Sharpness (
+C* बुद्धिः 3036 P the power of forming and retaining con
+C* वर्चः 1044 P vital power, vigour, energy, activity
+## syn:sun
+?A  खगः 248 Ab rule (| moving in air / a bird, ; &c |ak pakzI
+A दिवस्पतिः 13 P N. of Indra, Nahuṣa and Viṣṇu
+A दिनपतिः 2 NP id
+A कमलबन्धुः 0 NP 
+B हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+?B  अद्रिः 526 A rule (| (√ {ad}, ), a stone, a rock, a mountain / a stone for po
+B अंशुः 514 P a filament ~A ray, beam of light; 
+?B  पतङ्गः 180 A rule (| flying / any flying insect, a grasshopper, a bee, a butt
+B कः 110 P the first consonant of the alphabet, a ~The first consonant of
+B छायानाथः 1 NP |ak sUryaH
+B तेजसांराशिः 1 NP |ak sUryaH
+C* काशिः 138 P the sun
+## syn:sword
+A चापः 537 P a bow, ; &c ~A bow;  {#vahati raRaD
+A कोदण्डम् 26 P [] a bow ~A bow,   ;  {#-
+A धनुः 16 P or  2.   a bow ~A bow (perhaps for  q.
+B सायकः 583 P intended or fitted to be discharged or ~An arrow;   A sword.  
+## syn:teacher-or-pupil
+A देशिकः 20 P familiar with a place, a guide ~Local, pertaining to a
+A शैक्षः 12 P in accordance with right teaching or w ~A student who studies 
+A अध्यापिका 0 P 
+A छात्रा 0 NP 
+A ब्रह्मचारी 0 P 
+A विद्यार्थी 0 NP 
+A शिक्षिका 0 P 
+B तीर्थम् 2573 P a passage, way, road, ford, stairs f ~A passage, road, way, 
+B मन्त्रव्याख्याकृत् 0 NP |ak mantravyAKyAkart
+## syn:town
+A पुरः 1740 P in comp. for ~Full of, filled with. 
+A नगरः 1061 NP ( only, ; ifc. , ; prob. not fr.  + ~A town, city (opp. );
+A* ग्रामकः 10 P a small village
+B मन्दिरम् 313 P any waiting or abiding-place, habitati ~A dwelling house, habi
+B भोगवती 32 P a s˚-nymph
+B* खेटकम् 5 P a small village, residence of agricult
+C* अयोध्या 208 P the capital of Rāma (the modern Oude o
+## syn:tree
+A नगः 284 P See ~A mountain; ; ;  A tre
+A विटपः 73 NP a keeper of catamites ~A branch, bough (of a 
+A फली 2 P Aglaia Odorata ~{{Lbody=21481}}
+B अद्रिः 526 P a stone, a rock, a mountain ~A mountain.  A stone, 
+B विष्टरः 78 P anything spread out, a handful of rush ~A seat (a stool, chair
+B धवः 74 P Grislea Tomentosa or Anogeissus Latifo ~Shaking, trembling.  A
+B शिखरी 43 P pointed, peaked, crested, tufted, ; &c ~( )   Crested, tufted.
+B द्रुद्रुमः 0 NP |ak vfkzaH
+C* तालः 592 P the palmyra tree or fan-palm (Borassus
+C* सिन्दूरः 197 P a sort of tree
+C* चूतः 118 P the mango tree, ; ; &c.
+C* सालः 115 P the Śā
+C* चिञ्चा 100 P the tamarind tree, and
+## syn:vishnu
+A मधुसूदनः 363 P a bee
+?A  चक्रधरः 11 r rule (| or bearing a wheel, wheel-bearer, (once {-DAra}) / = {-B
+A कमलापतिः 4 P N. of a man
+A शेषशायी 0 NP 
+B अजः 754 P a drove, troop ~Unborn, existing from 
+B वेधाः 169 P (in some meanings prob. connected with ~A creator;  N. of Brah
+B बभ्रुः 95 P deep-brown, reddish-br ~Deep-brown, tawny, red
+## syn:war
+A जन्यम् 10 NP born, produced ~To be born or produced
+A युधः 0 NP 
+B द्वंद्वम् 515 NP pair, couple, male ~A pair, couple.  A cou
+B संवित् 469 P cl. 2. P. Ā. , , (3. pl. {-vidat ~{vI.v} {c2c} P.  To kn
+B आनर्तः 43 P &c. See under ~A stage, theatre, a da
+?B  सम्परायः 15 AA rule (| decease, death / existence from eternity |ap Conflict,
+B हिलिः 0 NP |ak yudDam
+C* मृधः 202 NP fight, battle, war, ; &c
+## syn:water
+A इरा 70 P (closely allied to  and {iL ~The earth.  Speech.  T
+A नारम् 14 NP relating to or proceeding from men, hu ~( )   Human, mortal.  
+A कम् 0 P well , ; &c ~Ved. A particle used a
+B घृतम् 3132 P sprinkled ~Sprinkled.  Illumined.
+## syn:wealth
+A श्रीः 4488 P cl. 9. P. Ā.  ,  (Gr. also ~{c9c} U. () To cook, d
+A लक्ष्मीः 718 P (nom. , rarely ; also ifc. as , but ;  ~Fortune, prosperity, w
+A ऋद्धिः 510 P increase, growth, prosperity, success, ~Growth, increase.  Suc
+A रैः 0 NP 
+B साधनम् 620 P leading straight to a goal, guiding we ~( )  Accomplishing, ef
+B ग्रन्थः 254 P tying, binding, stringing together ~Binding, stringing tog
+B पणः 234 P play, gaming, playing for a stake, a b ~Playing with dice or f
+C* क्षेत्रम् 1033 P landed property, land, soil ({kze/t
+C* द्रविणः 341 P movable property , s
+## syn:welfare
+A सुखम् 2901 P &c., see  s.v ~Happy, delighted, joyf
+A स्वस्ति 1092 NP (nom. , ; acc. , {˚ti/m ~A particle meaning ‘ma
+A हितम् 1026 NP sent, impelled, urg ~Put, laid, placed.  He
+A आशीः 76 NP See , p. 158, col. 3 ~Milk &c. that is being
+A शर्म 0 P =
+A श्रेयः 0 P 
+B द्रव्यम् 2411 P a substance, thing, object, ; ; &c ~A thing, substance, ob
+B अरिष्टम् 173 P unhurt, &c ~Unhurt; perfect, compl
+C* आनन्दः 1123 P happiness, joy, enjoyment, sensual ple
+C* सुभूतिः 689 P well-being, welfare
+C* समृद्धिः 257 P great prosperity or success, growth, i
+C* कौशलम् 111 NP well-being, welfare, good fortune, pro
+C* संपत्तिः 111 P prosperity, welfare, good fortune, suc
+C* सम्पत्तिः 111 P prosperity, welfare, good fortune, suc
+## syn:white
+## syn:wife-or-husband
+B गृहः 3861 NP an assistant, servant ~A house, dwelling, hab
+B क्षेत्रम् 1033 P landed property, land, soil ({kze/t ~A field, ground, soil;
+B दारः 863 NP tearing up, rending ~A rent, gap, cleft, ho
+B परिग्रहः 446 P laying hold of on all sides, surroundi ~Seizing, holding, taki
+C* शिवा 227 P Śiva's wife  See  below
+C* स्नुषा 204 P the son'
+C* वनिता 114 P a loved wife, mistress, any woman (als
+C* इन्द्राणी 105 P the wife of Indra, ; ; ; ; &c
+## syn:wind
+A प्राणः 5795 P filled, full ~Breath, respiration.  
+B हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+B कः 110 P the first consonant of the alphabet, a ~The first consonant of
+?B  शारः 1 A rule (| (in most meanings also written {sAra}; of doubtf / yellow |a
+## syn:wise-person
+A मुनिः 4664 P impulse, eagerness ~A sage, a holy man, sa
+A मेधावी 29 P = , &c. &c ~Very intelligent, havi
+A विशारदः 4 P experienced, skilled or proficient in, ~Clever, skilful or pro
+A प्रवीणः 0 NP skilful, clever, conversant wit ~Clever, skilled or ver
+B वृद्धिः 1090 P cutting off, abscission ~Growth, increase, augm
+## syn:woman
+A* नितम्बिनी 17 NP a woman with large and handsome hips
+A* वृद्धा 9 NP an old woman, ; &c
+B वशा 366 P see below ~A woman.  A wife.  A d
+B वासिता 0 P See ~See .
+C* गौरी 245 P the female of the Bos Gaurus, (‘Vāc or
+C* श्यामा 158 P a woman with peculiar marks or charact
+C* वरानना 134 P a lovely-faced woman
+## syn:yama
+A वरुणः 2284 P N. ~N. of an  (usually ass
+A वैश्रवणः 201 P a patr. , &c. &c ~N. of Kubera, the god 
+A कुबेरः 188 P or in later Sanskṛt   N. of ~The god of riches and 
+A धनदः 154 P liberal
+A प्रचेताः 77 P attentive, observant, mindful, clever ~An epithet of Varuṇa; 
+A राजराजः 23 P a supreme sovereign, emperor, ; &c
+A जलेशः 10 P =
+A यक्षराजः 7 P N. of Kubera
+?A  पाशी 1 r rule (| ({I}), a rope, fetter, (cf. also 2. {pASI}) / (for 1. See un
+B धर्मः 12492 P (rarely g. ; the older form of the is ~Religion the customary
+B हरिः 2702 P bearing, carrying (see {dfti ~Green, greenishyellow.
+B जीवितेशः 3 NP =
+## lore:aditya-vasu-rudra
+A अहः 1562 P (as a particle implying ascertainment, ~A particle implying() 
+A सर्पः 1059 P creeping, crawling, stealing along, (c ~Serpentine or winding 
+A हरः 578 P bearing, wearing, tak ~( )   Taking away, rem
+A शम्भुः 513 P See , p. 1055 ~Causing happiness, gra
+A निरृतिः 289 P dissolution, destruction, calamity, ev ~Decay, destruction, di
+A प्रत्यूषः 43 P |ap Day-break, morning, dawn;   ; |ak  ~Day-break, morning, da
+## lore:apsaras
+A विष्णुः 3900 P  ~The second deity of th
+A गन्धर्वः 1757 P a Gandharva [though in later times the ~A celestial musician, 
+A गरुडः 444 P (√ 2. , ,  because Garuḍa was per ~N. of the king of bird
+A कौरव्यः 347 P patr. fr. Kuru, d ~A descendant of Kuru; 
+A अर्बुदः 241 P Ved. a serpent-like demon (conquered b ~A swelling, tumour, (o
+A अनन्तः 228 P endless, boundless, eternal, infinite ~Endless, infinite, ete
+?A  सुरसा 85 r rule (| ({A}), N. of various plants (Anethum Panmori; Vi / a kind 
+A उलूपी 26 P N. of a daughter of the Nāga Kauravya  ~A Nāga princess. [She 
+A जटायुः 8 P N. of the king of vultures (son of Aru ~A son of Śyenī and Aru
+A आदिशेषः 0 NP 
+A ऋतुस्थला 0 NP N. of an Apsaras
+A कद्रूः 0 P N. of a daughter of Dakṣa (wife of Kaś
+A मनसा 0 P in the mind; in thought or imagination ~N. of a daughter of Ka
+A शेषनागः 0 P the serpent Śeṣa
+## lore:astra
+A वज्रम् 2987 P a thunderbolt (esp. th ~Hard, adamantine.  Sev
+A पौण्ड्रः 24 P a species of sugarcane of a pale straw ~N. of a country.  A ki
+A अञ्जलिकम् 10 NP N. of one of Arjuna's arrows
+A प्रस्वापनम् 7 P causing sleep, ; &c. ( condition of s˚ ~Causing or inducing sl
+A गन्धर्वास्त्रम् 0 NP 
+A गारुडास्त्रम् 0 NP 
+A पर्जन्यास्त्रम् 0 NP 
+A ब्रह्मशिरास्त्रम् 0 NP 
+## lore:asura
+A रावणः 1187 P causing to cry (with gen. or ifc.; onl ~Crying, screaming, roa
+A कंसः 401 P a vessel made of metal, drink ~A drinking vessel, cup
+A त्रिपुरः 210 NP sg. id. (built of gold, silver, and ir ~N. of the capital of t
+A शिशुपालः 70 P N. of the king of the Cedis i
+A रक्तबीजः 4 P the pomegranate tree
+A धूम्रलोचनः 3 NP a pigeon
+A बकासुरः 0 NP 
+A भस्मासुरः 0 NP N. of an Asura
+## lore:deity
+A वसुः 1973 P excellent, good, ben ~Sweet.  Dry.  Ved. Wea
+A शुक्रः 874 P bright, resplendent ~Ved.  Bright, radiant,
+A केतुः 432 P bright appearance, clearness ~A flag, banner;    A c
+A मङ्गलः 396 P happiness, felicity, w ~Auspicious, lucky, pro
+A बुधः 340 P awaking ~Wise, clever, learned.
+A भैरवः 336 P frightful, terrible, horrible, formida ~( )   Terrible, fright
+A राहुः 175 P N. of a Daitya or demon who is sup ~N. of a demon, son of 
+A षष्ठी 113 P See below ~The sixth day of a lun
+A भद्रकाली 25 NP N. of a goddess , ; ; &c
+A परशुरामः 12 P N. of one of the three Rāma
+A मरुतः 7 P wind ~Wind.  A god.
+A शीतला 6 P see below ~Small-pox.  The goddes
+A अय्यप्पः 0 NP 
+A मनसा 0 P in the mind; in thought or imagination ~N. of a daughter of Ka
+A वसवः 0 NP 
+## lore:dikpala
+A सोमः 5819 P juice, extract,  the juice of the Soma ~N. of a plant, the mos
+A शेषः 1684 P &c. See p. 1088, col. 3 ~Remaining, rest, all t
+A अनन्तः 228 P endless, boundless, eternal, infinite ~Endless, infinite, ete
+A ब्रह्मा 0 P 
+## lore:divine-animal
+A सिंहः 1322 P a ~A lion; (it is said to
+A हंसः 754 P a g ~(said to be derived fr
+A महिषः 349 P great, powerful ~A buffalo; (considered
+A मयूरः 255 P a peacock, ; ; &c ~A peacock;   ;   {
+A मूषकः 130 P a thief, plunderer ~A rat, mouse.  A thief
+A नन्दिकेश्वरः 29 P N. of one of Śiva's attendants, (= , {
+A शेषनागः 0 P the serpent Śeṣa
+## lore:epic-city
+A नन्दिग्रामः 20 P N. of a village near Daulatābād (where
+A पाटलिपुत्रम् 14 NP N. of the capital of Magadha near the  ~N. of an important tow
+A विदिशा 14 NP an intermediate quarter or region ~N. of the capital of t
+A अवन्ती 11 P Oujein, N. &c ~{{Lbody=4634}}
+A तक्षशिला 11 P Τάξιλα city of the Gandhāras (
+A काम्पिल्यम् 6 NP N. of a country
+## lore:epic-place
+A अङ्गः 3458 P a particle implying attention, assent  ~A vocative particle me
+A खाण्डवप्रस्थम् 27 NP N. of a town situated in the Khā
+A नन्दिग्रामः 20 P N. of a village near Daulatābād (where
+A तक्षशिला 11 P Τάξιλα city of the Gandhāras (
+A काम्पिल्यम् 6 NP N. of a country
+A हस्तिनापुरी 0 NP 
+## lore:epic-woman
+A गङ्गा 1039 P the river Ganges (pers ~The river Ganges, the 
+A रोहिणी 330 P see s.v ~A red cow.  A cow in g
+A राधा 67 P See below ~Prosperity, success.  
+A यशोदा 66 P See 1.
+A भानुमती 27 NP N. of a daughter of Aṅgiras
+## lore:goddess
+A पृथिवी 4110 P the earth or wide world (‘ ~The earth; (sometimes 
+A भूमिः 3030 P (Ved. also nom.  gen. abl.  loc. { ~The earth (opp. ,  or 
+A सीता 1061 P (less correctly written ; cf. , {s ~A furrow, track or lin
+A स्वधा 618 NP see p. 1278, col. 1, and s.v ~One's own nature or de
+A षष्ठी 113 P See below ~The sixth day of a lun
+A भैरवी 76 P See below
+A शीतला 6 P see below ~Small-pox.  The goddes
+A त्रिपुरसुन्दरी 5 NP Durgā
+A धूमावती 4 NP N. of a place of pilgrimage
+A अन्नदा 0 NP 
+A बगलामुखी 0 NP 
+A महासरस्वती 0 NP the gr˚ Sarasvatī
+## lore:graha
+A मन्दः 26 P slow, tardy, moving slowly or softly,  ~Slow, tardy, inactive,
+## lore:heaven-hell-world
+A कैलासः 260 P N. of a mountain (fabulous residence o ~N. of a mountain, a pe
+A त्रिदिवम् 193 P the 3rd or most sacred heaven, heaven 
+A सन्दंशः 61 P compression ~A pair of tongs.  Too 
+A अमरावती 53 P Indra's residence ~Abode of the gods, res
+A कालसूत्रः 25 NP the thread of time or death
+A अन्धकूपः 9 P a well of which the mouth is hidden
+A सूकरमुखम् 0 P N. of a partic. hell
+## lore:janapada
+A मल्लः 145 NP a wrestler or boxer by profession (the ~Strong, athletic, robu
+A कर्णाटः 7 NP N. of a people and the country they in ~(pl.) N. of a country 
+## lore:kaurava
+A कौरवः 704 P relatin ~( )   Relating to the 
+A धार्तराष्ट्रः 605 P belonging to Dhṛtarāṣṭra ~A son of Dhṛtarāṣṭra. 
+## lore:kavya
+A कुमारसम्भवम् 1 NP the birth of Skanda or Kārttikeya
+A वेणीसंहारम् 1 NP N. of a well-k
+A अभिज्ञानशाकुन्तलम् 0 NP 
+A ऋतुसंहारम् 0 NP N. of a poem ascrib
+A प्रतिमानाटकम् 0 NP 
+A मृच्छकटिकम् 0 NP 
+A मेघदूतम् 0 NP N. of a celebrated poem by Kāli
+A रघुवंशम् 0 NP Raghu's race
+A विक्रमोर्वशीयम् 0 NP 
+A शिशुपालवधम् 0 NP N. of a poem by Māgha  on
+A स्वप्नवासवदत्तम् 0 NP 
+## lore:king
+A मनुः 1100 NP thinking, wise, intelligent ~N. of a celebrated per
+A अजः 754 P a drove, troop ~Unborn, existing from 
+A कंसः 401 P a vessel made of metal, drink ~A drinking vessel, cup
+A ध्रुवः 332 P f ~() Fixed, firm, immova
+A उग्रसेनः 123 P N. of several princes, e.g. of a broth
+A अश्वपतिः 23 P lord of horses
+## lore:krishna-story
+A द्वारका 193 P N. of the capital of Kṛṣṇa (on the ~N. of the capital of K
+A अरिष्टः 173 P unhurt, &c ~Unhurt; perfect, compl
+A मथुरा 131 P See next ~N. of an ancient town 
+A गोपी 114 P id
+A गोकुलम् 57 P a herd of kine, ; &c
+A वृन्दावनम् 54 P a wood near the town Go-kula i ~‘Rādhā's wood’ now for
+A गोवर्धनः 44 P a celebrated hill in Vṛndāvana near Ma
+A मुष्टिकः 28 P a handful ~A goldsmith.  A partic
+A तृणावर्तः 5 P N. of a Daitya
+A सुदामा 2 P N. of one of the Mātṛs attendant on Sk
+A अघासुरः 1 P Agha, Kaṃsa's general
+A नरकासुरः 0 NP 
+A बकासुरः 0 NP 
+A शकटासुरः 0 NP 
+## lore:mahabharata-character
+A गङ्गा 1039 P the river Ganges (pers ~The river Ganges, the 
+A सत्यवान् 69 P truthful, veracious ~Truthful, veracious.  
+A शबरी 34 P a Śabara woman, ; &c
+A बर्बरीकः 0 NP }
+A रुक्मी 0 P 
+## lore:mahabharata-place
+A प्रभासः 174 P N. of a Vasu ~Splendour, beauty, lus
+A हिमालयः 33 P the Himālaya range of mountains
+A खाण्डवप्रस्थम् 27 NP N. of a town situated in the Khā
+A मणिपूरम् 17 NP the navel
+A काम्पिल्यम् 6 NP N. of a country
+A विराटनगरम् 0 P the city of the Virāṭas
+## lore:metre
+A पञ्चचामरम् 0 P N. of 2 kinds of metre
+## lore:month-or-season
+A हिमः 201 P cold, frost, &c. &c ~Cold, frigid, frosty, 
+A सहः 35 P powerful, mighty ~Bearing, enduring, suf
+A नभः 34 P (rather fr. √  denoting  or ~Killing, hurting.  The
+## lore:mountain
+A हिमगिरिः 25 NP the Himālaya mountain, ; ; &c
+A प्रवर्षणः 3 NP N. of a mountain ~Raining.  The first ra
+A नीलगिरिः 1 NP N. of a mountain
+A कैलासपर्वतः 0 NP 
+A मलयाचलः 0 NP =
+## lore:naga
+?A  कम्बलः 120 br rule (| {am}, (√ {kam} Comm. on ), a woollen blanket or  / ({as
+A सुरसा 85 P N. of various plants (Anethum Panmori;
+A अश्वतरः 70 NP See below s.v ~Swift, speedy.    A mu
+A मणिभद्रः 25 P N. of a brother of Kubera and king of 
+A हेमा 8 P Hoya Viridiflora
+A नागराजः 2 P id.
+A आदिशेषः 0 NP 
+A गुलिकः 0 NP N. of a hunter
+A प्रम्लोचा 0 P }
+A सहजन्या 0 P N. of an Apsaras, ; &c
+## lore:nakshatra-or-rashi
+A मृगशीर्षः 13 P the Nakṣatra Mṛga-śiras
+A शततारका 0 NP 
+## lore:naraka
+A कृमिभोजनम् 2 NP feeding on worms
+A तप्तसूर्मिः 0 NP N. of a hell (in which th
+A वज्रकण्टकशाल्मली 0 NP N. of a hell
+## lore:pandava
+A पाण्डवः 3671 P a son or descendant of Pāṇḍu or a part ~‘A son or descendant o
+## lore:pandava-or-kaurava
+A कर्णः 3261 P the ear, ; ; ; ({a/pi ~Ved.  Having long ears
+## lore:poet
+A नारायणः 1058 P the son of the origina ~An epithet of Viṣṇu; (
+A हर्षः 880 P bristling, erection (esp. o ~Joy, delight, pleasure
+A जगन्नाथः 114 P Viṣṇu or Kṛṣṇa
+A मुरारिः 46 P N. of Kṛṣṇa or Viṣṇu ~Author of the Anargha-
+A गुणाढ्यः 33 NP rich in virtues or excellences
+A भामहः 3 NP N. of the author of the Alaṃkāra-śāstr
+A अप्पय्यदीक्षितः 0 NP 
+A अमरुः 0 NP N. of a king, the author of the ~N. of a king and poet 
+A कुमारदासः 0 NP N. of a poet
+A बाणभट्टः 0 NP N. of the author Bāṇa
+A भट्टिः 0 NP N. of a poet (also called Bhartṛsvāmin ~A son of Śrī Svāmin, w
+A भारतचन्द्रः 0 NP 
+## lore:purana
+A हरिवंशः 14 P the family of Kṛṣṇa
+A देवीभागवतम् 0 NP 
+## lore:raga
+A देशः 3053 P point, region, spot, place, part, p ~A place or spot in gen
+A वसन्तः 372 P spring ( ~The spring, vernal sea
+A भूपालः 119 P a king, prince, ; ; &c
+A सारङ्गः 52 P (sometimes written ; either fr. ~( )  Spotted, variegat
+A मोहनम् 44 P depriving of consciousness, bewilderin ~( )   Stupefying.  Bew
+A यमनः 1 P restraining, governing, managing ~( )  Restraining, curb
+A आसावरी 0 NP 
+A कानडा 0 NP a particular Rāgiṇī
+A काफी 0 P 
+A खमाजः 0 NP 
+A तोडी 0 NP }
+A दरबारी 0 NP 
+A पूर्वी 0 NP See
+A बहारः 0 NP 
+A बागेश्री 0 NP 
+A बिलावलः 0 NP 
+A भूपाली 0 NP N. of a partic. scale in the Hindū mus
+A मल्हारः 0 NP 
+A मारवा 0 NP 
+A मालकोशः 0 NP 
+A शङ्कराभरणम् 0 NP a partic. Rāga
+A हंसध्वनिः 0 NP 
+## lore:rakshasa
+A मन्दोदरी 17 P N. of Rāvaṇa's favourite wife (daughte
+A जटासुरः 15 P N. of a Rakṣas
+A माली 0 NP 
+## lore:ramayana-character
+A मातलिः 145 NP N. of Indra's charioteer, ; &c ~N. of the charioteer o
+A अक्षकुमारः 0 NP 
+A श्रवणकुमारः 0 NP 
+## lore:ramayana-place
+A सेतुः 232 P binding, who or what binds or fetters ~A ridge of earth, moun
+A प्रयागः 159 P N. of a celebrated place o ~A sacrifice.  N. of In
+A रामेश्वरम् 6 NP (also with , , , {yogIndr
+A प्रवर्षणः 3 NP N. of a mountain ~Raining.  The first ra
+A अशोकवाटिका 0 NP 
+## lore:river
+A ताम्रपर्णी 14 NP Rubia Munjista ~N. of a river rising i
+A ब्रह्मपुत्रः 9 P the son of a priest or Brāhman
+## lore:sage
+A सूतः 3505 P urged, impelled &c. (cf. 3. , p. 1241, ~Born, begotten, engend
+A शाण्डिल्यः 110 P derived from or composed by Śāṇḍilya & ~N. of a sage, the auth
+A माण्डव्यः 64 NP N. of a teache
+A शबरी 34 P a Śabara woman, ; &c
+A ऋष्यशृङ्गः 29 P 
+A बादरायणः 14 P N. of sev. ~N. of a sage said to b
+A दुर्वासः 4 NP prob. =  N. of a Ṛṣi
+A शुक्राचार्यः 0 NP the sage Ś˚ (regent of the planet Venu
+## lore:tirtha
+A पुरी 703 P a fortress, castle, town, ; &c ~A city, town;  ;   A s
+A गोकर्णः 201 P cow-eared
+A त्र्यम्बकम् 177 NP (originally probably ‘three-mothere
+A प्रभासः 174 P N. of a Vasu ~Splendour, beauty, lus
+A बदरी 96 P See below ~The jujube tree; see .
+A उज्जयिनी 74 P the city Oujein (the Gk. Ὀζήνη, a city ~{{Lbody=7663}}
+A गङ्गासागरः 12 NP the mouth of the Ganges where it enter
+A सोमनाथः 12 NP N. of various scholars
+A रामेश्वरम् 6 NP (also with , , , {yogIndr
+A कामाख्या 2 P a form of Durgā
+## lore:vanara-or-rakshasa
+A तारा 340 P a fixed star, asterism (cf. ~A star or planet in ge
+A गवयः 84 P Nom. P. ~A species of ox;   ;  
+A सरमा 33 P N. of a female dog belonging to ~A bitch.  The bitch of
+A रुमा 13 P s.v ~N. of the wife of Sugr
+A अक्षकुमारः 0 NP 
+A अयोमुखी 0 NP 
+A ऋक्षराजः 0 NP }
+A लङ्किनी 0 NP 
+## lore:vedic-deity
+A अहिर्बुध्न्यः 25 P (considered as one word and therefore 
+A मरुतः 7 P wind ~Wind.  A god.
+A ऋभवः 2 NP |ak devaH
+A अपांनपात् 0 NP N. of Agni or fire as ~{{Lbody=2657}}
+## lore:vidya
+A पुराणम् 500 P belonging to ancient or olden times, a ~( or  )   Old, ancient
+A इतिहासः 350 P talk, legend ~History (legendary or 
+A वार्ता 211 P See below ~Staying, abiding.  Tid
+A त्रयी 153 P id., see ~The three Vedas taken 
+A अलङ्कारशास्त्रम् 0 NP a manual or text book of rhetoric
+A काव्यशास्त्रम् 0 NP N. of a short work on poetics
+A तर्कशास्त्रम् 0 NP id
+A स्थापत्यवेदः 0 NP one of the four Upa-v
+## lore:weekday
+A बृहस्पतिवासरः 0 NP 
+A भानुवासरः 0 NP 
+A भौमवासरः 0 NP 
+## lore:yajna
+A होमः 984 P the act of making an oblation to the D ~Offering oblations to 
+A वैश्वदेवः 175 NP relating or sacred to all the gods or  ~( ) Belonging to the V
+A ब्रह्मयज्ञः 41 P recitation of portions of the
+A पुरुषमेधः 33 NP the sacrifice of a man, ; &c
+A सर्वमेधः 31 NP a universal sacrifice , ; &c
+A पितृयज्ञः 29 P = , ; &c
+A दर्शपूर्णमासः 25 NP new and full moon, ceremonies on t
+A देवयज्ञः 15 P sacrifice to the gods (esp. the Homa o
+A भूतयज्ञः 14 P the offering of food &c. to all create
+A मनुष्ययज्ञः 13 P the act of devotion due to men (
+A पञ्चमहायज्ञः 2 P the 5 great devotional acts of the Hin
+A नरमेधः 0 NP =

@@ -254,15 +254,26 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     assert.match(await status.innerText(), /^(Filed under .+[.…]|Not on this card\.)$/);
     await clearEntry(g);
 
-    // hint: meaning first, then first akṣara and length; only the first tap costs a hint
+    // hint (PRD → Hints, v4): a word's skeleton — its first akṣara, typed into the empty entry, and a blank for each
+    // hidden one — then, free and when the word is long enough, about half of it; only the first tap costs a hint
     assert.equal(s.hintsLeft, 2);
+    const skeleton = g.page.locator('[data-testid="hint-skeleton"]');
     await g.tap('hint');
-    await g.waitForState('s => s.hintStage === 1 && s.hintsLeft === 1');
+    await g.waitForState("s => s.hintStage === 1 && s.hintsLeft === 1 && s.text !== ''");
     assert.equal(await g.page.locator('[data-testid="hint-text"]').getAttribute('data-stage'), '1');
-    await g.tap('hint');
-    await g.waitForState('s => s.hintStage === 2 && s.hintsLeft === 1');
-    assert.match(await g.page.locator('[data-testid="hint-text"]').innerText(), /… · \d+ akṣaras|1 akṣara/);
+    const typed1 = (await snap(g)).text;
+    const hidden1 = Number(await skeleton.getAttribute('data-hidden'));
+    assert.ok(hidden1 >= 1, 'a hint never shows the whole word');
+    assert.match(await skeleton.innerText(), new RegExp(`^${typed1}\\s*_( _)*$`), 'the skeleton: the letters typed, then a blank for each hidden akṣara');
+    if (await g.page.locator('[data-testid="hint"]').isEnabled()) {
+      await g.tap('hint');
+      await g.waitForState(`s => s.hintStage === 2 && s.hintsLeft === 1 && s.text.length > ${typed1.length}`);
+      const hidden2 = Number(await skeleton.getAttribute('data-hidden'));
+      assert.ok(hidden2 >= 1 && hidden2 < hidden1, `the second stage shows more (${hidden1} → ${hidden2} hidden)`);
+      assert.ok((await snap(g)).text.startsWith(typed1));
+    }
     assert.ok(await g.page.locator('[data-testid="hint"]').isDisabled());
+    await clearEntry(g);
 
     // a misspelling one slip from an answer is not accepted: the game asks, and a yes counts one tier lower
     s = await snap(g);
@@ -645,6 +656,7 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
         if (i === 0) {
           // the worst case for height: a hint and a refusal on screen together
           if (await g.page.locator('[data-testid="hint"]').isEnabled()) await g.tap('hint');
+          await clearEntry(g); // the hint typed its letters
           await typeWord(g, 'ककक');
           await g.tap('key-enter');
           await g.waitForState("s => s.last === 'refused'");
@@ -680,6 +692,14 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     // ⌫ straight after a swipe takes the whole word back; then taps type as before
     await g.tap('key-backspace');
     await g.waitForState("s => s.text === ''");
+    // v4: a swipe adds to the entry (a word can be built a piece at a time); ⌫ straight after takes back that piece only
+    await swipeWord(g, 'पुस्');
+    await g.waitForState("s => s.text === 'पुस्'");
+    await swipeWord(g, 'तकम्');
+    await g.waitForState("s => s.text === 'पुस्तकम्'");
+    await g.tap('key-backspace');
+    await g.waitForState("s => s.text === 'पुस्'");
+    await clearEntry(g);
     await typeWord(g, 'गजः');
     assert.equal(await board.getAttribute('data-glide'), 'ready');
     g.expectClean();

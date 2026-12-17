@@ -76,7 +76,8 @@ const isUnion = (t: string) => / or /.test(outside(t)) || /,/.test(outside(t));
 r3.titleOver10Words = cat.filter((c) => c.title.trim().split(/\s+/).length > 10).map((c) => c.title);
 r3.verbTitleWithForm = cat.filter((c) => c.kind === 'verb' && /he\/she/.test(c.title)).map((c) => c.id);
 r3.formVerbPrompts = cat.filter((c) => c.id === 'verb:prefixed' || c.id === 'verb:ends-te').map((c) => c.id);
-r3.belowFloor = cat.filter((c) => c.members.length < (c.kind === 'verb' ? 15 : 20) || c.members.filter((m: any) => m[1] < 200).length < 4).map((c) => c.id + ' ' + c.members.length);
+let FLOORS8: Record<string, number> = {}; try { FLOORS8 = JSON.parse(readFileSync(HERE + 'ids.lock.json', 'utf8')).floors ?? {}; } catch { /* no lock yet */ }      // round 8: names cards 12, Amarakośa synonym cards 15
+r3.belowFloor = cat.filter((c) => c.members.length < (FLOORS8[c.id] ?? (c.kind === 'verb' ? 15 : 20)) || c.members.filter((m: any) => m[1] < 200).length < 4).map((c) => c.id + ' ' + c.members.length);
 r3.jewelShared = shared;
 r3.jewelNotPrimary = jewLow;
 const unions = cat.filter((c) => isUnion(c.title)); const brackets = cat.filter((c) => /\(/.test(c.title));
@@ -88,9 +89,9 @@ function shapeRule(title: string): ((w: any) => boolean) | null {
   let fits: ((sa: string) => boolean) | null = null;
   if (/\bof one akṣara\b/.test(plain)) fits = (sa) => splitAksharas(sa).length === 1;
   else if (/\bending in a consonant\b/.test(plain)) { const not = (title.match(/\(not ([^)]*)\)/)?.[1] ?? '').match(/[\u0900-\u097f]+/g) ?? []; fits = (sa) => { const l = devaToSlp1(sa).slice(-1); return !'aAiIuUfFxXeEoOHM'.includes(l) && !not.some((x) => sa.endsWith(x)); }; }
-  else if (/\bending in\b/.test(plain) && runs.length) fits = (sa) => runs.some((x) => sa.endsWith(x));
-  else if (/\bstarting with\b/.test(plain) && runs.length) { const f = runs.flatMap((x) => (x.endsWith('र्') ? [x, ...['ष्', 'स्', 'श्', 'ः'].map((y) => x.slice(0, -2) + y)] : [x])); fits = (sa) => f.some((x) => sa.startsWith(x)); }
-  else if (/\bcontaining\b/.test(plain) && runs.length) fits = (sa) => runs.some((x) => sa.includes(x));
+  else if (/\bending in\b/.test(plain) && runs.length) fits = (sa) => runs.some((x) => sa.endsWith(x)) && !runs.includes(sa);      // D4 (round 9): the ending itself (त्वम्, पतिः) is no answer
+  else if (/\bstarting with\b/.test(plain) && runs.length) { const f = runs.flatMap((x) => (x.endsWith('र्') ? [x, ...['ष्', 'स्', 'श्', 'ः'].map((y) => x.slice(0, -2) + y)] : [x])); fits = (sa) => f.some((x) => sa.startsWith(x)) && !f.includes(sa); }
+  else if (/\bcontaining\b/.test(plain) && runs.length) fits = (sa) => runs.some((x) => sa.includes(x)) && !runs.includes(sa);
   if (!fits) return null; const ff = fits; return (w) => ff(w[0]) && (gender === null || w[2].includes(gender));
 }
 r3.shapeCardNotTheSpellingFilter = []; r3.shapeTitleUnread = [];
@@ -137,6 +138,27 @@ try {
   }
   res.mustReject = `${ok}/${n} refused (${(100 * ok / Math.max(1, n)).toFixed(1)} %)`;
 } catch (err) { r3.mustRejectGateError = [String(err).slice(0, 200)]; }
+// R9 (v4): curated/recall-accept.json -- every entry names a card, is typable, is neither sensitive nor refused, and is a member of that card
+{
+  const bad9: string[] = []; let ra: any[] = [];
+  for (const f9 of ['recall-accept.json', 'kin-names.json']) {      // round 9: kin-names.json (stream A) has the same contract
+    try { const x9 = JSON.parse(readFileSync(HERE + 'curated/' + f9, 'utf8')); if (Array.isArray(x9)) ra.push(...x9); else bad9.push('curated/' + f9 + ' is not a list'); } catch (err) { bad9.push('curated/' + f9 + ': ' + String(err).slice(0, 120)); }
+  }
+  const byId = new Map(cat.map((c: any) => [c.id, c]));
+  const sens9 = new Set<string>(JSON.parse(readFileSync(HERE + 'curated/sensitive.json', 'utf8')).words.map((x: any) => x.sa));
+  try { for (const x of JSON.parse(readFileSync(HERE + 'sensitive-extra.json', 'utf8')).words) sens9.add(x.sa); } catch { /* none */ }
+  const mr9 = JSON.parse(readFileSync(HERE + 'curated/must-reject.json', 'utf8')) as { prompts: Record<string, { sa: string }[]>; id_aliases?: Record<string, string> };
+  const refused9 = (id: string): Set<string> => new Set(Object.entries(mr9.prompts).filter(([p]) => p === id || mr9.id_aliases?.[p] === id).flatMap(([, l]) => l.map((x) => x.sa)));
+  for (const e of ra) {
+    const at = `${e?.card} ${e?.word}`; const c: any = byId.get(e?.card);
+    if (!c) { bad9.push(at + ': no such card'); continue; }
+    if (typeof e.word !== 'string' || !validateDeva(e.word).ok || /.[\u0905-\u0914\u0960\u0961\u090c]/.test(e.word)) { bad9.push(at + ': not typable'); continue; }
+    if (sens9.has(e.word)) bad9.push(at + ': on the sensitive list');
+    if (refused9(e.card).has(e.word)) bad9.push(at + ': refused by must-reject.json');
+    else if (!c.members.some((m: any) => spellingKey(pack.words[m[0]][0]) === spellingKey(e.word))) bad9.push(at + ': not a member of the card in the build');
+  }
+  r3.recallAcceptBad = bad9;
+}
 // R7: the pack loads in the game
 try { execFileSync(process.execPath, ['--import', 'tsx', '.e2e/load-all.ts'], { cwd: HERE + '../../../../../', stdio: 'pipe', timeout: 300000 }); r3.gameLoaderFails = []; } catch (err: any) { r3.gameLoaderFails = [String(err.stdout ?? err).slice(0, 300)]; }
 res.round3 = { ...r3, unions: unions.length, unionShare: +(100 * unionShare).toFixed(1), brackets: brackets.map((c) => c.title), prompts: cat.length };

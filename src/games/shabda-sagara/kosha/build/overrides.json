@@ -2079,6 +2079,228 @@
    "word": "अम्बष्ठः",
    "action": "drop",
    "reason": "P2-19: also a Manu caste name (as on lore:janapada) (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "syn:hanuman",
+   "word": "हिडिम्बापतिः",
+   "action": "drop",
+   "reason": "Hiḍimbā's husband is Bhīma, not Hanumān (round 8, v4)"
+  },
+  {
+   "prompt": "syn:sita",
+   "word": "परमेश्वरी",
+   "action": "drop",
+   "reason": "first of all Durgā (round 8, v4)"
+  },
+  {
+   "prompt": "syn:rahu",
+   "word": "तमः",
+   "action": "drop",
+   "reason": "the row carries the stem तम (it is तमस्), as on lore:graha (round 8, v4)"
+  },
+  {
+   "prompt": "syn:rahu",
+   "word": "तमाः",
+   "action": "drop",
+   "reason": "a variant row of तमस् (round 8, v4)"
+  },
+  {
+   "prompt": "syn:intellect",
+   "word": "यद्वा",
+   "action": "drop",
+   "reason": "a particle (\"or\"), not the intellect (round 8, v4)"
+  },
+  {
+   "prompt": "syn:intellect",
+   "word": "धैर्यम्",
+   "action": "drop",
+   "reason": "courage (round 8, v4)"
+  },
+  {
+   "prompt": "syn:intellect",
+   "word": "कवित्वम्",
+   "action": "drop",
+   "reason": "poetry, poetic gift (round 8, v4)"
+  },
+  {
+   "prompt": "syn:lake",
+   "word": "जलधिः",
+   "action": "drop",
+   "reason": "the ocean (round 8, v4)"
+  },
+  {
+   "prompt": "syn:lake",
+   "word": "अब्धिः",
+   "action": "drop",
+   "reason": "the ocean (round 8, v4)"
+  },
+  {
+   "prompt": "syn:lake",
+   "word": "शर्यणावान्",
+   "action": "drop",
+   "reason": "a proper name (a lake near Kurukṣetra) (round 8, v4)"
+  },
+  {
+   "prompt": "syn:girl",
+   "word": "तरणिः",
+   "action": "drop",
+   "reason": "a boat; the sun (round 8, v4)"
+  },
+  {
+   "prompt": "syn:girl",
+   "word": "सहा",
+   "action": "drop",
+   "reason": "a plant name first (round 8, v4)"
+  },
+  {
+   "prompt": "kind:priest-or-scholar",
+   "word": "कव्यम्",
+   "action": "drop",
+   "reason": "an oblation to the manes (n.), not a person (recall report, round 9)"
+  },
+  {
+   "prompt": "syn:wise-person",
+   "word": "कव्यम्",
+   "action": "drop",
+   "reason": "an oblation to the manes (n.), not a person (recall report, round 9)"
+  },
+  {
+   "prompt": "syn:yudhishthira",
+   "word": "अनन्तविजयः",
+   "action": "drop",
+   "reason": "Yudhiṣṭhira's conch (MW, ŚKD, VCP), not the man (review-sa-v4 P0-1) (round 10)"
+  },
+  {
+   "prompt": "syn:crocodile",
+   "word": "नक्रम्",
+   "action": "drop",
+   "reason": "n. is the nose / the upper timber of a door; the crocodile is m. only (review-sa-v4 P0-2) (round 10)"
+  },
+  {
+   "prompt": "syn:crocodile",
+   "word": "गोमुखम्",
+   "action": "drop",
+   "reason": "n. is a rosary bag / a musical instrument; only m. is the crocodile (review-sa-v4 P0-3) (round 10)"
+  },
+  {
+   "prompt": "syn:heat",
+   "word": "तपाः",
+   "action": "drop",
+   "reason": "tapas m. is a month / the cold season; heat is the n. तपः (review-sa-v4 P0-4) (round 10)"
+  },
+  {
+   "prompt": "syn:dance",
+   "word": "नृतुः",
+   "action": "drop",
+   "reason": "a dancer, an actor: an agent noun (review-sa-v4 P0-5) (round 10)"
+  },
+  {
+   "prompt": "syn:dance",
+   "word": "लास्यः",
+   "action": "drop",
+   "reason": "lāsya m. is a dancer; the dance is लास्यम् n. (review-sa-v4 P0-5) (round 10)"
+  },
+  {
+   "prompt": "syn:dance",
+   "word": "ताण्डविका",
+   "action": "drop",
+   "reason": "MW \"a dancing, mistress\": a person, one source (review-sa-v4 P1-5) (round 10)"
+  },
+  {
+   "prompt": "syn:compassion",
+   "word": "सौकुमार्यम्",
+   "action": "drop",
+   "reason": "tenderness = physical delicacy, not pity (review-sa-v4 P0-6) (round 10)"
+  },
+  {
+   "prompt": "syn:rahu",
+   "word": "फणी",
+   "action": "drop",
+   "reason": "a serpent first; Rāhu second (review-sa-v4 P1-1) (round 10)"
+  },
+  {
+   "prompt": "syn:rahu",
+   "word": "दैतेयः",
+   "action": "drop",
+   "reason": "a son of Diti, an Asura first; Rāhu second (review-sa-v4 P1-1) (round 10)"
+  },
+  {
+   "prompt": "syn:rahu",
+   "word": "सुरद्विट्",
+   "action": "drop",
+   "reason": "a demon, Asura first; Rāhu second (review-sa-v4 P1-1) (round 10)"
+  },
+  {
+   "prompt": "syn:effort",
+   "word": "शमी",
+   "action": "drop",
+   "reason": "to a learner the Śamī tree (hom. 2); śámī \"effort\" is Vedic hom. 1 (review-sa-v4 P1-2) (round 10)"
+  },
+  {
+   "prompt": "syn:face",
+   "word": "वक्त्रः",
+   "action": "drop",
+   "reason": "vaktra m. is only a king's name; the face is n. (review-sa-v4 P1-3) (round 10)"
+  },
+  {
+   "prompt": "syn:leaf-or-flower",
+   "word": "पुष्पः",
+   "action": "drop",
+   "reason": "puṣpa m. is a topaz; the flower is n. (review-sa-v4 P1-3) (round 10)"
+  },
+  {
+   "prompt": "syn:cow-or-bull",
+   "word": "षण्डः",
+   "action": "drop",
+   "reason": "MW first sense \"a group of trees\"; often written for ṣaṇḍha (eunuch) (review-sa-v4 P1-4) (round 10)"
+  },
+  {
+   "prompt": "kind:metal",
+   "word": "खर्जूरम्",
+   "action": "drop",
+   "reason": "the date palm and its fruit first; \"silver\" fourth (review-sa-v4 P1-4) (round 10)"
+  },
+  {
+   "prompt": "syn:vishnu",
+   "word": "सव्यः",
+   "action": "drop",
+   "reason": "MW \"left, left hand\"; only Apte gives the epithet (review-sa-v4 P1-4) (round 10)"
+  },
+  {
+   "prompt": "lore:deity",
+   "word": "सव्यः",
+   "action": "drop",
+   "reason": "MW \"left, left hand\"; an epithet, not a deity name (review-sa-v4 P1-4) (round 10)"
+  },
+  {
+   "prompt": "syn:cloud",
+   "word": "अब्दः",
+   "action": "drop",
+   "reason": "MW first m. row \"a year\"; \"a cloud\" second (review-sa-v4 P2) (round 10)"
+  },
+  {
+   "prompt": "syn:girl",
+   "word": "अक्षता",
+   "action": "nojewel",
+   "reason": "defined by sexual status; easily read as the ritual rice अक्षताः (review-sa-v4 P1-8) (round 10)"
+  },
+  {
+   "prompt": "syn:shame",
+   "word": "विनीतत्वम्",
+   "action": "nojewel",
+   "reason": "modesty, decorum: the sense of vinaya, not lajjā (review-sa-v4 P1-8) (round 10)"
+  },
+  {
+   "prompt": "syn:shame",
+   "word": "विनीतता",
+   "action": "nojewel",
+   "reason": "modesty, decorum (vinaya), like विनीतत्वम् (review-sa-v4 P1-8, round 10)"
+  },
+  {
+   "prompt": "syn:shame",
+   "word": "अश्लाघा",
+   "action": "nojewel",
+   "reason": "\"modesty\" (absence of boasting), not lajjā (review-sa-v4 P1-8, round 10)"
   }
  ]
 }

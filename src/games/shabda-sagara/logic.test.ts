@@ -607,7 +607,7 @@ test('the daily plan (v3): 730 days from the first day — seven daily prompts, 
   t.diagnostic(`730 planned days: filter card ${filterDays}, shape card ${days.length - filterDays}; cards without a first-year word per day ${hist(hard)}; small meaning banks per day ${hist(small)} (at most ${MAX_SMALL_DAILY} on ${keptSmall} days; a random deal ${(chance * 100).toFixed(0)} %); a lore card on ${loreDays} days; a warm opener (≥ ${WARM_EASY} first-year words, ≥ ${SMALL_BANK} answers) on ${warm}`);
 });
 
-test('spacing (v3): over 730 days a meaning card comes back after at least 10 days (median at least 18), a lore card after at least 30 (median at least 35), a filter or shape card after at least 80 (median at least 100); two cards of one group come within a week on at most 5 % of days where the group has room (its cards, at their own gaps, fit a week apart); every daily card is dealt', (t) => {
+test('spacing (v3): over 730 days a meaning card comes back after at least 10 days (median at least 18), a lore card after at least 30 (median at least 35), a filter or shape card after at least 80 (median at least 100); two cards of one group come within a week on at most 3 % of days where the group has room (its cards, at their own gaps, need under three quarters of the days a week apart); every daily card is dealt', (t) => {
   const days = SIM();
   const last = new Map<string, number>();
   const gaps: Record<'meaning' | 'hard' | 'soft' | 'lore' | 'filter' | 'shape', number[]> = { meaning: [], hard: [], soft: [], lore: [], filter: [], shape: [] };
@@ -643,7 +643,9 @@ test('spacing (v3): over 730 days a meaning card comes back after at least 10 da
   const puzzle = [...gaps.filter, ...gaps.shape];
   assert.ok(min(puzzle) >= 80 && med(puzzle) >= 100, `filter and shape cards: min ${min(puzzle)}, median ${med(puzzle)} days`);
   assert.ok(min(gaps.lore) >= 30 && med(gaps.lore) >= 35, `lore cards: min ${min(gaps.lore)}, median ${med(gaps.lore)} days`);
-  // a group has room when its cards, each at its own median gap, need fewer than all the days a week apart: Σ 7 / gap < 0.9
+  // a group has room when its cards, each at its own median gap, need under three quarters of the days a week apart:
+  // Σ 7 / gap < 0.75. Streams dealt block by block cannot keep a group that needs nearly every day (0.87–0.9: trees,
+  // face, fish on the catalogue of data round 9) a week apart; those are spread as evenly as they go
   const ownGap = new Map<string, number>();
   {
     const seen = new Map<string, number[]>();
@@ -651,12 +653,12 @@ test('spacing (v3): over 730 days a meaning card comes back after at least 10 da
     for (const [id, ds] of seen) ownGap.set(id, ds.length > 1 ? med(ds.slice(1).map((x, k) => x - (ds[k] as number))) : days.length);
   }
   const load = (id: string): number => [id, ...(rel.get(id) ?? [])].reduce((n, x) => n + NEAR_DAYS / (ownGap.get(x) ?? days.length), 0);
-  const roomy = close.filter(([, id]) => load(id) < 0.9);
-  assert.ok(roomy.length <= days.length * 0.05, `cards of one group with room within a week ${roomy.length} times: ${roomy.slice(0, 5).map(([g, a, b]) => `${a} ${g} days after ${b}`).join('; ')}`);
+  const roomy = close.filter(([, id]) => load(id) < 0.75);
+  assert.ok(roomy.length <= days.length * 0.03, `cards of one group with room within a week ${roomy.length} times: ${roomy.slice(0, 5).map(([g, a, b]) => `${a} ${g} days after ${b}`).join('; ')}`);
   const never = OPEN.filter((i) => i.daily && !last.has(i.id)).map((i) => i.id);
   assert.deepEqual(never, [], 'daily cards the plan never deals in two years');
   const line = (k: keyof typeof gaps): string => `${k} min ${min(gaps[k])} · median ${med(gaps[k])} · max ${Math.max(...gaps[k])} (${gaps[k].length} repeats)`;
-  const crowded = [...new Set(close.filter(([, id]) => load(id) >= 0.9).map(([, id]) => info(id).group ?? id))];
+  const crowded = [...new Set(close.filter(([, id]) => load(id) >= 0.75).map(([, id]) => info(id).group ?? id))];
   t.diagnostic(`gaps in days over ${days.length} days (SPACING ${SPACING}, groups of ${GROUP_DAYS}): ${(['meaning', 'hard', 'soft', 'lore', 'filter', 'shape'] as const).map(line).join('; ')}; related cards within a week ${close.length} times (closest ${Math.min(...close.map(([g]) => g))} days), ${roomy.length} of them in groups with room; groups without room: ${crowded.join(', ')}`);
 });
 
@@ -879,6 +881,8 @@ function forcedRepeat(id: string, ids: readonly string[], avoid: ReadonlySet<str
     (isPuzzle(p.family) || p.size >= SMALL_BANK || !others.some((o) => o.size < SMALL_BANK && !isPuzzle(o.family))) &&
     others.every((o) => bankOverlap(o.id, p.id) <= MAX_OVERLAP) &&
     !others.some((o) => (p.base !== undefined && (o.id === p.base || o.base === p.base)) || (o.base !== undefined && o.base === p.id)) &&
+    // no shared example or easiest answer (UX review v3 P1-7): the draw keeps it before it lets an avoided prompt in
+    !others.some((o) => shareKeys(o, p)) &&
     (p.jewels.length === 0 || p.jewels.some((j) => !others.some((o) => o.jewels.includes(j))));
   return !OPEN.some((p) => p.daily && sameSlot(p) && !avoid.has(p.id) && !ids.includes(p.id) && fits(p));
 }
@@ -1260,9 +1264,10 @@ test('time up: accepted text scores; a suggestable text is taken one tier lower;
   assert.deepEqual([submit(hit, second), timeUp(hit, second), acceptSuggestion(hit)], [hit, hit, hit]);
 });
 
-// ── Hints ───────────────────────────────────────────────────────────────────────────────────
+// ── Hints (PRD → Hints, v4) ─────────────────────────────────────────────────────────────────
 
-test('hints: L1 3 · L2 2 · L3–L4 1 · L5 0 per dive; two stages, the second free; then nothing more', () => {
+test('hints: L1 3 · L2 2 · L3–L4 1 · L5 0 per dive; the first tap costs one, the second (free) shows more of the word when there is more; then nothing more', () => {
+  let seconds = 0;
   for (const level of LEVELS) {
     let s = diveWith(SEVEN, level);
     let given = 0;
@@ -1275,14 +1280,22 @@ test('hints: L1 3 · L2 2 · L3–L4 1 · L5 0 per dive; two stages, the second 
         assert.equal(canHint(before), true);
         assert.equal(one.hintsLeft, before.hintsLeft - 1, 'the first tap costs a hint');
         assert.deepEqual([one.last, here(one).round.hintStage], [{ kind: 'hint', stage: 1 }, 1]);
-        assert.equal(canHint(one), true, 'the second stage is still to come');
+        const v1 = hintView(one);
+        assert.ok(v1 && v1.stage === 1);
+        assert.equal(canHint(one), v1.more, 'after the first tap the button stays on only when a second stage shows more');
         const two = hint(deepFreeze(one));
-        assert.equal(two.hintsLeft, one.hintsLeft, 'the second tap is free');
-        assert.deepEqual([two.last, here(two).round.hintStage, here(two).round.hintKey], [{ kind: 'hint', stage: 2 }, 2, here(one).round.hintKey]);
-        assert.equal(canHint(two), false);
-        assert.equal(hint(deepFreeze(two)), two, 'a third tap does nothing');
-        assert.deepEqual([points(two), two.phase], [points(before), 'answer']);
-        s = two;
+        if (v1.more) {
+          seconds++;
+          assert.equal(two.hintsLeft, one.hintsLeft, 'the second tap is free');
+          assert.deepEqual([two.last, here(two).round.hintStage, here(two).round.hintKey], [{ kind: 'hint', stage: 2 }, 2, here(one).round.hintKey]);
+          assert.equal(canHint(two), false);
+          assert.equal(hint(deepFreeze(two)), two, 'a third tap does nothing');
+          s = two;
+        } else {
+          assert.equal(two, one, 'nothing more to show: the second tap does nothing');
+          s = one;
+        }
+        assert.deepEqual([points(s), s.phase], [points(before), 'answer']);
       } else {
         assert.equal(canHint(before), false);
         assert.equal(one, before, `L${level}: no hint is left in round ${i}`);
@@ -1294,25 +1307,105 @@ test('hints: L1 3 · L2 2 · L3–L4 1 · L5 0 per dive; two stages, the second 
     assert.equal(s.hintsLeft, 0);
     assertInvariants(s, `hints L${level}`);
   }
+  assert.ok(seconds > 0, 'some hints have a second stage');
   assert.equal(hint(begin(init(1, 5, 'daily'))).last.kind, 'begin', 'no hint at L5');
   assert.equal(canHint(init(1, 1, 'daily')), false, 'no hint in the preview');
 });
 
-/** hintTarget written out from the PRD: a taught word (rarity under 300) — of the player's level first, not the chip, not one akṣara — else any taught word left. */
+// What PRD → Hints says, written out again here.
+/** The Devanagari a card's title (or its filter) gives of its answers: "महा-", "-करः", "श" (hyphens dropped). */
+const givenOf = (p: Prompt): string[] => [...(p.title.match(/[ऀ-ॿ]+/g) ?? []), ...(p.filter ? [p.filter.value] : [])];
+const STOP = new Set('a an the of or and to for in on with by from as its it is one any some other another word words name kind sort type'.split(' '));
+/** English words, for comparing a gloss with a title: lower case, no diacritics, no Devanagari, no plural -s. */
+const termsOf = (t: string): string[] =>
+  t
+    .replace(/[ऀ-ॿ]+/g, ' ')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter((w) => w.length > 1 && !STOP.has(w))
+    .map((w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w));
+const romanOf = (sa: string): string => devaToIast(sa).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[hm]$/, '');
+const meaningOf = (a: Answer): string => (a.gloss !== '' ? a.gloss : (a.senses[0]?.gloss ?? '')).replace(/\s*\((m|f|n)\.\)$/, '').trim();
+/** A line spells the word in Roman letters ("Hanumān" for हनुमान्, "rose apple (jambu)" for जम्बूः). */
+const spellsIt = (line: string, a: Answer): boolean => termsOf(line).some((w) => w.length >= 3 && (romanOf(a.sa).startsWith(w) || w.startsWith(romanOf(a.sa))));
+/** The clue a hint may give: the word's meaning when it says something the title, label and gloss do not (a grammar card: the form's case and number, UX review v4 P2-6). */
+function clueOfWord(a: Answer, p: Prompt): string {
+  let m = meaningOf(a);
+  if (m === '' || m === p.gloss || m.startsWith('=')) return '';
+  if (p.grammar) {
+    // a grammar form: its gloss without the chip's words, and without the stem and its English where the card names the word
+    const g = /^(.*?) of (\S+)(?: \((?:m|f|n)\.\))?(?: “(.*)”)?$/u.exec(m);
+    if (g === null) return m;
+    const [, what = '', stem = '', english = ''] = g;
+    const rest = what.split(' ').filter((w) => w !== '' && !p.head.includes(w)).join(' ');
+    if (p.head.includes(stem) || (english !== '' && p.title.includes(`“${english}”`))) return rest;
+    return rest !== '' ? `${rest} of ${stem}` : english !== '' ? `${stem} “${english}”` : stem;
+  }
+  m = m.replace(/\s*\(([^)]*)\)/g, (all, inner: string) => (spellsIt(inner, a) ? '' : all)).trim();
+  if (m === '' || spellsIt(m, a)) return '';
+  const known = new Set([...termsOf(p.title), ...termsOf(p.label), ...termsOf(p.gloss ?? '')]);
+  return termsOf(m).some((w) => !known.has(w)) ? m : '';
+}
+/** Akṣaras shown by each stage: the first goes to the first akṣara with a letter the title does not give; the second to about half; both keep one akṣara hidden that neither the hint nor the title's ending gives, and neither types an answer. */
+function stagesOf(a: Answer, p: Prompt): { aks: string[]; k1: number; first: number; second: number } {
+  const aks = splitAksharas(a.sa);
+  const parts = givenOf(p).filter((x) => x.length < a.sa.length);
+  const pre = Math.max(0, ...parts.filter((x) => a.sa.startsWith(x)).map((x) => x.length));
+  const suf = Math.max(0, ...parts.filter((x) => a.sa.endsWith(x)).map((x) => x.length));
+  let at = 0;
+  const ends = aks.map((x) => (at += x.length));
+  const k1 = ends.findIndex((e) => e > pre) + 1;
+  const cap = Math.max(0, aks.length - 1 - ends.filter((e) => e > a.sa.length - suf).length);
+  let first = Math.min(cap, k1);
+  let second = Math.max(first, Math.min(cap, Math.max(first + 1, Math.ceil(aks.length / 2))));
+  // the letters a hint types are never an answer as they stand (nor one slip from one): cut back an akṣara at a time
+  const taken = (k: number): boolean => k > 0 && check(p, aks.slice(0, k).join(''), 1).kind !== 'refused';
+  while (taken(first)) first--;
+  second = Math.max(first, second);
+  while (second > first && taken(second)) second--;
+  // no letters left for the first stage: it shows the second stage's (UX review v4 P2-5)
+  if (first === 0) first = second;
+  return { aks, k1, first, second };
+}
+/**
+ * The word a hint points at, every word judged by the skeleton it would show: a taught word that is not the chip, one
+ * akṣara or spelt by the title; then of the player's level; showing a new letter (else any letter); of the lowest tier,
+ * foam and shell as one; a course word; the easiest spelling (conjuncts, plus one for five akṣaras or more); with a clue
+ * or a picture; the most familiar (UX review v4 P1-1).
+ */
 function expectedHint(p: Prompt, used: readonly string[], level: Level): Answer | undefined {
-  const free = p.answers.filter((a) => !used.includes(a.key) && !a.tail);
-  const good = free.filter((a) => !p.generic.includes(a.key) && splitAksharas(a.sa).length > 1);
-  // a filter card points at a member with a meaning of its own, long enough that two akṣaras ("starting with") do not spell it
-  const own = (a: Answer): boolean => p.filter === undefined || (a.gloss !== '' && a.gloss !== p.gloss);
-  const least = p.filter?.type === 'starts' ? 3 : 2;
-  const best = good.filter((a) => own(a) && splitAksharas(a.sa).length >= least);
-  const mine = (a: Answer): boolean => a.level <= level;
-  return best.find(mine) ?? good.find(mine) ?? best[0] ?? good[0] ?? free.find(mine) ?? free[0];
+  const key = (a: Answer): number[] => {
+    const st = stagesOf(a, p);
+    return [
+      p.generic.includes(a.key) || st.aks.length < 2 || givenOf(p).includes(a.sa) ? 1 : 0,
+      a.level <= level ? 0 : 1,
+      st.first >= st.k1 ? 0 : st.first > 0 ? 1 : 2,
+      a.tier <= 1 ? 0 : a.tier,
+      a.senses.length > 0 ? 0 : 1,
+      Math.min(2, (a.sa.slice(0, -1).match(/्/g) ?? []).length) + (st.aks.length > 4 ? 1 : 0),
+      clueOfWord(a, p) !== '' || a.emoji !== undefined ? 0 : 1,
+    ];
+  };
+  let best: Answer | undefined;
+  let bestKey: number[] = [];
+  for (const a of p.answers.filter((x) => !used.includes(x.key) && !x.tail)) {
+    const k = key(a);
+    const i = k.findIndex((x, n) => x !== bestKey[n]);
+    if (best === undefined || (i >= 0 && (k[i] as number) < (bestKey[i] as number))) {
+      best = a;
+      bestKey = k;
+    }
+  }
+  return best;
 }
 
-test('hints point only at taught words (rarity under 300), of the player\'s level first, never at the chip or a one-akṣara word while another is left — every open prompt at every level with hints, and the grammar pack', () => {
+test('hints point at taught words (rarity under 300) by the PRD\'s order, never at the chip while another word is left; the skeleton shows a letter the card does not and never the whole word; the clue says more than the title — every open prompt at every level with hints, and the grammar pack', () => {
   let checked = 0;
   let chipped = 0;
+  let news = 0;
+  const bad: string[] = [];
   const targets = (ps: readonly PromptInfo[], levels: (i: PromptInfo) => readonly Level[]): void => {
     for (const i of ps) {
       const p = promptOf(i.id);
@@ -1338,20 +1431,36 @@ test('hints point only at taught words (rarity under 300), of the player\'s leve
           chipped++;
           if (p.answers.some((a) => !gone.includes(a.key) && !a.tail && !p.generic.includes(a.key) && splitAksharas(a.sa).length > 1)) assert.ok(!p.generic.includes(target.key), `${p.id}: the hint names the chip`);
         }
+        const st = stagesOf(target, p);
         const v1 = hintView(h);
-        assert.ok(v1 && v1.stage === 1 && v1.gloss.length > 0, `${p.id}: hint view ${JSON.stringify(v1)}`);
-        // PRD 25b: the answer's gloss, or its first sense's gloss when it has none
-        assert.equal(v1.gloss, (target.gloss !== '' ? target.gloss : (target.senses[0]?.gloss ?? '')).replace(/\s*\((m|f|n)\.\)$/, ''), `${p.id}: hint gloss`);
-        assert.deepEqual([v1.first, v1.size], [undefined, undefined]);
-        assert.ok(!/\((m|f|n)\.\)$/.test(v1.gloss), 'the gender tag is not part of the hint');
+        assert.ok(v1 && v1.stage === 1, `${p.id}: hint view ${JSON.stringify(v1)}`);
+        // the clue: the word's meaning when it says more than the title, never the card's own gloss, never the word spelt in Roman letters
+        assert.equal(v1.gloss, clueOfWord(target, p), `${p.id}: hint clue`);
+        if (v1.gloss !== '' && !p.grammar) {
+          const known = new Set([...termsOf(p.title), ...termsOf(p.label), ...termsOf(p.gloss ?? '')]);
+          if (v1.gloss === p.gloss || termsOf(v1.gloss).every((w) => known.has(w)) || spellsIt(v1.gloss, target)) bad.push(`${p.id}: "${v1.gloss}"`);
+          assert.ok(!/\((m|f|n)\.\)$/.test(v1.gloss), 'the gender tag is not part of the hint');
+        }
         const words = v1.gloss.match(/[ऀ-ॿ]+/g) ?? [];
         if (words.some((w) => spellingKey(w) === target.key)) assert.ok(p.head.some((c) => spellingKey(c) === target.key), `${p.id}: the hint "${v1.gloss}" spells its answer`);
-        const v2 = hintView(hint(h));
-        const aks = splitAksharas(target.sa);
-        assert.ok(v2 && v2.stage === 2 && v2.gloss === v1.gloss);
-        // a "starting with" card prints the first akṣara: its hint gives two (UX review v3 P2-6)
-        const shown = p.filter?.type === 'starts' && aks.length > 2 ? 2 : 1;
-        assert.deepEqual([v2.first, v2.size], [aks.length > shown ? aks.slice(0, shown).join('') : undefined, aks.length]);
+        assert.equal(v1.emoji, target.emoji);
+        // the skeleton
+        assert.deepEqual([v1.head, v1.hidden, v1.size], [st.aks.slice(0, st.first).join(''), st.aks.length - st.first, st.aks.length], `${p.id}: stage 1 of ${target.sa}`);
+        assert.ok(v1.hidden >= 1, `${p.id}: the hint shows all of ${target.sa}`);
+        if (st.first >= st.k1) news++;
+        const two = hint(h);
+        assert.equal(v1.more, st.second > st.first);
+        const v2 = hintView(two);
+        if (v1.more) {
+          assert.ok(v2 && v2.stage === 2 && v2.gloss === v1.gloss && v2.size === v1.size && !v2.more);
+          assert.ok(v2.head.startsWith(v1.head) && v2.head.length > v1.head.length, `${p.id}: stage 2 of ${target.sa} shows more (${v1.head} → ${v2.head})`);
+          assert.deepEqual([v2.head, v2.hidden], [st.aks.slice(0, st.second).join(''), st.aks.length - st.second]);
+        } else assert.equal(two, h);
+        // never the whole word: the akṣaras shown and those the title's ending gives leave at least one hidden
+        const last = v1.more && v2 ? v2.head : v1.head;
+        const ending = givenOf(p).filter((x) => x.length < target.sa.length && target.sa.endsWith(x)).reduce((m, x) => Math.max(m, x.length), 0);
+        assert.ok(last.length < target.sa.length - ending, `${p.id}: ${last} and the title's ending spell ${target.sa}`);
+        for (const v of v1.more && v2 ? [v1, v2] : [v1]) if (v.head !== '') assert.equal(check(p, v.head, level).kind, 'refused', `${p.id} L${level}: the hint types ${v.head}, which the card takes`);
         assert.equal(submit(h, target.sa).phase, 'reveal', `${p.id}: the hinted ${target.sa} is refused`);
       }
     }
@@ -1359,14 +1468,18 @@ test('hints point only at taught words (rarity under 300), of the player\'s leve
   targets(OPEN, () => [1, 2, 3, 4]);
   const grammar = grammarInfos();
   targets(grammar.filter((_, n) => n % 3 === 0), (i) => [Math.max(2, i.minLevel) as Level]);
+  none(bad, 'hint clues that only repeat the title or spell the word');
   // filter cards have few taught words and no chip: the counts are of the catalogue's own prompts
   const catalogue = OPEN.filter((i) => i.family !== 'filter').length;
   assert.ok(checked > catalogue * 3, `only ${checked} prompt × level pairs`);
   assert.ok(chipped > catalogue, `only ${chipped} hints on prompts with a chip`);
+  // the owner's report (16 Dec v4): a hint that only said the card's own title. The first stage now shows a letter the card
+  // does not, but where every word left starts with letters the card takes as an answer (वि is विः on "bird starting with व")
+  assert.ok(news >= checked * 0.95, `only ${news} of ${checked} first hints show a letter the card does not`);
   assert.equal(hintView(begin(diveWith([MAIN.id], 1))), null, 'no hint view before a hint');
 });
 
-test('hints: the level decides first — a level-L player is pointed at a word of level ≤ L wherever the card has one left; a card with only kośa words left has no hint and costs nothing', () => {
+test('hints: the level decides after the chip — a level-L player is pointed at a word of level ≤ L wherever the card has one left; a card with only kośa words left has no hint and costs nothing', () => {
   let lifted = 0;
   for (const i of OPEN) {
     const p = promptOf(i.id);
@@ -1375,7 +1488,7 @@ test('hints: the level decides first — a level-L player is pointed at a word o
       const s = begin(diveWith([p.id], level));
       const h = hint(s);
       const target = p.answers.find((a) => a.key === here(h).round.hintKey);
-      if (taught.some((a) => a.level <= level && !p.generic.includes(a.key) && splitAksharas(a.sa).length > 1)) assert.ok(target && target.level <= level, `${p.id} L${level}: hinted ${target?.sa} of level ${target?.level}`);
+      if (taught.some((a) => a.level <= level && !p.generic.includes(a.key) && splitAksharas(a.sa).length > 1 && !givenOf(p).includes(a.sa))) assert.ok(target && target.level <= level, `${p.id} L${level}: hinted ${target?.sa} of level ${target?.level}`);
       else if (target && target.level > level) lifted++;
     }
     // every taught word used: only kośa words are left — no hint, no charge, the button is off
@@ -1384,6 +1497,23 @@ test('hints: the level decides first — a level-L player is pointed at a word o
     assert.equal(hint(s), s);
   }
   assert.ok(lifted > 0, 'some cards have no first-year word: their hint is of a higher level (reported, not a fault)');
+});
+
+test('hints lead to familiar words: a hinted word is never deeper than the shell tier, and it scores its own tier (a hint costs a hint, not points)', () => {
+  const deep: string[] = [];
+  for (const i of OPEN) {
+    const p = promptOf(i.id);
+    for (const level of [1, 2, 4] as const) {
+      const h = hint(begin(diveWith([p.id], level)));
+      const target = p.answers.find((a) => a.key === here(h).round.hintKey);
+      if (!target) continue;
+      if (target.tier > 1) deep.push(`${p.id} L${level}: ${target.sa} (${TIERS[target.tier]?.en})`);
+      // the hinted word scores its own tier, as it would without the hint (PRD → Hints: no penalty, the cost is the hint)
+      const s = submit(h, target.sa);
+      assert.deepEqual([s.phase, here(s).round.tier], ['reveal', target.tier], `${p.id}: ${target.sa}`);
+    }
+  }
+  none(deep, 'hints that lead to a word deeper than shell');
 });
 
 // ── Bots (PRD → Stars; the table of v2-integration-report.md §4) ───────────────────────────

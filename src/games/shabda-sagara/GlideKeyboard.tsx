@@ -20,18 +20,34 @@
  * browser's click does not follow, the button is clicked from here, and a late click of the
  * browser's is dropped, so the tap is one key press either way.
  *
- * After a swipe a strip above the keys shows up to three candidates. The best is already in the
- * entry (it replaces what was there: the game takes one word); tapping another swaps it in;
- * backspace straight after a swipe removes the whole word.
+ * A swipe adds to the entry; it never replaces it. Taps and swipes mix freely, so a word can be
+ * built a piece at a time: swipe its first syllables, then the rest (or tap a key in between).
+ * The swipe is decoded as a continuation of what is in the entry (`swipeBase`, by default the
+ * entry itself): only keys that, typed after it, give a dictionary word or the beginning of one
+ * are candidates, and a candidate that completes a word is preferred to one that only goes on
+ * with it. On an empty entry a swipe still gives a whole word as before (or a beginning).
+ *
+ * A swipe that cannot continue the entry is never glued on and never silently dropped
+ * (`readSwipe`): the whole word swiped again after a hint or tapped letters replaces its beginning;
+ * a whole word swiped over a whole word replaces it (⌫ brings the old one back); otherwise new
+ * words are offered in the strip (marked ↺). A swipe that matches nothing says so in the strip.
+ * A short slide from the key pressed to a neighbour types the key under the finger at release, as
+ * a phone keyboard does (`slideKey`), instead of the two letters.
+ *
+ * After a swipe a strip above the keys shows up to three candidates for that swipe, each as the
+ * whole entry it would make (a beginning of a word ends in "…"; buttons that do not fit leave out
+ * the beginning all candidates share). The best is already in the entry; tapping another swaps
+ * only what the swipe added; backspace straight after a swipe takes back everything that swipe
+ * did (as a phone keyboard takes back a swiped word), and after any other key it removes one sign.
  *
  * No spoilers: the strip shows words, never meanings, and the candidates come from the one
  * dictionary passed as `words`, which must be the whole lexicon. There is deliberately no prop
  * for the current prompt or its answers: a strip that preferred fitting words would give the
  * answers away. `glide.test.ts` pins the prop list.
  */
-import { type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactElement, memo, useEffect, useRef, useState } from 'react';
-import { AksharaKeyboard, type AksharaKeyboardProps, BACKSPACE, ENTER, SaText, applyKey, cx, useLatest } from '@ui';
-import { type GlideIndex, type GlidePoint, type GlideWord, type KeyLayout, type KeyRect, classifyGesture, createGlideIndex } from './glide';
+import { type CSSProperties, type MouseEvent as ReactMouseEvent, type PointerEvent as ReactPointerEvent, type ReactElement, memo, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AksharaKeyboard, type AksharaKeyboardProps, BACKSPACE, ENTER, SaText, applyKey, cx, renderSa, useLatest, useSettings } from '@ui';
+import { type GlideIndex, type GlidePoint, type GlideStrip, type GlideWord, type KeyLayout, type KeyRect, backspaceAfterSwipe, classifyGesture, createGlideIndex, pickFromStrip, readSwipe, stripLabels } from './glide';
 
 /** The dictionary: a list, or a function that returns one (a generator works: it is read a slice at a time). */
 export type GlideWordSource = Iterable<GlideWord> | (() => Iterable<GlideWord>);
@@ -44,10 +60,15 @@ export interface GlideKeyboardProps extends AksharaKeyboardProps {
    * component is the plain keyboard.
    */
   words?: GlideWordSource;
-  /** A word entered by a swipe or picked from the strip; it replaces the entry. Defaults to `onChange`. */
+  /** The entry after a swipe, a pick from the strip or ⌫ straight after a swipe: what was there with the swipe's part. Defaults to `onChange`. */
   onWord?: (text: string) => void;
   /** Turn glide typing off (a setting). Default true. */
   glide?: boolean;
+  /**
+   * The text a swipe continues; defaults to `value`. The game passes '' while the entry shows a refused word,
+   * so a swipe starts a new word there, as any key does.
+   */
+  swipeBase?: string;
 }
 
 // ── The index: one per word source, built in slices between frames ──────────────────────────
@@ -141,6 +162,12 @@ const RESCUE_ECHO_MS = 500;
 const PAD: CSSProperties = { position: 'relative' };
 const PAD_LIVE: CSSProperties = { position: 'relative', touchAction: 'none' };
 const TRAIL: CSSProperties = { position: 'absolute', left: 0, top: 0, width: '100%', height: '100%', overflow: 'visible', pointerEvents: 'none' };
+/** The note a swipe that matched nothing leaves in the strip (tokens only). */
+const MISS: CSSProperties = { alignSelf: 'center', color: 'var(--ink-3)', fontSize: 'var(--fs-sm)', fontStyle: 'italic' };
+/** How long that note stays. */
+const MISS_MS = 1600;
+/** Label levels the strip may step through when its buttons overflow (see `stripLabels`). */
+const MAX_LABEL_LEVEL = 6;
 
 interface Active {
   id: number;
@@ -163,15 +190,6 @@ interface Watched {
   timer: ReturnType<typeof setTimeout> | null;
 }
 
-interface Strip {
-  words: string[];
-  /** Index of the word that is in the entry, or -1 when nothing was inserted. */
-  picked: number;
-  /** The entry text this strip belongs to; any other text retires it. */
-  expect: string;
-  ambiguous: boolean;
-}
-
 function measure(pad: HTMLElement, left: number, top: number): KeyLayout {
   const out: Record<string, KeyRect> = {};
   pad.querySelectorAll<HTMLElement>('[data-testid^="key-"]').forEach((el) => {
@@ -186,9 +204,10 @@ const keyOf = (target: EventTarget | null): string | null => (target instanceof 
 /** A press on a suggestion must not take the focus: Enter has to keep submitting the word. */
 const keepFocus = (e: { preventDefault(): void }): void => e.preventDefault();
 
-export function GlideKeyboard({ words, onWord, glide = true, ...keyboard }: GlideKeyboardProps): ReactElement {
+export function GlideKeyboard({ words, onWord, glide = true, swipeBase, ...keyboard }: GlideKeyboardProps): ReactElement {
   const { value, onChange, disabled } = keyboard;
   const { value: _value, onChange: _onChange, onEnter, ...look } = keyboard;
+  const { script } = useSettings();
   const valueRef = useLatest(value);
   const changeRef = useLatest(onChange);
   const enterRef = useLatest(onEnter);
@@ -206,9 +225,18 @@ export function GlideKeyboard({ words, onWord, glide = true, ...keyboard }: Glid
   const live = on && disabled !== true;
   const entry = on && words !== undefined ? entryFor(words) : null;
   const [ready, setReady] = useState(entry?.done ?? false);
-  const [strip, setStrip] = useState<Strip | null>(null);
+  const [strip, setStrip] = useState<GlideStrip | null>(null);
+  /** The entry a swipe that matched nothing left (the note shows while the entry is still that), or null. */
+  const [missed, setMissed] = useState<string | null>(null);
+  const missTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  /** Strip labels: how far they are shortened, for which candidates (a strip that does not fit steps up). */
+  const [fit, setFit] = useState({ key: '', level: 0 });
+  const stripRef = useRef<HTMLDivElement>(null);
   const shown = on && strip !== null && strip.expect === value ? strip : null;
-  const latest = useLatest({ value, onChange, onWord, entry });
+  const missShown = on && shown === null && missed !== null && missed === value;
+  const fitKey = shown === null ? '' : `${script}|${shown.picked}|${shown.words.join('|')}`;
+  const level = fit.key === fitKey ? fit.level : 0;
+  const latest = useLatest({ value, base: swipeBase ?? value, onChange, onWord, entry });
 
   const padRef = useRef<HTMLDivElement>(null);
   const trailRef = useRef<SVGSVGElement>(null);
@@ -240,6 +268,19 @@ export function GlideKeyboard({ words, onWord, glide = true, ...keyboard }: Glid
   useEffect(() => {
     if (strip !== null && strip.expect !== value) setStrip(null);
   }, [strip, value]);
+  // buttons that do not fit their text step to shorter labels before the strip is painted
+  useLayoutEffect(() => {
+    const el = stripRef.current;
+    if (el === null || shown === null || level >= MAX_LABEL_LEVEL) return;
+    const over = Array.from(el.querySelectorAll('button')).some((b) => b.scrollWidth > b.clientWidth + 1);
+    if (over) setFit({ key: fitKey, level: level + 1 });
+  });
+  useEffect(
+    () => () => {
+      if (missTimer.current !== null) clearTimeout(missTimer.current);
+    },
+    [],
+  );
 
   const clearTrail = (): void => {
     if (frame.current !== 0) cancelAnimationFrame(frame.current);
@@ -247,6 +288,7 @@ export function GlideKeyboard({ words, onWord, glide = true, ...keyboard }: Glid
     if (linger.current !== null) clearTimeout(linger.current);
     linger.current = null;
     lineRef.current?.setAttribute('points', '');
+    lineRef.current?.style.removeProperty('stroke');
     trailRef.current?.removeAttribute('data-fading');
   };
   const drawTrail = (): void => {
@@ -298,6 +340,7 @@ export function GlideKeyboard({ words, onWord, glide = true, ...keyboard }: Glid
 
   const onPointerDown = (e: ReactPointerEvent<HTMLDivElement>): void => {
     guardUntil.current = 0; // a new press is never swallowed
+    if (missed !== null) setMissed(null);
     if (gesture.current !== null) abort(); // a second finger ends the swipe; neither becomes one
     else clearTrail();
     if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
@@ -353,18 +396,29 @@ export function GlideKeyboard({ words, onWord, glide = true, ...keyboard }: Glid
     trailRef.current?.setAttribute('data-fading', 'true');
     if (linger.current !== null) clearTimeout(linger.current);
     linger.current = setTimeout(clearTrail, TRAIL_LINGER_MS);
+    // a swipe is never a tap whose click went missing (the watcher may have armed one for an out-and-back path)
+    unwatch();
     const now = latest.current;
-    const index = now?.entry?.index ?? null;
-    if (now === null || index === null) return;
+    if (now === null) return;
+    const index = now.entry?.index ?? null;
+    if (index === null) return;
     index.setLayout(g.layout);
-    const result = index.decode(g.points, { limit: 3 });
-    const texts = result.candidates.map((c) => c.text);
-    const best = texts[0];
-    if (result.decision === 'none' || best === undefined) setStrip(null);
-    else if (result.decision === 'insert') {
-      setStrip({ words: texts, picked: 0, expect: best, ambiguous: result.ambiguous });
-      commit(best);
-    } else setStrip({ words: texts, picked: -1, expect: now.value, ambiguous: true });
+    // the swipe continues the entry, or re-traces it, or replaces a whole word, or offers new words; a short
+    // slide to a neighbouring key types the key under the finger, as a tap would (readSwipe)
+    const read = readSwipe(index, g.points, now.base, now.value, { limit: 3, layout: g.layout });
+    if (read.kind === 'slide' && read.key !== undefined) {
+      setStrip(null);
+      now.onChange(applyKey(now.value, read.key));
+      return;
+    }
+    setStrip(read.strip);
+    if (read.entry !== null) commit(read.entry);
+    if (read.miss) {
+      lineRef.current?.style.setProperty('stroke', 'var(--bad)');
+      setMissed(now.value);
+      if (missTimer.current !== null) clearTimeout(missTimer.current);
+      missTimer.current = setTimeout(() => setMissed(null), MISS_MS);
+    }
   };
 
   const onPointerLost = (e: ReactPointerEvent<HTMLDivElement>): void => {
@@ -384,11 +438,12 @@ export function GlideKeyboard({ words, onWord, glide = true, ...keyboard }: Glid
       e.stopPropagation();
       return;
     }
-    // backspace straight after a swipe takes the whole word back
-    if (shown !== null && shown.picked >= 0 && keyOf(e.target) === 'key-backspace') {
+    // backspace straight after a swipe takes back everything that swipe added
+    const back = keyOf(e.target) === 'key-backspace' ? backspaceAfterSwipe(shown, value) : null;
+    if (back !== null) {
       e.stopPropagation();
       setStrip(null);
-      onChange('');
+      commit(back);
     }
   };
 
@@ -439,10 +494,10 @@ export function GlideKeyboard({ words, onWord, glide = true, ...keyboard }: Glid
   };
 
   const pick = (i: number): void => {
-    const text = shown?.words[i];
-    if (shown === null || text === undefined || i === shown.picked) return;
-    setStrip({ ...shown, picked: i, expect: text });
-    commit(text);
+    const next = shown === null ? null : pickFromStrip(shown, i);
+    if (next === null) return;
+    setStrip(next.strip);
+    commit(next.entry);
   };
 
   return (
@@ -456,12 +511,39 @@ export function GlideKeyboard({ words, onWord, glide = true, ...keyboard }: Glid
       onClickCapture={on ? onTapClick : undefined}
     >
       {on ? (
-        <div className={cx('g-shabda-sagara__glide-strip', shown !== null && 'is-shown', shown?.ambiguous === true && 'is-ambiguous')} role="group" aria-label="Swipe suggestions" data-testid="glide-strip">
-          {shown?.words.map((w, i) => (
-            <button type="button" key={w} className={cx('g-shabda-sagara__glide-word', i === shown.picked && 'is-picked')} aria-pressed={i === shown.picked} onPointerDown={keepFocus} onClick={() => pick(i)} disabled={disabled} data-testid={`glide-word-${i}`}>
-              <SaText>{w}</SaText>
-            </button>
-          ))}
+        <div ref={stripRef} className={cx('g-shabda-sagara__glide-strip', (shown !== null || missShown) && 'is-shown', shown?.ambiguous === true && 'is-ambiguous')} role="group" aria-label="Swipe suggestions" data-testid="glide-strip">
+          {shown === null
+            ? null
+            : stripLabels(shown.words, level).map((label, i) => {
+                const w = shown.words[i] as string;
+                const part = shown.complete[i] === false;
+                const offer = shown.replace && shown.picked < 0;
+                return (
+                  <button
+                    type="button"
+                    key={w}
+                    className={cx('g-shabda-sagara__glide-word', i === shown.picked && 'is-picked')}
+                    aria-pressed={i === shown.picked}
+                    aria-label={`${offer ? 'Replace with ' : ''}${renderSa(w, script)}${part ? ', the beginning of a word' : ''}`}
+                    onPointerDown={keepFocus}
+                    onClick={() => pick(i)}
+                    disabled={disabled}
+                    data-testid={`glide-word-${i}`}
+                    data-part={part ? 'true' : undefined}
+                    data-replace={offer ? 'true' : undefined}
+                  >
+                    {offer ? '↺ ' : null}
+                    {label.cut ? '…' : null}
+                    <SaText>{label.text}</SaText>
+                    {part ? '…' : null}
+                  </button>
+                );
+              })}
+          {missShown ? (
+            <span role="status" style={MISS} data-testid="glide-miss">
+              no word on that path
+            </span>
+          ) : null}
         </div>
       ) : null}
       <div

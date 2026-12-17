@@ -524,54 +524,226 @@ export function timeUp(state: State, text: string): State {
   return { ...state, phase: 'reveal', rounds: withRound(state, { outcome: 'timeout', typed: typed === '' ? null : typed, suggest: null }), last: { kind: 'timeout', typed } };
 }
 
-/**
- * The answer a hint points at: the most familiar unused word a learner is taught (rarity under 300), of the player's
- * level when there is one. Never a kośa-only (tail) word. Null when the card has no such word left.
- */
-function hintTarget(state: State, prompt: Prompt): Answer | null {
-  // on a filter card the hint should say something the card does not: a member with a meaning of its own (not the base's
-  // gloss), long enough that its first two akṣaras (stage 2 of a "starting with" card) do not spell it (UX review v3 P2-6)
-  const own = (a: Answer): boolean => prompt.filter === undefined || (a.gloss !== '' && a.gloss !== prompt.gloss);
-  const least = prompt.filter?.type === 'starts' ? 3 : 2;
-  // fine: not the word on the card's own chip, and not a one-akṣara word (the hint would spell it); the level decides first
-  let fineKnown: Answer | null = null;
-  let best: Answer | null = null;
-  let fine: Answer | null = null;
-  let known: Answer | null = null;
-  let any: Answer | null = null;
-  for (const a of prompt.answers) {
-    if (a.tail || state.used.includes(a.key)) continue;
-    const size = splitAksharas(a.sa).length;
-    const ok = !prompt.generic.includes(a.key) && size > 1;
-    const good = ok && own(a) && size >= least;
-    const mine = a.level <= state.level;
-    if (good && mine) return a;
-    if (ok && mine) fineKnown ??= a;
-    if (good) best ??= a;
-    if (ok) fine ??= a;
-    if (mine) known ??= a;
-    any ??= a;
-  }
-  return fineKnown ?? best ?? fine ?? known ?? any;
+// ── Hints (PRD → Hints; v4) ─────────────────────────────────────────────────────────────────
+//
+// A hint is a word the player probably knows, shown as a skeleton: its first akṣara and a blank for each one still hidden
+// ("पा _ _"), with its meaning or picture when that says more than the card's title. The second tap (free) shows about
+// half of the word ("पानी _"). The letters shown are typed into an empty entry (Game.tsx). A hint never shows a whole
+// word: at least one akṣara that neither the hint nor the card's title gives stays hidden.
+
+/** Words of an English line that say nothing a title does not ("a", "word", "name" …). */
+const HINT_STOP = new Set(['a', 'an', 'the', 'of', 'or', 'and', 'to', 'for', 'in', 'on', 'with', 'by', 'from', 'as', 'its', 'it', 'is', 'one', 'any', 'some', 'other', 'another', 'word', 'words', 'name', 'kind', 'sort', 'type']);
+
+/** The words of an English line, for comparing a gloss with a title: lower case, no diacritics, no Devanagari, no plural -s. */
+function terms(text: string): string[] {
+  return text
+    .replace(/[\u0900-\u097F]+/g, ' ')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter((w) => w.length > 1 && !HINT_STOP.has(w))
+    .map((w) => (w.length > 3 && w.endsWith('s') && !w.endsWith('ss') ? w.slice(0, -1) : w));
 }
 
-/** True when the hint button would do something now. */
+/** The word's own name in plain Roman letters (no diacritics, no final -ḥ/-m), to keep a gloss from spelling it ("rose apple (jambu)"). */
+function romanStem(sa: string): string {
+  return devaToIast(sa)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[hm]$/, '');
+}
+
+/**
+ * What a hint may say of the word's meaning: its gloss (or its first platform sense) when that says something the card's
+ * title, label and gloss do not; '' otherwise ("Name a word for the sun" → "sun" says nothing). A part in brackets that
+ * spells the word in Roman letters is left out, and a gloss that spells it is not used; nor is an "= <head word>" gloss,
+ * which names another answer. A grammar card's form gives its case and number (`grammarClue`).
+ */
+function clueOf(a: Answer, prompt: Prompt): string {
+  let meaning = (a.gloss !== '' ? a.gloss : (a.senses[0]?.gloss ?? '')).replace(/\s*\((m|f|n)\.\)$/, '').trim();
+  if (meaning === '' || meaning === prompt.gloss || meaning.startsWith('=')) return '';
+  if (prompt.grammar) return grammarClue(meaning, prompt);
+  const own = romanStem(a.sa);
+  const spells = (part: string): boolean => terms(part).some((w) => w.length >= 3 && (own.startsWith(w) || w.startsWith(own)));
+  meaning = meaning.replace(/\s*\(([^)]*)\)/g, (all, inner: string) => (spells(inner) ? '' : all)).trim();
+  if (meaning === '' || spells(meaning)) return '';
+  const known = new Set([...terms(prompt.title), ...terms(prompt.label), ...terms(prompt.gloss ?? '')]);
+  return terms(meaning).some((w) => !known.has(w)) ? meaning : '';
+}
+
+/**
+ * A grammar form's clue: its gloss ("प्रथमा एकवचनम् of राम (m.) “Rāma”") without what the card already shows (UX review
+ * v4 P2-6). Words on the chip go (लट् on the present-tense card); the stem and its English go where the chip or the title
+ * names the word (shabda and dhatu cards: "प्रथमा एकवचनम्"), else the stem stays without its English ("एकवचनम् of एतद्");
+ * a form with nothing else left keeps its stem and English ("भू “to be, to become”" on the gerund card).
+ */
+function grammarClue(meaning: string, prompt: Prompt): string {
+  const m = /^(.*?)\s+of\s+(\S+)(?:\s+\((?:m|f|n)\.\))?(?:\s+“(.*)”)?$/u.exec(meaning);
+  if (!m) return meaning;
+  const [, what = '', stem = '', english = ''] = m;
+  const rest = what.split(/\s+/).filter((w) => w !== '' && !prompt.head.includes(w)).join(' ');
+  const named = prompt.head.includes(stem) || (english !== '' && prompt.title.includes(`“${english}”`));
+  if (named) return rest;
+  if (rest === '') return english !== '' ? `${stem} “${english}”` : stem;
+  return `${rest} of ${stem}`;
+}
+
+/** The Devanagari a card's title (or its filter) gives of the answers: "महा-", "-करः", "श" (the hyphens dropped). */
+function givenParts(prompt: Prompt): string[] {
+  const parts = prompt.title.match(/[\u0900-\u097F]+/g) ?? [];
+  return prompt.filter ? [...parts, prompt.filter.value] : parts;
+}
+
+/**
+ * How much of `a` each stage of a hint shows, in akṣaras from the start. The title of a puzzle card already gives a
+ * beginning ("महा-", "starting with श") or an ending ("-करः"): the first stage goes on to the first akṣara with a letter
+ * the title does not give (`k1`), and both stages leave hidden at least one akṣara that neither gives. The second stage
+ * shows about half the word (one akṣara more than the first at least); `second === first` when there is no more to show.
+ */
+interface HintPlan {
+  aks: string[];
+  /** The first akṣara (1-based) with a letter the title does not give. */
+  k1: number;
+  first: number;
+  second: number;
+  /** The first stage shows a letter the card does not. */
+  news: boolean;
+}
+
+/** Plans and clues by answer: an answer object belongs to one built prompt, and the button asks on every state. */
+const PLANS = new WeakMap<Answer, { plan: HintPlan; clue: string; safe?: HintPlan }>();
+function planned(a: Answer, prompt: Prompt): { plan: HintPlan; clue: string; safe?: HintPlan } {
+  let p = PLANS.get(a);
+  if (p === undefined) PLANS.set(a, (p = { plan: hintPlan(a, prompt), clue: clueOf(a, prompt) }));
+  return p;
+}
+
+function hintPlan(a: Answer, prompt: Prompt): HintPlan {
+  const aks = splitAksharas(a.sa);
+  const n = aks.length;
+  const total = a.sa.length;
+  let pre = 0;
+  let suf = 0;
+  for (const part of givenParts(prompt)) {
+    if (part.length < total && a.sa.startsWith(part)) pre = Math.max(pre, part.length);
+    if (part.length < total && a.sa.endsWith(part)) suf = Math.max(suf, part.length);
+  }
+  // akṣara ends, in characters
+  const ends: number[] = [];
+  let at = 0;
+  for (const x of aks) ends.push((at += x.length));
+  const k1 = ends.findIndex((e) => e > pre) + 1;
+  /** Akṣaras touched by the given ending. */
+  const tail = ends.filter((e) => e > total - suf).length;
+  const cap = Math.max(0, n - 1 - tail);
+  const first = Math.min(cap, k1);
+  const second = Math.min(cap, Math.max(first + 1, Math.ceil(n / 2)));
+  return { aks, k1, first, second: Math.max(first, second), news: first >= k1 };
+}
+
+/**
+ * The plan of the word a hint shows, made safe: letters that the card would take (or ask about) as they stand — भूप for
+ * भूपतिः on the king card is भूपः's stem — are cut back an akṣara at a time, so a hint never types an answer of its own;
+ * a first stage left with no letters shows the second stage's (one stage then). Asked only of the word the hint is about
+ * to show (a few `check` calls).
+ */
+function safePlan(a: Answer, prompt: Prompt): HintPlan {
+  const p = planned(a, prompt);
+  if (p.safe !== undefined) return p.safe;
+  const { aks, k1 } = p.plan;
+  const taken = (n: number): boolean => n > 0 && check(prompt, aks.slice(0, n).join(''), 1).kind !== 'refused';
+  let first = p.plan.first;
+  while (taken(first)) first--;
+  let second = Math.max(first, p.plan.second);
+  while (second > first && taken(second)) second--;
+  // a first stage cut back to no letters at all ("_ _ _") shows the second stage's at once (UX review v4 P2-5)
+  if (first === 0) first = second;
+  return (p.safe = { aks, k1, first, second, news: first >= k1 });
+}
+
+/** Conjuncts of a word, for a hint's choice: virāmas before its last letter, at most 2 (लङ्का 1, साङ्ख्यम् 2, हनुमान् 0). */
+function conjuncts(sa: string): number {
+  return Math.min(2, (sa.slice(0, -1).match(/\u094D/g) ?? []).length);
+}
+
+/**
+ * The answer a hint points at: an unused word a learner is taught (rarity under 300; never a kośa-only tail word). In
+ * order: not the word on the card's chip, nor a word of one akṣara or one the title spells ("-पतिः" → पतिः); a word of
+ * the player's level; one whose skeleton shows a letter the card does not (else any letter); of the lowest tier, foam and
+ * shell counted as one (a hint leads to a familiar word, never to a deep one); a course word (a platform item stands
+ * behind it); the easiest spelling (its conjuncts, plus one for five akṣaras or more); with a meaning or a picture that
+ * says more than the title; then the most familiar (UX review v4 P1-1: कामधेनुः before उच्चैःश्रवाः, मिथिला before
+ * हस्तिनापुरम्, योगः before साङ्ख्यम्). The skeleton is judged as it will be
+ * shown (`safePlan`): the best word is made safe and, if that costs it its place, the next is tried. Null when the card
+ * has no taught word left.
+ */
+function hintTarget(state: State, prompt: Prompt): Answer | null {
+  const parts = givenParts(prompt);
+  const keyOf = (a: Answer, plan: HintPlan, clue: string): number[] => [
+    prompt.generic.includes(a.key) || plan.aks.length < 2 || parts.includes(a.sa) ? 1 : 0,
+    a.level <= state.level ? 0 : 1,
+    plan.news ? 0 : plan.first > 0 ? 1 : 2,
+    // foam and shell are one band: a familiar spelling counts for more than the step between them
+    a.tier <= 1 ? 0 : a.tier,
+    a.senses.length > 0 ? 0 : 1,
+    // a spelling a learner can type: conjuncts, and five akṣaras or more, count alike (तामिस्रः = महारौरवः)
+    conjuncts(a.sa) + (plan.aks.length <= 4 ? 0 : 1),
+    clue !== '' || a.emoji !== undefined ? 0 : 1,
+  ];
+  const all: { a: Answer; key: number[]; safe: boolean }[] = [];
+  for (const a of prompt.answers) {
+    if (a.tail || state.used.includes(a.key)) continue;
+    const { plan, clue } = planned(a, prompt);
+    all.push({ a, key: keyOf(a, plan, clue), safe: false });
+  }
+  for (;;) {
+    let best: (typeof all)[number] | null = null;
+    for (const c of all) if (best === null || before(c.key, best.key)) best = c;
+    if (best === null) return null;
+    if (best.safe) return best.a;
+    // a safe plan is never better than the plain one: re-ranked, this word keeps its place or another takes it
+    best.key = keyOf(best.a, safePlan(best.a, prompt), planned(best.a, prompt).clue);
+    best.safe = true;
+  }
+}
+
+/** `x` sorts before `y` (element by element; a tie keeps the earlier, more familiar answer). */
+function before(x: readonly number[], y: readonly number[]): boolean {
+  for (let i = 0; i < x.length; i++) if ((x[i] as number) !== (y[i] as number)) return (x[i] as number) < (y[i] as number);
+  return false;
+}
+
+/** The hinted answer of the current round and its plan, or null. */
+function hinted(state: State): { a: Answer; prompt: Prompt; plan: HintPlan; clue: string; stage: 1 | 2 } | null {
+  const round = currentRound(state);
+  if (!round || round.hintStage === 0 || round.hintKey === null) return null;
+  const prompt = getPrompt(round.promptId);
+  const a = prompt ? answerByKey(prompt, round.hintKey) : null;
+  return a && prompt ? { a, prompt, plan: safePlan(a, prompt), clue: planned(a, prompt).clue, stage: round.hintStage } : null;
+}
+
+/** True when the hint button would do something now: a first hint (one is left and the card has a word for it), or a second stage that shows more. */
 export function canHint(state: State): boolean {
   if (state.phase !== 'answer') return false;
   const round = state.rounds[state.index] as Round;
   if (round.hintStage === 2) return false;
-  if (round.hintStage === 1) return true;
+  if (round.hintStage === 1) {
+    const h = hinted(state);
+    return h !== null && h.plan.second > h.plan.first;
+  }
   if (state.hintsLeft <= 0) return false;
   const prompt = currentPrompt(state);
   return prompt !== null && hintTarget(state, prompt) !== null;
 }
 
-/** First tap: the meaning of a possible answer (costs one hint). Second tap: its first akṣara and length (free). */
+/** First tap (costs one hint): a word's skeleton and its meaning. Second tap (free): more of the word, when there is more to show. */
 export function hint(state: State): State {
   if (state.phase !== 'answer') return state;
   const round = state.rounds[state.index] as Round;
   if (round.hintStage === 2) return state;
-  if (round.hintStage === 1) return { ...state, rounds: withRound(state, { hintStage: 2 }), last: { kind: 'hint', stage: 2 } };
+  if (round.hintStage === 1) return canHint(state) ? { ...state, rounds: withRound(state, { hintStage: 2 }), last: { kind: 'hint', stage: 2 } } : state;
   if (state.hintsLeft <= 0) return state;
   const prompt = currentPrompt(state);
   const target = prompt ? hintTarget(state, prompt) : null;
@@ -581,31 +753,25 @@ export function hint(state: State): State {
 
 export interface HintView {
   stage: 1 | 2;
+  /** The word's meaning, when it says more than the card's title; '' otherwise. May contain Devanagari: render with SaMixed. */
   gloss: string;
   emoji?: string;
-  /** First akṣara of the answer (stage 2; not given for a one-akṣara answer, which it would spell). */
-  first?: string;
-  /** Number of akṣaras (stage 2). */
-  size?: number;
+  /** The akṣaras shown, from the start of the word ('' when none): what the hint types into an empty entry. */
+  head: string;
+  /** Akṣaras still hidden (at least one). */
+  hidden: number;
+  /** Akṣaras in the word. */
+  size: number;
+  /** Another tap shows more of the word. */
+  more: boolean;
 }
 
 export function hintView(state: State): HintView | null {
-  const round = currentRound(state);
-  if (!round || round.hintStage === 0 || round.hintKey === null) return null;
-  const prompt = getPrompt(round.promptId);
-  const a = prompt ? answerByKey(prompt, round.hintKey) : null;
-  if (!a) return null;
-  // the answer's own meaning; a member without one falls back to the platform sense behind it
-  const meaning = a.gloss !== '' ? a.gloss : (a.senses[0]?.gloss ?? '');
-  const view: HintView = { stage: round.hintStage, gloss: meaning.replace(/\s*\((m|f|n)\.\)$/, '') };
-  if (a.emoji !== undefined) view.emoji = a.emoji;
-  if (round.hintStage === 2) {
-    // a "starting with" card prints the first akṣara already: its hint gives the first two
-    const aks = splitAksharas(a.sa);
-    const shown = prompt?.filter?.type === 'starts' && aks.length > 2 ? 2 : 1;
-    if (aks.length > shown) view.first = aks.slice(0, shown).join('');
-    view.size = aks.length;
-  }
+  const h = hinted(state);
+  if (!h) return null;
+  const shown = h.stage === 1 ? h.plan.first : h.plan.second;
+  const view: HintView = { stage: h.stage, gloss: h.clue, head: h.plan.aks.slice(0, shown).join(''), hidden: h.plan.aks.length - shown, size: h.plan.aks.length, more: h.stage === 1 && h.plan.second > h.plan.first };
+  if (h.a.emoji !== undefined) view.emoji = h.a.emoji;
   return view;
 }
 

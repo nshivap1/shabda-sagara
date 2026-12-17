@@ -3,6 +3,7 @@
 import sys, json, os, re, unicodedata
 d = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 pack = json.load(open(os.path.join(d, 'pack.json'), encoding='utf-8')); cat = json.load(open(os.path.join(d, 'catalog.json'), encoding='utf-8'))
+_LK8 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ids.lock.json'); FLOORS8 = json.load(open(_LK8, encoding='utf-8')).get('floors', {}) if os.path.exists(_LK8) else {}      # round 8: cards below the default floor
 err = []
 def E(m):
     if len(err) < 40: err.append(m)
@@ -61,7 +62,7 @@ for p in cat:
     for m in mem:
         if m[4] is None: seen_headless = True
         elif m[1] < 100 and seen_headless: E(f'{pid} a level-1 platform word sits after a word without headId (word {m[0]})'); break
-    if len(mem) < (15 if p['kind'] == 'verb' else 20) or sum(1 for m in mem if m[1] < 200) < 4: E(f'{pid} below the floors (members {len(mem)})')      # D3: verbs 15
+    if len(mem) < FLOORS8.get(pid, 15 if p['kind'] == 'verb' else 20) or sum(1 for m in mem if m[1] < 200) < 4: E(f'{pid} below the floors (members {len(mem)})')      # D3: verbs 15; round 8: ids.lock.json floors (names 12, Amarakośa synonyms 15)
     if len(t.split()) > 10: E(f'{pid} title over 10 words')
 print(json.dumps({'ok': not err, 'words': nW, 'refs': nR, 'glosses': nG, 'prompts': len(cat), 'kinds': kinds, 'memberships': sum(len(p['members']) for p in cat), 'errors': err}, ensure_ascii=False))
 sys.exit(1 if err else 0)

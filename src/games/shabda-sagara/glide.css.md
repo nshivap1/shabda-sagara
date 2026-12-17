@@ -8,8 +8,21 @@ transition is shortened by the platform's global reduced-motion rule in `ui.css`
 
 Markup: `.g-shabda-sagara__glide` (wrapper, replaces the bare `.sk-kbd` as the flex item) →
 `.g-shabda-sagara__glide-strip` (always present while glide is on, so the keys never move) →
-`.g-shabda-sagara__glide-word` buttons (`.is-picked` = the word in the entry) ·
+`.g-shabda-sagara__glide-word` buttons (`.is-picked` = the candidate in the entry) ·
 `.g-shabda-sagara__glide-pad` → `.sk-kbd` + `svg.g-shabda-sagara__glide-trail > polyline`.
+
+Since v4 (swipes add to the entry) each button shows the whole entry its candidate would make. After a swipe
+that continued an entry, a result longer than six akṣaras is shown as a plain "…" text node followed by the
+`SaText` of its last five akṣaras (the button's `aria-label` is the whole word): the candidates differ at the
+end, which `text-overflow: ellipsis` would clip. No rule below changes for this; the "…" takes the button's
+colour and font size.
+
+v4.1: the keyboard measures the buttons and asks `stripLabels` for shorter labels until none overflows (so the
+"…" may lead any label, in either script). A word *beginning* ends in a trailing "…" and carries
+`data-part="true"`; a new word offered as a replacement starts with "↺ " and carries `data-replace="true"` (style
+them later if wanted; text alone carries the meaning). A swipe that matched nothing leaves
+`<span role="status" data-testid="glide-miss">no word on that path</span>` in the strip (inline tokens:
+`--ink-3`, `--fs-sm`, italic) and turns the trail's stroke `var(--bad)` until it fades.
 
 ```css
 /* Glide typing (GlideKeyboard.tsx): suggestion strip and trail. */

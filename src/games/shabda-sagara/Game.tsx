@@ -408,9 +408,34 @@ function startLetter(value: string, script: string): string {
   return `\u2018${renderSa(vowel ? value : `${value}\u094D`, 'iast')}-\u2019`;
 }
 
+/**
+ * The hint: a picture and a meaning when they say more than the title, then the word's skeleton — the akṣaras shown and
+ * one blank for each one still hidden ("पा _ _"). In the card; on short phones held upright in the bar's status slot
+ * instead (`bar`; style.css shows one of the two), so that the card keeps its title (UX review v4 P1-4).
+ */
+function HintLine({ h, bar = false }: { h: HintView; bar?: boolean }): ReactElement {
+  const Tag = bar ? 'span' : 'p';
+  return (
+    <Tag className={cx('g-shabda-sagara__hint', bar ? 'g-shabda-sagara__hint--bar' : 'g-shabda-sagara__faint g-shabda-sagara__hint--card')} data-testid={bar ? 'hint-bar' : 'hint-text'} data-stage={h.stage}>
+      💡 {h.emoji ? `${h.emoji} ` : ''}
+      {h.gloss ? (
+        <>
+          <SaMixed text={h.gloss} />
+          {' · '}
+        </>
+      ) : null}
+      <span className="g-shabda-sagara__skel" data-testid={bar ? 'hint-bar-skeleton' : 'hint-skeleton'} data-hidden={h.hidden}>
+        {h.head ? <SaText className="g-shabda-sagara__sa">{h.head}</SaText> : null}
+        <span className="g-shabda-sagara__blanks" aria-hidden="true">
+          {Array.from({ length: h.hidden }, () => '_').join(' ')}
+        </span>
+      </span>
+    </Tag>
+  );
+}
+
 /** The prompt card (title, chip, note, hint): renders again only when one of these changes, not on every key. */
 const PromptCard = memo(function PromptCard({ prompt, index, phase, noteOpen, onNote, h, script }: { prompt: Prompt; index: number; phase: State['phase']; noteOpen: boolean; onNote: () => void; h: HintView | null; script: string }): ReactElement {
-  const sa = (t: string): ReactElement => <SaText className="g-shabda-sagara__sa">{t}</SaText>;
   void script; // the card renders again when the script changes
   return (
     <section className={cx('g-shabda-sagara__prompt', prompt.note && phase !== 'reveal' && 'has-note')} data-testid="prompt" data-prompt={prompt.id} aria-label={`Prompt ${index + 1} of ${ROUNDS}`}>
@@ -430,22 +455,7 @@ const PromptCard = memo(function PromptCard({ prompt, index, phase, noteOpen, on
           <SaMixed text={prompt.note} />
         </p>
       ) : null}
-      {h ? (
-        <p className="g-shabda-sagara__faint" data-testid="hint-text" data-stage={h.stage}>
-          💡 {h.emoji ? `${h.emoji} ` : ''}
-          <SaMixed text={h.gloss} />
-          {h.stage === 2 ? (
-            h.first ? (
-              <>
-                {' · '}
-                {sa(h.first)}… · {h.size} akṣaras
-              </>
-            ) : (
-              ' · 1 akṣara'
-            )
-          ) : null}
-        </p>
-      ) : null}
+      {h ? <HintLine h={h} /> : null}
     </section>
   );
 });
@@ -741,7 +751,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
       } else if (ev.kind === 'hint') {
         ctx.sfx('tap');
         const h = eng().hintView(nextState);
-        if (h) announce(`Hint: think of ${sayMixed(h.gloss)}${h.stage === 2 ? (h.first ? `. It begins with ${say(h.first)} and has ${h.size} akṣaras.` : '. It has one akṣara.') : '.'}`);
+        if (h) announce(`Hint: ${h.gloss ? `${sayMixed(h.gloss)}. ` : ''}A word of ${h.size === 1 ? 'one akṣara' : `${h.size} akṣaras`}${h.head ? `, beginning ${say(h.head)}` : ''}.${h.more ? ' Tap the hint again for more.' : ''}`);
       } else if (ev.kind === 'next') {
         ctx.sfx('tap');
         announce(nextState.phase === 'log' ? `Dive complete. ${formatDepth(depth(nextState))} yojanas, ${say(zoneFor(depth(nextState)).sa)}.` : promptSpeech(nextState));
@@ -924,7 +934,8 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   useEffect(() => {
     if (hintStage === 0) return;
     const card = rootRef.current?.querySelector<HTMLElement>('[data-testid="prompt"]');
-    if (card) card.scrollTop = card.scrollHeight;
+    // on short phones the hint is in the bar (style.css): the card keeps its title in view
+    if (card && card.querySelector<HTMLElement>('[data-testid="hint-text"]')?.offsetParent) card.scrollTop = card.scrollHeight;
   }, [hintStage]);
 
   // The dive log starts at its top, with the depth in view.
@@ -1092,7 +1103,19 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     setPassArmed(false);
     apply(eng().pass(live.current));
   };
-  const onHint = (): void => apply(eng().hint(live.current));
+  /**
+   * 💡: the hint, and its letters typed into the entry when the entry is empty, holds a refused word or holds fewer of
+   * those letters (the keyboard is new to many players). A word of the player's own in the entry is left alone.
+   */
+  const onHint = (): void => {
+    const before = live.current;
+    const after = eng().hint(before);
+    if (after === before) return;
+    apply(after);
+    const head = eng().hintView(after)?.head ?? '';
+    const typed = staleRef.current ? '' : textRef.current;
+    if (head !== '' && head !== typed && head.startsWith(typed)) setEntry(head);
+  };
   const hintable = useMemo(() => booted && eng().canHint(state), [booted, state]);
   /** The hint on the card, worked out when the state changes (not on every key). */
   const hv = useMemo(() => (booted && phase === 'answer' ? eng().hintView(state) : null), [booted, phase, state]);
@@ -1426,7 +1449,8 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
             <div className="g-shabda-sagara__bar">
               <div className={cx('g-shabda-sagara__status', tone === 'bad' && 'is-bad', tone === 'ask' && 'is-ask')} data-testid="status">
                 {status ? <span aria-hidden="true">{status}</span> : null}
-                {tip && !status ? (
+                {h && !status ? <HintLine h={h} bar /> : null}
+                {tip && !status && !h ? (
                   <span className="g-shabda-sagara__tip" data-testid="swipe-tip">
                     <span>Swipe across letters to type a word</span>
                     <button type="button" className="g-shabda-sagara__tip-x" onPointerDown={keepFocus} onClick={() => setTip(false)} aria-label="Dismiss the tip" data-testid="swipe-tip-close">
@@ -1440,8 +1464,8 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
                   </Button>
                 ) : null}
               </div>
-              <button type="button" className="g-shabda-sagara__tool" onPointerDown={keepFocus} onClick={onHint} disabled={!hintable} data-testid="hint" aria-label={`Hint, ${state.hintsLeft} left`}>
-                💡<span className="g-shabda-sagara__tool-n">{round.hintStage === 1 ? '+' : state.hintsLeft}</span>
+              <button type="button" className="g-shabda-sagara__tool" onPointerDown={keepFocus} onClick={onHint} disabled={!hintable} data-testid="hint" data-state={hv ? (hv.more ? 'more' : 'done') : 'ready'} aria-label={hv ? (hv.more ? 'More of the hint, free' : `Hint shown; ${state.hintsLeft} left for other prompts`) : `Hint, ${state.hintsLeft} left`}>
+                💡<span className="g-shabda-sagara__tool-n">{hv ? (hv.more ? '+' : '✓') : state.hintsLeft}</span>
               </button>
               <button type="button" className={cx('g-shabda-sagara__tool', passArmed && 'is-armed')} onPointerDown={keepFocus} onClick={onPass} data-testid="pass" aria-label={passArmed ? 'Tap again to pass this prompt' : 'Pass this prompt'}>
                 {passArmed ? <span className="g-shabda-sagara__tool-ask">Pass?</span> : '⏭'}
@@ -1459,7 +1483,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
                 ) : null}
               </div>
             </div>
-            <GlideKeyboard value={text} onChange={onKeyboard} onWord={setEntry} onEnter={onSubmit} hiddenKeys={HIDDEN_KEYS} enterDisabled={text === ''} rareVowels={rare} words={GLIDE_WORDS} glide={glideOn} />
+            <GlideKeyboard value={text} onChange={onKeyboard} onWord={setEntry} swipeBase={stale || pending ? '' : text} onEnter={onSubmit} hiddenKeys={HIDDEN_KEYS} enterDisabled={text === ''} rareVowels={rare} words={GLIDE_WORDS} glide={glideOn} />
           </>
         )}
       </>

@@ -1,0 +1,410 @@
+[
+ {
+  "card": "syn:hanuman",
+  "word": "वायुतनयः",
+  "stem": "वायुतनय",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW vAyu-tanaya",
+   "quote": "= vāyu-putra"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "वायुनन्दनः",
+  "stem": "वायुनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW vAyu-nandana",
+   "quote": "= vāyu-putra"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "वायुजातः",
+  "stem": "वायुजात",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW vAyu-jAta",
+   "quote": "'wind-born', N. of Hanu-mat"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "पवनतनयः",
+  "stem": "पवनतनय",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW pavana-tanaya",
+   "quote": "= pavana-ja ('son of the wind', N. of Hanu-mat)"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "पवनजः",
+  "stem": "पवनज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW pavana-ja",
+   "quote": "'son of the wind', N. of Hanu-mat"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "अनिलात्मजः",
+  "stem": "अनिलात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW anilAtmaja",
+   "quote": "the son of the wind, Hanumat or Bhīma"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "अनिलसुतः",
+  "stem": "अनिलसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS anilasuta",
+   "quote": "name of Hanuman"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "अनिलपुत्रः",
+  "stem": "अनिलपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS anilaputra",
+   "quote": "name of Hanuman"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "मरुत्पुत्रः",
+  "stem": "मरुत्पुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW marut-putra",
+   "quote": "'son of the wind-god' ... of Hanu-mat"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:sita",
+  "word": "जनकतनया",
+  "stem": "जनकतनया",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW janaka-tanayA",
+   "quote": "'Janaka's daughter', Sītā"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:sita",
+  "word": "भूमिसम्भवा",
+  "stem": "भूमिसम्भवा",
+  "gender": "f",
+  "source": {
+   "dict": "SKD",
+   "ref": "ŚKD भूमिसम्भवा (also VCP; MW \"N. of Sītā\", L.)",
+   "quote": "N. of Sītā"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:sita",
+  "word": "धरणीसुता",
+  "stem": "धरणीसुता",
+  "gender": "f",
+  "source": {
+   "dict": "SKD",
+   "ref": "ŚKD धरणीसुता (MW \"of Sītā\", L.)",
+   "quote": "of Sītā"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:sita",
+  "word": "कुजा",
+  "stem": "कुजा",
+  "gender": "f",
+  "source": {
+   "dict": "MW",
+   "ref": "MW ku-jA",
+   "quote": "'earth-daughter' ... of Sītā"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "गङ्गासुतः",
+  "stem": "गङ्गासुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS gaṅgāsuta (MW gaNgA-suta)",
+   "quote": "name of Bhīṣma"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "गङ्गासूनुः",
+  "stem": "गङ्गासूनु",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW gaNgA-sUnu",
+   "quote": "(= -ja) Bhīṣma"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "गङ्गाजः",
+  "stem": "गङ्गाज",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "ŚKD गङ्गाजः (MW \"of Bhīṣma\", L.; VCP)",
+   "quote": "of Bhīṣma"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "शन्तनुनन्दनः",
+  "stem": "शन्तनुनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS śantanunandana",
+   "quote": "name of Bhīṣma"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "जाह्नवीसुतः",
+  "stem": "जाह्नवीसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS jāhnavīsuta",
+   "quote": "name of Bhīṣma"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "आपगासुतः",
+  "stem": "आपगासुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS āpagāsuta",
+   "quote": "name of Bhīṣma"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "सरित्सुतः",
+  "stem": "सरित्सुत",
+  "gender": "m",
+  "source": {
+   "dict": "SKD",
+   "ref": "ŚKD सरित्सुतः (MW, L.; VCP)",
+   "quote": "'river-son', N. of Bhīṣma (son of Gaṅgā)"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "धर्मतनयः",
+  "stem": "धर्मतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS dharmatanaya",
+   "quote": "name of Yudhiṣṭhira"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "धर्मसूनुः",
+  "stem": "धर्मसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS dharmasūnu",
+   "quote": "name of Yudhiṣṭhira"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "धर्मजः",
+  "stem": "धर्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS dharmaja (MW Darma-ja m. \"= the next\")",
+   "quote": "name of Yudhiṣṭhira"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "कुन्तीसुतः",
+  "stem": "कुन्तीसुत",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW kuntI-suta",
+   "quote": "a son of Kuntī"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "कुन्तीनन्दनः",
+  "stem": "कुन्तीनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW kuntI-nandana",
+   "quote": "either of the three elder Pāṇḍava princes"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "कुन्तीतनयः",
+  "stem": "कुन्तीतनय",
+  "gender": "m",
+  "source": {
+   "dict": "VCP",
+   "ref": "VCP कुन्तीतनय",
+   "quote": "son of Kuntī"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "पाण्डुपुत्रः",
+  "stem": "पाण्डुपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW pARqu-putra",
+   "quote": "a son of Pāṇḍu, any one of the Pāṇḍava princes"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "पृथासुतः",
+  "stem": "पृथासुत",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW pfTA-suta",
+   "quote": "'son of Pṛthā'"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "पृथात्मजः",
+  "stem": "पृथात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW pfTAtmaja",
+   "quote": "= pṛthā-suta"
+  },
+  "note": "round 9 (stream A): son / daughter of the person's attested parent, attested as a headword or lemma (recall report, proposal 4)"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "कुन्तीसुतः",
+  "stem": "कुन्तीसुत",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW kuntI-suta",
+   "quote": "a son of Kuntī"
+  },
+  "note": "round 10: a name MW gives to every elder Pāṇḍava (review-sa-v4 P1-7)"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "कुन्तीनन्दनः",
+  "stem": "कुन्तीनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW kuntI-nandana",
+   "quote": "either of the three elder Pāṇḍava princes"
+  },
+  "note": "round 10: a name MW gives to every elder Pāṇḍava (review-sa-v4 P1-7)"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "कुन्तीतनयः",
+  "stem": "कुन्तीतनय",
+  "gender": "m",
+  "source": {
+   "dict": "VCP",
+   "ref": "VCP कुन्तीतनय",
+   "quote": "son of Kuntī"
+  },
+  "note": "round 10: a name MW gives to every elder Pāṇḍava (review-sa-v4 P1-7)"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "पाण्डुपुत्रः",
+  "stem": "पाण्डुपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW pARqu-putra",
+   "quote": "a son of Pāṇḍu, any one of the Pāṇḍava princes"
+  },
+  "note": "round 10: a name MW gives to every elder Pāṇḍava (review-sa-v4 P1-7)"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "पृथात्मजः",
+  "stem": "पृथात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW pfTAtmaja",
+   "quote": "= pṛthā-suta"
+  },
+  "note": "round 10: a name MW gives to every elder Pāṇḍava (review-sa-v4 P1-7)"
+ }
+]

@@ -83,18 +83,18 @@ await loadKosha();
 // Refresh this table (and nothing else) when a new pack lands.
 // ════════════════════════════════════════════════════════════════════════════════════════════
 const PINNED = {
-  /** prompts in catalog.json: at least, at most (07:19 build: 166; round 5, 17:44 build: 268 — 102 meaning cards added) */
+  /** prompts in catalog.json: at least, at most (07:19 build: 166; round 5, 17:44 build: 268 — 102 meaning cards added; round 8: 284) */
   prompts: [230, 320],
-  /** at least this many prompts of each kind (07:19: syn 84, kind 42, lore 16, shape 18, verb 6 — syn:eye + syn:ear → syn:eye-or-ear, syn:army back; the Verbs pack needs five: D3, logic.MIN_PACK; round 5: syn 132, kind 67, lore 45, shape 18, verb 6) */
+  /** at least this many prompts of each kind (07:19: syn 84, kind 42, lore 16, shape 18, verb 6 — syn:eye + syn:ear → syn:eye-or-ear, syn:army back; the Verbs pack needs five: D3, logic.MIN_PACK; round 5: syn 132, kind 67, lore 45, shape 18, verb 6; round 8: syn 149, kind 66, lore 45, shape 18, verb 6) */
   kindFloor: { syn: 115, kind: 58, lore: 38, shape: 14, verb: 5 } as Record<KoshaKind, number>,
   /** kosha/README.md → Rarity: 300–799 tail in the word's primary sense, 800–999 a secondary sense (D1 counts only primary senses) */
   secondarySense: 800,
-  /** word rows in pack.json: at least, at most (07:19: 20,971; round 5: 22,096) */
+  /** word rows in pack.json: at least, at most (07:19: 20,971; round 5: 22,096; round 8: 22,037) */
   words: [15000, 26000],
-  /** memberships (member rows of all prompts): at least, at most (07:19: 36,234; round 5: 40,461) */
+  /** memberships (member rows of all prompts): at least, at most (07:19: 36,234; round 5: 40,461; round 8: 39,632) */
   memberships: [33000, 50000],
-  /** v2-spec §2: "bank ≥ 20 answers"; D3 lowers the floor of verb cards to 15 (verb:eating) */
-  smallestBank: 20,
+  /** v2-spec §2: "bank ≥ 20 answers"; D3 lowers the floor of verb cards to 15 (verb:eating); round 8 (v4): a card of one person's names 12, an Amarakośa synonym card 15 (kosha/build/ids.lock.json "floors", checked card by card in gates.mts and validate.py; smallest now syn:draupadi, 13) */
+  smallestBank: 12,
   smallestVerbBank: 15,
   /** at least this share of the prompts is marked for the daily */
   dailyShare: 0.9,
@@ -831,6 +831,8 @@ test('verb cards (decision D3) are classes of action, never a form: no title nam
 /**
  * What a `shape` card asks, read from its title alone: "ending in -X or -Y", "starting with X- or Y-",
  * "containing X or Y", "of one akṣara", "ending in a consonant (not म् or a visarga)", with "feminine" / "neuter".
+ * D4 (lead's decision, round 9): the word must be longer than what the title names -- त्वम् is no answer to "ending in -त्वम्",
+ * पतिः none to "-पतिः", महा none to "starting with महा-".
  * Null for a title this reader does not know.
  */
 function shapeRule(title: string): ((w: WordRow) => boolean) | null {
@@ -845,13 +847,13 @@ function shapeRule(title: string): ((w: WordRow) => boolean) | null {
       const last = devaToSlp1(sa).slice(-1);
       return !SLP_VOWELS.includes(last) && !'HM'.includes(last) && !not.some((n) => sa.endsWith(n));
     };
-  } else if (/\bending in\b/.test(plain) && runs.length > 0) fits = (sa) => runs.some((r) => sa.endsWith(r));
+  } else if (/\bending in\b/.test(plain) && runs.length > 0) fits = (sa) => runs.some((r) => sa.endsWith(r)) && !runs.includes(sa);
   else if (/\bstarting with\b/.test(plain) && runs.length > 0) {
     // a prefix in -र् meets the next sound by sandhi: दुर्- is also दुष्-, दुस्-, दुश्-, दुः- (चतुर्- → चतुष्पथः)
     const forms = runs.flatMap((r) => (r.endsWith('र्') ? [r, ...['ष्', 'स्', 'श्', 'ः'].map((x) => `${r.slice(0, -2)}${x}`)] : [r]));
-    fits = (sa) => forms.some((r) => sa.startsWith(r));
+    fits = (sa) => forms.some((r) => sa.startsWith(r)) && !forms.includes(sa);
   }
-  else if (/\bcontaining\b/.test(plain) && runs.length > 0) fits = (sa) => runs.some((r) => sa.includes(r));
+  else if (/\bcontaining\b/.test(plain) && runs.length > 0) fits = (sa) => runs.some((r) => sa.includes(r)) && !runs.includes(sa);
   if (fits === null) return null;
   const f = fits;
   return (w) => f(w[0]) && (gender === null || w[2].includes(gender));
@@ -878,9 +880,9 @@ test('shape cards: every member really has the shape the title states (re-derive
     assert.ok(v, id);
     return [v.sa, v.stem ?? v.sa, v.gender ?? 'x', 0];
   };
-  const tva = PACK.words.find((w) => /tvam$/.test(devaToSlp1(w[0])));
-  const maha = PACK.words.find((w) => /^mahA/.test(devaToSlp1(w[0])));
-  const pati = PACK.words.find((w) => /patiH$/.test(devaToSlp1(w[0])));
+  const tva = PACK.words.find((w) => /.tvam$/.test(devaToSlp1(w[0])));
+  const maha = PACK.words.find((w) => /^mahA./.test(devaToSlp1(w[0])));
+  const pati = PACK.words.find((w) => /.patiH$/.test(devaToSlp1(w[0])));
   const one = PACK.words.find((w) => splitAksharas(w[0]).length === 1);
   assert.ok(tva && maha && pati && one, 'the pack has a word of each of the four shapes');
   const sample = (t: string): ((w: WordRow) => boolean) => shapeRule(t) as (w: WordRow) => boolean;
@@ -894,6 +896,10 @@ test('shape cards: every member really has the shape the title states (re-derive
   assert.equal(sample('Name a word of one akṣara')(one), true);
   assert.equal(sample('Name a word of one akṣara')(row('gaja')), false);
   assert.equal(shapeRule('Name a tree'), null);
+  // D4: the ending, the prefix or the cluster itself is no answer
+  assert.equal(sample('Name a word ending in -पतिः')(['पतिः', 'पति', 'm', 0]), false);
+  assert.equal(sample('Name a word starting with महा-')(['महा', 'महा', 'x', 0]), false);
+  assert.equal(sample('Name a word starting with सु- or दुर्-')(['दुः', 'दुः', 'x', 0]), false);
 });
 
 /** D4's "whole verified word set": every kośa row, and every platform head word (a one-word vocab entry, with its gender). */
@@ -902,7 +908,7 @@ const WORD_SET: readonly WordRow[] = [
   ...VOCAB.filter((v) => !/\s/.test(v.sa) && v.pos !== 'verb').map((v): WordRow => [v.sa, v.stem ?? v.sa, (v.gender ?? 'x') as WordRow[2], 0]),
 ];
 
-test('shape cards are complete (decision D4): a shape card is the spelling filter over the whole verified word set — every kośa word and every platform head word with the stated shape is an answer', () => {
+test('shape cards are complete (decision D4): a shape card is the spelling filter over the whole verified word set — every kośa word and every platform head word with the stated shape is an answer, and the word is longer than the ending, prefix or cluster the title names (त्वम् is no answer to -त्वम्)', () => {
   const bad: string[] = [];
   for (const e of ofKind('shape')) {
     const rule = shapeRule(e.title);

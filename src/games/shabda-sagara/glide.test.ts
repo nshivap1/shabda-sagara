@@ -8,9 +8,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { normalizeDeva, spellingKey, validateDeva } from '@sanskrit';
+import { normalizeDeva, sameSpelling, spellingKey, splitAksharas, validateDeva } from '@sanskrit';
 import { type Rng, createRng } from '@sdk';
-import { type AksharaKeyboardProps, BACKSPACE, ENTER, VIRAMA, VISARGA, applyKey, keysFor } from '@ui';
+import { ANUSVARA, type AksharaKeyboardProps, BACKSPACE, ENTER, VIRAMA, VISARGA, applyKey, keysFor } from '@ui';
 import { TAIL_RARITY, kosha as kosha_, loadKosha } from './kosha';
 import { getPrompt, lexicon, promptInfos, swipeWords } from './content';
 import type { GlideKeyboardProps } from './GlideKeyboard';
@@ -18,11 +18,14 @@ import {
   GLIDE,
   GLIDE_EXCLUSIONS,
   GLIDE_KEYS,
+  type GlideDecodeOptions,
   type GlideIndex,
   type GlidePoint,
   type GlideTuning,
   type GlideWord,
   type KeyLayout,
+  afterSwipe,
+  backspaceAfterSwipe,
   classifyGesture,
   collapseKeys,
   createGlideIndex,
@@ -30,6 +33,10 @@ import {
   idealPath,
   keySequence,
   keyUnit,
+  pickFromStrip,
+  readSwipe,
+  slideKey,
+  stripLabels,
 } from './glide';
 
 await loadKosha();
@@ -295,7 +302,7 @@ test('weights: a word listed twice keeps its lower weight; the source is read la
   assert.equal(idx.step(2), false);
   assert.equal(pulled, 2);
   assert.equal(idx.step(), true);
-  assert.deepEqual(idx.stats(), { consumed: 4, candidates: 2, duplicates: 2, excluded: { space: 0, malformed: 0, 'no-key': 0, 'round-trip': 0, 'one-key': 0 }, done: true });
+  assert.deepEqual(idx.stats(), { consumed: 4, candidates: 2, duplicates: 2, excluded: { space: 0, malformed: 0, 'no-key': 0, 'round-trip': 0, 'one-key': 0 }, nodes: 9, done: true });
   const res = idx.decode(swipe(['र', 'आ', 'म', 'ः'], L360, NOISE.clean, createRng(1)));
   assert.equal(res.candidates[0]?.text, 'रामः');
   assert.equal(res.candidates[0]?.weight, 40);
@@ -344,22 +351,45 @@ test('the glide dictionary is the whole lexicon (less the kośa bare stems) and 
   assert.deepEqual([...again].sort(), [...texts].sort());
 });
 
-test('candidates are always lexicon words: every candidate of 300 swipes and 150 scribbles is a word the game knows', () => {
+/** Every beginning of a swipe-dictionary word (the words themselves included). Built on first use. */
+let beginnings: Set<string> | null = null;
+function isBeginning(text: string): boolean {
+  if (beginnings === null) {
+    beginnings = new Set();
+    for (const w of WORDS) for (let i = 1; i <= w.length; i++) beginnings.add(w.slice(0, i));
+  }
+  return beginnings.has(text) || beginnings.has(spellingKey(text));
+}
+/** A random beginning of a random dictionary word, cut at a code unit (so it may end inside an akṣara cluster). */
+function randomContext(rng: Rng): string {
+  const w = SWIPEABLE[rng.int(SWIPEABLE.length)] as string;
+  return w.slice(0, 1 + rng.int(Math.max(1, w.length - 1)));
+}
+
+test('candidates are dictionary words or the beginnings of one, and continue the entry: 300 swipes and 150 scribbles, on an empty entry and after one', () => {
   const lex = lexicon();
   const rng = createRng(17);
   const letters = GLIDE_KEYS.filter((k) => L360[k] !== undefined);
   const strangers: string[] = [];
   let seen = 0;
+  let beginningsSeen = 0;
   for (let i = 0; i < 450; i++) {
     const keys = i < 300 ? pathOf(SWIPEABLE[rng.int(SWIPEABLE.length)] as string) : collapseKeys(Array.from({ length: 3 + rng.int(5) }, () => letters[rng.int(letters.length)] as string));
     if (keys.length < 2) continue;
-    const res = INDEX.decode(swipe(keys, L360, i % 2 === 0 ? NOISE.moderate : NOISE.high, createRng(i)), { limit: 8 });
+    const context = i % 3 === 0 ? randomContext(rng) : '';
+    const res = INDEX.decode(swipe(keys, L360, i % 2 === 0 ? NOISE.moderate : NOISE.high, createRng(i)), { limit: 8, context });
     for (const c of res.candidates) {
       seen++;
-      if (!lex.has(c.text)) strangers.push(c.text);
+      if (!c.complete) beginningsSeen++;
+      // a whole word is a word the game knows; anything else begins one (spelled as the player typed it)
+      if (c.complete ? !lex.has(c.text) || !WEIGHT.has(c.text) : !isBeginning(c.text)) strangers.push(`${context}|${c.text}`);
+      // the entry is kept: the swipe only adds (a vowel after consonant + virama takes the virama's place)
+      const kept = c.text.startsWith(context) || (context.endsWith(VIRAMA) && c.text.startsWith(context.slice(0, -1)) && !c.text.startsWith(context));
+      assert.ok(res.free || kept, `${context} → ${c.text}`);
+      assert.ok(c.text.length > context.length - 1, `${context} → ${c.text}`);
     }
   }
-  assert.ok(seen > 900, `${seen} candidates`);
+  assert.ok(seen > 900 && beginningsSeen > 100, `${seen} candidates, ${beginningsSeen} beginnings`);
   assert.deepEqual(strangers.slice(0, 10), []);
 });
 
@@ -441,6 +471,30 @@ interface Cell {
   none: number;
 }
 const cell = (): Cell => ({ n: 0, top1: 0, top3: 0, inserted: 0, insertedRight: 0, none: 0 });
+/**
+ * Samples that survive a growing dictionary. A sample taken by index from the live list, with noise seeded by the
+ * position, changes every swipe whenever one word is added; then a floor flips on luck. Here a word is in the
+ * sample when its hash is among the smallest (a new word displaces one only if its own hash is smaller), and its
+ * noise and layout come from its own hash, so adding words leaves the other swipes exactly as they were.
+ * GLIDE_SALT=n draws an independent sample of the same size (how the floors' margins were measured).
+ */
+const SALT = Number(process.env['GLIDE_SALT'] ?? 0);
+function stableHash(text: string, salt: number): number {
+  let h = (0x811c9dc5 ^ Math.imul(salt + 1, 0x9e3779b1)) >>> 0;
+  for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193) >>> 0;
+  return h;
+}
+/** The n swipeable words with the smallest hash under `salt`. */
+function stableSample(n: number, salt: number): string[] {
+  return SWIPEABLE.map((w) => [stableHash(w, salt), w] as const)
+    .sort((a, b) => a[0] - b[0] || (a[1] < b[1] ? -1 : 1))
+    .slice(0, n)
+    .map((x) => x[1]);
+}
+/** A word's own swipe: its layout and its noise seed, from its hash (`stream` keeps noise levels and tests apart). */
+const layoutFor = (word: string): KeyLayout => LAYOUTS[stableHash(word, 9001) & 1] as KeyLayout;
+const seedFor = (word: string, stream: number): Rng => createRng(stableHash(word, 7919 * (stream + 1) + SALT));
+
 /** Words per noise level. 2,400 in version 1 (19,491 words); 600 since the dictionary doubled (39,265 entries) and each decode costs twice as much — the whole unit run must stay under a minute. GLIDE_SAMPLE=2400 gives the full report. */
 const ACCURACY_SAMPLE = Number(process.env['GLIDE_SAMPLE'] ?? 600);
 
@@ -460,15 +514,7 @@ function shadowed(): Set<string> {
 }
 
 test('accuracy: 600 random dictionary words × 4 noise levels on the measured layouts', () => {
-  const rng = createRng(7);
-  const sample: string[] = [];
-  const picked = new Set<number>();
-  while (sample.length < ACCURACY_SAMPLE) {
-    const i = rng.int(SWIPEABLE.length);
-    if (picked.has(i)) continue;
-    picked.add(i);
-    sample.push(SWIPEABLE[i] as string);
-  }
+  const sample = stableSample(ACCURACY_SAMPLE, SALT);
   const twins = shadowed();
   const table: Record<string, Record<string, Cell>> = {};
   const total: Record<string, Cell> = {};
@@ -485,14 +531,14 @@ test('accuracy: 600 random dictionary words × 4 noise levels on the measured la
     familiar[level] = cell();
     locRight[level] = [];
     locWrong[level] = [];
-    sample.forEach((word, i) => {
-      const layout = LAYOUTS[i % 2] as KeyLayout;
+    sample.forEach((word) => {
+      const layout = layoutFor(word);
       INDEX.setLayout(layout);
       const keys = pathOf(word);
-      const res = INDEX.decode(swipe(keys, layout, NOISE[level], createRng(i * 31 + level.length)), { tuning: TUNE });
+      const res = INDEX.decode(swipe(keys, layout, NOISE[level], seedFor(word, NOISE_NAMES.indexOf(level))), { tuning: TUNE });
       if (res.kind === 'tap') {
         taps[level] = (taps[level] ?? 0) + 1;
-        if (tapNotes.length < 8) tapNotes.push(`${level}:${word}:${JSON.stringify(classifyGesture(swipe(keys, layout, NOISE[level], createRng(i * 31 + level.length)), layout))}`);
+        if (tapNotes.length < 8) tapNotes.push(`${level}:${word}:${JSON.stringify(classifyGesture(swipe(keys, layout, NOISE[level], seedFor(word, NOISE_NAMES.indexOf(level))), layout))}`);
       }
       const rank = res.candidates.findIndex((c) => c.text === word);
       const band = bandOf(keys.length);
@@ -529,31 +575,32 @@ test('accuracy: 600 random dictionary words × 4 noise levels on the measured la
   );
   say(`swipes read as taps: ${JSON.stringify(taps)} ${tapNotes.join(' ')}`);
   assert.equal((taps['clean'] ?? 0) + (taps['low'] ?? 0), 0, 'a clean swipe is never read as a tap');
-  // Floors, under the figures measured on the v2 dictionary (swipeWords()):
-  //   top-1 / top-3 %          clean        low          moderate     high
-  //   00:54 build, 1,200 words 98.4 / 100   97.4 / 100   93.8 / 99.8  87.1 / 97.9   (37,663 distinct words)
-  //   00:54 build, 2,400 words 98.3 / 100   97.7 / 100   94.2 / 99.8  88.2 / 97.7
-  //   05:45 build,   800 words 98.4 / 100   97.4 / 99.9  94.6 / 99.9  85.6 / 97.5   (38,467 distinct words)
-  //   05:45 build, 2,400 words 98.1 / 100   97.3 / 100   95.3 / 99.8  86.9 / 97.3
-  //   05:54 build,   800 words 98.4 / 99.8  96.4 / 99.9  95.3 / 99.6  88.6 / 97.4   (each rebuild moves a figure by up to a point)
-  // Version 1 (19,491 words) measured clean 99.6, low 98.2, moderate 95.3, high 88.1 top-1: twice the words cost
-  // about one point of top-1 when clean or low; top-3 did not move. The run is deterministic; the slack is for a
-  // dictionary that grows again.
+  // Floors. Since 17 Dec the sample is drawn by word hash (stableSample), so a growing dictionary changes few
+  // swipes. Eight independent samples of 600 (GLIDE_SALT=0-7, 40,178 candidates, v4 decoder) measured:
+  //   top-1 %   clean 97.7-99.3 (mean 98.7)  low 96.2-98.8 (98.0)  moderate 93.8-96.3 (95.2)  high 84.7-89.2 (86.8)
+  //   top-3 %   clean 99.8-100              low 99.8-100          moderate 99.3-99.8 (99.7)  high 95.7-97.7 (96.8)
+  // Each floor is about 3 standard deviations (binomial, n = 600) under the mean: a drop of 2-3 points fails.
+  // Earlier figures: v1 (19,491 words) 99.6 / 98.2 / 95.3 / 88.1 top-1; v3 and v4 decoders on the same 2,400
+  // words: 98.6 / 98.2 / 95.2 / 86.9 and 98.6 / 98.2 / 95.1 / 85.9 (glide-v4.md).
   const rate = (c: Cell | undefined, f: (c: Cell) => number): number => (c === undefined || c.n === 0 ? 100 : (100 * f(c)) / c.n);
-  const floors: Record<(typeof NOISE_NAMES)[number], [number, number]> = { clean: [97, 99.5], low: [95.5, 99.5], moderate: [92, 99], high: [84, 95.5] };
+  const floors: Record<(typeof NOISE_NAMES)[number], [number, number]> = { clean: [97, 99.5], low: [95.5, 99.5], moderate: [92.5, 99], high: [83, 94.5] };
   for (const level of NOISE_NAMES) {
     const [top1, top3] = floors[level];
     assert.ok(rate(total[level], (c) => c.top1) >= top1, `${level}: top-1 ${rate(total[level], (c) => c.top1).toFixed(1)} % < ${top1} %`);
     assert.ok(rate(total[level], (c) => c.top3) >= top3, `${level}: top-3 ${rate(total[level], (c) => c.top3).toFixed(1)} % < ${top3} %`);
   }
-  // at moderate noise every length band keeps the word among the three suggestions
-  // (a band of few words moves by 3 % a miss: 93 % below 50 words, 97 % above)
+  // At moderate noise every length band keeps the word among the three suggestions. A band of 50 words or more
+  // must reach 97 % (measured 98.7-100); a smaller band (2-4 keys: 1-41 words) is judged by its misses, at most
+  // max(2, 5 %) of them (measured: never more than 1), so one unlucky word cannot fail it but a broken band does.
   for (const band of BANDS) {
     const c = table[band]?.['moderate'];
-    assert.ok(rate(c, (x) => x.top3) >= ((c?.n ?? 0) < 50 ? 93 : 97), `moderate, ${band} keys: top-3 ${rate(c, (x) => x.top3).toFixed(1)} % of ${c?.n}`);
+    if (c === undefined || c.n === 0) continue;
+    if (c.n >= 50) assert.ok(rate(c, (x) => x.top3) >= 97, `moderate, ${band} keys: top-3 ${rate(c, (x) => x.top3).toFixed(1)} % of ${c.n}`);
+    else assert.ok(c.n - c.top3 <= Math.max(2, Math.ceil(0.05 * c.n)), `moderate, ${band} keys: ${c.n - c.top3} of ${c.n} words not among the three`);
   }
   // familiar words do at least as well as the dictionary at large
-  assert.ok(rate(familiar['moderate'], (c) => c.top1) >= 95, `familiar words, moderate: top-1 ${rate(familiar['moderate'], (c) => c.top1).toFixed(1)} %`);
+  // (measured 96.8-100 over 77-99 familiar words per sample)
+  assert.ok(rate(familiar['moderate'], (c) => c.top1) >= 94, `familiar words, moderate: top-1 ${rate(familiar['moderate'], (c) => c.top1).toFixed(1)} %`);
   // what is inserted without asking is usually right, and a careful swipe is always inserted
   assert.equal(total['clean']?.inserted, total['clean']?.n);
   assert.equal(total['low']?.inserted, total['low']?.n);
@@ -561,27 +608,34 @@ test('accuracy: 600 random dictionary words × 4 noise levels on the measured la
   assert.ok((taps['moderate'] ?? 0) + (taps['high'] ?? 0) <= 12, 'a sloppy swipe is read as a tap only when it starts on enter or backspace');
 });
 
-test('rejection: scribbles that follow no word are not inserted', () => {
+test('rejection: scribbles that follow no word are seldom inserted', () => {
   const rng = createRng(99);
   const letters = GLIDE_KEYS.filter((k) => L360[k] !== undefined);
-  let inserted = 0;
+  let words = 0;
+  let starts = 0;
   let offered = 0;
   const n = 1000;
   const locs: number[] = [];
   for (let i = 0; i < n; i++) {
-    // a path through 3-7 random keys: almost never a word
+    // a path through 3-7 random keys: almost never a word, but often the beginning of one
     const keys = collapseKeys(Array.from({ length: 3 + rng.int(5) }, () => letters[rng.int(letters.length)] as string));
     if (keys.length < 2) continue;
     const res = INDEX.decode(swipe(keys, L360, NOISE.low, rng), { tuning: TUNE });
-    if (res.decision === 'insert') inserted++;
+    if (res.decision === 'insert') {
+      if (res.candidates[0]?.complete === true) words++;
+      else starts++;
+    }
     if (res.decision === 'choose') offered++;
     if (res.candidates[0]) locs.push(res.candidates[0].loc);
   }
   locs.sort((a, b) => a - b);
-  say(`scribbles: ${n} random key paths → inserted ${inserted}, offered ${offered}, nothing ${n - inserted - offered}; best.loc p05 ${locs[Math.floor(locs.length * 0.05)]?.toFixed(2)} p50 ${locs[locs.length >> 1]?.toFixed(2)}`);
-  // measured: 2-3 % are inserted (a random path that happens to lie on a word), about 10 % are offered
-  assert.ok(inserted <= n * 0.06, `${inserted} scribbles inserted`);
-  assert.ok(inserted + offered <= n * 0.25, `${inserted + offered} scribbles matched`);
+  say(`scribbles: ${n} random key paths → inserted ${words} words and ${starts} beginnings, offered ${offered}, nothing ${n - words - starts - offered}; best.loc p05 ${locs[Math.floor(locs.length * 0.05)]?.toFixed(2)} p50 ${locs[locs.length >> 1]?.toFixed(2)}`);
+  // Measured. Words only (v1-v3): 3.7 % inserted, 14.6 % offered. With beginnings (v4): words 4-5 %, beginnings
+  // 5-6 % (their stricter line, chooseLocFragment, halves that), offered about a quarter. A random path is often the
+  // start of some word; inserting it is what the player's path says, and one ⌫ takes it back.
+  assert.ok(words <= n * 0.06, `${words} scribbles inserted as words`);
+  assert.ok(words + starts <= n * 0.13, `${words + starts} scribbles inserted`);
+  assert.ok(words + starts + offered <= n * 0.45, `${words + starts + offered} scribbles matched`);
 });
 
 test('layouts: the same word decodes on every measured layout, and a word needing a hidden key is never offered', () => {
@@ -602,7 +656,10 @@ test('layouts: the same word decodes on every measured layout, and a word needin
   assert.equal(idealPath(pathOf(rare), L360), null);
   INDEX.setLayout(L360);
   const near = swipe(pathOf(rare).map((k) => (k === 'ॠ' ? 'ऋ' : k)), L360, NOISE.clean, createRng(1));
-  assert.ok(!INDEX.decode(near, { limit: 8 }).candidates.some((c) => pathOf(c.text).includes('ॠ')));
+  const offered = INDEX.decode(near, { limit: 8 }).candidates;
+  assert.ok(offered.length > 0);
+  assert.ok(!offered.some((c) => (keySequence(c.text) ?? []).includes('ॠ')));
+  assert.ok(!INDEX.decode(near, { limit: 8, fragments: false }).candidates.some((c) => pathOf(c.text).includes('ॠ')));
 });
 
 // ── Determinism ─────────────────────────────────────────────────────────────────────────────
@@ -637,6 +694,457 @@ test('a partly built index already decodes the words it has', () => {
   assert.equal(idx.stats().done, false);
   const word = idx.words()[10] as string;
   assert.equal(idx.decode(swipe(pathOf(word), L360, NOISE.clean, createRng(1))).candidates.some((c) => c.text === word), true);
+});
+
+// ── Additive swipes: a swipe continues the entry ──────────────────────────────────────────────
+
+/** Akṣara boundaries of a word, in code units (0 and the length included). */
+function bounds(word: string): number[] {
+  const out = [0];
+  for (const a of splitAksharas(word)) out.push((out[out.length - 1] as number) + a.length);
+  assert.equal(out[out.length - 1], word.length, word);
+  return out;
+}
+/** A swipe through the keys that, typed after `context`, give `target` (a dictionary word or the beginning of one). */
+function swipeAfter(context: string, target: string, layout: KeyLayout = L360, noise: Noise = NOISE.clean, rng: Rng = createRng(1)): GlidePoint[] {
+  const keys = keySequence(target);
+  assert.ok(keys, target);
+  // after consonant + virama a vowel sign replaces the virama: the keys start where the bare consonant ends
+  const from = context.endsWith(VIRAMA) && !target.startsWith(context) ? context.slice(0, -1) : context;
+  const tail = collapseKeys(keys.slice(from.length));
+  assert.equal(tail.reduce((t, k) => applyKey(t, k), context), target, `${context} + ${tail.join(' ')}`);
+  return swipe(tail, layout, noise, rng);
+}
+const decodeAfter = (context: string, path: GlidePoint[], options: GlideDecodeOptions = {}): ReturnType<GlideIndex['decode']> => INDEX.decode(path, { limit: 3, ...options, context });
+
+test('a swipe adds to the entry: the rest of a word, or the next piece of it, typed after what is there', () => {
+  INDEX.setLayout(L360);
+  for (const w of ['पुस्तकम्', 'गच्छति', 'रामाय', 'रामायणम्', 'वृक्षः']) assert.ok(WEIGHT.has(w), `${w} is in the dictionary`);
+  // the rest of a word: the whole word comes out, and it is complete
+  for (const [context, word] of [['पुस्', 'पुस्तकम्'], ['राम', 'रामायणम्'], ['वृ', 'वृक्षः'], ['रा', 'रामाय']] as const) {
+    const res = decodeAfter(context, swipeAfter(context, word));
+    assert.equal(res.decision, 'insert', `${context} + …`);
+    assert.equal(res.candidates[0]?.text, word);
+    assert.equal(res.candidates[0]?.complete, true);
+    assert.equal(res.free, false);
+    for (const c of res.candidates) assert.ok(c.text.startsWith(context), `${context} → ${c.text}`);
+  }
+  // building in pieces: रामा | यण | म्  (each piece swiped on its own, the entry growing)
+  let entry = '';
+  for (const piece of ['रामा', 'रामायण', 'रामायणम्']) {
+    const res = decodeAfter(entry, swipeAfter(entry, piece));
+    assert.equal(res.decision, 'insert', `${entry} → ${piece}`);
+    assert.ok(res.candidates.some((c) => c.text === piece), `${entry} → ${piece}: ${res.candidates.map((c) => c.text).join(' / ')}`);
+    entry = piece;
+  }
+  // a whole new word on an empty entry is still a whole word
+  const fresh = decodeAfter('', swipeAfter('', 'पुस्तकम्'));
+  assert.equal(fresh.candidates[0]?.text, 'पुस्तकम्');
+  assert.equal(fresh.candidates[0]?.complete, true);
+});
+
+test('prefix constraint: after an entry, every candidate is that entry plus keys, and a dictionary word or the beginning of one', () => {
+  const rng = createRng(41);
+  let checked = 0;
+  for (let i = 0; i < 200; i++) {
+    const word = SWIPEABLE[rng.int(SWIPEABLE.length)] as string;
+    const b = bounds(word);
+    if (b.length < 3) continue;
+    const cut = b[1 + rng.int(b.length - 2)] as number;
+    const context = word.slice(0, cut);
+    const keys = collapseKeys((keySequence(word) as string[]).slice(cut));
+    if (keys.length < 2) continue;
+    const res = decodeAfter(context, swipe(keys, L360, NOISE.moderate, createRng(i)), { limit: 8 });
+    assert.equal(res.free, false, context);
+    for (const c of res.candidates) {
+      checked++;
+      assert.ok(c.text.startsWith(context) && c.text.length > context.length, `${context} → ${c.text}`);
+      assert.ok(isBeginning(c.text), `${context} → ${c.text} begins no dictionary word`);
+      assert.equal(c.complete, INDEX.keyPath(c.text) !== undefined, `${c.text}: complete is ${c.complete}`);
+    }
+  }
+  assert.ok(checked > 400, `${checked} candidates`);
+});
+
+test('akṣara boundaries: after consonant + virama a swipe may join a conjunct or bring a vowel sign; after an anusvara a stop finds the words spelled with its nasal', () => {
+  INDEX.setLayout(L360);
+  // inside a cluster: पुस् | तकम्  and  गच् | छति  (the entry ends in a virama, the swipe begins with the next consonant)
+  for (const [context, word] of [['पुस्', 'पुस्तकम्'], ['गच्', 'गच्छति']] as const) {
+    const res = decodeAfter(context, swipeAfter(context, word));
+    assert.equal(res.candidates[0]?.text, word, context);
+  }
+  // राम् + आ य → रामाय: the keyboard turns a vowel after a virama into its sign, and so does the decoder
+  assert.equal(applyKey('राम्', 'आ'), 'रामा');
+  const sign = decodeAfter('राम्', swipeAfter('राम्', 'रामाय'));
+  assert.equal(sign.candidates[0]?.text, 'रामाय');
+  assert.equal(sign.free, false);
+  // … while a consonant there still makes a conjunct: a candidate drops the virama only to bring a vowel sign
+  for (const c of sign.candidates) assert.ok(c.text.startsWith('राम्') || /^राम[ा-ौ]/.test(c.text), c.text);
+  // स + ं + कल्पः → संकल्पः: the dictionary spells it with ङ्; the player's anusvara is kept and means the same
+  const word = 'सङ्कल्पः';
+  assert.ok(WEIGHT.has(word));
+  const keys = collapseKeys((keySequence(word) as string[]).slice('सङ्'.length));
+  const res = decodeAfter(`स${ANUSVARA}`, swipe(keys, L360, NOISE.clean, createRng(1)));
+  assert.equal(res.free, false);
+  assert.equal(res.candidates[0]?.text, `स${ANUSVARA}कल्पः`);
+  assert.ok(sameSpelling(res.candidates[0]?.text ?? '', word));
+  for (const c of res.candidates) assert.ok(c.text.startsWith(`स${ANUSVARA}`), c.text);
+  // an anusvara inside the entry is read the same way
+  const mid = decodeAfter(`स${ANUSVARA}क`, swipe(collapseKeys((keySequence(word) as string[]).slice('सङ्क'.length)), L360, NOISE.clean, createRng(1)));
+  assert.equal(mid.candidates[0]?.text, `स${ANUSVARA}कल्पः`);
+});
+
+test('an entry that begins no word, or a word nothing continues: the swipe is read as a new beginning and typed after it', () => {
+  INDEX.setLayout(L360);
+  const odd = 'ढढढ';
+  assert.ok(!isBeginning(odd));
+  const res = decodeAfter(odd, swipeAfter('', 'पुस्तकम्'));
+  assert.equal(res.free, true);
+  assert.equal(res.candidates[0]?.text, `${odd}पुस्तकम्`);
+  // रामः ends a word and begins none
+  assert.ok(![...WEIGHT.keys()].some((w) => w.startsWith('रामः') && w !== 'रामः'));
+  const after = decodeAfter('रामः', swipeAfter('', 'गच्छति'));
+  assert.equal(after.free, true);
+  assert.equal(after.candidates[0]?.text, 'रामःगच्छति');
+  // the keys are typed after the entry: a vowel after a consonant becomes its sign, as on the keyboard
+  const typed = decodeAfter(odd, swipeAfter('', 'इति'));
+  assert.equal(typed.free, true);
+  assert.equal(typed.candidates[0]?.text, 'ढढढिति');
+});
+
+/** A word built in pieces of 1-3 akṣaras, each piece swiped after the right entry (a one-key piece is tapped). */
+function piecesOf(word: string, rng: Rng): [number, number][] {
+  const b = bounds(word);
+  const out: [number, number][] = [];
+  for (let i = 0; i < b.length - 1; ) {
+    const j = Math.min(b.length - 1, i + 1 + rng.int(3));
+    out.push([b[i] as number, b[j] as number]);
+    i = j;
+  }
+  return out;
+}
+
+test('accuracy, piece by piece: words built from swipes of 1-3 akṣaras, and the rest of a word after any cut', () => {
+  const sample = stableSample(Math.round(ACCURACY_SAMPLE / 2), SALT + 1000);
+  interface Row {
+    n: number;
+    top1: number;
+    top3: number;
+    inserted: number;
+    built: number;
+    words: number;
+    tailN: number;
+    tail1: number;
+    tail3: number;
+  }
+  const rows: Record<string, Row> = {};
+  const misses: string[] = [];
+  for (const level of NOISE_NAMES) {
+    const r: Row = (rows[level] = { n: 0, top1: 0, top3: 0, inserted: 0, built: 0, words: 0, tailN: 0, tail1: 0, tail3: 0 });
+    sample.forEach((word) => {
+      const layout = layoutFor(word);
+      INDEX.setLayout(layout);
+      const keys = keySequence(word) as string[];
+      const pr = seedFor(word, 10 + NOISE_NAMES.indexOf(level));
+      let ok = true;
+      for (const [a, b] of piecesOf(word, pr)) {
+        const piece = collapseKeys(keys.slice(a, b));
+        if (piece.length < 2) continue; // one key: a tap
+        const res = INDEX.decode(swipe(piece, layout, NOISE[level], pr), { context: word.slice(0, a), tuning: TUNE });
+        const rank = res.candidates.findIndex((c) => c.text === word.slice(0, b));
+        r.n++;
+        if (rank === 0) r.top1++;
+        else ok = false;
+        if (rank >= 0 && rank < 3) r.top3++;
+        if (rank === 0 && res.decision === 'insert') r.inserted++;
+        if (rank !== 0 && level === 'moderate' && misses.length < 24) misses.push(`${word.slice(0, a)}|${word.slice(a, b)}→${res.candidates.map((c) => c.text.slice(a) + (c.complete ? '' : '…')).join('/') || '∅'}`);
+      }
+      r.words++;
+      if (ok) r.built++;
+      // the rest of the word after a cut at an akṣara boundary or after a virama inside a cluster
+      const cuts = [...bounds(word).slice(1, -1), ...[...word].flatMap((ch, j) => (ch === VIRAMA && j < word.length - 1 ? [j + 1] : []))];
+      if (cuts.length === 0) return;
+      const cut = cuts[pr.int(cuts.length)] as number;
+      const rest = collapseKeys(keys.slice(cut));
+      if (rest.length < 2) return;
+      const res = INDEX.decode(swipe(rest, layout, NOISE[level], pr), { context: word.slice(0, cut), tuning: TUNE });
+      const rank = res.candidates.findIndex((c) => c.text === word);
+      r.tailN++;
+      if (rank === 0) r.tail1++;
+      if (rank >= 0 && rank < 3) r.tail3++;
+    });
+  }
+  INDEX.setLayout(L360);
+  const cells = (f: (r: Row) => [number, number]): string => NOISE_NAMES.map((l) => pct(...f(rows[l] as Row))).join('  ');
+  say(
+    `piece by piece, ${sample.length} words | top-1 %: ${NOISE_NAMES.join('  ')} | top-3 %: ${NOISE_NAMES.join('  ')}`,
+    `  pieces of 1-3 akṣaras (${rows['clean']?.n}) | ${cells((r) => [r.top1, r.n])} | ${cells((r) => [r.top3, r.n])}`,
+    `  rest of a word (${rows['clean']?.tailN})       | ${cells((r) => [r.tail1, r.tailN])} | ${cells((r) => [r.tail3, r.tailN])}`,
+    `  word built with every piece first %: ${cells((r) => [r.built, r.words])}`,
+    `  right piece inserted without asking %: ${cells((r) => [r.inserted, r.top1])}`,
+    `  misses at moderate noise: ${misses.join('  ')}`,
+  );
+  const rate = (x: number, d: number): number => (d === 0 ? 100 : (100 * x) / d);
+  // Floors about 3 standard deviations under the means of eight hash samples of 300 words (GLIDE_SALT=0-7, 17 Dec):
+  //   pieces top-1 %   clean 95.5-97.8 (mean 96.8)  low 96.0-98.1 (96.9)  moderate 93.7-97.0 (95.0)  high 85.1-88.7 (86.8)
+  //   pieces top-3 %   clean 99.8-100  low 99.8-100  moderate 99.1-100  high 96.8-98.3
+  //   rest top-1 %     clean 98.6-100 (99.6)  low 99.0-100 (99.6)  moderate 97.2-99.7 (98.6)  high 91.1-96.9 (94.4)
+  // A clean piece misses only where its path is also a whole word's path (the word comes first, the piece second).
+  const floors: Record<(typeof NOISE_NAMES)[number], [number, number, number]> = { clean: [94.5, 99.5, 98], low: [94.5, 99.5, 97.5], moderate: [92, 98.5, 96], high: [82, 95, 90] };
+  for (const level of NOISE_NAMES) {
+    const r = rows[level] as Row;
+    const [p1, p3, t1] = floors[level];
+    assert.ok(rate(r.top1, r.n) >= p1, `${level}: pieces top-1 ${rate(r.top1, r.n).toFixed(1)} %`);
+    assert.ok(rate(r.top3, r.n) >= p3, `${level}: pieces top-3 ${rate(r.top3, r.n).toFixed(1)} %`);
+    assert.ok(rate(r.tail1, r.tailN) >= t1, `${level}: rest-of-word top-1 ${rate(r.tail1, r.tailN).toFixed(1)} %`);
+  }
+});
+
+test('a whole word swiped on an empty entry decodes as before: a beginning displaces a careful swipe\'s word only when their paths are the same', () => {
+  const sample = stableSample(300, SALT + 2000);
+  const agree: Record<string, [number, number]> = {};
+  for (const level of NOISE_NAMES) {
+    let same = 0;
+    let n = 0;
+    for (const word of sample) {
+      const layout = layoutFor(word);
+      INDEX.setLayout(layout);
+      const path = swipe(pathOf(word), layout, NOISE[level], seedFor(word, 20 + NOISE_NAMES.indexOf(level)));
+      const on = INDEX.decode(path);
+      const off = INDEX.decode(path, { fragments: false });
+      n++;
+      if (on.candidates[0]?.text === off.candidates[0]?.text) same++;
+      // On a clean swipe a beginning comes first only when nothing in the path can tell it from the word: the same
+      // keys once doubles collapse (द्विष्ट / द्विषष्ट…); then familiarity decides. With noise, fit (location and
+      // shape) and familiarity together decide, as for two words.
+      const first = on.candidates[0];
+      if (level === 'clean' && first !== undefined && !first.complete) assert.deepEqual(collapseKeys(keySequence(first.text) ?? []), pathOf(word), `${word}: ${first.text}… comes first`);
+      // without beginnings it is the whole-word decoder
+      for (const c of off.candidates) assert.equal(c.complete, true);
+    }
+    agree[level] = [same, n];
+  }
+  INDEX.setLayout(L360);
+  say(`first candidate the same with and without beginnings (whole-word swipes, empty entry): ${NOISE_NAMES.map((l) => `${l} ${pct(agree[l]?.[0] ?? 0, agree[l]?.[1] ?? 0)} %`).join(' | ')}`);
+  // measured over eight hash samples of 300: clean 99.7-100, low 100, moderate 99.7-100, high 96.7-98.3 %
+  const share = (l: string): number => (100 * (agree[l]?.[0] ?? 0)) / Math.max(1, agree[l]?.[1] ?? 0);
+  assert.ok(share('clean') >= 99, `clean: ${share('clean').toFixed(1)} %`);
+  assert.ok(share('low') >= 99, `low: ${share('low').toFixed(1)} %`);
+  assert.ok(share('moderate') >= 98.5, `moderate: ${share('moderate').toFixed(1)} %`);
+  assert.ok(share('high') >= 95, `high: ${share('high').toFixed(1)} %`);
+});
+
+test('the strip: it offers other readings of the last swipe only; a pick swaps what that swipe added; ⌫ straight after takes all of it back', () => {
+  INDEX.setLayout(L360);
+  const before = 'पुस्';
+  const res = decodeAfter(before, swipeAfter(before, 'पुस्तकम्', L360, NOISE.moderate, createRng(3)));
+  assert.equal(res.decision, 'insert');
+  assert.ok(res.candidates.length >= 2);
+  const { strip, entry } = afterSwipe(before, before, res);
+  assert.ok(strip);
+  assert.equal(entry, res.candidates[0]?.text);
+  assert.equal(strip.before, before);
+  assert.equal(strip.picked, 0);
+  assert.equal(strip.expect, entry);
+  for (const w of strip.words) assert.ok(w.startsWith(before), w);
+  // a pick swaps only the swipe's part
+  const picked = pickFromStrip(strip, 1);
+  assert.ok(picked);
+  assert.equal(picked.entry, strip.words[1]);
+  assert.ok(picked.entry.startsWith(before));
+  assert.equal(picked.strip.picked, 1);
+  assert.equal(picked.strip.expect, picked.entry);
+  assert.equal(pickFromStrip(picked.strip, 1), null, 'the candidate already in the entry');
+  assert.equal(pickFromStrip(picked.strip, 9), null);
+  // ⌫ straight after the swipe, or after a pick: back to the entry before the swipe
+  assert.equal(backspaceAfterSwipe(strip, strip.expect), before);
+  assert.equal(backspaceAfterSwipe(picked.strip, picked.entry), before);
+  // ⌫ after another key (the entry is no longer what the strip put there): an ordinary ⌫, one sign
+  assert.equal(backspaceAfterSwipe(strip, `${strip.expect}क`), null);
+  assert.equal(backspaceAfterSwipe(null, before), null);
+  // a loose fit offers without inserting: nothing to take back, and a pick puts the candidate in
+  const loose = afterSwipe(before, before, { ...res, decision: 'choose' });
+  assert.equal(loose.entry, null);
+  assert.ok(loose.strip);
+  assert.equal(loose.strip.picked, -1);
+  assert.equal(loose.strip.expect, before);
+  assert.equal(backspaceAfterSwipe(loose.strip, before), null);
+  assert.equal(pickFromStrip(loose.strip, 0)?.entry, res.candidates[0]?.text);
+  // on a refused word the game passes an empty base: the swipe starts a new word, and ⌫ empties the entry
+  const fresh = afterSwipe('', 'रमः', decodeAfter('', swipeAfter('', 'गच्छति')));
+  assert.equal(fresh.entry, 'गच्छति');
+  assert.equal(backspaceAfterSwipe(fresh.strip, 'गच्छति'), '');
+  // nothing matched: no strip, no change
+  assert.deepEqual(afterSwipe(before, before, { ...res, decision: 'none', candidates: [] }), { strip: null, entry: null });
+});
+
+test('strip labels: whole words while they fit; then the beginning every candidate shares is left out; then only the last akṣaras', () => {
+  const ws = ['पुस्तकम्', 'पुस्तकः', 'पुस्तकाभ्'];
+  assert.deepEqual(stripLabels(ws, 0), ws.map((text) => ({ cut: false, text })));
+  // the candidates of one swipe share their beginning and differ at the end: keep one shared akṣara for context
+  assert.deepEqual(stripLabels(ws, 1), [
+    { cut: true, text: 'स्तकम्' },
+    { cut: true, text: 'स्तकः' },
+    { cut: true, text: 'स्तकाभ्' },
+  ]);
+  // the last level keeps one akṣara: …kam | …kaḥ | …kābh
+  assert.deepEqual(
+    stripLabels(ws, 6).map((l) => l.text),
+    ['कम्', 'कः', 'काभ्'],
+  );
+  // nothing shared: level 1 leaves the words whole, level 2+ keeps at most 7 - level akṣaras, never fewer than 1
+  assert.deepEqual(stripLabels(['गजः', 'सीता'], 1), [
+    { cut: false, text: 'गजः' },
+    { cut: false, text: 'सीता' },
+  ]);
+  const long = 'उत्तररामचरितम्';
+  assert.deepEqual(stripLabels([long], 1), [{ cut: false, text: long }]);
+  for (const level of [2, 3, 4, 5, 6, 9]) {
+    const [label] = stripLabels([long], level);
+    assert.ok(label?.cut && long.endsWith(label.text), String(level));
+    assert.equal(splitAksharas(label.text).length, Math.max(1, 7 - level), String(level));
+  }
+  // two labels are never the same: रामः / कामः would both be …मः
+  for (const level of [0, 1, 2, 4, 6, 9]) {
+    const labels = stripLabels(['रामः', 'कामः', 'वामः'], level).map((l) => l.text);
+    assert.equal(new Set(labels).size, 3, `${level}: ${labels.join(' ')}`);
+  }
+  // a candidate is never reduced to nothing, even when it is the shared beginning of the others plus one akṣara
+  for (const l of stripLabels(['रामः', 'रामा', 'रामौ'], 3)) assert.ok(l.text.length > 0);
+});
+
+// ── Reading a swipe in the game: continue, re-trace, replace, offer, or a slide to a neighbour ─────
+
+test('readSwipe: a swipe that cannot continue the entry is never glued on and never lost', () => {
+  INDEX.setLayout(L360);
+  const read = (base: string, target: string, value = base, noise: Noise = NOISE.clean): ReturnType<typeof readSwipe> => readSwipe(INDEX, swipeAfter('', target, L360, noise), base, value, { layout: L360 });
+  for (const w of ['वित्तम्', 'सीता', 'गजः', 'फलम्', 'रामः', 'पुस्तकम्']) assert.ok(WEIGHT.has(w), w);
+  // the hint typed वि and the player swipes the whole word: it goes in, and ⌫ brings back वि
+  const retrace = read('वि', 'वित्तम्');
+  assert.equal(retrace.kind, 'retrace');
+  assert.equal(retrace.entry, 'वित्तम्');
+  assert.equal(backspaceAfterSwipe(retrace.strip, 'वित्तम्'), 'वि');
+  // … and the reading as a piece is still on offer in the strip's last place (क + कु: कु, or ककु)
+  const kaku = readSwipe(INDEX, swipeAfter('', 'कु'), 'क', 'क', { layout: L360 });
+  if (kaku.kind === 'retrace') assert.ok(kaku.strip?.words.some((w) => w.startsWith('कक')) === true, kaku.strip?.words.join(' ') ?? '');
+  // a whole word over a whole word: the player is trying again; the new word replaces it, ⌫ brings the old one back
+  for (const [old, next] of [['रामः', 'सीता'], ['फलम्', 'गजः']] as const) {
+    const r = read(old, next);
+    assert.equal(r.kind, 'replace', `${old} + ${next}`);
+    assert.equal(r.entry, next);
+    assert.ok(r.strip?.replace);
+    assert.equal(backspaceAfterSwipe(r.strip, next), old);
+  }
+  // letters that begin no word and are no word: kept; the new words are offered, a pick replaces, ⌫ restores
+  const offer = read('ढढ', 'गजः');
+  assert.equal(offer.kind, 'offer');
+  assert.equal(offer.entry, null);
+  assert.ok(offer.strip !== null && offer.strip.replace && offer.strip.picked === -1);
+  const i = offer.strip.words.indexOf('गजः');
+  assert.ok(i >= 0, offer.strip.words.join(' '));
+  const picked = pickFromStrip(offer.strip, i);
+  assert.equal(picked?.entry, 'गजः');
+  assert.equal(backspaceAfterSwipe(picked?.strip ?? null, 'गजः'), 'ढढ');
+  // pieces still continue the entry, also after a whole word that the piece extends
+  for (const [base, word] of [['पुस्', 'पुस्तकम्'], ['राम', 'रामायणम्']] as const) {
+    const r = readSwipe(INDEX, swipeAfter(base, word), base, base, { layout: L360 });
+    assert.equal(r.kind, 'continue', base);
+    assert.equal(r.entry, word);
+    assert.equal(backspaceAfterSwipe(r.strip, word), base);
+  }
+  // nothing at all: a miss, so the keyboard can say so
+  const none = readSwipe(INDEX, swipeAfter('', 'गजः'), 'रामः', 'रामः', { layout: L360, tuning: { rejectLoc: -1 } });
+  assert.deepEqual([none.kind, none.miss, none.entry, none.strip], ['none', true, null, null]);
+  // a refused word (empty base): a new word, as before
+  const fresh = readSwipe(INDEX, swipeAfter('', 'सीता'), '', 'रमः', { layout: L360 });
+  assert.equal(fresh.kind, 'new');
+  assert.equal(fresh.entry, 'सीता');
+});
+
+test('readSwipe: pieces keep continuing; a whole word after a whole word, and the whole word after its first akṣara, go in', () => {
+  const sample = stableSample(240, SALT + 3000);
+  const rows: Record<string, { pieces: number; kept: number; after: number; afterOk: number; retrace: number; retraceOk: number }> = {};
+  for (const level of ['clean', 'low', 'moderate'] as const) {
+    const r = (rows[level] = { pieces: 0, kept: 0, after: 0, afterOk: 0, retrace: 0, retraceOk: 0 });
+    sample.forEach((word, n) => {
+      const layout = layoutFor(word);
+      INDEX.setLayout(layout);
+      const keys = keySequence(word) as string[];
+      const rng = seedFor(word, 30 + NOISE_NAMES.indexOf(level));
+      for (const [a, b] of piecesOf(word, rng)) {
+        const piece = collapseKeys(keys.slice(a, b));
+        if (piece.length < 2 || a === 0) continue;
+        const read = readSwipe(INDEX, swipe(piece, layout, NOISE[level], rng), word.slice(0, a), word.slice(0, a), { layout });
+        r.pieces++;
+        if (read.kind === 'continue' || read.kind === 'slide') r.kept++;
+      }
+      // after another whole word (a retry): the new word replaces it, or is offered
+      const other = sample[(n + 7) % sample.length] as string;
+      const after = readSwipe(INDEX, swipe(pathOf(word), layout, NOISE[level], rng), other, other, { layout });
+      r.after++;
+      if (after.entry === word || (after.entry === null && after.strip?.words.includes(word) === true)) r.afterOk++;
+      // after its first akṣara (a hint, or a tap): the whole word goes in
+      const first = bounds(word)[1] as number;
+      if (first < word.length) {
+        const re = readSwipe(INDEX, swipe(pathOf(word), layout, NOISE[level], rng), word.slice(0, first), word.slice(0, first), { layout });
+        r.retrace++;
+        if (re.entry === word) r.retraceOk++;
+      }
+    });
+  }
+  INDEX.setLayout(L360);
+  say(
+    `readSwipe (${sample.length} words) | pieces read as continuations %: ${(['clean', 'low', 'moderate'] as const).map((l) => pct(rows[l]?.kept ?? 0, rows[l]?.pieces ?? 0)).join('  ')}`,
+    `  whole word after another whole word, in the entry or offered %: ${(['clean', 'low', 'moderate'] as const).map((l) => pct(rows[l]?.afterOk ?? 0, rows[l]?.after ?? 0)).join('  ')}`,
+    `  whole word after its first akṣara, in the entry %: ${(['clean', 'low', 'moderate'] as const).map((l) => pct(rows[l]?.retraceOk ?? 0, rows[l]?.retrace ?? 0)).join('  ')}`,
+  );
+  const rate = (x: number, d: number): number => (d === 0 ? 100 : (100 * x) / d);
+  // Measured on five hash samples of 240 words (GLIDE_SALT=0-4): pieces read as continuations 99.6-100 % (the lab:
+  // 5 of 5,652 re-read, all a piece that starts on the letter the entry ends with: क | कु → कु, ककु in the strip);
+  // a whole word after another 97.1-99.2 / 97.1-98.3 / 93.8-97.9 %; after its first akṣara 97.5-99.1 / 96.6-98.3 /
+  // 92.8-95.8 % (clean / low / moderate).
+  const floors = { clean: [99, 95, 95], low: [99, 94.5, 94], moderate: [98.5, 91, 89.5] } as const;
+  for (const level of ['clean', 'low', 'moderate'] as const) {
+    const r = rows[level] as { pieces: number; kept: number; after: number; afterOk: number; retrace: number; retraceOk: number };
+    const [p, a, t] = floors[level];
+    assert.ok(rate(r.kept, r.pieces) >= p, `${level}: pieces kept ${rate(r.kept, r.pieces).toFixed(1)} %`);
+    assert.ok(rate(r.afterOk, r.after) >= a, `${level}: word after word ${rate(r.afterOk, r.after).toFixed(1)} %`);
+    assert.ok(rate(r.retraceOk, r.retrace) >= t, `${level}: re-trace ${rate(r.retraceOk, r.retrace).toFixed(1)} %`);
+  }
+});
+
+test('a short slide from the key pressed to a neighbour types the key at release; real swipes and whole words are not affected', () => {
+  const line = (from: string, to: string, steps = 8): GlidePoint[] => {
+    const a = L360[from];
+    const b = L360[to];
+    assert.ok(a && b);
+    return Array.from({ length: steps + 1 }, (_, i) => ({ x: a.x + ((b.x - a.x) * i) / steps, y: a.y + ((b.y - a.y) * i) / steps, t: i * 25 }));
+  };
+  // the reviewer's slides: म→य, त→थ, न→ध, र→ल, and to the row below (क→ट) or above (क→अ)
+  for (const [from, to] of [['म', 'य'], ['त', 'थ'], ['न', 'ध'], ['र', 'ल'], ['क', 'ट'], ['क', 'अ']] as const) assert.equal(slideKey(line(from, to), L360), to, `${from}→${to}`);
+  // keys rows apart (a real two-key piece: र आ, स ई), three keys, a long slide, or ending on ⌫: not a slide
+  for (const [from, to] of [['र', 'आ'], ['स', 'ई'], ['क', 'च']] as const) assert.equal(slideKey(line(from, to), L360), null, `${from}→${to}`);
+  assert.equal(slideKey([...line('म', 'य'), ...line('य', 'र').slice(1)], L360), null);
+  assert.equal(slideKey(line('्', BACKSPACE), L360), null);
+  // a wobble that leaves the key into a gap and comes back: the key itself
+  const k = L360['क'];
+  assert.ok(k);
+  assert.equal(slideKey([{ x: k.x, y: k.y, t: 0 }, { x: k.x, y: k.y + k.h / 2 + 2, t: 40 }, { x: k.x, y: k.y, t: 90 }], L360), 'क');
+  // in the game: an empty entry and म→य types य …
+  INDEX.setLayout(L360);
+  const slid = readSwipe(INDEX, line('म', 'य'), '', '', { layout: L360 });
+  assert.deepEqual([slid.kind, slid.key, slid.entry], ['slide', 'य', null]);
+  // … but a slide that is a whole word close to the path stays that word: धन, and सम + यः
+  assert.ok(WEIGHT.has('धन') && WEIGHT.has('समयः'));
+  const dhana = readSwipe(INDEX, line('ध', 'न'), '', '', { layout: L360 });
+  assert.equal(dhana.entry, 'धन');
+  const samayah = readSwipe(INDEX, line('य', 'ः'), 'सम', 'सम', { layout: L360 });
+  assert.equal(samayah.entry, 'समयः');
+  // whole-word swipes of three keys or more are never slides (3,000 at high noise in the lab: none)
+  for (const word of stableSample(400, SALT + 4000)) {
+    const path = pathOf(word);
+    if (path.length >= 3) assert.equal(slideKey(swipe(path, L360, NOISE.high, seedFor(word, 40)), L360), null, word);
+  }
 });
 
 // ── Performance ─────────────────────────────────────────────────────────────────────────────
@@ -686,9 +1194,13 @@ test('performance: a 60,000-word index builds in small slices and decodes a swip
     const ms: number[] = [];
     for (let i = 0; i < 140; i++) {
       const word = SWIPEABLE[rng.int(SWIPEABLE.length)] as string;
-      const path = swipe(pathOf(word), L360, NOISE[level], createRng(i));
+      // half of the swipes continue an entry (the rest of the word after its first akṣara), half start one
+      const cut = i % 2 === 1 ? (bounds(word)[1] as number) : 0;
+      const rest = collapseKeys((keySequence(word) as string[]).slice(cut));
+      const path = swipe(rest.length >= 2 ? rest : pathOf(word), L360, NOISE[level], createRng(i));
+      const context = rest.length >= 2 ? word.slice(0, cut) : '';
       const t = performance.now();
-      const res = big.decode(path);
+      const res = big.decode(path, { context });
       const dt = performance.now() - t;
       if (i >= 20) ms.push(dt); // the first calls warm the JIT
       if (res.candidates.slice(0, 3).some((c) => c.text === word)) right++;
@@ -716,8 +1228,8 @@ test('performance: a 60,000-word index builds in small slices and decodes a swip
 // ── The component cannot be told the answers ────────────────────────────────────────────────
 
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
-/** Compile-time: GlideKeyboard adds exactly three props to the platform keyboard's. A prop for "this prompt's answers" would not type-check here. */
-const API_IS_CLOSED: Same<Exclude<keyof GlideKeyboardProps, keyof AksharaKeyboardProps>, 'words' | 'onWord' | 'glide'> = true;
+/** Compile-time: GlideKeyboard adds exactly four props to the platform keyboard's. A prop for "this prompt's answers" would not type-check here. */
+const API_IS_CLOSED: Same<Exclude<keyof GlideKeyboardProps, keyof AksharaKeyboardProps>, 'words' | 'onWord' | 'glide' | 'swipeBase'> = true;
 
 test('no spoilers: the keyboard takes one dictionary and nothing about the prompt', () => {
   assert.ok(API_IS_CLOSED);
@@ -734,7 +1246,7 @@ test('no spoilers: the keyboard takes one dictionary and nothing about the promp
   const props = /export interface GlideKeyboardProps extends AksharaKeyboardProps \{([\s\S]*?)\n\}/.exec(component);
   assert.ok(props);
   const members = [...(props[1] as string).matchAll(/^ {2}(\w+)\??:/gm)].map((m) => m[1]);
-  assert.deepEqual(members, ['words', 'onWord', 'glide']);
+  assert.deepEqual(members, ['words', 'onWord', 'glide', 'swipeBase']);
   // the decoder's answer does not depend on which prompt is on screen: there is no such input
   assert.equal(createGlideIndex.length, 2);
 });
