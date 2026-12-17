@@ -11,6 +11,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { DHATUS, PREFIXED } from '@content/dhatu';
 import { SAMASAS } from '@content/samasa';
@@ -22,6 +23,7 @@ import {
   type Answer,
   type Family,
   KOSHA_FAMILIES,
+  isPuzzle,
   MISS_EMOJI,
   PACKS,
   PACK_FAMILIES,
@@ -41,8 +43,10 @@ import {
 } from './content';
 import { TAIL_RARITY, loadKosha } from './kosha';
 import {
+  DailyPlan,
   type LoggedEvent,
   MAX_HARD_DAILY,
+  MAX_SMALL_DAILY,
   MAX_OVERLAP,
   MAX_POINTS,
   MIN_PACK,
@@ -89,6 +93,9 @@ import {
   recentDailyIds,
   dailyHistory,
   dailyHistorySteps,
+  dailyPlan,
+  dailyPlanSteps,
+  orderDaily,
   probe,
   restoreDaily,
   roundMs,
@@ -106,6 +113,7 @@ import {
 } from './logic';
 import { manifest } from './manifest';
 import { check, cleanTyped } from './match';
+import { Deal, type DealCard, GROUP_DAYS, NEAR_DAYS, SPACING, Stream, dealPools, shareKeys } from './daily';
 
 await loadKosha();
 
@@ -359,12 +367,14 @@ test('packs: Mixed and every kind with at least five prompts at every level, Gra
     const offered = packsFor(level);
     assert.equal(offered[0], 'all', `L${level}`);
     assert.deepEqual(offered, PACKS.filter((p) => offered.includes(p)), 'in the order of PACKS');
-    for (const k of KOSHA_FAMILIES) assert.equal(offered.includes(k as PackId), count(k) >= MIN_PACK, `L${level}: pack ${k} with ${count(k)} prompts (decision D3 / fix list 9: offered from five)`);
+    for (const k of KOSHA_FAMILIES.filter((f) => f !== 'filter')) assert.equal(offered.includes(k as PackId), count(k) >= MIN_PACK, `L${level}: pack ${k} with ${count(k)} prompts (decision D3 / fix list 9: offered from five)`);
+    // filter cards are no pack of their own: they come in Mixed, one in a dive at most
+    assert.equal((offered as string[]).includes('filter'), false);
     assert.equal(offered.includes('grammar'), level >= 2, `L${level}: grammar`);
   }
   // Mixed is the open kinds; Grammar is the grammar families; a one-kind pack is its kind
   assert.deepEqual([...PACK_FAMILIES.all], [...KOSHA_FAMILIES]);
-  for (const k of KOSHA_FAMILIES) assert.deepEqual([...PACK_FAMILIES[k as PackId]], [k]);
+  for (const k of KOSHA_FAMILIES.filter((f) => f !== 'filter')) assert.deepEqual([...PACK_FAMILIES[k as PackId]], [k]);
   assert.ok(PACK_FAMILIES.grammar.every((f) => !(KOSHA_FAMILIES as readonly Family[]).includes(f)));
   assert.deepEqual(pickPrompts(9, 1, 'grammar'), pickPrompts(9, 1, 'all'), 'grammar at level 1 is the mixed pack');
   assert.equal(choosePack(idle(9, 1, 'practice'), 'grammar').pack, 'all');
@@ -431,24 +441,30 @@ test('the daily is one dive for everyone: the seven prompts are identical at lev
 /** The daily of 1,000 seeds, computed once. */
 const DAILIES: readonly (readonly string[])[] = Array.from({ length: 1000 }, (_, i) => pickPrompts(i + 1, 3, 'all', true));
 
-test('the daily mix over 1,000 seeds: 2 syn + 2 kind + 1 lore + 1 shape + 1 of verb / syn / kind, the first a kind prompt with an easy head; only daily prompts; at most one bank under 60; no two banks sharing more than half; every prompt brings its own jewel', () => {
+test('the daily drawn without a plan, over 1,000 seeds: 2 syn + 2 kind + 1 lore + 1 puzzle card (filter or shape) + 1 of verb / syn / kind, the first a kind prompt with an easy head; never a filter card with its base; only daily prompts; at most one meaning bank under 60 (two in at most 5 of the 1,000, where the draw has to relax it); no two banks sharing more than half; every prompt brings its own jewel', () => {
   const bad: string[] = [];
+  const twoSmall: string[] = [];
   const shapes = new Map<string, number>();
+  const puzzleKinds = new Set<string>();
   const bigEasyKind = OPEN.some((i) => i.family === 'kind' && i.daily && i.size >= SMALL_BANK && i.easy >= WARM_EASY);
   DAILIES.forEach((ids, n) => {
     const where = `seed ${n + 1}`;
     const infos = ids.map(info);
     if (ids.length !== ROUNDS || new Set(ids).size !== ROUNDS) bad.push(`${where}: ${ids.length} prompts, ${new Set(ids).size} distinct`);
     const c = (k: Family): number => infos.filter((i) => i.family === k).length;
-    const counts = { syn: c('syn'), kind: c('kind'), lore: c('lore'), shape: c('shape'), verb: c('verb') };
+    const counts = { syn: c('syn'), kind: c('kind'), lore: c('lore'), puzzle: c('shape') + c('filter'), verb: c('verb') };
     shapes.set(JSON.stringify(counts), (shapes.get(JSON.stringify(counts)) ?? 0) + 1);
-    if (counts.lore !== 1 || counts.shape !== 1 || counts.syn < 2 || counts.kind < 2 || counts.syn + counts.kind + counts.verb !== 5) bad.push(`${where}: mix ${JSON.stringify(counts)}`);
+    puzzleKinds.add(c('shape') > 0 ? 'shape' : 'filter');
+    if (counts.lore !== 1 || counts.puzzle !== 1 || counts.syn < 2 || counts.kind < 2 || counts.syn + counts.kind + counts.verb !== 5) bad.push(`${where}: mix ${JSON.stringify(counts)}`);
+    for (const i of infos) if (i.base !== undefined && ids.includes(i.base)) bad.push(`${where}: ${i.id} with its base`);
     const first = infos[0] as PromptInfo;
     if (first.family !== 'kind') bad.push(`${where}: opens with ${first.id}`);
     else if (bigEasyKind && (first.easy < WARM_EASY || first.size < SMALL_BANK)) bad.push(`${where}: opens with ${first.id} (${first.size} answers, ${first.easy} easy)`);
     for (const i of infos) if (!i.daily || i.minLevel !== 1 || promptOf(i.id).grammar) bad.push(`${where}: ${i.id} is not a daily prompt`);
-    const small = infos.filter((i) => i.size < SMALL_BANK);
-    if (small.length > 1) bad.push(`${where}: ${small.length} banks under ${SMALL_BANK}: ${small.map((i) => `${i.id} (${i.size})`).join(' ')}`);
+    const small = infos.filter((i) => i.size < SMALL_BANK && !isPuzzle(i.family));
+    // the draw relaxes this rule (relax 2) only when the other rules leave no way round it: a rare fallback
+    if (small.length > 2) bad.push(`${where}: ${small.length} banks under ${SMALL_BANK}: ${small.map((i) => `${i.id} (${i.size})`).join(' ')}`);
+    if (small.length === 2) twoSmall.push(`${where}: ${small.map((i) => `${i.id} (${i.size})`).join(' ')}`);
     for (let a = 0; a < ROUNDS; a++) {
       for (let b = a + 1; b < ROUNDS; b++) {
         const o = bankOverlap(ids[a] as string, ids[b] as string);
@@ -460,9 +476,11 @@ test('the daily mix over 1,000 seeds: 2 syn + 2 kind + 1 lore + 1 shape + 1 of v
     }
   });
   assert.deepEqual(bad.slice(0, 12), [], `${bad.length} problems in 1,000 dailies`);
+  assert.ok(twoSmall.length <= 5, `two small meaning banks in ${twoSmall.length} of 1,000 dailies (at most 5): ${twoSmall.slice(0, 5).join('; ')}`);
   // the three shapes of the seventh prompt all occur
   const sevenths = [...shapes.keys()].map((k) => JSON.parse(k) as Record<string, number>);
   assert.ok(sevenths.some((x) => x['verb'] === 1) && sevenths.some((x) => x['syn'] === 3) && sevenths.some((x) => x['kind'] === 3), JSON.stringify([...shapes]));
+  assert.deepEqual([...puzzleKinds].sort(), ['filter', 'shape'], 'the puzzle slot holds filter cards and shape cards');
 });
 
 test('daily rule D6: at most two prompts (MAX_HARD_DAILY) with no member under rarity 100 — nothing a first-year learner knows — in each of 1,000 dailies', () => {
@@ -484,7 +502,7 @@ test('daily variety (brief): no prompt is in more than a quarter of 1,000 dailie
   assert.deepEqual(over.map(([id, n]) => `${id} in ${n}`), [], 'prompts in more than 250 of 1,000 dailies');
 });
 
-/** Distinct prompts in 30 consecutive days from `first` (YYYY-MM-DD), each day drawn on its own (no variety rule). */
+/** Distinct prompts in 30 consecutive days from `first` (YYYY-MM-DD), each day drawn on its own (the draw without a plan). */
 const thirtyDays = (first: string): number => {
   const t0 = Date.parse(`${first}T00:00:00Z`);
   const days = Array.from({ length: 30 }, (_, i) => new Date(t0 + i * 86400000).toISOString().slice(0, 10));
@@ -492,41 +510,352 @@ const thirtyDays = (first: string): number => {
 };
 const WINDOWS = ['2026-12-01', '2027-01-01', '2027-02-01', '2027-03-01', '2027-04-01', '2027-05-01'];
 
-// ── The variety rule (PRD 22b–22e): the daily avoids the previous RECENT_DAYS dailies, chained from an anchor ──
+// ── The daily plan (v3, PRD → One daily for everyone): one puzzle card a day, every card as far from its last showing as the pool allows ──
 
 const shiftDay = (dateKey: string, days: number): string => new Date(Date.parse(`${dateKey}T00:00:00Z`) + days * 86400000).toISOString().slice(0, 10);
 const FIRST_DAY = manifest.firstDay ?? '2026-12-15';
-/** Game.tsx → historyOf, written out again: the daily seeds from RECENT_DAYS days before the last anchor up to yesterday. */
-function historyOf(dateKey: string): { seeds: number[]; before: number; sinceAnchor: number } {
-  const dayNo = Math.max(0, daysBetween(FIRST_DAY, dateKey));
-  const sinceAnchor = dayNo % ANCHOR_DAYS;
+const dayNoOf = (dateKey: string): number => Math.max(0, daysBetween(FIRST_DAY, dateKey));
+/** Game.tsx → historyOf, written out again: with ANCHOR_DAYS past any day number, the daily seeds from RECENT_DAYS days before the first day up to yesterday. */
+function historyOf(dateKey: string): { seeds: number[]; before: number } {
+  const sinceAnchor = dayNoOf(dateKey) % ANCHOR_DAYS;
   const seeds: number[] = [];
   for (let k = sinceAnchor + RECENT_DAYS; k >= 1; k--) seeds.push(dailySeed(shiftDay(dateKey, -k), manifest.id));
-  return { seeds, before: RECENT_DAYS, sinceAnchor };
+  return { seeds, before: RECENT_DAYS };
 }
-/** The daily of a date exactly as the game deals it: the avoid set from the anchored chain, then init(…, 'daily', 'all', avoid). */
-function realDaily(dateKey: string, level: Level = 3): { ids: string[]; avoid: Set<string>; sinceAnchor: number } {
+/** The daily of a date exactly as the game deals it: the plan from the shell's history call, then init(…, 'daily', 'all', plan). */
+function realDaily(dateKey: string, level: Level = 3): { ids: string[]; plan: Set<string> } {
   const h = historyOf(dateKey);
-  const avoid = dailyHistory(h.seeds, h.before);
-  return { ids: init(dailySeed(dateKey, manifest.id), level, 'daily', 'all', avoid).rounds.map((r) => r.promptId), avoid, sinceAnchor: h.sinceAnchor };
+  const plan = dailyHistory(h.seeds, h.before);
+  return { ids: init(dailySeed(dateKey, manifest.id), level, 'daily', 'all', plan).rounds.map((r) => r.promptId), plan };
 }
-/** 150 consecutive days from the first day, as played. */
-let realDays: { date: string; ids: string[]; avoid: Set<string>; sinceAnchor: number }[] | null = null;
-const REAL_DAYS = (): { date: string; ids: string[]; avoid: Set<string>; sinceAnchor: number }[] =>
-  (realDays ??= Array.from({ length: 150 }, (_, i) => {
-    const date = shiftDay(FIRST_DAY, i);
-    return { date, ...realDaily(date) };
-  }));
-/** The rules of PRD → One daily for everyone that hold whatever the history (variety is the only rule relaxed for it). */
-function dailyProblems(ids: readonly string[], where: string): string[] {
+/** Day `day` of the plan in the order of its dive (the date's daily seed orders cards 2–7). */
+function plannedDay(day: number): string[] {
+  const plan = dailyPlan(day);
+  assert.ok(plan, `no plan for day ${day}`);
+  return orderDaily(plan.ids, dailySeed(shiftDay(FIRST_DAY, day), manifest.id));
+}
+/** Two years of dailies from the first day, as played. */
+const SIM_DAYS = 730;
+let simDays: string[][] | null = null;
+const SIM = (): string[][] => (simDays ??= Array.from({ length: SIM_DAYS }, (_, d) => plannedDay(d)));
+
+/** What every planned daily keeps (PRD → One daily for everyone, v3). */
+function planProblems(ids: readonly string[], where: string): string[] {
+  const bad: string[] = [];
+  const infos = ids.map(info);
+  if (ids.length !== ROUNDS || new Set(ids).size !== ROUNDS) bad.push(`${where}: ${ids.length} prompts, ${new Set(ids).size} distinct`);
+  for (const i of infos) if (!i.daily || promptOf(i.id).grammar) bad.push(`${where}: ${i.id} is not a daily prompt`);
+  const puzzles = infos.filter((i) => isPuzzle(i.family));
+  if (puzzles.length !== 1) bad.push(`${where}: ${puzzles.length} filter or shape cards`);
+  if (isPuzzle((infos[0] as PromptInfo).family)) bad.push(`${where}: opens with the puzzle card ${ids[0]}`);
+  if ((infos[0] as PromptInfo).family !== 'kind') bad.push(`${where}: opens with ${ids[0]}, not a kind card`);
+  // epics and tradition in every daily: exactly one lore card, never the opening one
+  const lore = infos.filter((i) => i.family === 'lore');
+  if (lore.length !== 1) bad.push(`${where}: ${lore.length} lore cards`);
+  for (const i of infos) if (i.base !== undefined && ids.includes(i.base)) bad.push(`${where}: ${i.id} with its base`);
+  const bases = infos.map((i) => i.base ?? i.id);
+  if (new Set(bases).size !== bases.length) bad.push(`${where}: two cards of one base`);
+  if (infos.filter((i) => i.easy === 0).length > MAX_HARD_DAILY) bad.push(`${where}: more than ${MAX_HARD_DAILY} prompts without a first-year word`);
+  for (let a = 0; a < ROUNDS; a++) {
+    for (let b = a + 1; b < ROUNDS; b++) {
+      const [x, y] = [infos[a] as PromptInfo, infos[b] as PromptInfo];
+      if (bankOverlap(x.id, y.id) > MAX_OVERLAP) bad.push(`${where}: ${x.id} and ${y.id} overlap`);
+      // never two of one near-duplicate group, never two cards that share their example or one of their three easiest answers
+      if (x.group !== undefined && x.group === y.group) bad.push(`${where}: ${x.id} and ${y.id} are of one group (${x.group})`);
+      if (shareKeys(x, y)) bad.push(`${where}: ${x.id} and ${y.id} share an example or easiest answer`);
+    }
+    const me = infos[a] as PromptInfo;
+    // order-free: whatever the order, the card has a jewel no other card of the dive has
+    if (me.jewels.length === 0 || me.jewels.every((j) => infos.some((o) => o !== me && o.jewels.includes(j)))) bad.push(`${where}: ${ids[a]} has no jewel of its own`);
+  }
+  return bad;
+}
+
+test('the daily plan (v3): 730 days from the first day — seven daily prompts, exactly one filter or shape card and never first, never with its base, exactly one lore card, at most two without a first-year word, no two banks sharing more than half, every card a jewel of its own, a kind card first', (t) => {
+  const days = SIM();
+  const bad: string[] = [];
+  const hard = new Map<number, number>();
+  const small = new Map<number, number>();
+  let filterDays = 0;
+  let loreDays = 0;
+  let warm = 0;
+  days.forEach((ids, d) => {
+    bad.push(...planProblems(ids, `day ${d}`));
+    const infos = ids.map(info);
+    const h = infos.filter((i) => i.easy === 0).length;
+    hard.set(h, (hard.get(h) ?? 0) + 1);
+    const sm = infos.filter((i) => !isPuzzle(i.family) && i.size < SMALL_BANK).length;
+    small.set(sm, (small.get(sm) ?? 0) + 1);
+    if (infos.some((i) => i.family === 'filter')) filterDays++;
+    if (infos.some((i) => i.family === 'lore')) loreDays++;
+    const first = infos[0] as PromptInfo;
+    if (first.easy >= WARM_EASY && first.size >= SMALL_BANK) warm++;
+  });
+  none(bad, 'planned dailies');
+  // a shape card on about one day in 7½, a filter card on the others
+  assert.ok(filterDays >= days.length * 0.8 && filterDays <= days.length * 0.92, `${filterDays} of ${days.length} days with a filter card`);
+  // the small-bank rule is kept where the pool allows: at least as often as six meaning cards dealt at random from the
+  // daily pool would keep it (the swaps only help); how often that is depends on the pool's share of small banks
+  const meaning = OPEN.filter((i) => i.daily && !isPuzzle(i.family));
+  const p = meaning.filter((i) => i.size < SMALL_BANK).length / meaning.length;
+  const choose = (n: number, k: number): number => (k === 0 ? 1 : (n * choose(n - 1, k - 1)) / k);
+  const chance = Array.from({ length: MAX_SMALL_DAILY + 1 }, (_, k) => choose(ROUNDS - 1, k) * p ** k * (1 - p) ** (ROUNDS - 1 - k)).reduce((a, b) => a + b, 0);
+  const keptSmall = [...small].filter(([k]) => k <= MAX_SMALL_DAILY).reduce((n, [, v]) => n + v, 0);
+  assert.ok(keptSmall >= days.length * chance, `at most ${MAX_SMALL_DAILY} small meaning banks on only ${keptSmall} of ${days.length} days (a random deal: ${(chance * 100).toFixed(0)} %)`);
+  assert.equal(loreDays, days.length, 'a lore card every day');
+  const hist = (m: Map<number, number>): string => [...m].sort((a, b) => a[0] - b[0]).map(([k, v]) => `${k}×${v}`).join(' ');
+  t.diagnostic(`730 planned days: filter card ${filterDays}, shape card ${days.length - filterDays}; cards without a first-year word per day ${hist(hard)}; small meaning banks per day ${hist(small)} (at most ${MAX_SMALL_DAILY} on ${keptSmall} days; a random deal ${(chance * 100).toFixed(0)} %); a lore card on ${loreDays} days; a warm opener (≥ ${WARM_EASY} first-year words, ≥ ${SMALL_BANK} answers) on ${warm}`);
+});
+
+test('spacing (v3): over 730 days a meaning card comes back after at least 10 days (median at least 18), a lore card after at least 30 (median at least 35), a filter or shape card after at least 80 (median at least 100); two cards of one group come within a week on at most 5 % of days where the group has room (its cards, at their own gaps, fit a week apart); every daily card is dealt', (t) => {
+  const days = SIM();
+  const last = new Map<string, number>();
+  const gaps: Record<'meaning' | 'hard' | 'soft' | 'lore' | 'filter' | 'shape', number[]> = { meaning: [], hard: [], soft: [], lore: [], filter: [], shape: [] };
+  // related cards: one group of the catalogue (a filter card in its base's), else banks that share more than half
+  const daily = OPEN.filter((i) => i.daily);
+  const related = (a: PromptInfo, b: PromptInfo): boolean => a.id !== b.id && (a.group !== undefined && b.group !== undefined ? a.group === b.group : bankOverlap(a.id, b.id) > MAX_OVERLAP);
+  const rel = new Map(daily.map((a) => [a.id, daily.filter((b) => related(a, b)).map((b) => b.id)]));
+  const close: [number, string, string][] = []; // day, card, the related card it came within a week of
+  days.forEach((ids, d) => {
+    for (const id of ids) {
+      for (const o of rel.get(id) ?? []) {
+        const at = last.get(o);
+        if (at !== undefined && d - at < NEAR_DAYS) close.push([d - at, id, o]);
+      }
+    }
+    for (const id of ids) {
+      const i = info(id);
+      const at = last.get(id);
+      if (at !== undefined) {
+        const g = d - at;
+        if (i.family === 'filter' || i.family === 'shape' || i.family === 'lore') gaps[i.family].push(g);
+        else {
+          gaps.meaning.push(g);
+          gaps[i.easy === 0 ? 'hard' : 'soft'].push(g);
+        }
+      }
+      last.set(id, d);
+    }
+  });
+  const med = (xs: number[]): number => [...xs].sort((a, b) => a - b)[xs.length >> 1] ?? 0;
+  const min = (xs: number[]): number => Math.min(...xs);
+  assert.ok(min(gaps.meaning) >= 10 && med(gaps.meaning) >= 18, `meaning cards: min ${min(gaps.meaning)}, median ${med(gaps.meaning)} days`);
+  const puzzle = [...gaps.filter, ...gaps.shape];
+  assert.ok(min(puzzle) >= 80 && med(puzzle) >= 100, `filter and shape cards: min ${min(puzzle)}, median ${med(puzzle)} days`);
+  assert.ok(min(gaps.lore) >= 30 && med(gaps.lore) >= 35, `lore cards: min ${min(gaps.lore)}, median ${med(gaps.lore)} days`);
+  // a group has room when its cards, each at its own median gap, need fewer than all the days a week apart: Σ 7 / gap < 0.9
+  const ownGap = new Map<string, number>();
+  {
+    const seen = new Map<string, number[]>();
+    days.forEach((ids, d) => ids.forEach((id) => seen.set(id, [...(seen.get(id) ?? []), d])));
+    for (const [id, ds] of seen) ownGap.set(id, ds.length > 1 ? med(ds.slice(1).map((x, k) => x - (ds[k] as number))) : days.length);
+  }
+  const load = (id: string): number => [id, ...(rel.get(id) ?? [])].reduce((n, x) => n + NEAR_DAYS / (ownGap.get(x) ?? days.length), 0);
+  const roomy = close.filter(([, id]) => load(id) < 0.9);
+  assert.ok(roomy.length <= days.length * 0.05, `cards of one group with room within a week ${roomy.length} times: ${roomy.slice(0, 5).map(([g, a, b]) => `${a} ${g} days after ${b}`).join('; ')}`);
+  const never = OPEN.filter((i) => i.daily && !last.has(i.id)).map((i) => i.id);
+  assert.deepEqual(never, [], 'daily cards the plan never deals in two years');
+  const line = (k: keyof typeof gaps): string => `${k} min ${min(gaps[k])} · median ${med(gaps[k])} · max ${Math.max(...gaps[k])} (${gaps[k].length} repeats)`;
+  const crowded = [...new Set(close.filter(([, id]) => load(id) >= 0.9).map(([, id]) => info(id).group ?? id))];
+  t.diagnostic(`gaps in days over ${days.length} days (SPACING ${SPACING}, groups of ${GROUP_DAYS}): ${(['meaning', 'hard', 'soft', 'lore', 'filter', 'shape'] as const).map(line).join('; ')}; related cards within a week ${close.length} times (closest ${Math.min(...close.map(([g]) => g))} days), ${roomy.length} of them in groups with room; groups without room: ${crowded.join(', ')}`);
+});
+
+test('the plan is one dive for everyone: identical at levels 1–5, the same set whatever the seed (the seed only orders cards 2–7), the same through the shell\'s history call and in steps, cheap and the same in a fresh process', () => {
+  assert.equal(RECENT_DAYS, 6);
+  assert.ok(ANCHOR_DAYS >= 365 * 100, 'no anchor falls in a century: the shell passes every day since the first day');
+  for (const d of [0, 1, 13, 14, 15, 100, 364, 729]) {
+    const date = shiftDay(FIRST_DAY, d);
+    const a = realDaily(date, 1);
+    for (const level of [2, 5] as const) assert.deepEqual(realDaily(date, level).ids, a.ids, `${date} L${level}`);
+    assert.deepEqual(a.ids, plannedDay(d), `${date}: the history call gives the plan of day ${d}`);
+    assert.ok(a.plan instanceof DailyPlan && a.plan.day === d, `${date}: the shell gets the plan of day ${d}`);
+    const plan = a.plan as DailyPlan;
+    assert.equal(plan.ids.length, ROUNDS);
+    // the history set holds the last days' prompts (informative only)
+    for (let k = Math.max(0, d - RECENT_DAYS); k < d; k++) for (const id of plannedDay(k)) assert.ok(plan.has(id), `${date}: ${id} of day ${k} is in the history set`);
+    // in steps, as Game.tsx → prepare runs it
+    const h = historyOf(date);
+    const steps = dailyHistorySteps(h.seeds, h.before);
+    let n = 0;
+    let r = steps.next();
+    while (!r.done) {
+      n++;
+      r = steps.next();
+    }
+    assert.ok(r.value instanceof DailyPlan && r.value.ids.join() === plan.ids.join(), `${date}: steps and the direct call differ`);
+    // a block is worked out in steps of 24 positions, the counts in steps of 64 days, the groups' swaps a day a step
+    assert.ok(n <= 60 + 4 * RECENT_DAYS + d, `${date}: ${n} steps`);
+    // another seed (a test page's ?seed=) deals the same seven cards, the same one first
+    for (const seed of [1, 42, 2026]) {
+      const ids = init(seed, 3, 'daily', 'all', plan).rounds.map((x) => x.promptId);
+      assert.deepEqual([ids[0], [...ids].sort()], [plan.ids[0], [...plan.ids].sort()], `${date} seed ${seed}`);
+      assert.deepEqual(pickPrompts(seed, 3, 'all', true, plan), ids);
+    }
+  }
+  const orders = new Set([1, 2, 3, 4, 5, 6, 7, 8].map((seed) => orderDaily(plannedDay(5), seed).join()));
+  assert.ok(orders.size >= 6, 'the seed orders cards 2–7');
+  // a plain set (not a plan) is a draw with an exclusion, as in version 2: a dive without the plan is still whole
+  const steps = dailyPlanSteps(40);
+  let r = steps.next();
+  while (!r.done) r = steps.next();
+  assert.deepEqual(r.value?.ids, dailyPlan(40)?.ids);
+});
+
+test('guard (performance review v3, P2-3a): a fresh process works out day 3650 from nothing in steps, deterministically (the same seven cards as this process, which got there by other days) and cheaply: every step and the whole well within budget', (t) => {
+  const script = `
+    import { loadKosha } from './src/games/shabda-sagara/kosha.ts';
+    import { koshaInfos } from './src/games/shabda-sagara/content.ts';
+    import { dailyPlanSteps } from './src/games/shabda-sagara/logic.ts';
+    await loadKosha();
+    koshaInfos();
+    const t0 = performance.now();
+    const steps = dailyPlanSteps(3650);
+    let longest = 0;
+    let n = 0;
+    let r;
+    for (;;) {
+      const s = performance.now();
+      r = steps.next();
+      longest = Math.max(longest, performance.now() - s);
+      n++;
+      if (r.done) break;
+    }
+    console.log(JSON.stringify({ ms: performance.now() - t0, longest, n, ids: r.value.ids }));
+  `;
+  const REPO = new URL('../../..', import.meta.url).pathname;
+  const out = JSON.parse(execFileSync(process.execPath, ['--import', 'tsx', '--input-type=module', '-e', script], { cwd: REPO, encoding: 'utf8' }).trim()) as { ms: number; longest: number; n: number; ids: string[] };
+  dailyPlan(1500);
+  assert.deepEqual(out.ids, dailyPlan(3650)?.ids, 'another process deals another day 3650');
+  t.diagnostic(`day 3650 from cold in Node (1×): ${out.ms.toFixed(0)} ms in ${out.n} steps, the longest ${out.longest.toFixed(1)} ms`);
+  // budgets with room for a loaded test machine (typically about 200 ms and under 10 ms a step): a step that grows, or a
+  // slope that steepens, fails here first
+  assert.ok(out.ms < 1500, `day 3650 from cold took ${out.ms.toFixed(0)} ms`);
+  assert.ok(out.longest < 40, `the longest step took ${out.longest.toFixed(1)} ms`);
+});
+
+test('the deal on its own (daily.ts): each block deals every card once, two showings are at least ⌊SPACING · n⌋ positions apart, each stratum is spread over the block; the swaps of a group keep the rules', () => {
+  const card = (i: number, extra: Partial<DealCard> = {}): DealCard => ({ id: `c${String(i).padStart(3, '0')}`, family: i % 2 === 0 ? 'syn' : 'kind', easy: 3, size: 100, jewels: [`j${i}`], ...extra });
+  const cards = Array.from({ length: 40 }, (_, i) => card(i));
+  const st = new Stream('test', cards, (c) => c.family);
+  assert.equal(st.gap, Math.floor(SPACING * 40));
+  const seen = new Map<string, number>();
+  let minGap = Infinity;
+  for (let pos = 0; pos < 40 * 12; pos++) {
+    const c = st.at(pos);
+    const was = seen.get(c.id);
+    if (was !== undefined) minGap = Math.min(minGap, pos - was);
+    seen.set(c.id, pos);
+  }
+  assert.ok(minGap >= st.gap, `two showings ${minGap} positions apart`);
+  for (let b = 0; b < 12; b++) {
+    const block = [...st.block(b)];
+    assert.equal(new Set(block).size, 40, `block ${b} deals every card once`);
+    const firstHalf = block.slice(0, 20).filter((i) => (st.cards[i] as DealCard).family === 'syn').length;
+    assert.ok(firstHalf >= 7 && firstHalf <= 13, `block ${b}: ${firstHalf} of 20 syn cards in its first half`);
+  }
+  // a group repairs what the streams dealt: here cards 0 and 2 must never meet, and filter f0 has base c004
+  const pools = dealPools([...Array.from({ length: 60 }, (_, i) => card(i, i % 5 === 0 ? { easy: 0 } : {})), card(900, { id: 'f0', family: 'filter', base: 'c004', easy: 0, size: 20 }), card(901, { id: 'f1', family: 'filter', base: 'c007', size: 20 })]);
+  const deal = new Deal(pools, { rounds: 7, maxHard: 2, smallBank: 60, maxSmall: 2, warmEasy: 8, maxOverlap: 0.5, overlap: (a, b) => (a === b || [a, b].sort().join() === 'c000,c002' ? 1 : 0) });
+  for (let d = 0; d < 120; d++) {
+    const day = deal.day(d);
+    const all = [...(day.puzzle ? [day.puzzle] : []), ...day.hard, ...day.soft];
+    assert.equal(all.length, 7, `day ${d}`);
+    assert.equal(new Set(all.map((c) => c.id)).size, 7, `day ${d}: a card twice`);
+    assert.ok(all.filter((c) => c.easy === 0).length <= 2, `day ${d}: hard cards`);
+    assert.ok(!(all.some((c) => c.id === 'c000') && all.some((c) => c.id === 'c002')), `day ${d}: two overlapping banks`);
+    if (day.puzzle?.base !== undefined) assert.ok(!all.some((c) => c.id === day.puzzle?.base), `day ${d}: the filter with its base`);
+    assert.equal(deal.score(day), 0, `day ${d}: score ${deal.score(day)}`);
+    assert.equal(deal.ids(d)[0], deal.opener(day)?.id);
+  }
+  // a lore stream: one lore card a day, never first; lore twins (l00 ~ l01, l02 ~ l03 ~ l04) NEAR_DAYS apart where the
+  // stream can (never on neighbouring days, rarely within a week)
+  const lore = Array.from({ length: 45 }, (_, i) => card(700 + i, { id: `l${String(i).padStart(2, '0')}`, family: 'lore', easy: i % 4 === 0 ? 2 : 0, size: 80 }));
+  const twin = (a: string, b: string): boolean => a !== b && ([a, b].every((x) => ['l00', 'l01'].includes(x)) || [a, b].every((x) => ['l02', 'l03', 'l04'].includes(x)));
+  const withLore = new Deal(dealPools([...Array.from({ length: 60 }, (_, i) => card(i, i % 5 === 0 ? { easy: 0 } : {})), card(901, { id: 'f1', family: 'filter', base: 'c007', size: 20 }), ...lore]), {
+    rounds: 7,
+    maxHard: 2,
+    smallBank: 60,
+    maxSmall: 2,
+    warmEasy: 8,
+    maxOverlap: 0.5,
+    overlap: (a, b) => (a === b || twin(a, b) ? 1 : 0),
+  });
+  const seenAt = new Map<string, number>();
+  let close = 0;
+  for (let d = 0; d < 200; d++) {
+    const day = withLore.day(d);
+    assert.ok(day.lore && day.lore.family === 'lore', `day ${d}: no lore card`);
+    const ids = withLore.ids(d);
+    assert.equal(ids.filter((id) => id.startsWith('l')).length, 1, `day ${d}: ${ids.join(' ')}`);
+    assert.ok(!ids[0]?.startsWith('l'), `day ${d}: opens with a lore card`);
+    assert.ok([day.puzzle, day.lore, ...day.hard, ...day.soft].filter((c) => c !== null && c.easy === 0).length <= 2, `day ${d}: hard cards`);
+    for (const [other, at] of seenAt) {
+      if (!twin(day.lore.id, other)) continue;
+      assert.ok(d - at >= 2, `day ${d}: ${day.lore.id} ${d - at} days after ${other}`);
+      if (d - at < NEAR_DAYS) close++;
+    }
+    seenAt.set(day.lore.id, d);
+  }
+  assert.ok(close <= 4, `lore twins within ${NEAR_DAYS} days ${close} times in 200 days`);
+});
+
+test('restoreDaily with the plan (PRD 22e): a dive dealt by the plan restores with it; a save that names its prompt ids restores on them even when the plan has changed (a catalogue update during the day); a save from before the plan still restores', () => {
+  const playTwo = (s0: State): LoggedEvent[] => {
+    const log: LoggedEvent[] = [];
+    let s = s0;
+    for (let k = 0; k < 2; k++) {
+      s = begin(s);
+      log.push(['b']);
+      const foam = foamOf(s, here(s).prompt) ?? '';
+      s = submit(s, foam);
+      log.push(['a', foam]);
+      s = next(s);
+      log.push(['n']);
+    }
+    return log;
+  };
+  const roundtrip = (x: unknown): unknown => JSON.parse(JSON.stringify(x));
+  for (const d of [3, 47, 300]) {
+    const date = shiftDay(FIRST_DAY, d);
+    const seed = dailySeed(date, manifest.id);
+    const plan = dailyPlan(d) as DailyPlan;
+    const other = dailyPlan(d + 1) as DailyPlan; // stands for "the plan after a catalogue update"
+    const dealt = init(seed, 3, 'daily', 'all', plan);
+    const ids = dealt.rounds.map((r) => r.promptId);
+    const log = playTwo(dealt);
+    // no ids in the save (what Game.tsx writes until it passes them): restored on today's plan
+    const plain = restoreDaily(roundtrip(saveDaily(date, seed, 3, log, 1000, false)), date, seed, 3, plan);
+    assert.ok(plain, `${date}: does not restore on its plan`);
+    assert.deepEqual(plain.state.rounds.map((r) => r.promptId), ids);
+    // with the ids: the same dive, whatever the plan says now
+    const pinned = roundtrip(saveDaily(date, seed, 3, log, 1000, false, ids)) as Record<string, unknown>;
+    assert.deepEqual(pinned['ids'], ids);
+    const back = restoreDaily(pinned, date, seed, 3, other);
+    assert.ok(back, `${date}: a save with its ids does not restore under another plan`);
+    assert.deepEqual(back.state.rounds.map((r) => r.promptId), ids);
+    assert.deepEqual(back.log, log);
+    // ids the catalogue no longer has are ignored: the plan decides again
+    const stale = restoreDaily({ ...pinned, ids: [...ids.slice(0, 6), 'syn:gone'] }, date, seed, 3, plan);
+    assert.deepEqual(stale?.state.rounds.map((r) => r.promptId), ids);
+    // a dive begun before the plan (drawn without it) still restores
+    const old = init(seed, 3, 'daily');
+    const oldBack = restoreDaily(roundtrip(saveDaily(date, seed, 3, playTwo(old), 1000, false)), date, seed, 3, plan);
+    assert.ok(oldBack, `${date}: a dive drawn without the plan does not restore`);
+    assert.deepEqual(oldBack.state.rounds.map((r) => r.promptId), old.rounds.map((r) => r.promptId));
+  }
+});
+
+/** The rules of the draw without a plan (each day on its own; Mixed in practice and endless) that hold whatever it avoids. */
+function drawProblems(ids: readonly string[], where: string): string[] {
   const bad: string[] = [];
   const infos = ids.map(info);
   if (ids.length !== ROUNDS || new Set(ids).size !== ROUNDS) bad.push(`${where}: ${ids.length} prompts, ${new Set(ids).size} distinct`);
   const c = (k: Family): number => infos.filter((i) => i.family === k).length;
-  if (c('lore') !== 1 || c('shape') !== 1 || c('syn') < 2 || c('kind') < 2 || c('syn') + c('kind') + c('verb') !== 5) bad.push(`${where}: mix syn ${c('syn')} kind ${c('kind')} lore ${c('lore')} shape ${c('shape')} verb ${c('verb')}`);
+  if (c('lore') !== 1 || c('shape') + c('filter') !== 1 || c('syn') < 2 || c('kind') < 2 || c('syn') + c('kind') + c('verb') !== 5) bad.push(`${where}: mix syn ${c('syn')} kind ${c('kind')} lore ${c('lore')} shape ${c('shape')} filter ${c('filter')} verb ${c('verb')}`);
   if (infos[0]?.family !== 'kind') bad.push(`${where}: opens with ${ids[0]}`);
   for (const i of infos) if (!i.daily) bad.push(`${where}: ${i.id} is not a daily prompt`);
-  if (infos.filter((i) => i.size < SMALL_BANK).length > 1) bad.push(`${where}: two small banks`);
+  for (const i of infos) if (i.base !== undefined && ids.includes(i.base)) bad.push(`${where}: ${i.id} with its base`);
+  if (infos.filter((i) => i.size < SMALL_BANK && !isPuzzle(i.family)).length > 1) bad.push(`${where}: two small banks`);
   if (infos.filter((i) => i.easy === 0).length > MAX_HARD_DAILY) bad.push(`${where}: more than ${MAX_HARD_DAILY} prompts without a first-year word`);
   for (let a = 0; a < ROUNDS; a++) {
     for (let b = a + 1; b < ROUNDS; b++) if (bankOverlap(ids[a] as string, ids[b] as string) > MAX_OVERLAP) bad.push(`${where}: ${ids[a]} and ${ids[b]} overlap`);
@@ -537,147 +866,70 @@ function dailyProblems(ids: readonly string[], where: string): string[] {
 }
 
 /**
- * Variety is the rule relaxed FIRST (PRD → One daily for everyone): an avoided prompt may come back when no free prompt
- * of its kind would fit the dive under the other rules — D6 (at most MAX_HARD_DAILY prompts without a first-year word),
- * one small bank, no overlap above MAX_OVERLAP, a jewel of its own. Lore is the usual case: only two or three lore
- * prompts have a first-year word, and the big one (lore:deity) overlaps the synonym cards of the gods.
+ * The exclusion is relaxed FIRST: an avoided prompt may come back when no free prompt of its kind (a puzzle card for a
+ * puzzle card) would fit the dive under the other rules — at most MAX_HARD_DAILY prompts without a first-year word, one
+ * small meaning bank, no overlap above MAX_OVERLAP, a jewel of its own, never a filter card with its base.
  */
 function forcedRepeat(id: string, ids: readonly string[], avoid: ReadonlySet<string>): boolean {
   const others = ids.filter((x) => x !== id).map(info);
+  const me = info(id);
+  const sameSlot = (p: PromptInfo): boolean => (isPuzzle(me.family) ? isPuzzle(p.family) : p.family === me.family);
   const fits = (p: PromptInfo): boolean =>
     (p.easy > 0 || others.filter((o) => o.easy === 0).length < MAX_HARD_DAILY) &&
-    (p.size >= SMALL_BANK || !others.some((o) => o.size < SMALL_BANK)) &&
+    (isPuzzle(p.family) || p.size >= SMALL_BANK || !others.some((o) => o.size < SMALL_BANK && !isPuzzle(o.family))) &&
     others.every((o) => bankOverlap(o.id, p.id) <= MAX_OVERLAP) &&
+    !others.some((o) => (p.base !== undefined && (o.id === p.base || o.base === p.base)) || (o.base !== undefined && o.base === p.id)) &&
     (p.jewels.length === 0 || p.jewels.some((j) => !others.some((o) => o.jewels.includes(j))));
-  return !OPEN.some((p) => p.daily && p.family === info(id).family && !avoid.has(p.id) && !ids.includes(p.id) && fits(p));
+  return !OPEN.some((p) => p.daily && sameSlot(p) && !avoid.has(p.id) && !ids.includes(p.id) && fits(p));
 }
 
-test('variety (PRD 22d): 150 days drawn as the game draws them — every 30-day window holds at least 110 distinct prompts; inside an anchor period no prompt of the previous six dailies comes back unless no free prompt of its kind would fit; every other daily rule still holds', (t) => {
-  const days = REAL_DAYS();
-  const windows: number[] = [];
-  for (let i = 0; i + 30 <= days.length; i++) windows.push(new Set(days.slice(i, i + 30).flatMap((d) => d.ids)).size);
-  const low = windows.map((n, i) => ({ n, from: days[i]?.date })).filter((w) => w.n < 110);
-  assert.deepEqual(low.slice(0, 5).map((w) => `${w.from}: ${w.n}`), [], `${low.length} of ${windows.length} windows under 110 (min ${Math.min(...windows)}, max ${Math.max(...windows)})`);
+test('free play draws only the filter cards marked for the daily (review v3 P1-51): Mixed at every level over 300 seeds, and some filter card does come', () => {
+  let filters = 0;
   const bad: string[] = [];
-  let boundaryRepeats = 0;
-  const forced: string[] = [];
-  days.forEach((d, i) => {
-    bad.push(...dailyProblems(d.ids, d.date));
-    const previous = new Set(days.slice(Math.max(0, i - RECENT_DAYS), i).flatMap((x) => x.ids));
-    const repeats = d.ids.filter((id) => previous.has(id));
-    // inside an anchor period the chain is exact: the avoid set IS the previous six dailies, and none comes back
-    if (i >= RECENT_DAYS && d.sinceAnchor >= RECENT_DAYS) {
-      assert.deepEqual([...d.avoid].sort(), [...previous].sort(), `${d.date}: the avoid set is not the previous six dailies`);
-      for (const id of repeats) {
-        if (forcedRepeat(id, d.ids, d.avoid)) forced.push(`${d.date} ${id}`);
-        else bad.push(`${d.date} (day ${d.sinceAnchor} after an anchor): repeats ${id}, which nothing forced`);
+  for (let seed = 0; seed < 300; seed++) {
+    for (const level of [1, 2, 4] as const) {
+      for (const id of pickPrompts(seed, level, 'all', false)) {
+        const i = info(id);
+        if (i.family !== 'filter') continue;
+        filters++;
+        if (!i.daily) bad.push(`seed ${seed} L${level}: ${id}`);
       }
-    } else boundaryRepeats += repeats.length;
-  });
-  none(bad, 'dailies of the real path');
-  // the brief: no prompt is in more than a quarter of the dailies
-  const count = new Map<string, number>();
-  for (const d of days) for (const id of d.ids) count.set(id, (count.get(id) ?? 0) + 1);
-  const top = [...count].sort((a, b) => b[1] - a[1])[0];
-  assert.ok((top?.[1] ?? 0) <= days.length / 4, `${top?.[0]} is in ${top?.[1]} of ${days.length} dailies`);
-  assert.ok(boundaryRepeats <= days.length * ROUNDS * 0.1, `${boundaryRepeats} repeats at anchor boundaries`);
-  // repeats inside an anchor period where variety had to yield (see forcedRepeat): few
-  assert.ok(forced.length <= days.length * 0.05, `${forced.length} forced repeats: ${forced.join(' · ')}`);
-  t.diagnostic(`variety over ${days.length} days from ${FIRST_DAY}: 30-day windows ${Math.min(...windows)}–${Math.max(...windows)} distinct prompts; ${boundaryRepeats} repeats at anchor boundaries; ${forced.length} forced repeats inside a period (${forced.join(', ') || 'none'}); the most frequent prompt in ${top?.[1]} dailies (${top?.[0]})`);
-});
-
-test('variety: the daily with its history is still one dive for everyone — identical at levels 1–5, and the history is the same whoever asks', () => {
-  for (const d of REAL_DAYS().filter((_, i) => i % 15 === 3)) {
-    for (const level of [1, 5] as const) assert.deepEqual(realDaily(d.date, level).ids, d.ids, `${d.date} L${level}`);
-    const h = historyOf(d.date);
-    assert.deepEqual([...dailyHistory(h.seeds, h.before)].sort(), [...d.avoid].sort());
+    }
   }
+  assert.deepEqual(bad.slice(0, 5), [], `${bad.length} non-daily filter cards in free play`);
+  assert.ok(filters > 300, `only ${filters} filter cards in 900 free dives`);
 });
 
-test('pickPrompts with avoid (PRD 22b): never an avoided id while the pool allows, the other rules kept; without avoid (or with an empty set) the result is unchanged', () => {
+test('pickPrompts with a plain avoid set (the draw without a plan): never an avoided id while the pool allows, the other rules kept; without avoid (or with an empty set) the result is unchanged', () => {
   const daily = OPEN.filter((i) => i.daily);
   for (let seed = 1; seed <= 200; seed++) {
     const plain = pickPrompts(seed, 3, 'all', true);
     assert.deepEqual(pickPrompts(seed, 3, 'all', true, undefined), plain);
     assert.deepEqual(pickPrompts(seed, 3, 'all', true, new Set()), plain, `seed ${seed}: an empty avoid set changed the dive`);
-    // avoid what this seed would draw, and a random third of the rest: the pool still allows a full mix
+    // avoid what this seed would draw, and a random fifth of the rest: the pool still allows a full mix
     const rng = createRng(seed).fork('avoid');
     const avoid = new Set([...plain, ...daily.filter(() => rng.chance(0.2)).map((i) => i.id)]);
     const ids = pickPrompts(seed, 3, 'all', true, avoid);
-    // "when the pool allows": an avoided prompt comes back only where no free prompt of its kind would fit (see forcedRepeat)
     assert.deepEqual(ids.filter((id) => avoid.has(id) && !forcedRepeat(id, ids, avoid)), [], `seed ${seed}: avoided prompts drawn although a free one would fit`);
-    none(dailyProblems(ids, `seed ${seed}`), 'daily rules under avoid');
+    none(drawProblems(ids, `seed ${seed}`), 'daily rules under avoid');
     assert.deepEqual(pickPrompts(seed, 5, 'all', true, avoid), ids, 'still the same for every level');
   }
-  // a pool that cannot allow it: avoiding every prompt relaxes the variety rule first, and the dive is whole
+  // a pool that cannot allow it: avoiding every prompt relaxes the exclusion first, and the dive is whole
   const all = new Set(OPEN.map((i) => i.id));
-  const forced = pickPrompts(7, 3, 'all', true, all);
-  none(dailyProblems(forced, 'avoid everything'), 'daily rules when everything is avoided');
-});
-
-test('dailyHistorySteps (PRD 22c): run to its end equals dailyHistory; the result is the union of the last RECENT_DAYS draws of the chain; deterministic', () => {
-  assert.deepEqual([RECENT_DAYS, ANCHOR_DAYS], [6, 14]);
-  for (const d of REAL_DAYS().filter((_, i) => i % 10 === 0)) {
-    const h = historyOf(d.date);
-    const steps = dailyHistorySteps(h.seeds, h.before);
-    let n = 0;
-    let r = steps.next();
-    while (!r.done) {
-      n++;
-      r = steps.next();
-    }
-    assert.equal(n, h.seeds.length, `${d.date}: one step per draw`);
-    assert.deepEqual([...r.value].sort(), [...dailyHistory(h.seeds, h.before)].sort(), d.date);
-    // the chain written out: the first `before` draws without exclusion, each later one avoiding the six before it
-    const drawn: string[][] = [];
-    h.seeds.forEach((seed, i) => drawn.push(pickPrompts(seed, 3, 'all', true, i < h.before ? undefined : new Set(drawn.slice(-RECENT_DAYS).flat()))));
-    assert.deepEqual([...r.value].sort(), [...new Set(drawn.slice(-RECENT_DAYS).flat())].sort(), `${d.date}: not the last six draws`);
-  }
-  assert.deepEqual([...dailyHistory([], 0)], []);
+  none(drawProblems(pickPrompts(7, 3, 'all', true, all), 'avoid everything'), 'daily rules when everything is avoided');
   // recentDailyIds: the previous days drawn on their own
   const seeds = [11, 12, 13];
   assert.deepEqual([...recentDailyIds(seeds)].sort(), [...new Set(seeds.flatMap((x) => pickPrompts(x, 3, 'all', true)))].sort());
 });
 
-test('restoreDaily with avoid (PRD 22e): a dive saved before the variety rule (drawn without avoid) still restores; a dive drawn with avoid restores with the same avoid', () => {
-  for (const d of REAL_DAYS().filter((x, i) => i % 25 === 7 && x.avoid.size > 0)) {
-    const seed = dailySeed(d.date, manifest.id);
-    const old = init(seed, 3, 'daily');
-    const withRule = init(seed, 3, 'daily', 'all', d.avoid);
-    // play two prompts of each: begin, the foam word, next
-    const playTwo = (s0: State): LoggedEvent[] => {
-      const log: LoggedEvent[] = [];
-      let s = s0;
-      for (let k = 0; k < 2; k++) {
-        s = begin(s);
-        log.push(['b']);
-        const foam = foamOf(s, here(s).prompt) ?? '';
-        s = submit(s, foam);
-        log.push(['a', foam]);
-        s = next(s);
-        log.push(['n']);
-      }
-      return log;
-    };
-    const oldLog = playTwo(old);
-    const back = restoreDaily(JSON.parse(JSON.stringify(saveDaily(d.date, seed, 3, oldLog, 1000, false))), d.date, seed, 3, d.avoid);
-    assert.ok(back, `${d.date}: a dive drawn without the rule does not restore`);
-    assert.deepEqual(back.state.rounds.map((r) => r.promptId), old.rounds.map((r) => r.promptId), `${d.date}: restored on other prompts`);
-    const newLog = playTwo(withRule);
-    const again = restoreDaily(JSON.parse(JSON.stringify(saveDaily(d.date, seed, 3, newLog, 1000, false))), d.date, seed, 3, d.avoid);
-    assert.ok(again, d.date);
-    assert.deepEqual(again.state.rounds.map((r) => r.promptId), withRule.rounds.map((r) => r.promptId), d.date);
-  }
-});
-
-test('daily variety without the rule (each day on its own): 30 consecutive days use at least 85 distinct prompts; every daily prompt comes', () => {
+test('the draw without a plan (each day on its own): 30 consecutive days use at least 85 distinct prompts; every daily prompt of the catalogue comes in 1,000 draws', () => {
   for (const w of WINDOWS) assert.ok(thirtyDays(w) >= 85, `${w}: ${thirtyDays(w)} distinct prompts in 30 days`);
   // the daily seed is the shell's: pinned so that the puzzle of a date cannot move
   assert.equal(dailySeed('2026-12-01', manifest.id), dailySeed('2026-12-01', 'shabda-sagara'));
   const count = new Map<string, number>();
   for (const ids of DAILIES) for (const id of ids) count.set(id, (count.get(id) ?? 0) + 1);
-  // every prompt the catalogue marks for the daily turns up
-  const never = OPEN.filter((i) => i.daily && !count.has(i.id)).map((i) => i.id);
+  // every catalogue prompt marked for the daily turns up (the filter cards share one slot: the plan deals each of them, see "spacing")
+  const never = OPEN.filter((i) => i.daily && i.family !== 'filter' && !count.has(i.id)).map((i) => i.id);
   assert.deepEqual(never, [], 'daily prompts that never come');
 });
 
@@ -1050,7 +1302,12 @@ test('hints: L1 3 · L2 2 · L3–L4 1 · L5 0 per dive; two stages, the second 
 function expectedHint(p: Prompt, used: readonly string[], level: Level): Answer | undefined {
   const free = p.answers.filter((a) => !used.includes(a.key) && !a.tail);
   const good = free.filter((a) => !p.generic.includes(a.key) && splitAksharas(a.sa).length > 1);
-  return good.find((a) => a.level <= level) ?? good[0] ?? free.find((a) => a.level <= level) ?? free[0];
+  // a filter card points at a member with a meaning of its own, long enough that two akṣaras ("starting with") do not spell it
+  const own = (a: Answer): boolean => p.filter === undefined || (a.gloss !== '' && a.gloss !== p.gloss);
+  const least = p.filter?.type === 'starts' ? 3 : 2;
+  const best = good.filter((a) => own(a) && splitAksharas(a.sa).length >= least);
+  const mine = (a: Answer): boolean => a.level <= level;
+  return best.find(mine) ?? good.find(mine) ?? best[0] ?? good[0] ?? free.find(mine) ?? free[0];
 }
 
 test('hints point only at taught words (rarity under 300), of the player\'s level first, never at the chip or a one-akṣara word while another is left — every open prompt at every level with hints, and the grammar pack', () => {
@@ -1092,7 +1349,9 @@ test('hints point only at taught words (rarity under 300), of the player\'s leve
         const v2 = hintView(hint(h));
         const aks = splitAksharas(target.sa);
         assert.ok(v2 && v2.stage === 2 && v2.gloss === v1.gloss);
-        assert.deepEqual([v2.first, v2.size], [aks.length > 1 ? aks[0] : undefined, aks.length]);
+        // a "starting with" card prints the first akṣara: its hint gives two (UX review v3 P2-6)
+        const shown = p.filter?.type === 'starts' && aks.length > 2 ? 2 : 1;
+        assert.deepEqual([v2.first, v2.size], [aks.length > shown ? aks.slice(0, shown).join('') : undefined, aks.length]);
         assert.equal(submit(h, target.sa).phase, 'reveal', `${p.id}: the hinted ${target.sa} is refused`);
       }
     }
@@ -1100,8 +1359,10 @@ test('hints point only at taught words (rarity under 300), of the player\'s leve
   targets(OPEN, () => [1, 2, 3, 4]);
   const grammar = grammarInfos();
   targets(grammar.filter((_, n) => n % 3 === 0), (i) => [Math.max(2, i.minLevel) as Level]);
-  assert.ok(checked > OPEN.length * 3, `only ${checked} prompt × level pairs`);
-  assert.ok(chipped > OPEN.length, `only ${chipped} hints on prompts with a chip`);
+  // filter cards have few taught words and no chip: the counts are of the catalogue's own prompts
+  const catalogue = OPEN.filter((i) => i.family !== 'filter').length;
+  assert.ok(checked > catalogue * 3, `only ${checked} prompt × level pairs`);
+  assert.ok(chipped > catalogue, `only ${chipped} hints on prompts with a chip`);
   assert.equal(hintView(begin(diveWith([MAIN.id], 1))), null, 'no hint view before a hint');
 });
 
@@ -1127,7 +1388,9 @@ test('hints: the level decides first — a level-L player is pointed at a word o
 
 // ── Bots (PRD → Stars; the table of v2-integration-report.md §4) ───────────────────────────
 
-type Style = 'foam' | 'random' | 'three' | 'jewel';
+/** chip: copies the example printed on each card (its chip) and passes the rest (UX review v3 P1-6). */
+type Style = 'foam' | 'chip' | 'random' | 'three' | 'jewel';
+const STYLES: readonly Style[] = ['foam', 'chip', 'random', 'three', 'jewel'];
 interface BotRun {
   points: number;
   stars: number;
@@ -1147,6 +1410,7 @@ function bot(start: State, style: Style, rng: Rng): BotRun {
       let a: Answer | undefined;
       if (style === 'jewel') a = [...unused(s, p)].reverse().find((x) => x.tier === 5) ?? unused(s, p).at(-1);
       else if (style === 'foam') a = known[0];
+      else if (style === 'chip') a = unused(s, p).find((x) => p.generic.includes(x.key));
       else if (style === 'random') a = known.length > 0 ? rng.pick(known) : undefined;
       else a = known.length > 0 ? [...rng.sample(known, Math.min(3, known.length))].sort((x, y) => y.rarity - x.rarity || y.tier - x.tier)[0] : undefined;
       if (a === undefined) {
@@ -1162,14 +1426,19 @@ function bot(start: State, style: Style, rng: Rng): BotRun {
   const r = toResult(s);
   return { points: points(s), stars: r.stars ?? 0, passes, zone: zone(s).sa };
 }
-/** 200 seeds × 5 levels × 4 bots, computed once (seed by seed, so the seven banks are built once per seed). */
+/**
+ * The dailies as played — the plan's first 200 days, each in the order its date's seed gives — × 5 levels × 4 bots,
+ * computed once (day by day, so the seven banks are built once per day).
+ */
 const BOTS: Record<Style, BotRun[][]> = (() => {
-  const out: Record<Style, BotRun[][]> = { foam: [], random: [], three: [], jewel: [] };
-  for (const style of ['foam', 'random', 'three', 'jewel'] as const) out[style] = LEVELS.map(() => []);
-  for (let seed = 1; seed <= 200; seed++) {
+  const out: Record<Style, BotRun[][]> = { foam: [], chip: [], random: [], three: [], jewel: [] };
+  for (const style of STYLES) out[style] = LEVELS.map(() => []);
+  for (let day = 0; day < 200; day++) {
+    const plan = dailyPlan(day) as DailyPlan;
+    const seed = dailySeed(shiftDay(FIRST_DAY, day), manifest.id);
     for (const level of LEVELS) {
-      const start = init(seed, level, 'daily');
-      for (const style of ['foam', 'random', 'three', 'jewel'] as const) (out[style][level - 1] as BotRun[]).push(bot(start, style, createRng(seed * 7 + level).fork(style)));
+      const start = init(seed, level, 'daily', 'all', plan);
+      for (const style of STYLES) (out[style][level - 1] as BotRun[]).push(bot(start, style, createRng((day + 1) * 7 + level).fork(style)));
     }
   }
   return out;
@@ -1178,27 +1447,36 @@ const starHist = (runs: readonly BotRun[]): number[] => [0, 1, 2, 3].map((k) => 
 const median = (runs: readonly BotRun[]): number => [...runs.map((r) => r.points)].sort((a, b) => a - b)[runs.length >> 1] ?? 0;
 const botTable = (style: Style): string => LEVELS.map((l) => `L${l} median ${median(BOTS[style][l - 1] ?? [])} ★0/1/2/3 ${starHist(BOTS[style][l - 1] ?? []).join('/')}`).join(' · ');
 
-test('jewel bot: 700 points, पातालम् and 3 ★ on every daily of 200 seeds × 5 levels (every prompt brings its own jewel)', () => {
+test('jewel bot: 700 points, पातालम् and 3 ★ on every daily of 200 planned days × 5 levels (every prompt brings its own jewel)', () => {
   for (const level of LEVELS) {
     const runs = BOTS.jewel[level - 1] ?? [];
     assert.equal(runs.length, 200);
-    const short = runs.map((r, i) => ({ r, seed: i + 1 })).filter(({ r }) => r.points !== MAX_POINTS || r.zone !== 'पातालम्' || r.stars !== 3);
-    assert.deepEqual(short.slice(0, 5).map(({ r, seed }) => `seed ${seed}: ${r.points} ${r.zone} ${r.stars}★`), [], `L${level}: ${short.length} dives short of 700`);
+    const short = runs.map((r, i) => ({ r, day: i })).filter(({ r }) => r.points !== MAX_POINTS || r.zone !== 'पातालम्' || r.stars !== 3);
+    assert.deepEqual(short.slice(0, 5).map(({ r, day }) => `day ${day}: ${r.points} ${r.zone} ${r.stars}★`), [], `L${level}: ${short.length} dives short of 700`);
   }
 });
 
-test('level 1 (PRD 26): 2 ★ needs more than the most obvious answer on every card — a random known word bot reaches 2 ★ or more in at least a quarter of the dailies, and a rarest-of-three bot in at least half', () => {
+test('level 1 (PRD 26): 2 ★ needs more than the most obvious answer on every card — a random known word bot reaches 2 ★ or more in at least a fifth of the dailies, and a rarest-of-three bot in at least 40 % (a quarter and a half before 2 ★ had to clear the printed examples: UX review v3 P1-6)', () => {
   const random = starHist(BOTS.random[0] ?? []);
   const rarest = starHist(BOTS.three[0] ?? []);
   const atLeastTwo = (h: number[]): number => (h[2] ?? 0) + (h[3] ?? 0);
-  assert.ok(atLeastTwo(random) >= 50 && atLeastTwo(rarest) >= 100, `L1 random ★0/1/2/3 ${random.join('/')}; rarest ${rarest.join('/')} (STAR_POINTS L1 ${STAR_POINTS[1].join(' / ')})`);
+  assert.ok(atLeastTwo(random) >= 40 && atLeastTwo(rarest) >= 80, `L1 random ★0/1/2/3 ${random.join('/')}; rarest ${rarest.join('/')} (STAR_POINTS L1 ${STAR_POINTS[1].join(' / ')})`);
+});
+
+test('copying the examples (UX review v3 P1-6): a bot that types only each card\'s printed example gets 1 ★ on at least 95 % of the dailies at every level', () => {
+  const bad: string[] = [];
+  for (const level of LEVELS) {
+    const h = starHist(BOTS.chip[level - 1] ?? []);
+    if ((h[1] ?? 0) < 190) bad.push(`L${level}: ★0/1/2/3 ${h.join('/')}`);
+  }
+  assert.deepEqual(bad, [], `chip only: ${botTable('chip')} (STAR_POINTS ${JSON.stringify(STAR_POINTS)})`);
 });
 
 test('level 1 (the brief, PRD 26): a foam-only bot gets exactly 1 ★ on every daily', () => {
   assert.deepEqual(starHist(BOTS.foam[0] ?? []), [0, 200, 0, 0], `L1 foam-only (STAR_POINTS L1 ${STAR_POINTS[1].join(' / ')})`);
 });
 
-test('foam-only bot at levels 2–5: exactly one star on every daily of 200 seeds', () => {
+test('foam-only bot at levels 2–5: exactly one star on every daily of 200 planned days', () => {
   for (const level of [2, 3, 4, 5] as const) {
     const runs = BOTS.foam[level - 1] ?? [];
     assert.deepEqual(starHist(runs), [0, 200, 0, 0], `L${level}: ${botTable('foam')}`);
@@ -1227,10 +1505,16 @@ test('rarest-of-three bot (thinks of three words it knows and gives the rarest):
   assert.deepEqual(bad, [], `rarest of three: ${botTable('three')}`);
 });
 
-test('the bots are ordered at every level: foam-only < random < rarest-of-three < jewel by median points, and no bot ever ends with no star', () => {
+test('the bots are ordered at every level: foam-only < random < rarest-of-three < jewel by median points (level 1: foam-only < random by mean), and no bot ever ends with no star', () => {
+  const mean = (runs: readonly BotRun[]): number => runs.reduce((n, r) => n + r.points, 0) / Math.max(1, runs.length);
   for (const level of LEVELS) {
     const m = (['foam', 'random', 'three', 'jewel'] as const).map((st) => median(BOTS[st][level - 1] ?? []));
-    assert.ok(m.every((x, i) => i === 0 || (m[i - 1] as number) < x), `L${level}: medians ${m.join(' < ')}`);
+    // level 1: on most planned days a first-year learner's known words on a card are its foam words, so foam-only and a
+    // random known word tie on the median (PRD → Stars); the random word is never worse and sometimes better: by the mean
+    if (level === 1) {
+      assert.ok(mean(BOTS.foam[0] ?? []) < mean(BOTS.random[0] ?? []), `L1: means foam ${mean(BOTS.foam[0] ?? [])} random ${mean(BOTS.random[0] ?? [])}`);
+      assert.ok((m[0] as number) <= (m[1] as number) && m.slice(1).every((x, i) => i === 0 || (m[i] as number) < x), `L1: medians ${m.join(' ≤ ')}`);
+    } else assert.ok(m.every((x, i) => i === 0 || (m[i - 1] as number) < x), `L${level}: medians ${m.join(' < ')}`);
     for (const st of ['foam', 'random', 'three'] as const) assert.equal(starHist(BOTS[st][level - 1] ?? [])[0], 0, `L${level} ${st}: a dive with no star`);
   }
 });
@@ -1408,10 +1692,9 @@ test('share line: exactly seven tier / miss emoji, one per prompt in order, the 
   const allowed = new Set([...TIERS.map((t) => t.emoji), MISS_EMOJI]);
   assert.equal(allowed.size, 7);
   for (const e of allowed) assert.equal(graphemes(e).length, 1, `${e} is one grapheme`);
-  assert.equal([...MISS_EMOJI].length, 2, '✖️ is two code points: count graphemes, not code points');
   const mixed = playTiers(3, [0, null, 5, 1, null, 4, 2]);
-  assert.equal(tierLine(mixed), '🫧✖️💎🐚✖️🦪🐟');
-  assert.equal(shareLine(mixed), '🫧✖️💎🐚✖️🦪🐟');
+  assert.equal(tierLine(mixed), '🫧⬛💎🐚⬛🦪🐟');
+  assert.equal(shareLine(mixed), '🫧⬛💎🐚⬛🦪🐟');
   for (const { level, seed, s } of WALKED()) {
     const line = toResult(s).share ?? '';
     assert.equal(line, shareLine(s));

@@ -263,7 +263,7 @@ export function GameHost({ entry, query, profile, kv, onProfile }: HostProps): R
             </PauseContext.Provider>
           </GameErrorBoundary>
         ) : (
-          <ResultScreen manifestTitle={manifest.title.sa} outcome={outcome} daily={mode === 'daily'} canShare={mode === 'daily' || outcome.result.share !== undefined} onShare={doShare} onAgain={playAgain} onExit={exit} practiceAvailable={mode === 'daily' && manifest.modes.some((m) => m !== 'daily')} onPractice={() => navigate(['play', manifest.id], { mode: manifest.modes.find((m) => m !== 'daily'), level })} exitLabel={single ? 'Back' : 'Back to games'} />
+          <ResultScreen manifestTitle={manifest.title.sa} outcome={outcome} daily={mode === 'daily'} canShare={manifest.ownShare !== true && (mode === 'daily' || outcome.result.share !== undefined)} onShare={doShare} onAgain={playAgain} onExit={exit} practiceAvailable={mode === 'daily' && manifest.modes.some((m) => m !== 'daily')} onPractice={() => navigate(['play', manifest.id], { mode: manifest.modes.find((m) => m !== 'daily'), level })} exitLabel={single ? 'Back' : 'Back to games'} />
         )}
       </main>
 

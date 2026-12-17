@@ -84,3 +84,17 @@ that resumes (§4); a focus trap for `Sheet` (§2).
 
 Fonts were not subset: the transfer budget is met without it (see `notes/code-round4.md`), and subsetting the shared
 TTFs would need a shaping pixel-diff over all games.
+
+## 8. `share()` gave up when the share sheet was refused (16 Dec 2026, v3)
+
+Found when the owner pressed Share in the claude.ai test build: that page runs in a sandboxed frame where
+`navigator.share` exists but always throws `NotAllowedError`, and `share()` returned `'failed'` without trying the
+clipboard. Every game whose result screen shares through `@sdk` had the same failure inside such a frame.
+
+| File | Edit | Effect on other games |
+|---|---|---|
+| `src/sdk/share.ts` | a share sheet that throws anything but `AbortError` now falls through to `navigator.clipboard.writeText` | a cancelled sheet still copies nothing (unchanged); a refused or broken one now copies. Same return values. |
+| `src/sdk/share.test.ts` | one test: refused sheet → `'copied'` | — |
+
+`shabda-sagara` itself no longer calls `share()`: as Krillion, its dive log has **Copy result** (clipboard, then the
+copy command, then a box to copy by hand; `src/games/shabda-sagara/card.ts`).

@@ -52,6 +52,7 @@ import {
   ZONES,
   bankOverlap,
   filedUnder,
+  filterMiss,
   getPrompt,
   grammarInfos,
   headProblems,
@@ -82,16 +83,16 @@ await loadKosha();
 // Refresh this table (and nothing else) when a new pack lands.
 // ════════════════════════════════════════════════════════════════════════════════════════════
 const PINNED = {
-  /** prompts in catalog.json: at least, at most (07:19 build: 166) */
-  prompts: [140, 200],
-  /** at least this many prompts of each kind (07:19: syn 84, kind 42, lore 16, shape 18, verb 6 — syn:eye + syn:ear → syn:eye-or-ear, syn:army back; the Verbs pack needs five: D3, logic.MIN_PACK) */
-  kindFloor: { syn: 70, kind: 35, lore: 12, shape: 14, verb: 5 } as Record<KoshaKind, number>,
+  /** prompts in catalog.json: at least, at most (07:19 build: 166; round 5, 17:44 build: 268 — 102 meaning cards added) */
+  prompts: [230, 320],
+  /** at least this many prompts of each kind (07:19: syn 84, kind 42, lore 16, shape 18, verb 6 — syn:eye + syn:ear → syn:eye-or-ear, syn:army back; the Verbs pack needs five: D3, logic.MIN_PACK; round 5: syn 132, kind 67, lore 45, shape 18, verb 6) */
+  kindFloor: { syn: 115, kind: 58, lore: 38, shape: 14, verb: 5 } as Record<KoshaKind, number>,
   /** kosha/README.md → Rarity: 300–799 tail in the word's primary sense, 800–999 a secondary sense (D1 counts only primary senses) */
   secondarySense: 800,
-  /** word rows in pack.json: at least, at most (07:19: 20,971) */
+  /** word rows in pack.json: at least, at most (07:19: 20,971; round 5: 22,096) */
   words: [15000, 26000],
-  /** memberships (member rows of all prompts): at least, at most (07:19: 36,234) */
-  memberships: [27000, 42000],
+  /** memberships (member rows of all prompts): at least, at most (07:19: 36,234; round 5: 40,461) */
+  memberships: [33000, 50000],
   /** v2-spec §2: "bank ≥ 20 answers"; D3 lowers the floor of verb cards to 15 (verb:eating) */
   smallestBank: 20,
   smallestVerbBank: 15,
@@ -664,13 +665,13 @@ test('every prompt can be answered by a learner: at least three members a first-
 
 // ── MECE: six kinds, each prompt exactly one ────────────────────────────────────────────────
 
-test('MECE: five open kinds from the catalogue plus the grammar pack; every prompt has exactly one kind; the retired families are gone', () => {
-  assert.deepEqual([...KOSHA_FAMILIES], ['syn', 'kind', 'lore', 'shape', 'verb']);
+test('MECE: five open kinds from the catalogue, the filter cards and the grammar pack; every prompt has exactly one kind; the retired families are gone', () => {
+  assert.deepEqual([...KOSHA_FAMILIES], ['syn', 'kind', 'lore', 'shape', 'verb', 'filter']);
   assert.deepEqual([...GRAMMAR_FAMILIES], ['linga', 'vibhakti', 'shabda', 'lakara', 'dhatu', 'krt', 'upasarga', 'samasa']);
   assert.deepEqual([...FAMILIES], [...KOSHA_FAMILIES, ...GRAMMAR_FAMILIES]);
   const infos = promptInfos();
   assert.equal(new Set(infos.map((i) => i.id)).size, infos.length, 'a prompt id twice');
-  assert.deepEqual(infos.map((i) => i.id), [...CATALOG.map((e) => e.id), ...grammarInfos().map((i) => i.id)], 'open prompts in catalogue order, then the grammar pack');
+  assert.deepEqual(infos.map((i) => i.id), [...CATALOG.map((e) => e.id), ...kosha().filters.map((e) => e.id), ...grammarInfos().map((i) => i.id)], 'open prompts in catalogue order, the filter cards in theirs, then the grammar pack');
   for (const i of infos) {
     assert.ok(FAMILIES.includes(i.family), `${i.id}: family ${i.family}`);
     assert.equal(isKoshaId(i.id), !isGrammar(i.family), `${i.id}: open or grammar, never both`);
@@ -680,13 +681,15 @@ test('MECE: five open kinds from the catalogue plus the grammar pack; every prom
   for (const id of ['cat:animals', 'adi:k', 'len:4', 'samyukta', 'num:1-10', '']) assert.equal(getPrompt(id), undefined, id);
   // the open kinds are data: content.ts adds or drops nothing
   for (const k of KOSHA_KINDS) assert.deepEqual(infos.filter((i) => i.family === k).map((i) => i.id), ofKind(k).map((e) => e.id));
+  assert.deepEqual(infos.filter((i) => i.family === 'filter').map((i) => i.id), kosha().filters.map((e) => e.id));
   assert.equal(isGrammar('syn'), false);
+  assert.equal(isGrammar('filter'), false);
   assert.equal(isGrammar('vibhakti'), true);
 });
 
 test('catalogue → prompt: id, kind, title, chip, label and daily are the catalogue\'s; the info agrees with the rows; grammar prompts are never daily', () => {
   const infos = koshaInfos();
-  assert.equal(infos.length, CATALOG.length);
+  assert.equal(infos.length, CATALOG.length + kosha().filters.length, 'the catalogue, then the filter cards');
   CATALOG.forEach((e, at) => {
     const p = built(e);
     const i = infos[at];
@@ -698,6 +701,81 @@ test('catalogue → prompt: id, kind, title, chip, label and daily are the catal
     assert.deepEqual([...i.jewels], e.jewels.map((j) => spellingKey(word(j)[0])), `${e.id}: jewels`);
   });
   for (const i of grammarInfos()) assert.equal(i.daily, false, `${i.id} is a grammar prompt marked for the daily`);
+});
+
+test('filter cards (PRD → Filter cards): built like any open prompt from their base\'s rows — the same rarity, source and gloss, tiers by absolute counts, the jewels last; the info names the base', () => {
+  const infos = new Map(koshaInfos().map((i) => [i.id, i]));
+  const { filters, byId } = kosha();
+  assert.ok(filters.length >= 100, `${filters.length} filter cards`);
+  const bad: string[] = [];
+  for (const e of filters) {
+    const p = getPrompt(e.id);
+    const i = infos.get(e.id);
+    const base = byId.get(e.base as string) as KoshaPrompt;
+    if (!p || !i) {
+      bad.push(`${e.id}: not built`);
+      continue;
+    }
+    const b = getPrompt(base.id) as Prompt;
+    if (p.family !== 'filter' || p.grammar || p.minLevel !== 1 || p.daily !== e.daily || p.title !== e.title || p.head.length !== 0) bad.push(`${e.id}: ${p.family} ${p.daily} ${p.title}`);
+    if (i.base !== base.id || i.family !== 'filter' || i.size !== e.members.length) bad.push(`${e.id}: info ${JSON.stringify([i.base, i.family, i.size])}`);
+    if (p.label !== e.label) bad.push(`${e.id}: label ${p.label}`);
+    // every answer is the base's answer with the same rarity, source, gloss and senses (a filter card adds no fact)
+    for (const a of p.answers) {
+      const same = b.answers.find((x) => x.key === a.key);
+      if (!same || same.rarity !== a.rarity || same.ref !== a.ref || same.gloss !== a.gloss || same.tail !== a.tail || same.senses.length !== a.senses.length) bad.push(`${e.id}: ${a.sa} differs from ${base.id}`);
+    }
+    const jewelTier = p.answers.filter((a) => a.tier === 5).map((a) => a.key);
+    if (jewelTier.length === 0 || jewelTier.join() !== p.answers.slice(p.answers.length - jewelTier.length).map((a) => a.key).join()) bad.push(`${e.id}: jewels not last`);
+    const rest = p.answers.length - jewelTier.length;
+    if (p.tierCounts.slice(0, 5).join() !== koshaTierSizes(rest).join()) bad.push(`${e.id}: tiers ${p.tierCounts.join('/')}`);
+  }
+  assert.deepEqual(bad.slice(0, 10), [], `${bad.length} problems`);
+});
+
+test('filter cards for the play screen (UX review v3 P1-2, P2-6): the prompt carries its condition; a word of the base that misses the letter or ending gets the condition from filterMiss, and filedUnder never names the base; a card\'s own word, or a word of neither, gets null', () => {
+  const { filters, byId, pack } = kosha();
+  let missed = 0;
+  const bad: string[] = [];
+  for (const e of filters) {
+    const p = getPrompt(e.id) as Prompt;
+    const cond = e.filter as NonNullable<KoshaPrompt['filter']>;
+    if (p.filter?.type !== cond.type || p.filter.value !== cond.value) bad.push(`${e.id}: prompt filter ${JSON.stringify(p.filter)}`);
+    const base = byId.get(e.base as string) as KoshaPrompt;
+    const mine = new Set(e.members.map((m) => m[0]));
+    const other = base.members.find((m) => !mine.has(m[0]) && !e.members.some((x) => spellingKey(word(x[0])[0]) === spellingKey(word(m[0])[0])));
+    const own = (pack.words[(e.members[0] as MemberRow)[0]] as WordRow)[0];
+    if (filterMiss(own, e.id) !== null) bad.push(`${e.id}: its own ${own} counted as a miss`);
+    if (filterMiss('\u0915\u0916\u0917\u0918', e.id) !== null) bad.push(`${e.id}: a non-word counted as a miss`);
+    if (other === undefined) continue;
+    const typed = word(other[0])[0];
+    const miss = filterMiss(typed, e.id);
+    if (miss?.type !== cond.type || miss.value !== cond.value) bad.push(`${e.id}: ${typed} (in ${base.id}) gives ${JSON.stringify(miss)}`);
+    else missed++;
+    const label = filedUnder(typed, e.id);
+    if (label !== undefined && label === built(base).label) bad.push(`${e.id}: ${typed} filed under its base ${label}`);
+  }
+  assert.deepEqual(bad.slice(0, 8), [], `${bad.length} problems`);
+  assert.ok(missed > filters.length / 2, `only ${missed} filter cards tried with a miss`);
+  // a meaning card has no condition
+  const meaning = CATALOG.find((e) => e.kind === 'syn') as KoshaPrompt;
+  assert.equal(getPrompt(meaning.id)?.filter, undefined);
+  assert.equal(filterMiss(word((meaning.members[0] as MemberRow)[0])[0], meaning.id), null);
+});
+
+test('the example on a card\'s chip always scores as foam (UX review v3 P1-6): it heads the answers with tier 0; the info keys are the chip and the three most familiar members (UX review v3 P1-7)', () => {
+  const infos = new Map(koshaInfos().map((i) => [i.id, i]));
+  const bad: string[] = [];
+  for (const e of CATALOG.filter((x) => x.chip !== null && x.kind !== 'shape').slice(0, 120)) {
+    const p = getPrompt(e.id) as Prompt;
+    const chip = spellingKey(e.chip as string);
+    const a = p.answers.find((x) => x.key === chip);
+    if (a !== undefined && a.tier !== 5 && (p.answers[0] !== a || a.tier !== 0)) bad.push(`${e.id}: chip ${e.chip} at ${p.answers.indexOf(a)} tier ${a.tier}`);
+    const keys = infos.get(e.id)?.keys ?? [];
+    const head = [...new Set(e.members.map((m) => spellingKey(word(m[0])[0])))].slice(0, 3);
+    if (!keys.includes(chip) || !head.every((k) => keys.includes(k))) bad.push(`${e.id}: keys ${keys.join(' ')}`);
+  }
+  assert.deepEqual(bad.slice(0, 8), [], `${bad.length} problems`);
 });
 
 test('kind by kind: a synonym card has a chip or one stated sense; a verb card holds finished present forms only; an open card of nouns holds no verb form', () => {
@@ -1196,7 +1274,7 @@ function withFixture<T>(extraWords: readonly WordRow[], extra: (firstNewWord: nu
     installKosha({ ...real.pack, words }, [...real.catalog, ...extra(real.pack.words.length)]);
     return body();
   } finally {
-    installKosha(real.pack, real.catalog);
+    installKosha(real.pack, real.catalog, real.filterFile);
   }
 }
 /** A real catalogue prompt to borrow rows from: the first of its kind with at least `min` members. */
@@ -1307,7 +1385,7 @@ test('tiers do not depend on level, seed, build order or process: another proces
     .slice()
     .sort()
     .map((id) => {
-      const p = isKoshaId(id) ? KBY_ID.get(id) : getPrompt(id);
+      const p = isKoshaId(id) ? (KBY_ID.get(id) ?? getPrompt(id)) : getPrompt(id);
       assert.ok(p, id);
       return `${id}@${p.minLevel}:${digestOf(p)}`;
     })
@@ -1836,7 +1914,7 @@ test('tiers: the six tiers and the eight zones are the PRD tables', () => {
   );
   for (const t of TIERS) assert.equal(tierOf(t.id), t);
   assert.equal(MAX_TIER_POINTS, 100);
-  assert.equal(MISS_EMOJI, '✖️');
+  assert.equal(MISS_EMOJI, '⬛');
   assert.equal(YOJANAS_PER_POINT, 100);
   assert.deepEqual(
     ZONES.map((z) => [z.sa, z.from]),

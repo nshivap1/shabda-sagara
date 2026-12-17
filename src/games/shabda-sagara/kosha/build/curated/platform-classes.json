@@ -64,7 +64,9 @@
   },
   "अङ्गणम्": {
    "id": "vocab:angana",
-   "prompts": []
+   "prompts": [
+    "kind:house-part"
+   ]
   },
   "अङ्गुली": {
    "id": "vocab:anguli",
@@ -260,7 +262,8 @@
    "id": "vocab:abhinetr",
    "prompts": [
     "kind:art-or-skill",
-    "kind:trade-or-craft"
+    "kind:trade-or-craft",
+    "syn:actor"
    ]
   },
   "अभियन्ता": {
@@ -332,7 +335,8 @@
    "id": "vocab:alabu",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "अल्पः": {
@@ -436,7 +440,8 @@
   "आचार्यः": {
    "id": "vocab:acarya",
    "prompts": [
-    "kind:priest-or-scholar"
+    "kind:priest-or-scholar",
+    "syn:teacher-or-pupil"
    ]
   },
   "आतपः": {
@@ -486,7 +491,8 @@
    "id": "vocab:amalaka",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "आम्": {
@@ -497,7 +503,8 @@
    "id": "vocab:amra",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "आयुः": {
@@ -527,14 +534,16 @@
    "prompts": [
     "kind:food-or-drink",
     "kind:herb-or-grass",
-    "kind:produce"
+    "kind:produce",
+    "kind:spice"
    ]
   },
   "आलुकम्": {
    "id": "vocab:aluka",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "आवश्यकः": {
@@ -581,7 +590,8 @@
   "आसनम्": {
    "id": "vocab:asana",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "syn:bed-or-seat"
    ]
   },
   "आसन्दः": {
@@ -794,7 +804,8 @@
    "id": "vocab:urvaruka",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "उलूकः": {
@@ -896,7 +907,8 @@
    "id": "vocab:ela",
    "prompts": [
     "kind:food-or-drink",
-    "kind:fragrance"
+    "kind:fragrance",
+    "kind:spice"
    ]
   },
   "एव": {
@@ -1003,7 +1015,8 @@
   "कटाहः": {
    "id": "vocab:kataha",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "kind:vessel"
    ]
   },
   "कटिः": {
@@ -1052,13 +1065,16 @@
   },
   "कदली": {
    "id": "vocab:kadali",
-   "prompts": []
+   "prompts": [
+    "kind:fruit-tree"
+   ]
   },
   "कदलीफलम्": {
    "id": "vocab:kadaliphala",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "कदा": {
@@ -1076,12 +1092,15 @@
   "कन्या": {
    "id": "vocab:kanya",
    "prompts": [
-    "syn:child"
+    "syn:child",
+    "syn:daughter"
    ]
   },
   "कपाटः": {
    "id": "vocab:kapata",
-   "prompts": []
+   "prompts": [
+    "kind:house-part"
+   ]
   },
   "कपिः": {
    "id": "vocab:kapi",
@@ -1113,7 +1132,8 @@
    "prompts": [
     "kind:flower-or-creeper",
     "kind:water-creature-or-plant",
-    "syn:lotus"
+    "syn:lotus",
+    "kind:flower"
    ]
   },
   "कम्बलः": {
@@ -1180,14 +1200,16 @@
    "id": "vocab:kalasa",
    "prompts": [
     "kind:household",
-    "kind:ritual-thing"
+    "kind:ritual-thing",
+    "kind:vessel"
    ]
   },
   "कलायः": {
    "id": "vocab:kalaya",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:grain"
    ]
   },
   "कविः": {
@@ -1234,7 +1256,8 @@
   "काफी": {
    "id": "vocab:kaphi",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:drink"
    ]
   },
   "कारयानम्": {
@@ -1247,7 +1270,8 @@
    "id": "vocab:karavella",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "कारागारम्": {
@@ -1287,7 +1311,8 @@
    "id": "vocab:kalinda",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "काष्ठम्": {
@@ -1333,7 +1358,8 @@
   "कीटः": {
    "id": "vocab:kita",
    "prompts": [
-    "kind:reptile-or-insect"
+    "kind:reptile-or-insect",
+    "kind:insect"
    ]
   },
   "कीदृशः": {
@@ -1343,7 +1369,8 @@
   "कुक्कुटः": {
    "id": "vocab:kukkuta",
    "prompts": [
-    "kind:bird"
+    "kind:bird",
+    "kind:domestic-animal"
    ]
   },
   "कुक्कुरः": {
@@ -1422,7 +1449,8 @@
    "id": "vocab:kusmanda",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "कृते": {
@@ -1472,7 +1500,8 @@
   "केशः": {
    "id": "vocab:kesa",
    "prompts": [
-    "kind:body-part"
+    "kind:body-part",
+    "kind:face-part"
    ]
   },
   "कोकिलः": {
@@ -1544,7 +1573,9 @@
   "क्षीरम्": {
    "id": "vocab:ksira",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:drink",
+    "syn:milk-or-honey"
    ]
   },
   "क्षुत्": {
@@ -1572,7 +1603,8 @@
    "id": "vocab:kharjura",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "खलु": {
@@ -1665,7 +1697,8 @@
   "गुरुः": {
    "id": "vocab:guru-m",
    "prompts": [
-    "kind:priest-or-scholar"
+    "kind:priest-or-scholar",
+    "syn:teacher-or-pupil"
    ],
    "ids": [
     "vocab:guru-m",
@@ -1681,7 +1714,8 @@
   "गुरुवासरः": {
    "id": "vocab:guruvasara",
    "prompts": [
-    "kind:time"
+    "kind:time",
+    "lore:weekday"
    ]
   },
   "गुल्फः": {
@@ -1693,7 +1727,8 @@
   "गुहा": {
    "id": "vocab:guha",
    "prompts": [
-    "kind:place-in-nature"
+    "kind:place-in-nature",
+    "syn:cave-or-hole"
    ]
   },
   "गृध्रः": {
@@ -1717,7 +1752,8 @@
    "id": "vocab:godhuma",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:grain"
    ]
   },
   "गोपालः": {
@@ -1779,7 +1815,8 @@
   "घटः": {
    "id": "vocab:ghata",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "kind:vessel"
    ]
   },
   "घटी": {
@@ -1814,7 +1851,8 @@
    "id": "shabda:chakshus-n",
    "prompts": [
     "kind:body-part",
-    "syn:eye"
+    "syn:eye",
+    "kind:face-part"
    ]
   },
   "चञ्चलः": {
@@ -1831,7 +1869,8 @@
    "id": "vocab:canaka",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:grain"
    ]
   },
   "चतुरः": {
@@ -1877,13 +1916,15 @@
   "चषकः": {
    "id": "vocab:casaka",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "kind:vessel"
    ]
   },
   "चायम्": {
    "id": "vocab:caya",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:drink"
    ]
   },
   "चालकः": {
@@ -1913,7 +1954,8 @@
   "चित्रपतङ्गः": {
    "id": "vocab:citrapatanga",
    "prompts": [
-    "kind:reptile-or-insect"
+    "kind:reptile-or-insect",
+    "kind:insect"
    ]
   },
   "चित्रमन्दिरम्": {
@@ -2063,14 +2105,17 @@
    "prompts": [
     "kind:food-or-drink",
     "kind:produce",
-    "kind:tree"
+    "kind:tree",
+    "kind:fruit",
+    "kind:fruit-tree"
    ]
   },
   "जलम्": {
    "id": "vocab:jala",
    "prompts": [
     "kind:food-or-drink",
-    "syn:water"
+    "syn:water",
+    "kind:drink"
    ]
   },
   "जलयानम्": {
@@ -2100,7 +2145,8 @@
   "जीरकः": {
    "id": "vocab:jiraka",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:spice"
    ]
   },
   "जीर्णः": {
@@ -2156,7 +2202,8 @@
   "तक्रम्": {
    "id": "vocab:takra",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:drink"
    ]
   },
   "तक्षकः": {
@@ -2175,7 +2222,8 @@
    "id": "vocab:tandula",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:grain"
    ]
   },
   "ततः": {
@@ -2268,7 +2316,8 @@
    "id": "vocab:tila",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:grain"
    ]
   },
   "तीक्ष्णः": {
@@ -2398,7 +2447,8 @@
    "id": "vocab:dadima",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "दाता": {
@@ -2465,7 +2515,9 @@
   "दुग्धम्": {
    "id": "vocab:dugdha",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:drink",
+    "syn:milk-or-honey"
    ]
   },
   "दुर्गम्": {
@@ -2562,13 +2614,15 @@
    "id": "vocab:draksa",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "द्रोणी": {
    "id": "vocab:droni",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "kind:vessel"
    ]
   },
   "द्वाः": {
@@ -2577,7 +2631,9 @@
   },
   "द्वारम्": {
    "id": "vocab:dvara",
-   "prompts": []
+   "prompts": [
+    "kind:house-part"
+   ]
   },
   "द्विचक्रिका": {
    "id": "vocab:dvicakrika",
@@ -2635,7 +2691,8 @@
    "id": "vocab:dhanyaka",
    "prompts": [
     "kind:food-or-drink",
-    "kind:herb-or-grass"
+    "kind:herb-or-grass",
+    "kind:spice"
    ]
   },
   "धान्यम्": {
@@ -2643,7 +2700,8 @@
    "prompts": [
     "kind:food-or-drink",
     "kind:produce",
-    "kind:wealth-kind"
+    "kind:wealth-kind",
+    "kind:grain"
    ]
   },
   "धिक्": {
@@ -2801,7 +2859,8 @@
    "id": "vocab:nartaki",
    "prompts": [
     "kind:art-or-skill",
-    "kind:trade-or-craft"
+    "kind:trade-or-craft",
+    "syn:actor"
    ]
   },
   "नवः": {
@@ -2844,7 +2903,8 @@
    "id": "vocab:naranga",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "नारिकेलः": {
@@ -2852,7 +2912,9 @@
    "prompts": [
     "kind:food-or-drink",
     "kind:produce",
-    "kind:tree"
+    "kind:tree",
+    "kind:fruit",
+    "kind:fruit-tree"
    ]
   },
   "नारी": {
@@ -2891,7 +2953,8 @@
    "id": "vocab:nimbuka",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "निर्मलः": {
@@ -3086,7 +3149,8 @@
    "prompts": [
     "kind:food-or-drink",
     "kind:produce",
-    "kind:tree"
+    "kind:tree",
+    "kind:fruit"
    ]
   },
   "पन्थाः": {
@@ -3157,7 +3221,8 @@
    "id": "vocab:palandu",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "पशुः": {
@@ -3209,7 +3274,8 @@
   "पात्रम्": {
    "id": "vocab:paatra-vessel",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "kind:vessel"
    ]
   },
   "पादः": {
@@ -3244,7 +3310,8 @@
    "id": "vocab:paniya",
    "prompts": [
     "kind:food-or-drink",
-    "syn:water"
+    "syn:water",
+    "kind:drink"
    ]
   },
   "पायसम्": {
@@ -3259,7 +3326,9 @@
   },
   "पाषाणः": {
    "id": "vocab:pasana",
-   "prompts": []
+   "prompts": [
+    "syn:stone-or-gem"
+   ]
   },
   "पिङ्गलः": {
    "id": "vocab:pingala",
@@ -3312,7 +3381,8 @@
   "पिपीलिका": {
    "id": "vocab:pipilika",
    "prompts": [
-    "kind:reptile-or-insect"
+    "kind:reptile-or-insect",
+    "kind:insect"
    ]
   },
   "पिष्टम्": {
@@ -3324,7 +3394,8 @@
   "पीठम्": {
    "id": "vocab:pitha",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "syn:bed-or-seat"
    ]
   },
   "पीतः": {
@@ -3387,7 +3458,8 @@
    "id": "vocab:puspa",
    "prompts": [
     "kind:flower-or-creeper",
-    "kind:plant-part"
+    "kind:plant-part",
+    "kind:flower"
    ],
    "ids": [
     "vocab:puspa",
@@ -3459,7 +3531,8 @@
   "पेयम्": {
    "id": "vocab:peya",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:drink"
    ]
   },
   "पोतः": {
@@ -3500,7 +3573,9 @@
   },
   "प्रकोष्ठः": {
    "id": "vocab:prakostha",
-   "prompts": []
+   "prompts": [
+    "kind:house-part"
+   ]
   },
   "प्रति": {
    "id": "vocab:prati",
@@ -3604,7 +3679,8 @@
    "prompts": [
     "kind:food-or-drink",
     "kind:plant-part",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ],
    "ids": [
     "vocab:phala",
@@ -3614,7 +3690,8 @@
   "फलरसः": {
    "id": "vocab:phalarasa",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:drink"
    ]
   },
   "फाल्गुनः": {
@@ -3627,14 +3704,16 @@
   "बकः": {
    "id": "vocab:baka",
    "prompts": [
-    "kind:bird"
+    "kind:bird",
+    "kind:water-bird"
    ]
   },
   "बदरम्": {
    "id": "vocab:badara",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "बन्धुः": {
@@ -3737,7 +3816,8 @@
   "बुधवासरः": {
    "id": "vocab:budhavasara",
    "prompts": [
-    "kind:time"
+    "kind:time",
+    "lore:weekday"
    ]
   },
   "बुभुक्षितः": {
@@ -3869,7 +3949,9 @@
   },
   "भित्तिः": {
    "id": "vocab:bhitti",
-   "prompts": []
+   "prompts": [
+    "kind:house-part"
+   ]
   },
   "भिन्नः": {
    "id": "vocab:bhinna",
@@ -3939,7 +4021,8 @@
    "id": "vocab:bhramara",
    "prompts": [
     "kind:reptile-or-insect",
-    "syn:bee"
+    "syn:bee",
+    "kind:insect"
    ]
   },
   "भ्राता": {
@@ -3968,19 +4051,22 @@
   "मक्षिका": {
    "id": "vocab:maksika",
    "prompts": [
-    "kind:reptile-or-insect"
+    "kind:reptile-or-insect",
+    "kind:insect"
    ]
   },
   "मङ्गलवासरः": {
    "id": "vocab:mangalavasara",
    "prompts": [
-    "kind:time"
+    "kind:time",
+    "lore:weekday"
    ]
   },
   "मञ्चः": {
    "id": "vocab:manca",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "syn:bed-or-seat"
    ]
   },
   "मणिबन्धः": {
@@ -4004,13 +4090,15 @@
    "id": "vocab:matsya",
    "prompts": [
     "kind:water-creature-or-plant",
-    "syn:fish-or-frog"
+    "syn:fish-or-frog",
+    "kind:fish"
    ]
   },
   "मधु": {
    "id": "vocab:madhu",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "syn:milk-or-honey"
    ],
    "ids": [
     "vocab:madhu",
@@ -4021,7 +4109,8 @@
    "id": "vocab:madhukara",
    "prompts": [
     "kind:reptile-or-insect",
-    "syn:bee"
+    "syn:bee",
+    "kind:insect"
    ]
   },
   "मधुरः": {
@@ -4101,7 +4190,8 @@
   "मरीचम्": {
    "id": "vocab:marica",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:spice"
    ]
   },
   "मरुत्": {
@@ -4121,7 +4211,8 @@
   "मशकः": {
    "id": "vocab:masaka",
    "prompts": [
-    "kind:reptile-or-insect"
+    "kind:reptile-or-insect",
+    "kind:insect"
    ]
   },
   "मसी": {
@@ -4279,7 +4370,8 @@
    "id": "vocab:masha-bean",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:grain"
    ]
   },
   "मासः": {
@@ -4328,7 +4420,8 @@
    "id": "vocab:mudga",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:grain"
    ]
   },
   "मुनिः": {
@@ -4349,7 +4442,8 @@
    "id": "vocab:mulaka",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "मूलम्": {
@@ -4371,7 +4465,8 @@
   "मृगः": {
    "id": "vocab:mrga",
    "prompts": [
-    "kind:animal"
+    "kind:animal",
+    "kind:deer"
    ]
   },
   "मृत्तिका": {
@@ -4451,7 +4546,8 @@
    "id": "vocab:yava",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:grain"
    ]
   },
   "यवनिका": {
@@ -4519,7 +4615,8 @@
   "योगी": {
    "id": "shabda:yogin-m",
    "prompts": [
-    "kind:priest-or-scholar"
+    "kind:priest-or-scholar",
+    "syn:ascetic"
    ]
   },
   "रक्तः": {
@@ -4544,7 +4641,8 @@
    "id": "vocab:rajata",
    "prompts": [
     "kind:gem-or-metal",
-    "kind:wealth-kind"
+    "kind:wealth-kind",
+    "kind:metal"
    ]
   },
   "रज्जुः": {
@@ -4557,7 +4655,9 @@
    "id": "vocab:ratna",
    "prompts": [
     "kind:gem-or-metal",
-    "kind:wealth-kind"
+    "kind:wealth-kind",
+    "kind:gem",
+    "syn:stone-or-gem"
    ]
   },
   "रथः": {
@@ -4576,13 +4676,15 @@
   "रविवासरः": {
    "id": "vocab:ravivasara",
    "prompts": [
-    "kind:time"
+    "kind:time",
+    "lore:weekday"
    ]
   },
   "रसः": {
    "id": "vocab:rasa",
    "prompts": [
-    "kind:food-or-drink"
+    "kind:food-or-drink",
+    "kind:drink"
    ]
   },
   "राजकुमारः": {
@@ -4720,7 +4822,8 @@
    "id": "vocab:lavanga",
    "prompts": [
     "kind:food-or-drink",
-    "kind:fragrance"
+    "kind:fragrance",
+    "kind:spice"
    ]
   },
   "लवणम्": {
@@ -4733,7 +4836,8 @@
    "id": "vocab:lasuna",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "लिपिकः": {
@@ -4745,7 +4849,8 @@
   "लूता": {
    "id": "vocab:luta",
    "prompts": [
-    "kind:reptile-or-insect"
+    "kind:reptile-or-insect",
+    "kind:insect"
    ]
   },
   "लेखः": {
@@ -4806,7 +4911,8 @@
   "वणिक्": {
    "id": "vocab:vanij",
    "prompts": [
-    "kind:trade-or-craft"
+    "kind:trade-or-craft",
+    "syn:merchant-or-farmer"
    ],
    "ids": [
     "vocab:vanij",
@@ -4911,7 +5017,9 @@
   },
   "वातायनम्": {
    "id": "vocab:vatayana",
-   "prompts": []
+   "prompts": [
+    "kind:house-part"
+   ]
   },
   "वादनम्": {
    "id": "vocab:vadana",
@@ -5140,7 +5248,8 @@
    "id": "vocab:vrntaka",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "वृश्चिकः": {
@@ -5230,7 +5339,8 @@
   "शनिवासरः": {
    "id": "vocab:sanivasara",
    "prompts": [
-    "kind:time"
+    "kind:time",
+    "lore:weekday"
    ]
   },
   "शनैः": {
@@ -5257,7 +5367,8 @@
   "शय्या": {
    "id": "vocab:sayya",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "syn:bed-or-seat"
    ]
   },
   "शरत्": {
@@ -5286,7 +5397,8 @@
   "शलभः": {
    "id": "vocab:salabha",
    "prompts": [
-    "kind:reptile-or-insect"
+    "kind:reptile-or-insect",
+    "kind:insect"
    ]
   },
   "शशकः": {
@@ -5299,7 +5411,8 @@
    "id": "vocab:saka",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:vegetable"
    ]
   },
   "शाखा": {
@@ -5338,7 +5451,8 @@
    "id": "vocab:siksaka",
    "prompts": [
     "kind:priest-or-scholar",
-    "kind:trade-or-craft"
+    "kind:trade-or-craft",
+    "syn:teacher-or-pupil"
    ]
   },
   "शिक्षिका": {
@@ -5353,7 +5467,8 @@
    "prompts": [
     "kind:food-or-drink",
     "kind:produce",
-    "kind:tree"
+    "kind:tree",
+    "kind:vegetable"
    ]
   },
   "शिरः": {
@@ -5374,7 +5489,9 @@
   },
   "शिला": {
    "id": "vocab:sila",
-   "prompts": []
+   "prompts": [
+    "syn:stone-or-gem"
+   ]
   },
   "शिशिरः": {
    "id": "vocab:sisira",
@@ -5436,7 +5553,8 @@
   "शुक्रवासरः": {
    "id": "vocab:sukravasara",
    "prompts": [
-    "kind:time"
+    "kind:time",
+    "lore:weekday"
    ]
   },
   "शुक्लः": {
@@ -5816,7 +5934,8 @@
    "id": "vocab:sarsapa",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:spice"
    ]
   },
   "सह": {
@@ -5881,7 +6000,8 @@
   "सारसः": {
    "id": "vocab:sarasa",
    "prompts": [
-    "kind:bird"
+    "kind:bird",
+    "kind:water-bird"
    ]
   },
   "सिंहः": {
@@ -5981,7 +6101,8 @@
    "id": "vocab:seva",
    "prompts": [
     "kind:food-or-drink",
-    "kind:produce"
+    "kind:produce",
+    "kind:fruit"
    ]
   },
   "सैनिकः": {
@@ -5993,12 +6114,15 @@
   },
   "सोपानम्": {
    "id": "vocab:sopana",
-   "prompts": []
+   "prompts": [
+    "kind:house-part"
+   ]
   },
   "सोमवासरः": {
    "id": "vocab:somavasara",
    "prompts": [
-    "kind:time"
+    "kind:time",
+    "lore:weekday"
    ]
   },
   "सौचिकः": {
@@ -6015,7 +6139,9 @@
   },
   "स्तम्भः": {
    "id": "vocab:stambha",
-   "prompts": []
+   "prompts": [
+    "kind:house-part"
+   ]
   },
   "स्त्री": {
    "id": "vocab:stri",
@@ -6040,13 +6166,15 @@
   "स्थालिका": {
    "id": "vocab:sthalika",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "kind:vessel"
    ]
   },
   "स्थाली": {
    "id": "vocab:sthali",
    "prompts": [
-    "kind:household"
+    "kind:household",
+    "kind:vessel"
    ]
   },
   "स्थिरः": {
@@ -6112,7 +6240,8 @@
    "prompts": [
     "kind:gem-or-metal",
     "kind:wealth-kind",
-    "syn:gold"
+    "syn:gold",
+    "kind:metal"
    ]
   },
   "स्वसा": {
@@ -6160,7 +6289,9 @@
   "हंसः": {
    "id": "vocab:hamsa",
    "prompts": [
-    "kind:bird"
+    "kind:bird",
+    "kind:water-bird",
+    "syn:swan"
    ]
   },
   "हरिः": {
@@ -6177,7 +6308,8 @@
   "हरिणः": {
    "id": "vocab:harina",
    "prompts": [
-    "kind:animal"
+    "kind:animal",
+    "kind:deer"
    ]
   },
   "हरितः": {
@@ -6190,7 +6322,8 @@
    "id": "vocab:haridra",
    "prompts": [
     "kind:food-or-drink",
-    "kind:herb-or-grass"
+    "kind:herb-or-grass",
+    "kind:spice"
    ]
   },
   "हर्षः": {

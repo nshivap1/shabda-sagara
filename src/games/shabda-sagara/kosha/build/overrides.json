@@ -771,6 +771,1314 @@
    "word": "शकुनिः",
    "action": "drop",
    "reason": "Śakuni belongs to the Mahābhārata; a namesake in the Rāmāyaṇa list — verification probe"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "देशान्तरम्",
+   "action": "drop",
+   "reason": "\"another country\", not the name of a kingdom (Vācaspatyam देशभेदे row) (round 5)"
+  },
+  {
+   "prompt": "lore:naraka",
+   "word": "घनवातः",
+   "action": "drop",
+   "reason": "a layer of the Jaina cosmos that envelops the hells, not a hell of the Purāṇas (round 5)"
+  },
+  {
+   "prompt": "lore:naraka",
+   "word": "घनोदधिः",
+   "action": "drop",
+   "reason": "a layer of the Jaina cosmos (a sea of dense water), not a hell of the Purāṇas (round 5)"
+  },
+  {
+   "prompt": "lore:naraka",
+   "word": "तनुवातः",
+   "action": "drop",
+   "reason": "a Jaina hell-layer of rarefied air, not a hell of the Purāṇas (round 5)"
+  },
+  {
+   "prompt": "lore:naraka",
+   "word": "तमप्रभः",
+   "action": "drop",
+   "reason": "a Jaina hell (= तमःप्रभा), not one of the Purāṇas (round 5)"
+  },
+  {
+   "prompt": "lore:naraka",
+   "word": "महातमःप्रभा",
+   "action": "drop",
+   "reason": "a Jaina hell, not one of the Purāṇas (round 5)"
+  },
+  {
+   "prompt": "lore:naraka",
+   "word": "नभःस्थितः",
+   "action": "drop",
+   "reason": "a hell known to lexicographers only (MW \"L.\"); its first sense is \"standing in the sky\" (round 5)"
+  },
+  {
+   "prompt": "lore:king",
+   "word": "चाणूरः",
+   "action": "drop",
+   "reason": "Kaṃsa's wrestler, not a king (round 5)"
+  },
+  {
+   "prompt": "syn:charioteer",
+   "word": "रोमहर्षणः",
+   "action": "drop",
+   "reason": "the bard Romaharṣaṇa, a sūta by birth: a name, not a word for a charioteer (round 5)"
+  },
+  {
+   "prompt": "syn:charioteer",
+   "word": "लोमहर्षणः",
+   "action": "drop",
+   "reason": "the bard Lomaharṣaṇa, a sūta by birth: a name, not a word for a charioteer (round 5)"
+  },
+  {
+   "prompt": "lore:king",
+   "word": "कुवलयापीडः",
+   "action": "drop",
+   "reason": "in the corpus (Harivaṃśa, Viṣṇupurāṇa) the Daitya-elephant of Kaṃsa; the prince is a late Kashmir name (round 5)"
+  },
+  {
+   "prompt": "lore:asura",
+   "word": "वीरसेनः",
+   "action": "drop",
+   "reason": "in the Mahābhārata Nala's father, a king; the Dānava is a late Kathāsaritsāgara name (round 5)"
+  },
+  {
+   "prompt": "kind:grain",
+   "word": "गालोड्यम्",
+   "action": "drop",
+   "reason": "the seed of the lotus, not a grain or a pulse (round 5)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "सरलद्रवः",
+   "action": "drop",
+   "reason": "pine resin (turpentine), not a drink (round 5)"
+  },
+  {
+   "prompt": "syn:strength",
+   "word": "सामवैर्यम्",
+   "action": "nojewel",
+   "reason": "MW marks the sense as doubtful (\"the strength (?) of the Sāman\") (round 5)"
+  },
+  {
+   "prompt": "syn:bed-or-seat",
+   "word": "आसना",
+   "action": "nojewel",
+   "reason": "its first sense is \"stay, abiding\"; a seat only in the Amarakośa row (round 5)"
+  },
+  {
+   "prompt": "kind:fruit",
+   "word": "नैयग्रोधम्",
+   "action": "nojewel",
+   "reason": "first of all an adjective (\"of the banyan\") (round 5)"
+  },
+  {
+   "prompt": "kind:poison",
+   "word": "शौक्लिकेयः",
+   "action": "nojewel",
+   "reason": "MW: \"prob. w.r. for śaulkikeya\" (round 5)"
+  },
+  {
+   "prompt": "syn:son",
+   "word": "पुत्रदारम्",
+   "action": "drop",
+   "reason": "a dvandva, \"son and wife\"; MW's first sense begins with the word son (round 5)"
+  },
+  {
+   "prompt": "lore:aditya-vasu-rudra",
+   "word": "आपः",
+   "action": "drop",
+   "reason": "the Vasu Āpa (आप m.) is spelt like आपः \"the waters\" (plural only, an answer of syn:water): one spelling, two answers that read alike (round 5)"
+  },
+  {
+   "prompt": "syn:actor",
+   "word": "नर्तनम्",
+   "action": "drop",
+   "reason": "MW: \"dancing, acting\", the art and not the actor (the masculine नर्तनः is the dancer) (round 5)"
+  },
+  {
+   "prompt": "syn:hand-or-foot",
+   "word": "चरित्रः",
+   "action": "nojewel",
+   "reason": "MW gives the masculine of caritra \"foot\" as rare (\"rarely m.\"); readers know चरित्रम् as behaviour (round 5)"
+  },
+  {
+   "prompt": "syn:head-or-hair",
+   "word": "वराङ्गः",
+   "action": "drop",
+   "reason": "MW: \"the head\" and \"the female pudenda\" (वराङ्गम् is in sensitive-extra.json); now in curated/sensitive.json and out of every card, syn:elephant too (16 Dec)"
+  },
+  {
+   "prompt": "kind:domestic-animal",
+   "word": "दीर्घरतः",
+   "action": "drop",
+   "reason": "MW: \"long in copulation\", a dog: an erotic kenning (sensitive rule 1); now in curated/sensitive.json and out of every card, syn:dog-or-jackal and kind:animal too (16 Dec)"
+  },
+  {
+   "prompt": "syn:actor",
+   "word": "जायानुजीवी",
+   "action": "drop",
+   "reason": "MW: also \"the husband of a harlot\" (sensitive rule 5); a secondary-sense answer only (round 5)"
+  },
+  {
+   "prompt": "syn:strength",
+   "word": "वर्चस्कः",
+   "action": "drop",
+   "reason": "Amarakośa 2.6.68 lists वर्चस्कम् among the words for excrement (sensitive rule 7) (round 5)"
+  },
+  {
+   "prompt": "syn:strength",
+   "word": "वर्चस्कम्",
+   "action": "drop",
+   "reason": "Amarakośa 2.6.68 lists वर्चस्कम् among the words for excrement (sensitive rule 7) (round 5)"
+  },
+  {
+   "prompt": "lore:yajna",
+   "word": "गर्भाधानम्",
+   "action": "drop",
+   "reason": "the conception rite (sensitive rule 1, a cautious reading for a teenage game; the curator may restore it) (round 5)"
+  },
+  {
+   "prompt": "lore:rakshasa",
+   "word": "भीमरथः",
+   "action": "drop",
+   "reason": "P0-2: the rākṣasa Bhīmaratha is Garuḍa-Purāṇa only; in the Mahābhārata he is a son of Dhṛtarāṣṭra (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "समन्तपञ्चकम्",
+   "action": "drop",
+   "reason": "P0-3: the Kurukṣetra tīrtha of Paraśurāma's five pools, not a kingdom (now on lore:tirtha) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:welfare",
+   "word": "क्षितिजः",
+   "action": "drop",
+   "reason": "P0-4: MW \"earth-son\", the planet Mars (maṅgala) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:welfare",
+   "word": "नवार्चिः",
+   "action": "drop",
+   "reason": "P0-4: a name of the planet Mars (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:milk-or-honey",
+   "word": "मधुधातुः",
+   "action": "drop",
+   "reason": "P0-5: pyrites (\"honey-mineral\"), not honey (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:milk-or-honey",
+   "word": "क्षौद्रधातुः",
+   "action": "drop",
+   "reason": "P0-5: pyrites, not honey (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:milk-or-honey",
+   "word": "ताप्यकम्",
+   "action": "drop",
+   "reason": "P0-5: pyrites, not honey (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:milk-or-honey",
+   "word": "धातुमाक्षिकम्",
+   "action": "drop",
+   "reason": "P0-5: pyrites, not honey (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:milk-or-honey",
+   "word": "पीतमाक्षिकम्",
+   "action": "drop",
+   "reason": "P0-5: pyrites, not honey (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "पायसः",
+   "action": "drop",
+   "reason": "P0-6: turpentine, the resin of the sarala pine (AK 2.6.128-129), not a drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "श्रीवेष्टः",
+   "action": "drop",
+   "reason": "P0-6: turpentine, not a drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "श्रीवासः",
+   "action": "drop",
+   "reason": "P0-6: turpentine, not a drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "वृकधूपः",
+   "action": "drop",
+   "reason": "P0-6: turpentine, not a drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:food-or-drink",
+   "word": "पायसः",
+   "action": "drop",
+   "reason": "P0-6: turpentine (a regression of review-sa-kind), not food or drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:food-or-drink",
+   "word": "श्रीवेष्टः",
+   "action": "drop",
+   "reason": "P0-6: turpentine, not food or drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:food-or-drink",
+   "word": "श्रीवासः",
+   "action": "drop",
+   "reason": "P0-6: turpentine, not food or drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:food-or-drink",
+   "word": "वृकधूपः",
+   "action": "drop",
+   "reason": "P0-6: turpentine, not food or drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:love",
+   "word": "उद्ध्वंसनम्",
+   "action": "drop",
+   "reason": "P0-7: MW \"affection (of the throat)\", a disease (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:fisherman",
+   "word": "भिक्षुसङ्घाटी",
+   "action": "drop",
+   "reason": "P0-8: a mendicant's ragged robe (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:merchant-or-farmer",
+   "word": "सेवनी",
+   "action": "drop",
+   "reason": "P0-9: a needle, a seam, a suture (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:teacher-or-pupil",
+   "word": "सिद्धियोगः",
+   "action": "drop",
+   "reason": "P0-10: use of magic; an auspicious conjunction (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:stone-or-gem",
+   "word": "श्लेष्माश्मरी",
+   "action": "drop",
+   "reason": "P0-11: a urinary calculus (a disease) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:gift",
+   "word": "सधस्थम्",
+   "action": "drop",
+   "reason": "P0-12: MW \"place of meeting, abode\"; no gift sense (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:strength",
+   "word": "शाकम्",
+   "action": "drop",
+   "reason": "P0-13: the neuter is \"vegetable\" (kind:vegetable); \"power\" is the Vedic masculine only (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:strength",
+   "word": "शाकः",
+   "action": "drop",
+   "reason": "P0-13: Vedic only; its main senses are teak and the Śakas (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:asura",
+   "word": "हिरण्यपुरम्",
+   "action": "drop",
+   "reason": "P0-14: a city of the asuras, not an asura (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:metre",
+   "word": "शर्करी",
+   "action": "drop",
+   "reason": "P0-15: a misspelling of शक्वरी (MW: \"wrongly written śarkarī\"); शर्करी is sugar, gravel (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:deer",
+   "word": "शशः",
+   "action": "drop",
+   "reason": "P0-16: a hare, not a deer (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:deer",
+   "word": "गवयः",
+   "action": "drop",
+   "reason": "P0-16: the gayal, not a deer (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:deer",
+   "word": "चमरः",
+   "action": "drop",
+   "reason": "P0-16: the yak, not a deer (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:deer",
+   "word": "शरभः",
+   "action": "drop",
+   "reason": "P0-16: the mythical eight-legged beast, not a deer (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:deer",
+   "word": "रामः",
+   "action": "drop",
+   "reason": "P0-16: AK 2.5.11 lists beast kinds (\"wild animal\" sense of mṛga), not deer (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:deer",
+   "word": "गन्धर्वः",
+   "action": "drop",
+   "reason": "P0-16: AK 2.5.11 beast kinds, not a deer (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:deer",
+   "word": "कमलः",
+   "action": "drop",
+   "reason": "P0-16: AK 2.5.11 beast kinds, not a deer (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:deer",
+   "word": "विशालः",
+   "action": "drop",
+   "reason": "P0-16: AK 2.5.11 beast kinds, not a deer (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:vessel",
+   "word": "कृत्तिः",
+   "action": "drop",
+   "reason": "P0-17: a misparse of AK 2.9.33 (\"kutū is an oil flask of leather\"); कृत्ति is \"hide\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:king",
+   "word": "दत्तः",
+   "action": "drop",
+   "reason": "P1-3: MW has only a short form of names in -datta, no king (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:king",
+   "word": "कोलाहलः",
+   "action": "drop",
+   "reason": "P1-3: in the Mahābhārata (1.57) Kolāhala is a mountain (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:king",
+   "word": "माणिभद्रः",
+   "action": "drop",
+   "reason": "P1-3: a Yakṣa prince, not a king of legend (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:king",
+   "word": "अकम्पनः",
+   "action": "drop",
+   "reason": "P1-3: in the Rāmāyaṇa a rākṣasa (now on lore:rakshasa) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:king",
+   "word": "विपुलः",
+   "action": "drop",
+   "reason": "P1-3: main sense \"large\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:epic-city",
+   "word": "गङ्गाद्वारम्",
+   "action": "drop",
+   "reason": "P1-11: a tīrtha, not a city (an easy answer of lore:tirtha) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "रोमकपत्तनम्",
+   "action": "drop",
+   "reason": "P1-19: Rome, not a janapada (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "श्रीरङ्गपत्तनम्",
+   "action": "drop",
+   "reason": "P1-19: a later town, not a janapada (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "चीनः",
+   "action": "drop",
+   "reason": "P1-19: a foreign people, not a kingdom of ancient India (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "यवनः",
+   "action": "drop",
+   "reason": "P1-19: a foreign people, not a kingdom of ancient India (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "शकः",
+   "action": "drop",
+   "reason": "P1-19: a foreign people, not a kingdom of ancient India (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "हूणः",
+   "action": "drop",
+   "reason": "P1-19: a foreign people, not a kingdom of ancient India (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "तुषारः",
+   "action": "drop",
+   "reason": "P1-19: a foreign people, not a kingdom of ancient India (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "तुखारः",
+   "action": "drop",
+   "reason": "P1-19: a foreign people, not a kingdom of ancient India (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "तर्जिकः",
+   "action": "drop",
+   "reason": "P1-19: a foreign people, not a kingdom of ancient India (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "कौशाम्बी",
+   "action": "drop",
+   "reason": "P1-19: a city, not a kingdom (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "तक्षशिला",
+   "action": "drop",
+   "reason": "P1-19: a city, not a kingdom (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "नागपुरम्",
+   "action": "drop",
+   "reason": "P1-19: a city, not a kingdom (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "त्रिपुरी",
+   "action": "drop",
+   "reason": "P1-19: a city, not a kingdom (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "अहिच्छत्रः",
+   "action": "drop",
+   "reason": "P1-19: a city, not a kingdom (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "आर्यावर्तः",
+   "action": "drop",
+   "reason": "P1-19: a region, not a kingdom (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "ब्रह्मावर्तः",
+   "action": "drop",
+   "reason": "P1-19: a region, not a kingdom (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "मध्यदेशः",
+   "action": "drop",
+   "reason": "P1-19: a region, not a kingdom (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "अश्वत्थः",
+   "action": "drop",
+   "reason": "P1-19: the fig tree; the people sense is VarBṛS, not the Mahābhārata the reference claimed (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "द्रोणी",
+   "action": "drop",
+   "reason": "P1-19: a bucket (kind:vessel); the country sense is lexicographers' only (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "वडबामुखः",
+   "action": "drop",
+   "reason": "P1-19: in the Rāmāyaṇa the submarine fire (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "ऊमम्",
+   "action": "drop",
+   "reason": "P1-19: a grammarians' example town (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:janapada",
+   "word": "अम्बष्ठः",
+   "action": "drop",
+   "reason": "P2-10: a country first, but also a Manu caste name (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:asura",
+   "word": "चतुर्वक्त्रः",
+   "action": "drop",
+   "reason": "P1-20: MW's first sense is Brahmā (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:asura",
+   "word": "पञ्चनदः",
+   "action": "drop",
+   "reason": "P1-20: the Punjab; in the Mahābhārata a prince of it (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:asura",
+   "word": "सत्यजित्",
+   "action": "drop",
+   "reason": "P1-20: in the Mahābhārata Drupada's brother (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:asura",
+   "word": "महापार्श्वः",
+   "action": "drop",
+   "reason": "P1-20: a rākṣasa of the Rāmāyaṇa (now on lore:rakshasa) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:asura",
+   "word": "विद्युन्माली",
+   "action": "drop",
+   "reason": "P1-20: a rākṣasa of the Rāmāyaṇa (also on lore:rakshasa) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:goddess",
+   "word": "एका",
+   "action": "drop",
+   "reason": "P1-21: main sense \"one\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:goddess",
+   "word": "शुद्धिः",
+   "action": "drop",
+   "reason": "P1-21: main sense \"purity\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:goddess",
+   "word": "चर्चा",
+   "action": "drop",
+   "reason": "P1-21: main sense \"discussion\" (the goddess sense is L.) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:goddess",
+   "word": "गीः",
+   "action": "drop",
+   "reason": "P1-21: \"speech, voice\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:face",
+   "word": "वन्दनम्",
+   "action": "drop",
+   "reason": "P1-23: main sense worship (\"= vadana, L.\" is the 6th sense) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:hand-or-foot",
+   "word": "चरित्रम्",
+   "action": "drop",
+   "reason": "P1-24: main sense conduct; \"foot\" only in the Ṛgveda (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:hand-or-foot",
+   "word": "चरित्रः",
+   "action": "drop",
+   "reason": "P1-24: main sense conduct; \"foot\" only in the Ṛgveda (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:son",
+   "word": "द्वितीयः",
+   "action": "drop",
+   "reason": "P1-25: \"second\"; \"son\" is lexicographers' only (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:praise",
+   "word": "नवः",
+   "action": "drop",
+   "reason": "P1-26: \"new\"; \"praise\" is lexicographers' only (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:welfare",
+   "word": "रिष्टम्",
+   "action": "drop",
+   "reason": "P1-27: MW \"injured, failed\" (the opposite sense) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:welfare",
+   "word": "सुधा",
+   "action": "drop",
+   "reason": "P1-27: nectar (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:strength",
+   "word": "अभिसारः",
+   "action": "drop",
+   "reason": "P1-28: an attack; also a lovers' rendezvous (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:strength",
+   "word": "सामवैर्यम्",
+   "action": "drop",
+   "reason": "P1-28: MW \"strength (?) of the Sāman\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:marriage",
+   "word": "वटाश्वत्थविवाहः",
+   "action": "drop",
+   "reason": "P1-29: the ritual marriage of two trees (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:marriage",
+   "word": "परिवेदनम्",
+   "action": "drop",
+   "reason": "P1-29: a younger brother marrying before the elder (an offence) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:birth",
+   "word": "रोपणम्",
+   "action": "drop",
+   "reason": "P1-30: planting (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:birth",
+   "word": "रूढिः",
+   "action": "drop",
+   "reason": "P1-30: convention (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:birth",
+   "word": "आत्मजन्मा",
+   "action": "drop",
+   "reason": "P1-30: masculine, \"a son\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:white",
+   "word": "कर्कः",
+   "action": "drop",
+   "reason": "P1-31: main sense crab (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:white",
+   "word": "श्वेतेक्षुः",
+   "action": "drop",
+   "reason": "P1-31: the name of a plant (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:white",
+   "word": "श्वेतखदिरः",
+   "action": "drop",
+   "reason": "P1-31: the name of a plant (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:gift",
+   "word": "रत्नः",
+   "action": "drop",
+   "reason": "P1-32: a jewel (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:gift",
+   "word": "रत्नम्",
+   "action": "drop",
+   "reason": "P1-32: a jewel (an easy answer of syn:stone-or-gem) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:milk-or-honey",
+   "word": "पुंसवनम्",
+   "action": "drop",
+   "reason": "P1-33: the saṃskāra (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:milk-or-honey",
+   "word": "पित्र्यम्",
+   "action": "drop",
+   "reason": "P1-33: main sense paternal (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:food",
+   "word": "भक्तः",
+   "action": "drop",
+   "reason": "P1-34: the masculine is a devotee; food is the neuter (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:leaf-or-flower",
+   "word": "पुष्पसौरभा",
+   "action": "drop",
+   "reason": "P1-35: a plant species (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:leaf-or-flower",
+   "word": "कुसुमः",
+   "action": "drop",
+   "reason": "P1-35: the masculine of the easy कुसुमम् (a gender slip would score as a jewel) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:head-or-hair",
+   "word": "पशुशीर्षम्",
+   "action": "drop",
+   "reason": "P1-36: \"an animal's head\", not a word for the head (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:fish",
+   "word": "सङ्कोचः",
+   "action": "drop",
+   "reason": "P1-37: \"contraction\"; fish is lexicographers' only (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:fish",
+   "word": "चेटः",
+   "action": "drop",
+   "reason": "P1-37: \"servant\"; fish is lexicographers' only (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:grain",
+   "word": "दीपकः",
+   "action": "drop",
+   "reason": "P1-38: main sense lamp (AK 3.3 nānārtha) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:fruit",
+   "word": "उद्वेगम्",
+   "action": "drop",
+   "reason": "P1-39: anxiety (nānārtha) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:fruit",
+   "word": "मातुलपुत्रकः",
+   "action": "drop",
+   "reason": "P1-39: a cousin (nānārtha) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:fruit",
+   "word": "व्युष्टिः",
+   "action": "drop",
+   "reason": "P1-39: \"result\" (nānārtha) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:vegetable",
+   "word": "शुष्कपत्त्रम्",
+   "action": "drop",
+   "reason": "P1-40: a dry leaf (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:poison",
+   "word": "नमस्कारः",
+   "action": "drop",
+   "reason": "P1-41: a salutation (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:poison",
+   "word": "कुष्ठम्",
+   "action": "drop",
+   "reason": "P1-41: costus; also leprosy (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:poison",
+   "word": "हालहलम्",
+   "action": "nojewel",
+   "reason": "P1-41: a spelling variant of the easy हालाहलम् (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "किण्वम्",
+   "action": "drop",
+   "reason": "P1-42: the ferment for brewing (AK 2.10.42), not a drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "नग्नहूः",
+   "action": "drop",
+   "reason": "P1-42: the ferment for brewing (AK 2.10.42), not a drink (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "हालः",
+   "action": "drop",
+   "reason": "P1-42: हाला f. is liquor; हालः m. is not (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:grass",
+   "word": "मिसी",
+   "action": "drop",
+   "reason": "P1-43: spikenard (= जटामांसी), a herb (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:domestic-animal",
+   "word": "गोकर्णः",
+   "action": "drop",
+   "reason": "P1-44: an antelope (also on kind:deer) (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:domestic-animal",
+   "word": "गोपुच्छः",
+   "action": "drop",
+   "reason": "P1-44: MW \"a sort of monkey\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:bed-or-seat",
+   "word": "स्थितिः",
+   "action": "drop",
+   "reason": "P1-45: \"state\"; AK 3.2.21 \"sitting\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:hunter",
+   "word": "अन्ध्रः",
+   "action": "drop",
+   "reason": "P1-48: a Manu mixed-caste term in exactly the hunter sense; the people stays on lore:janapada (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:charioteer",
+   "word": "क्षत्ता",
+   "action": "drop",
+   "reason": "P1-49: main senses carver, door-keeper, Vidura; also a Manu caste name (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:goat-or-sheep",
+   "word": "उरणकः",
+   "action": "nojewel",
+   "reason": "P2-2: a mechanical -क derivative of an easy member (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:stone-or-gem",
+   "word": "उपलकः",
+   "action": "nojewel",
+   "reason": "P2-2: a mechanical -क derivative of an easy member (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:teacher-or-pupil",
+   "word": "शिष्यकः",
+   "action": "nojewel",
+   "reason": "P2-2: a mechanical -क derivative of an easy member (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:hunter",
+   "word": "व्याधकः",
+   "action": "nojewel",
+   "reason": "P2-2: a mechanical -क derivative of an easy member (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:merchant-or-farmer",
+   "word": "वाणिजिकः",
+   "action": "nojewel",
+   "reason": "P2-2: a mechanical derivative of an easy member (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:gift",
+   "word": "प्राभृतकम्",
+   "action": "nojewel",
+   "reason": "P2-2: a mechanical -क derivative of an easy member (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:cloth",
+   "word": "वस्त्रकम्",
+   "action": "nojewel",
+   "reason": "P2-2: a mechanical -क derivative of an easy member (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:beauty",
+   "word": "सुरूपता",
+   "action": "nojewel",
+   "reason": "P2-2: a mechanical -ता derivative (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:shame",
+   "word": "सलज्जत्वम्",
+   "action": "nojewel",
+   "reason": "P2-2: a mechanical -त्व derivative (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:cowherd",
+   "word": "पशुरक्षिः",
+   "action": "nojewel",
+   "reason": "P2-2: the same word as the jewel पशुरक्षी (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:white",
+   "word": "सितप्रभम्",
+   "action": "nojewel",
+   "reason": "P2-2: an adjective (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:weekday",
+   "word": "शनैश्चरवारः",
+   "action": "nojewel",
+   "reason": "P2-2: a variant of an easy member (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:vidya",
+   "word": "नाट्यशास्त्रम्",
+   "action": "nojewel",
+   "reason": "P2-3: also a member of lore:kavya (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:raga",
+   "word": "पठसमञ्जरी",
+   "action": "nojewel",
+   "reason": "P2-5: attested but looks corrupt (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:raga",
+   "word": "भाषा",
+   "action": "drop",
+   "reason": "P2-5: main sense \"speech, language\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:raga",
+   "word": "स्फोटकः",
+   "action": "drop",
+   "reason": "P2-5: main sense a boil (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:metre",
+   "word": "फुल्लदाम",
+   "action": "nojewel",
+   "reason": "P2-6: Chandomañjarī-obscure; a fairer jewel exists (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:face-part",
+   "word": "लपनम्",
+   "action": "nojewel",
+   "reason": "P2-7: \"the face\", not a part of it (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "सुरामण्डः",
+   "action": "nojewel",
+   "reason": "P2-11: liquor as the jewel of \"a drink\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:drink",
+   "word": "मध्वासवः",
+   "action": "nojewel",
+   "reason": "P2-11: liquor as the jewel of \"a drink\" (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:spice",
+   "word": "चपला",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (also \"whore, L.\") (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:spice",
+   "word": "बहुला",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:spice",
+   "word": "पीता",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:insect",
+   "word": "क्षुद्रा",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (also \"harlot, L.\") (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:grass",
+   "word": "गोलोमी",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (also \"harlot\") (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:dawn",
+   "word": "वसातिः",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:beauty",
+   "word": "वनः",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:beauty",
+   "word": "कमा",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:speech",
+   "word": "वारिः",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:speech",
+   "word": "मन्त्रः",
+   "action": "drop",
+   "reason": "P2-13: a sacred formula, not speech (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:poison",
+   "word": "घोरम्",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:poison",
+   "word": "गदम्",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:poison",
+   "word": "विस्फुलिङ्गः",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:gift",
+   "word": "इज्या",
+   "action": "drop",
+   "reason": "P2-13: a sacrifice (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:gift",
+   "word": "लञ्चा",
+   "action": "drop",
+   "reason": "P2-13: a bribe (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:hand-or-foot",
+   "word": "बलिः",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:hand-or-foot",
+   "word": "चलनः",
+   "action": "drop",
+   "reason": "P2-13: lexicographers' homonym (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:face",
+   "word": "वदनेन्दुः",
+   "action": "nojewel",
+   "reason": "P2-25: a metaphor (\"moon-face\") (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:metal",
+   "word": "विटमाक्षिकः",
+   "action": "drop",
+   "reason": "P2-26: a pyrites name, not a metal (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:metal",
+   "word": "तारविमला",
+   "action": "drop",
+   "reason": "P2-26: a pyrites name, not a metal (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:yajna",
+   "word": "गोमेधः",
+   "action": "drop",
+   "reason": "P2-9: textually real but contentious for an Indian teen audience (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "kind:poison",
+   "word": "हलाहलम्",
+   "action": "nojewel",
+   "reason": "P1-41: a spelling variant of the easy हालाहलम् (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "syn:head-or-hair",
+   "word": "शिरोधाम",
+   "action": "drop",
+   "reason": "MW \"the head (of a bed)\", not the head (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:raga",
+   "word": "गुडकरी",
+   "action": "nojewel",
+   "reason": "MW: a spelling of gurjarī (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "*",
+   "word": "आसना",
+   "action": "nojewel",
+   "reason": "P1-52: its first sense is \"stay, abiding\" (a seat only in the Amarakośa row); no jewel on any card or filter card (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:river",
+   "word": "वेत्रावती",
+   "action": "nojewel",
+   "reason": "P1-52: a spelling variant of the member वेत्रवती (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:graha",
+   "word": "तमः",
+   "action": "drop",
+   "reason": "P2-1: the row carries the stem तम (it is तमस्); Rāhu keeps his own names (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:tithi",
+   "word": "सूर्येन्दुसङ्गमः",
+   "action": "drop",
+   "reason": "an Amarakośa kenning of the new-moon day and the jewel of kind:time; the tithi card keeps the day's own names (round 6, review-sa-v3)"
+  },
+  {
+   "prompt": "lore:mahabharata-character",
+   "word": "हिरण्यपुरम्",
+   "action": "drop",
+   "reason": "P0-new-1: MW \"N. of an Asura town\", a place (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "lore:mahabharata-character",
+   "word": "पञ्चनदः",
+   "action": "drop",
+   "reason": "P0-new-1: the Pañjāb, a place (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "lore:mahabharata-character",
+   "word": "सिन्धुः",
+   "action": "drop",
+   "reason": "P0-new-1: a river, a place (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "lore:mahabharata-character",
+   "word": "उत्पलावती",
+   "action": "drop",
+   "reason": "P0-new-1: MW \"N. of a river\" (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "lore:mahabharata-character",
+   "word": "शैवलः",
+   "action": "drop",
+   "reason": "P0-new-1 sweep: DCS \"name of a mountain\"; MW first \"duck-weed\" (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "lore:ramayana-character",
+   "word": "सिन्धुः",
+   "action": "drop",
+   "reason": "P0-new-1: a river, a place (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "lore:ramayana-character",
+   "word": "शैवलः",
+   "action": "drop",
+   "reason": "P0-new-1 sweep: DCS \"name of a mountain\"; MW first \"duck-weed\" (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "syn:bee",
+   "word": "मधूकम्",
+   "action": "drop",
+   "reason": "P1-5: the neuter is the Bassia blossom (MW); the bee is the masculine मधूकः (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:insect",
+   "word": "मधूकम्",
+   "action": "drop",
+   "reason": "P1-5: the neuter is the Bassia blossom (MW) (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:reptile-or-insect",
+   "word": "मधूकम्",
+   "action": "drop",
+   "reason": "P1-5: the neuter is the Bassia blossom (MW) (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "lore:purana",
+   "word": "श्रीमद्भागवतम्",
+   "action": "nojewel",
+   "reason": "P1-4: the honorific form of the easy भागवतम् (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "lore:weekday",
+   "word": "बृहस्पतिवारः",
+   "action": "nojewel",
+   "reason": "P2-1: a variant of the easy गुरुवासरः (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "syn:beauty",
+   "word": "वामता",
+   "action": "nojewel",
+   "reason": "P2-2: \"loveliness\" is Wilson only; the attested sense is contrariety (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "syn:dust-or-mud",
+   "word": "चिखल्लः",
+   "action": "nojewel",
+   "reason": "P2-3: a Prakrit word (MW) (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:grain",
+   "word": "कङ्गुनी",
+   "action": "nojewel",
+   "reason": "P2-4: MW's first sense is a shrub (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "syn:insult",
+   "word": "अनपेक्षा",
+   "action": "nojewel",
+   "reason": "P2-5: \"disregard, carelessness\", weak for insult (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:metal",
+   "word": "उदुम्बरम्",
+   "action": "drop",
+   "reason": "P2-9: copper only as an Amarakośa nānārtha (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:metal",
+   "word": "भूरिः",
+   "action": "drop",
+   "reason": "P2-9: gold only as an Amarakośa nānārtha (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:metal",
+   "word": "शस्त्रम्",
+   "action": "drop",
+   "reason": "P2-9: iron only as an Amarakośa nānārtha (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:spice",
+   "word": "वैदेही",
+   "action": "drop",
+   "reason": "P2-9: a spice only as an Amarakośa nānārtha; first of all Sītā (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:household",
+   "word": "आसना",
+   "action": "drop",
+   "reason": "P2-10: AK 3.2.21 \"sitting, abiding\", as स्थितिः (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:disease",
+   "word": "क्षुद्रः",
+   "action": "drop",
+   "reason": "P2-11: first sense \"small\" (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:building",
+   "word": "सीमा",
+   "action": "drop",
+   "reason": "P2-15: a boundary, not a built place (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "kind:building",
+   "word": "स्थलम्",
+   "action": "drop",
+   "reason": "P2-15: dry land, not a built place (round 7, review-sa-v3-verify)"
+  },
+  {
+   "prompt": "lore:epic-place",
+   "word": "अम्बष्ठः",
+   "action": "drop",
+   "reason": "P2-19: also a Manu caste name (as on lore:janapada) (round 7, review-sa-v3-verify)"
   }
  ]
 }

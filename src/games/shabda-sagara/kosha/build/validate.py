@@ -28,7 +28,8 @@ for nme in ('refs', 'glosses'):
     if len(set(pack[nme])) != len(pack[nme]): E(nme + ' duplicates')
 ids = set(); nW, nR, nG = len(pack['words']), len(pack['refs']), len(pack['glosses']); kinds = {}
 for p in cat:
-    if set(p) - {'label'} != {'id', 'kind', 'title', 'chip', 'gloss', 'daily', 'members', 'jewels'}: E(f"{p.get('id')} keys"); continue
+    if set(p) - {'label', 'group'} != {'id', 'kind', 'title', 'chip', 'gloss', 'daily', 'members', 'jewels'}: E(f"{p.get('id')} keys"); continue
+    if 'group' in p and not (isinstance(p['group'], str) and re.match(r'^[a-z0-9:-]+$', p['group'])): E(f"{p['id']} group")      # round 6: the card's near-duplicate family (its own id when it has none)
     if 'label' in p and not (isinstance(p['label'], str) and 1 <= len(p['label'].split()) <= 3): E(f"{p['id']} label")
     pid = p['id']
     if pid in ids: E(f'{pid} duplicate id')

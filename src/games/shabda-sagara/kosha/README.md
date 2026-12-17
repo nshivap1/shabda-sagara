@@ -117,6 +117,9 @@ python3 -I build/03b_wordlist.py                        #                       
 node --import tsx src/games/shabda-sagara/kosha/build/04_aksharas.mts        # platform akṣaras -> tmp/aksharas.json
 python3 -I build/05_catalog.py                          # pack.json, catalog.json, build/lore/evidence.json
 python3 -I build/validate.py && node --import tsx src/games/shabda-sagara/kosha/build/gates.mts
+python3 -I build/05b_filters.py                         # filters.json, FILTERS.md, build/filters.lock.json (filter cards; ~1 s)
+node --import tsx src/games/shabda-sagara/kosha/build/gates_filters.mts      # the filter cards' gates
+node --import tsx src/games/shabda-sagara/kosha/build/sim_daily.mts          # the daily plan over 730 days and the star bots
 python3 -I build/06_docs.py                             # REVIEW.md and /home/claude/notes/prompt-catalog.md
 ```
 

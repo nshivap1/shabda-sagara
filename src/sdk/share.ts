@@ -35,20 +35,57 @@ export function shareText(manifest: Pick<GameManifest, 'title' | 'id' | 'firstDa
   return lines.join('\n');
 }
 
-/** Uses the Web Share API when present, else clipboard. Resolves to how it was delivered. */
+/**
+ * Uses the Web Share API when present, else the clipboard. A share sheet the person cancels resolves to "failed" and
+ * copies nothing; a share sheet the page is not allowed to open (a sandboxed frame such as a claude.ai artifact, where
+ * `navigator.share` exists but always throws NotAllowedError) falls through to the clipboard.
+ */
 export async function share(text: string): Promise<'shared' | 'copied' | 'failed'> {
   try {
     const nav = globalThis.navigator as Navigator | undefined;
     if (nav && typeof nav.share === 'function') {
-      await nav.share({ text });
-      return 'shared';
+      try {
+        await nav.share({ text });
+        return 'shared';
+      } catch (e) {
+        if ((e as { name?: unknown } | null)?.name === 'AbortError') return 'failed';
+        /* refused or broken: try the clipboard */
+      }
     }
-    if (nav?.clipboard) {
-      await nav.clipboard.writeText(text);
-      return 'copied';
+    if (nav?.clipboard && typeof nav.clipboard.writeText === 'function') {
+      try {
+        await nav.clipboard.writeText(text);
+        return 'copied';
+      } catch {
+        /* refused (a frame's permissions policy): try the copy command */
+      }
     }
+    if (copyCommand(text)) return 'copied';
   } catch {
-    /* user cancelled or permission denied */
+    /* anything else */
   }
   return 'failed';
+}
+
+/** The older copy command on a hidden text box (works in frames where the Clipboard API is refused). */
+function copyCommand(text: string): boolean {
+  const doc = (globalThis as { document?: Document }).document;
+  if (!doc?.body || typeof doc.execCommand !== 'function') return false;
+  const box = doc.createElement('textarea');
+  box.value = text;
+  box.setAttribute('readonly', '');
+  box.setAttribute('aria-hidden', 'true');
+  box.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;';
+  const before = doc.activeElement as HTMLElement | null;
+  doc.body.appendChild(box);
+  try {
+    box.select();
+    box.setSelectionRange(0, text.length);
+    return doc.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    box.remove();
+    before?.focus?.();
+  }
 }

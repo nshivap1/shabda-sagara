@@ -169,10 +169,12 @@
 
 /* ── play: depth and the seven marks ── */
 .g-shabda-sagara .g-shabda-sagara__top { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 36px; color: var(--g-on-sea); }
-.g-shabda-sagara .g-shabda-sagara__depth { min-width: 0; display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; column-gap: 5px; white-space: nowrap; line-height: 1.15; }
+.g-shabda-sagara .g-shabda-sagara__depth { min-width: 0; display: block; white-space: nowrap; line-height: 1.15; }
+.g-shabda-sagara .g-shabda-sagara__depth-line { display: block; }
+.g-shabda-sagara .g-shabda-sagara__depth > .g-shabda-sagara__zone { display: block; }
 .g-shabda-sagara .g-shabda-sagara__depth-n { font-size: var(--fs-md); font-weight: 800; font-variant-numeric: tabular-nums; }
 .g-shabda-sagara .g-shabda-sagara__depth-u { font-size: var(--fs-xs); font-weight: 700; color: var(--g-on-sea-2); }
-.g-shabda-sagara .g-shabda-sagara__zone { grid-column: 1 / -1; font-size: var(--fs-sm); font-weight: 800; line-height: 1.3; color: var(--g-gold); }
+.g-shabda-sagara .g-shabda-sagara__zone { font-size: var(--fs-sm); font-weight: 800; line-height: 1.3; color: var(--g-gold); }
 .g-shabda-sagara .g-shabda-sagara__slots { flex: none; display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
 .g-shabda-sagara .g-shabda-sagara__slot { width: 20px; height: 20px; display: grid; place-items: center; border-radius: var(--r-pill); background: color-mix(in srgb, var(--g-on-sea) 18%, transparent); font-size: 12px; line-height: 1; }
 .g-shabda-sagara .g-shabda-sagara__slot.is-now { box-shadow: inset 0 0 0 2px var(--g-gold); }
@@ -318,7 +320,7 @@
 .g-shabda-sagara .g-shabda-sagara__sample-words { min-width: 0; overflow-wrap: anywhere; }
 /* the bar stays at the bottom of the log on a backing of its own, so the rows do not show through it */
 .g-shabda-sagara .g-shabda-sagara__rows { padding-bottom: var(--s-2); }
-.g-shabda-sagara .g-shabda-sagara__finish { position: sticky; bottom: 0; flex: none; display: grid; grid-template-columns: 1fr 1.5fr; gap: var(--s-2); margin: auto calc(-1 * var(--s-3)) calc(-1 * var(--s-3) - var(--safe-bottom)); padding: var(--s-4) var(--s-3) calc(var(--s-3) + var(--safe-bottom)); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--g-abyss) 92%, transparent) var(--s-4)); }
+.g-shabda-sagara .g-shabda-sagara__finish { position: sticky; bottom: 0; flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); margin: auto calc(-1 * var(--s-3)) calc(-1 * var(--s-3) - var(--safe-bottom)); padding: var(--s-4) var(--s-3) calc(var(--s-3) + var(--safe-bottom)); background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--g-abyss) 92%, transparent) var(--s-4)); }
 
 @keyframes g-shabda-sagara-wave { from { transform: translateX(0); } to { transform: translateX(-40px); } }
 @keyframes g-shabda-sagara-swell { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
@@ -340,6 +342,17 @@
 @keyframes g-shabda-sagara-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes g-shabda-sagara-sink { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
 @keyframes g-shabda-sagara-arrive { 0% { transform: translateY(-72px); opacity: 0; } 70% { transform: translateY(5px); opacity: 1; } 100% { transform: none; opacity: 1; } }
+
+/* the dive log's two buttons stay on one line each ("Copy result" wrapped on every phone) */
+.g-shabda-sagara .g-shabda-sagara__finish .sk-btn { padding-inline: 12px; white-space: nowrap; }
+
+/* ── the result card for copying by hand (only when the clipboard refused) ── */
+.g-shabda-sagara .g-shabda-sagara__copy { position: fixed; inset: 0; z-index: 20; display: flex; align-items: flex-end; justify-content: center; padding: var(--s-3) var(--s-3) calc(var(--s-3) + var(--safe-bottom)); background: rgb(0 0 0 / 0.55); }
+.g-shabda-sagara .g-shabda-sagara__copy-box { width: min(100%, 440px); display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-3); border-radius: var(--r-lg); background: var(--surface); color: var(--ink); box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 30%, transparent); }
+.g-shabda-sagara .g-shabda-sagara__copy-h { margin: 0; font-size: var(--fs-md); font-weight: 800; }
+.g-shabda-sagara .g-shabda-sagara__copy-note { margin: 0; font-size: var(--fs-sm); color: var(--ink-3); }
+.g-shabda-sagara .g-shabda-sagara__copy-btns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-2); }
+.g-shabda-sagara .g-shabda-sagara__copy-text { width: 100%; resize: none; padding: var(--s-2); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--paper); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
 
 /* ── paused: the shell's help or leave sheet is up ── */
 .g-shabda-sagara.is-paused *, .g-shabda-sagara.is-paused *::before, .g-shabda-sagara.is-paused *::after { animation-play-state: paused !important; }
@@ -381,6 +394,19 @@
   .g-shabda-sagara .g-shabda-sagara__reveal { padding: var(--s-3); gap: 4px; }
   .g-shabda-sagara .g-shabda-sagara__reveal > .g-shabda-sagara__reveal-medal { width: 60px; height: 60px; }
   .g-shabda-sagara .g-shabda-sagara__legend .g-shabda-sagara__medal { width: 30px; height: 30px; }
+}
+
+/* ── short phones held upright (iPhone SE in Safari ≈ 375 × 548, 320 × 568): the card kept its two-line title under
+   the 💡/⏭ bar. Lower keys and no world name in the top line (the gauge beside the card names it) give it ≈ 47 px. ── */
+@media (orientation: portrait) and (max-height: 620px) {
+  .g-shabda-sagara .sk-kbd { padding: 4px; }
+  .g-shabda-sagara .sk-kbd .sk-key { height: 38px; }
+  .g-shabda-sagara .g-shabda-sagara__depth > .g-shabda-sagara__zone { display: none; }
+  .g-shabda-sagara .g-shabda-sagara__top { min-height: 28px; }
+}
+/* very narrow screens: the unit gives way before the number runs under the seven marks */
+@media (max-width: 330px) {
+  .g-shabda-sagara .g-shabda-sagara__depth-u { display: none; }
 }
 
 /* ── phones held sideways (640 × 360, 844 × 390): two columns. Play: the card, status and entry on the left, the

@@ -85,6 +85,12 @@
       "in_pack": false
     },
     {
+      "sa": "अरजाः",
+      "reason": "menstruation",
+      "evidence": "MW \"not having the monthly courses\", a young girl; review-sa-v3 P1-47",
+      "in_pack": true
+    },
+    {
       "sa": "अवकीर्णी",
       "reason": "sexual",
       "evidence": "MW \"who has violated his vow of chastity\"",
@@ -524,9 +530,21 @@
       "in_pack": true
     },
     {
+      "sa": "जायाजीवः",
+      "reason": "brothel",
+      "evidence": "MW \"earning a living by his wife\", cf. Mn. 8.362; review-sa-v3 P1-46",
+      "in_pack": true
+    },
+    {
       "sa": "डक्कारी",
       "reason": "caste",
       "evidence": "MW \"the Cāṇḍāla lute\"",
+      "in_pack": true
+    },
+    {
+      "sa": "तीवरः",
+      "reason": "caste",
+      "evidence": "MW \"a hunter (offspring of a Rājaputrī by a Kṣatriya)\", a mixed-caste term; review-sa-v3 P1-48",
       "in_pack": true
     },
     {
@@ -539,6 +557,12 @@
       "sa": "दिवाकीर्तिः",
       "reason": "caste",
       "evidence": "MW \"a Caṇḍāla; a barber\"",
+      "in_pack": true
+    },
+    {
+      "sa": "दीर्घरतः",
+      "reason": "sexual",
+      "evidence": "MW \"a dog\" (lit. \"long in copulation\"): an erotic kenning; data round 5 sensitive-sense sweep (data-round5.md), in syn:dog-or-jackal and kind:animal",
       "in_pack": true
     },
     {
@@ -558,6 +582,12 @@
       "reason": "\"having no prepuce\", a historical slur",
       "evidence": "review-sa-verify.md item 5",
       "in_pack": false
+    },
+    {
+      "sa": "धर्षकः",
+      "reason": "sexual",
+      "evidence": "MW \"seducer, adulterer\" before \"actor (L.)\"; review-sa-v3 P1-46",
+      "in_pack": true
     },
     {
       "sa": "नागपदः",
@@ -938,6 +968,12 @@
       "sa": "लञ्जा",
       "reason": "slur",
       "evidence": "not in MW; Telugu/Kannada lanja = slur for a prostitute; review-sa-syn P0-5",
+      "in_pack": true
+    },
+    {
+      "sa": "वराङ्गः",
+      "reason": "sexual",
+      "evidence": "MW also \"pudenda\" (its neuter is in sensitive-extra.json); data round 5 sensitive-sense sweep (data-round5.md), in syn:elephant",
       "in_pack": true
     },
     {

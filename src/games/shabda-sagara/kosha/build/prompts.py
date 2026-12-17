@@ -544,3 +544,336 @@ DE_EXTRA = {'kind:trade-or-craft': [{'sa': 'दाशः', 'evidence': 'lexicon:
 
 for _v in VERB:
     if _v['id'] == 'verb:feeling': _v['first'] = list(_v['first']) + ['राग']      # round 4: रञ्ज रागे (रज्यति "is attached, delights")
+
+# ==================================================================== round 5 (v3 cards spec, part A: more meaning cards, 16 Dec)
+# New syn / kind / lore cards. Everything Sanskrit here is again a LOOKUP KEY: a card's members are what the sources attest for
+# these keys (Amarakośa groups, Monier-Williams first senses and proper-name patterns x DCS name lemmas, Śabdakalpadruma /
+# Vācaspatyam definitions, platform words). Hand-keyed list items are queries that 05_catalog.py confirm() must machine-confirm.
+# Dictionary keys are written in SLP1 and converted here (no Devanagari typed by hand).
+# New selector fields (05_catalog.py, round 5):  domrx / domstrict  a class whose members' FIRST MW sense must name it;
+#   subof / subrx  a sub-card: the members of a built class card whose first MW sense (platform word: its gloss) names it;
+#   namerx  the name route keeps a DCS name-lemma only when its first bearer is of this kind;  excl  a word on one of these
+#   hand-keyed lists enters the card only through the card's own list;  jewelrx  the jewel's first bearer / first MW sense test.
+from kosha_lib import slp2deva as _dv
+def S5(pid, title, chip, gloss, heads=(), skd=(), vcp=(), kw=None, fam='', famkw=None, ep=()):
+    return S(pid, title, chip, gloss, list(heads), list(ep), [], [_dv(x) for x in skd], [_dv(x) for x in vcp], kw, (), fam, True, famkw)
+def K5(pid, title, chip, gloss, heads=(), ak=(), mw=(), sb=(), skdg=(), vcpg=(), vt=(), fam='', famkw=None, domrx=None, strict=False, subof=None, subrx=None):
+    d = K(pid, title, chip, gloss, list(ak), list(mw), list(sb), [_dv(x) for x in skdg], [], [_dv(x) for x in vcpg], list(vt), (), fam, True, famkw)
+    d['heads'] = list(heads); d['domrx'] = domrx; d['domstrict'] = strict
+    if subof: d['subof'] = subof; d['subrx'] = subrx; d['domrx'] = d['domrx'] or subrx
+    return d
+def A5(x):      # the FIRST MW sense begins with the class word (one adjective allowed): 'the mango tree', 'a kind of heron'
+    return r'^(?:the |a |an )?(?:(?:kind|species|sort|variety) of |particular |large |small |great |little |wild |white |black |red |yellow |sweet |sour |sacred |Indian )*(?:[\w\'-]+ )?(?:' + x + r')\b'
+def L5(pid, title, chip, gloss, **kw):
+    d = L(pid, title, chip, gloss, **kw)
+    for f in ('skdg', 'vcpg'): d[f] = [_dv(x) for x in d.get(f, [])]
+    return d
+R5_SYN = [
+ # ---- synonym sets with enough true synonyms in the sources (Amarakośa group + MW first senses + dictionary definitions)
+ S5('face', 'Name a word for the face', 'muKam', 'the face', ['vadanam'], ['muKam', 'vadanam'], ['muKe', 'vadane'], r'\b(face|mouth)\b', 'muKam vadanam Ananam vaktram Asyam', r'\bface|\bmouth'),
+ S5('blood', 'Name a word for blood', 'raktam', 'blood', ['raktam'], ['raktam', 'ruDiram', 'SoRitam'], ['rakte', 'ruDire', 'SoRite'], r'\bblood\b', 'raktam ruDiram SoRitam asfk lohitam kzatajam', r'\bblood'),
+ S5('speech', 'Name a word for speech', 'vacanam', 'speech', ['vacanam', 'sarasvatI'], ['vAkyam', 'vacanam', 'vAk', 'vARI'], ['vAkye', 'vacane', 'vAci', 'vARyAm'], r'\b(speech|utterance|words?)\b', 'vacanam vacaH vARI gIH BAzA uktiH vAkyam', r'\bspeech|\bword'),
+ S5('dawn', 'Name a word for dawn', 'praBAtam', 'dawn', ['pratyUzaH'], ['praBAtam', 'uzAH'], ['praBAte'], r'\b(dawn|daybreak|morning)\b', 'praBAtam uzAH pratyUzaH viBAtam', r'\bdawn|daybreak|\bmorning'),
+ S5('beauty', 'Name a word for beauty', 'SoBA', 'beauty', ['SoBA'], ['SoBA', 'kAntiH', 'sOndaryam'], ['SoBAyAm', 'kAntO', 'sOndarye'], r'\b(beauty|loveliness|charm)\b', 'SoBA kAntiH sOndaryam lAvaRyam CaviH', r'beauty|loveliness|charm'),
+ S5('welfare', 'Name a word for welfare or blessing', 'maNgalam', 'welfare', ['SuBam'], ['maNgalam', 'kalyARam', 'SuBam', 'kzemam'], ['maNgale', 'kalyARe', 'SuBe'], r'\b(welfare|auspiciousness|blessing|well-being)\b', 'maNgalam kalyARam SuBam Badram kuSalam kzemam Sivam', r'welfare|auspicious|happiness|prosperity|well-being'),
+ S5('deceit', 'Name a word for deceit', 'kapawaH', 'deceit', ['kapawaH'], ['kapawaH', 'CalaH'], ['kapawe', 'Cale'], r'\b(deceit|fraud|trick|deception)\b', 'kapawaH CalaH damBaH vyAjaH kEtavam', r'deceit|fraud|trick|decept'),
+ S5('insult', 'Name a word for contempt or insult', 'apamAnaH', 'contempt or insult', ['pariBavaH'], ['apamAnaH', 'tiraskAraH'], ['apamAne', 'tiraskAre'], r'\b(insult|contempt|disrespect|disregard)\b', 'apamAnaH avajYA anAdaraH pariBavaH', r'insult|contempt|disrespect|disregard'),
+ S5('blame', 'Name a word for blame', 'nindA', 'blame', ['jugupsA'], ['nindA'], ['nindAyAm'], r'\b(reproach|blame|censure)\b', 'nindA garhA apavAdaH AkzepaH kutsA', r'reproach|blame|censure'),
+ S5('strength', 'Name a word for strength', 'balam', 'strength', ['sAmarTyam'], ['balam', 'SaktiH'], ['bale', 'SaktO'], r'\b(strength|power|might)\b', 'balam SaktiH parAkramaH sAmarTyam ojaH vIryam', r'strength|\bpower|\bmight'),
+ S5('liberation', 'Name a word for liberation (mokṣa)', 'mokzaH', 'liberation', ['mokzaH'], ['mokzaH', 'muktiH'], ['mokze', 'muktO'], r'\b(liberation|emancipation|beatitude)\b', 'mokzaH muktiH nirvARam kEvalyam apavargaH', r'liberation|emancipation|beatitude'),
+ S5('love', 'Name a word for love', 'prema', 'love', ['snehaH'], ['prema', 'snehaH'], ['premRi', 'snehe'], r'\b(love|affection)\b', 'prema snehaH prItiH anurAgaH', r'\blove|affection'),
+ S5('pride', 'Name a word for pride', 'garvaH', 'pride', ['madaH'], ['garvaH', 'darpaH', 'ahaNkAraH'], ['garve', 'darpe'], r'\b(pride|arrogance|haughtiness)\b', 'garvaH darpaH madaH aBimAnaH ahaNkAraH', r'\bpride|arrogan|haught'),
+ S5('shame', 'Name a word for shame', 'lajjA', 'shame', ['lajjA'], ['lajjA'], ['lajjAyAm'], r'\b(shame|modesty|bashfulness)\b', 'lajjA hrIH trapA vrIqA', r'\bshame|modesty|bashful'),
+ S5('food', 'Name a word for food', 'annam', 'food', ['Bojanam', 'sidDAnnam'], ['annam', 'Bojanam', 'AhAraH'], ['anne', 'Bojane', 'AhAre'], r'\b(food|meal|boiled rice)\b', 'annam Bojanam AhAraH odanaH Baktam', r'\bfood|\bmeal|boiled rice'),
+ S5('marriage', 'Name a word for marriage', 'vivAhaH', 'marriage', ['vivAhaH'], ['vivAhaH'], ['vivAhe'], r'\b(marriage|wedding)\b', 'vivAhaH pariRayaH udvAhaH pARigrahaRam', r'marriage|wedding'),
+ S5('play', 'Name a word for play or sport', 'krIqA', 'play', ['krIqA'], ['krIqA', 'lIlA'], ['krIqAyAm'], r'\b(play|sport|amusement|pastime)\b', 'krIqA lIlA keliH vihAraH', r'\bplay|sport|amusement|pastime'),
+ S5('praise', 'Name a word for praise', 'stutiH', 'praise', ['stutiH'], ['stutiH', 'stavaH'], ['stutO', 'stave'], r'\b(praise|eulogy)\b', 'stutiH stavaH stotram praSaMsA', r'\bpraise|eulog'),
+ S5('son', 'Name a word for a son', 'putraH', 'a son', ['putraH'], ['putraH'], ['putre'], r'\bson\b', 'putraH sutaH tanayaH AtmajaH sUnuH nandanaH', r'\bson\b'),
+ S5('daughter', 'Name a word for a daughter', 'putrI', 'a daughter', ['putrI'], ['putrI', 'kanyA', 'duhitA'], ['putryAm', 'kanyAyAm'], r'\bdaughter\b', 'putrI sutA tanayA duhitA AtmajA', r'\bdaughter'),
+ S5('mother', 'Name a word for a mother', 'mAtA', 'a mother', ['jananI'], ['mAtA', 'jananI'], ['mAtari', 'jananyAm'], r'\bmother\b', 'mAtA jananI ambA prasUH janayitrI', r'\bmother'),
+ S5('charioteer', 'Name a word for a charioteer', 'sAraTiH', 'a charioteer', ['sAraTiH'], ['sAraTiH', 'sUtaH'], ['sAraTO', 'sUte'], r'\bcharioteer\b', 'sAraTiH sUtaH yantA niyantA', r'charioteer'),
+ S5('fisherman', 'Name a word for a fisherman', 'DIvaraH', 'a fisherman', [], ['DIvaraH', 'kEvartaH'], ['DIvare', 'kEvarte'], r'\bfisherman\b', 'DIvaraH kEvartaH dASaH jAlikaH', r'fisherman'),
+ S5('goat-or-sheep', 'Name a word for a goat or a sheep', 'ajaH', 'a goat or a sheep', ['ajaH', 'mezaH'], ['ajaH', 'CAgaH', 'mezaH'], ['aje', 'CAge', 'meze'], r'\b(goat|sheep|ram|ewe)\b', 'ajaH CAgaH mezaH uraBraH', r'\bgoat|\bsheep|\bram\b'),
+ S5('cloth', 'Name a word for cloth', 'vastram', 'cloth', ['vastram'], ['vastram', 'vasanam'], ['vastre', 'vasane'], r'\b(cloth|garment|clothes)\b', 'vastram vasanam ambaram cElam aMSukam', r'\bcloth|garment'),
+ S5('ascetic', 'Name a word for an ascetic', 'tapasvI', 'an ascetic', ['tapasvI', 'saMnyAsI'], ['tapasvI', 'yatiH', 'saMnyAsI'], ['tapasvini', 'yatO', 'saMnyAsini'], r'\b(ascetic|hermit|anchorite|recluse|devotee)\b', 'tapasvI yatiH muniH tApasaH BikzuH', r'ascetic|hermit|anchorite|recluse|devotee'),
+ S5('ravana', 'Name Rāvaṇa by any of his names', 'rAvaRaH', 'a name of Rāvaṇa', [], ['rAvaRaH'], ['rAvaRe'], None, 'rAvaRaH daSAnanaH laNkeSaH daSagrIvaH daSakanDaraH', r'Rāvaṇa|Laṅkā|ten heads', ['rAvaRaH']),
+ # retried with more keys
+ S5('hunter', 'Name a word for a hunter', 'vyADaH', 'a hunter', ['mfgavaDAjIvaH'], ['vyADaH', 'lubDakaH', 'mfgayuH', 'SAkunikaH'], ['vyADe', 'lubDake'], r'\b(hunter|fowler|bird-catcher|huntsman)\b', 'vyADaH lubDakaH mfgayuH SAkunikaH', r'\bhunter|fowler|huntsman'),
+ S5('cowherd', 'Name a word for a cowherd', 'gopaH', 'a cowherd', ['gopAlaH'], ['gopaH', 'gopAlaH', 'ABIraH', 'vallavaH'], ['gope', 'gopAle', 'ABIre'], r'\b(cowherd|herdsman|milkman)\b', 'gopaH gopAlaH ABIraH vallavaH', r'cowherd|herdsman'),
+ S5('swan', 'Name a word for a swan', 'haMsaH', 'a swan', ['haMsaH'], ['haMsaH', 'marAlaH'], ['haMse'], r'\b(swan|goose|gander|flamingo)\b', 'haMsaH marAlaH cakrANgaH kalahaMsaH rAjahaMsaH', r'\bswan|\bgoose|gander'),
+ # ---- natural pairs where one set alone is under the floor (D5)
+ S5('hand-or-foot', 'Name a word for a hand or a foot', 'hastaH', 'a hand or a foot', ['hastaH', 'caraRaH'], ['hastaH', 'karaH', 'pARiH', 'pAdaH', 'caraRaH'], ['haste', 'kare', 'pARO', 'pAde', 'caraRe'], r'\b(hand|foot)\b', 'hastaH karaH pARiH pAdaH caraRaH aNGriH', r'\bhand\b|\bfoot\b|\bfeet\b'),
+ S5('head-or-hair', 'Name a word for the head or the hair', 'SiraH', 'the head or the hair', ['SiraH', 'keSaH'], ['SiraH', 'mastakam', 'mUrDA', 'keSaH'], ['Sirasi', 'mastake', 'mUrDni', 'keSe'], r'\b(head|hair)\b', 'SiraH mastakam mUrDA SIrzam keSaH kacaH kuntalaH cikuraH', r'\bhead\b|\bhair'),
+ S5('milk-or-honey', 'Name a word for milk or honey', 'dugDam', 'milk or honey', ['dugDam', 'puzpamaDuH'], ['dugDam', 'kzIram', 'payaH', 'maDu', 'kzOdram', 'mAkzikam'], ['dugDe', 'kzIre', 'maDuni'], r'\b(milk|honey)\b', 'dugDam kzIram payaH maDu kzOdram mAkzikam', r'\bmilk|\bhoney'),
+ S5('dust-or-mud', 'Name a word for dust or mud', 'DUliH', 'dust or mud', ['rajaH', 'kardamaH'], ['DUliH', 'reRuH', 'pAMSuH', 'rajaH', 'paNkaH', 'kardamaH'], ['DUlO', 'reRO', 'paNke', 'kardame'], r'\b(dust|mud|mire)\b', 'DUliH reRuH rajaH pAMSuH paNkaH kardamaH', r'\bdust|\bmud\b|\bmire'),
+ S5('stone-or-gem', 'Name a word for a stone or a gem', 'pAzARaH', 'a stone or a gem', ['pAzARaH', 'ratnam'], ['pAzARaH', 'prastaraH', 'SilA', 'ratnam', 'maRiH'], ['pAzARe', 'prastare', 'SilAyAm', 'ratne', 'maRO'], r'\b(stone|rock|gem|jewel)\b', 'pAzARaH SilA prastaraH aSmA upalaH ratnam maRiH', r'\bstone|\brock|\bgem|jewel'),
+ S5('teacher-or-pupil', 'Name a word for a teacher or a pupil', 'guruH', 'a teacher or a pupil', ['upADyAyaH', 'AcAryaH', 'SizyaH', 'CAtraH'], ['guruH', 'AcAryaH', 'upADyAyaH', 'SizyaH', 'CAtraH'], ['gurO', 'AcArye', 'Sizye'], r'\b(teacher|preceptor|pupil|student|disciple)\b', 'guruH AcAryaH upADyAyaH SizyaH CAtraH antevAsI', r'teacher|preceptor|pupil|student|disciple'),
+ S5('minister-or-envoy', 'Name a word for a minister or an envoy', 'mantrI', 'a minister or an envoy', ['mantrI', 'dUtaH'], ['mantrI', 'sacivaH', 'amAtyaH', 'dUtaH'], ['mantriRi', 'sacive', 'amAtye', 'dUte'], r'\b(minister|counsellor|messenger|envoy)\b', 'mantrI sacivaH amAtyaH dUtaH', r'minister|counsellor|messenger|envoy'),
+ S5('merchant-or-farmer', 'Name a word for a merchant or a farmer', 'vaRik', 'a merchant or a farmer', ['vaRik', 'kfzIvalaH'], ['vaRik', 'vARijaH', 'kfzakaH', 'kfzIvalaH'], ['vaRiji', 'kfzake'], r'\b(merchant|trader|farmer|husbandman|ploughman|cultivator)\b', 'vaRik vARijaH sArTavAhaH kfzakaH kfzIvalaH karzakaH', r'merchant|trader|farmer|husbandman|ploughman'),
+ S5('leaf-or-flower', 'Name a word for a leaf or a flower', 'puzpam', 'a leaf or a flower', ['patram', 'puzpam'], ['patram', 'parRam', 'puzpam', 'kusumam'], ['patre', 'parRe', 'puzpe', 'kusume'], r'\b(leaf|flower|blossom)\b', 'puzpam kusumam sumanaH prasUnam patram parRam dalam', r'\bleaf|\bflower|blossom'),
+ S5('bed-or-seat', 'Name a word for a bed or a seat', 'SayyA', 'a bed or a seat', ['paryaNkaH', 'Asanam'], ['SayyA', 'talpaH', 'paryaNkaH', 'Asanam', 'pIWam'], ['SayyAyAm', 'talpe', 'paryaNke', 'Asane', 'pIWe'], r'\b(bed|couch|seat|stool)\b', 'SayyA talpaH paryaNkaH maYcaH Asanam pIWam', r'\bbed\b|\bcouch|\bseat\b|\bstool'),
+ S5('cave-or-hole', 'Name a word for a cave or a hole', 'guhA', 'a cave or a hole', ['giribilam', 'bilam'], ['guhA', 'kandaraH', 'bilam', 'Cidram'], ['guhAyAm', 'kandare', 'bile', 'Cidre'], r'\b(cave|cavern|hole|hollow|pit)\b', 'guhA gahvaram kandaraH bilam Cidram', r'\bcave|cavern|\bhole|hollow'),
+ S5('hunger-or-thirst', 'Name a word for hunger or thirst', 'kzuDA', 'hunger or thirst', ['buBukzA', 'pipAsA'], ['kzuDA', 'buBukzA', 'pipAsA', 'tfzRA'], ['kzuDAyAm', 'buBukzAyAm', 'pipAsAyAm'], r'\b(hunger|thirst)\b', 'kzuDA buBukzA pipAsA tfzRA udanyA', r'\bhunger|\bthirst'),
+ # ---- batch 3
+ S5('white', 'Name a word for white', 'SvetaH', 'white', ['SuklavarRaH'], ['SvetaH', 'SuklaH', 'DavalaH'], ['Svete', 'Sukle', 'Davale'], r'\bwhite\b', 'SvetaH SuklaH DavalaH sitaH gOraH pARquraH', r'\bwhite'),
+ S5('gift', 'Name a word for a gift', 'dAnam', 'a gift', ['dAnam'], ['dAnam', 'upahAraH'], ['dAne', 'upahAre'], r'\b(gift|present|donation)\b', 'dAnam upahAraH upAyanam prABftam dattiH', r'\bgift|\bpresent|donation'),
+ S5('birth', 'Name a word for birth', 'janma', 'birth', ['jananam'], ['janma', 'jananam', 'utpattiH'], ['janmani', 'janane', 'utpattO'], r'\bbirth\b', 'janma jananam utpattiH udBavaH janiH', r'\bbirth'),
+ S5('actor', 'Name a word for an actor or dancer', 'nawaH', 'an actor or a dancer', ['nawaH'], ['nawaH', 'SElUzaH', 'nartakaH'], ['nawe', 'nartake'], r'\b(actor|dancer|mime|player)\b', 'nawaH nartakaH SElUzaH BarataH', r'\bactor|dancer|mime'),
+]
+R5_KIND = [
+ K5('fish', 'Name a fish', 'matsyaH', 'a fish', heads=['matsyaH'], mw=['fish'], sb=['fish'], skdg=['matsya'], vcpg=['matsyaBede'], fam='matsyaH mInaH JazaH rohitaH SaParI SakulaH pAWInaH madguraH timiH timiNgilaH', famkw=r'\bfish', domrx=r'\bfish'),
+ K5('deer', 'Name a deer or an antelope', 'mfgaH', 'a deer or an antelope', heads=['mfgaBedaH', 'hariRaH'], skdg=['mfga'], vcpg=['mfgaBede'], fam='mfgaH hariRaH kuraNgaH sAraNgaH eRaH kfzRasAraH ruruH SambaraH pfzataH nyaNkuH', famkw=r'deer|antelope|stag|\bdoe\b|gazelle', domrx=r'deer|antelope|stag|\bdoe\b|gazelle|musk|hart|fawn'),
+ K5('grain', 'Name a grain or a pulse', 'DAnyam', 'a grain or a pulse', heads=['DAnyam', 'vrIhiH', 'yavaH', 'goDumaH', 'caRakaH', 'reRukaH', 'kodravaH', 'masUraH', 'sarzapaH', 'SyAmAkAditfRaDAnyAni', 'kalamazazwikAdyAH'], mw=['grain'], skdg=['DAnya'], vcpg=['DAnyaBede'], fam='DAnyam vrIhiH yavaH goDUmaH tilaH mudgaH mAzaH caRakaH SAliH masUraH kalAyaH kulatTaH taRqulaH', famkw=r'grain|rice|corn|pulse|bean|barley|wheat|millet|\bpea|lentil|sesam|seed', domrx=r'grain|rice|corn|pulse|bean|barley|wheat|millet|\bpeas?\b|lentil|sesam|seed|vetch|gram\b|panic|kind of (corn|pulse)'),
+ K5('vegetable', 'Name a vegetable', 'SAkam', 'a vegetable', skdg=['SAka'], vcpg=['SAkaBede'], fam='SAkam kUzmARqaH alAbuH vArtAkI paTolaH mUlakam kAravellaH', famkw=r'vegetable|pot-herb|gourd|cucumber|radish|potherb', domrx=r'vegetable|pot-?herb|gourd|cucumber|radish|plant|herb|creeper|root|bulb|onion|garlic|spinach'),
+ K5('fruit', 'Name a fruit', 'Palam', 'a fruit', ak=['fruits'], skdg=['Pala'], vcpg=['PalaBede'], fam='Amram kadalIPalam drAkzA dAqimam panasaH badaram jambUH kapitTam bilvam Amalakam nArikelaH', famkw=r'fruit|mango|grape|plantain|banana|pomegranate|jujube', domrx=r'fruit|berry|mango|grape|plantain|banana|pomegranate|jujube|citron|lime|orange|melon|date|fig|nut|tree|plant'),
+ K5('spice', 'Name a spice', 'marIcam', 'a spice', heads=['pippalI', 'SuRWI', 'Ardrakam', 'jIrakaH', 'hiNguvfkzaniryAsaH', 'haridrA', 'elA', 'lavaNgam', 'sarzapaH', 'DAnyakam'], fam='marIcam pippalI SuRWI Ardrakam jIrakaH hiNgu haridrA elA lavaNgam sarzapaH DAnyakam', famkw=r'pepper|ginger|cumin|asa-?f[oe]etida|turmeric|cardamom|clove|mustard|coriander|spice', domrx=r'pepper|ginger|cumin|asa-?f[oe]etida|turmeric|cardamom|clove|mustard|coriander|spice|condiment|seed'),
+ K5('poison', 'Name a poison', 'vizam', 'a poison', heads=['vizam', 'sTAvaravizaBedAH'], skdg=['viza'], vcpg=['vizaBede'], fam='vizam garalam hAlAhalam kAlakUwaH vatsanABaH', famkw=r'poison|venom', domrx=r'poison|venom|toxic'),
+ K5('vessel', 'Name a vessel or a pot', 'pAtram', 'a vessel', heads=['GawaH', 'sTAlI', 'galantikA', 'mahAkumBaH', 'kamaRqaluH', 'pAnapAtram', 'madyapAtram', 'yajYapAtram', 'pAtraBedaH', 'BarjanapAtram', 'manTanapAtram', 'pAtram', 'suvarRajalapAtram', 'pizwapAkopayogI_pAtram', 'carmanirmitatElaGftAdipAtram', 'alpatElaGftAdipAtram'], fam='pAtram GawaH kalaSaH kumBaH sTAlI cazakaH kawAhaH kamaRqaluH BARqam', famkw=r'vessel|\bpot\b|\bjar\b|pitcher|cup|bowl|dish|pan\b|ewer|ladle', domrx=r'vessel|\bpot\b|\bjar\b|pitcher|cup|bowl|dish|\bpan\b|ewer|ladle|goblet|basin|receptacle|boiler|churn'),
+ K5('house-part', 'Name a part of a house', 'dvAram', 'a part of a house', heads=['BittiH', 'jAlakam', 'dehalI', 'prANgaRam', 'dvAram', 'dvArabAhyaBAgam', 'CAdanam', 'CAdanArTavakradAruH', 'gfhAcCAdanapawalaprAntaBAgaH', 'gfhaprAntasTapakzisTAnam', 'prANgaRasTopaveSasTAnam', 'kavAwabanDanakAzWam', 'sODAdyArohaRamArgaH', 'kAzwAdikftAvarohaRamArgaH', 'trIRidvArAdbahirvartamAnaH_prakozwakaH', 'guptadvAram', 'pArSvadvAram', 'gfhamaDyaBAgaH', 'yazwikAkaRwakAdiracitavezwanam'], fam='dvAram kapAwaH vAtAyanam BittiH sopAnam prakozWaH aNgaRam stamBaH gavAkzaH', famkw=r'door|window|wall|stair|step|room|court|pillar|roof|threshold|terrace|balcony'),
+ # ---- sub-cards of a class card (its members whose first MW sense names the narrower class)
+ K5('drum', 'Name a kind of drum', 'mfdaNgaH', 'a drum', subof='kind:instrument', subrx=r'drum|tabor|tambour|kettle', fam='mfdaNgaH dunduBiH BerI QakkA pawahaH qamaruH murajaH', famkw=r'drum|tabor'),
+ # ---- round-3 halves that pass the floors on their own (the union stays: D5); the halves' own selectors
+ K5('flower', 'Name a flower', 'puzpam', 'a flower', ak=['flowers'], mw=['flower'], skdg=['puzpa'], vcpg=['puzpaBede'], vt=[('nature', r'\b(flower|jasmine|rose|lotus|blossom)\b')], fam='mallikA jAtI mAlatI yUTikA campakaH kundam kumudam SePAlikA ketakI japA', famkw=r'flower|jasmine|lotus|Jasminum|Michelia|Pandanus|rose'),
+ K5('insect', 'Name an insect or a worm', 'kIwaH', 'an insect or a worm', ak=['insects'], mw=['insect'], sb=['insect'], skdg=['kIwa'], vcpg=['kIwaBede'], fam='kIwaH maSakaH makzikA pipIlikA BramaraH SalaBaH lUtA kfmiH', famkw=r'insect|\bbee\b|\bfly\b|mosquito|\bant\b|spider|locust|moth|worm', domrx=r'insect|\bbee|\bfly\b|flies|mosquito|\bants?\b|spider|locust|moth|butterfly|beetle|worm|louse|lice|grasshopper|cricket|fire-?fly|wasp|hornet|gnat|leech|caterpillar|\bbug|termite|centipede|grub|maggot|cochineal|Coccinella', strict=True),
+ K5('grass', 'Name a grass or a reed', 'tfRam', 'a grass', ak=['grasses'], mw=['grass'], skdg=['tfRa'], vcpg=['tfRaBede'], vt=[('nature', r'\b(grass|bamboo|reed)\b')], fam='darBaH kuSaH dUrvA SaraH vaMSaH kASaH muYjaH', famkw=r'grass|reed|bamboo', domrx=r'grass|reed|bamboo|\brush|cane|sedge|straw|Saccharum|Panicum|Poa\b|Cyperus|Andropogon|Eleusine|Imperata|Typha|Arundo|Bambusa|Calamus|Kuśa|Darbha|Dūrvā', strict=True),
+ # ---- sub-cards (anchored: the FIRST MW sense must begin with the class word)
+ K5('water-bird', 'Name a water bird', 'haMsaH', 'a water bird', subof='kind:bird', subrx=A5(r'goose|swan|duck|heron|crane|water-bird|aquatic bird|flamingo|stork|kingfisher|pelican|diver-bird|diver|gull|sheldrake|cormorant|lap-wing|Cakravāka|ruddy goose'), fam='haMsaH bakaH sArasaH cakravAkaH rAjahaMsaH kalahaMsaH', famkw=r'goose|swan|duck|heron|crane|Cakravāka'),
+ K5('metal', 'Name a metal', 'loham', 'a metal', heads=['suvarRam', 'lohaH', 'tAmram', 'rajatam', 'pittalam', 'sIsakam', 'vaNgam', 'pAradaH'], skdg=['DAtu'], vcpg=['DAtuBede'], fam='suvarRam rajatam tAmram loham lohaH sIsakam vaNgam pittalam kAMsyam pAradaH', famkw=r'gold|silver|copper|iron|lead|tin|brass|bell-metal|mercury|quicksilver|metal', domrx=A5(r'gold|silver|copper|iron|lead|tin|brass|bronze|bell-metal|zinc|steel|mercury|quicksilver|metal|steel')),
+ K5('gem', 'Name a gem or a precious stone', 'ratnam', 'a gem', subof='kind:gem-or-metal', subrx=A5(r"gem|jewel|precious stone|pearl|ruby|emerald|sapphire|diamond|coral|crystal|beryl|topaz|lapis lazuli|cat's-eye|onyx|amethyst"), skdg=['maRi', 'ratna', 'uparatna'], vcpg=['maRiBede', 'ratnaBede'], fam='ratnam maRiH mOktikam pravAlaH vajram marakatam nIlaH mARikyam hIrakaH vEdUryam padmarAgaH', famkw=r'pearl|sapphire|gem|ruby|diamond|emerald|coral|beryl|cat'),
+ K5('drink', 'Name a drink', 'jalam', 'a drink', ak=['drinks'], fam='jalam dugDam kzIram takram pAnIyam peyam rasaH madyam surA', famkw=r'drink|beverage|liquor|milk|buttermilk|juice|water'),
+ K5('fruit-tree', 'Name a fruit tree', 'AmraH', 'a fruit tree', subof='kind:tree', subrx=A5(r'mango|jujube|citron|lime|lemon|orange|date|date-palm|palm|palmyra|cocoa-nut|coco-nut|jack|bread-fruit|plantain|banana|pomegranate|wood-apple|myrobalan|tamarind|rose-apple|grape|fruit-tree') + r'|^the (?:tree )?(?:Feronia|Aegle|Mangifera|Artocarpus|Zizyphus|Eugenia|Phoenix|Borassus|Cocos|Punica|Citrus|Tamarindus|Emblica|Terminalia)', fam='AmraH panasaH jambUH badarI kapitTaH bilvaH tAlaH nArikelaH KarjUraH dAqimaH', famkw=r'mango|jack|rose-apple|jujube|wood-apple|palm|coco|date|pomegranate|fruit'),
+ K5('bird-of-prey', 'Name a bird of prey', 'gfDraH', 'a bird of prey', subof='kind:bird', subrx=A5(r'vulture|eagle|hawk|falcon|kite|owl|osprey|bird of prey'), fam='gfDraH SyenaH ulUkaH BAsaH kuraraH', famkw=r'vulture|eagle|hawk|falcon|kite|owl|osprey'),
+ K5('tool', 'Name a tool or an implement', 'CurikA', 'a tool', subof='kind:household', subrx=A5(r'axe|hatchet|hammer|chisel|saw|plough|ploughshare|sickle|spade|hoe|knife|needle|pestle|mortar|sieve|broom|razor|scissors|tongs|goad|whip|lever|winnowing-basket'), fam='CurikA kartarI sUcI musalaH halam lANgalam dAtram kuWAraH', famkw=r'knife|scissors|needle|pestle|plough|sickle|axe|hatchet'),
+ K5('wild-beast', 'Name a wild beast', 'siMhaH', 'a wild beast', subof='kind:animal', subrx=A5(r'lion|tiger|leopard|panther|bear|wolf|jackal|hyena|rhinoceros|wild dog|wild boar|boar|hog'), fam='siMhaH vyAGraH BallUkaH vfkaH SfgAlaH varAhaH', famkw=r'lion|tiger|leopard|bear|wolf|jackal|boar'),
+ K5('domestic-animal', 'Name a domestic animal', 'gOH', 'a domestic animal', subof='kind:animal', subrx=A5(r'cow|bull|ox|horse|mare|stallion|ass|donkey|mule|camel|goat|sheep|ram|ewe|buffalo|dog|bitch|cat|calf|heifer'), fam='gOH DenuH vfzaBaH aSvaH ajaH mezaH mahizaH uzwraH garDaBaH SunakaH mArjAraH', famkw=r'\bcow|\bbull|horse|goat|sheep|buffalo|camel|donkey|\bass\b|\bdog|\bcat\b'),
+ K5('face-part', 'Name a part of the face or head', 'muKam', 'a part of the face', subof='kind:body-part', subrx=A5(r'face|cheek|chin|lip|tooth|teeth|tongue|nose|nostril|eye|eyebrow|brow|forehead|temple|ear|mouth|jaw|palate|gum|head|skull'), fam='muKam netram karRaH nAsikA ozWaH dantaH jihvA kapolaH lalAwam BrUH', famkw=r'\bface|cheek|\blip|tooth|tongue|\bnose|\beye|brow|forehead|\bear\b|mouth'),
+ K5('limb-part', 'Name a part of a limb (arm, hand, leg, foot)', 'hastaH', 'a part of a limb', subof='kind:body-part', subrx=A5(r'arm|hand|finger|thumb|nail|wrist|elbow|palm|leg|foot|toe|knee|thigh|ankle|heel|shin|shoulder|fore-arm'), fam='hastaH pAdaH bAhuH aNguliH aNguzWaH naKaH skanDaH jAnu UruH', famkw=r'\bhand|\bfoot|\barm\b|finger|thumb|\bnail|shoulder|knee|thigh'),
+]
+LORE.update({
+ 'asura': dict(kw=r'Asura|Daitya|Dānava|demon', items='hiraRyakaSipu:m hiraRyAkza:m prahlAda:m bali:m virocana:m mahiza:m mahizAsura:m vftra:m namuci:m Sambara:m bARa:m maDu:m kEwaBa:m tAraka:m SumBa:m niSumBa:m caRqa:m muRqa:m anDaka:m jalanDara:m pUtanA:f naraka:m rAhu:m vAtApi:m ilvala:m maya:m kAlanemi:m DunDu:m hayagrIva:m keSin:m arizwa:m aGa:m baka:m Denuka:m tfRAvarta:m pralamba:m mura:m sunda:m upasunda:m vipracitti:m puloman:m svarBAnu:m SaNKacUqa:m'),
+ 'king': dict(kw=r'king|prince|monarch|sovereign|ruler', items='ikzvAku:m mAnDAtf:m hariScandra:m sagara:m dilIpa:m BagIraTa:m raGu:m aja:m daSaraTa:m triSaNku:m KawvANga:m ambarIza:m anaraRya:m kakutsTa:m nimi:m janaka:m purUravas:m nahuza:m yayAti:m puru:m yadu:m duzyanta:m Barata:m kuru:m SaMtanu:m pratIpa:m vicitravIrya:m pARqu:m DftarAzwra:m parIkzit:m janamejaya:m nala:m Sibi:m mucukunda:m kArtavIrya:m ftuparRa:m rantideva:m vikramAditya:m Boja:m candragupta:m aSoka:m'),
+ 'tirtha': dict(kw=r'Tīrtha|pilgrimage|sacred|holy|bathing-place|town|city|place', items='prayAga:m kASI:f vArARasI:f gayA:f puzkara:n praBAsa:n gaNgAdvAra:n kedAra:m maTurA:f kAYcI:f pfTUdaka:n kanaKala:n arbuda:m SAlagrAma:m puruzottama:m setu:m ayoDyA:f dvArakA:f dvAravatI:f kurukzetra:n badarikASrama:m vfndAvana:n avantikA:f haridvAra:n samantapaYcaka:n'),
+ 'janapada': dict(kw=r'country|people|tribe|kingdom|region|district|inhabitant', items='paYcAla:m magaDa:m videha:m kosala:m gAnDAra:m matsya:m aNga:m vaNga:m kaliNga:m cedi:m vidarBa:m sinDu:m madra:m avanti:m trigarta:m sOvIra:m kAmboja:m kekaya:m SUrasena:m daSArRa:m puRqra:m suhma:m kuntala:m kerala:m cola:m pARqya:m draviqa:m kASi:m kuru:m nizaDa:m vatsa:m kunti:m kArUza:m Anarta:m surAzwra:m AnDra:m utkala:m kAmarUpa:m mAlava:m aSmaka:m kaSmIra:m vfji:m'),
+ 'epic-city': dict(kw=r'town|city|capital|residence', items='ayoDyA:f laNkA:f hastinApura:n hAstinapura:n miTilA:f dvArakA:f dvAravatI:f indraprasTa:n maTurA:f kizkinDA:f kASI:f vArARasI:f ujjayinI:f girivraja:m campA:f mAhizmatI:f kOSAmbI:f upaplavya:n virAwanagara:n ekacakrA:f vAraRAvata:n SfNgaverapura:n prAgjyotiza:n amarAvatI:f alakA:f BogavatI:f kuSasTalI:f rAjagfha:n'),
+ 'vedic-deity': dict(kw=r'god|goddess|deity|Āditya|Marut|personif|genius|divine', items='indra:m agni:m soma:m varuRa:m mitra:m aryaman:m Baga:m aMSa:m dakza:m savitf:m pUzan:m sUrya:m uzas:f aditi:f rudra:m marut:m aSvin:m vAyu:m vAta:m parjanya:m tvazwf:m bfhaspati:m brahmaRaspati:m vizRu:m yama:m pfTivI:f sarasvatI:f vAc:f fBu:m mAtariSvan:m prajApati:m viSvakarman:m indrARI:f agnAyI:f iqA:f BAratI:f sinIvAlI:f rAkA:f kuhU:f anumati:f vivasvat:m Aditya:m trita:m vena:m'),
+ 'goddess': dict(kw=r'goddess|wife of|consort|Durgā|Lakṣmī|Pārvatī|Devī|deity|Śakti|Mātṛ', items='lakzmI:f pArvatI:f durgA:f kAlI:f sarasvatI:f gaNgA:f yamunA:f uzas:f aditi:f pfTivI:f SacI:f rati:f svAhA:f sAvitrI:f gAyatrI:f umA:f SrI:f nirfti:f ambikA:f BavAnI:f cAmuRqA:f caRqikA:f rADA:f aparRA:f gOrI:f indrARI:f saMjYA:f annapUrRA:f kAmAkzI:f mInAkzI:f lalitA:f kOSikI:f kAtyAyanI:f SAkamBarI:f BuvaneSvarI:f maheSvarI:f vEzRavI:f brAhmI:f vArAhI:f kOmArI:f tArA:f mahAgOrI:f'),
+ 'epic-woman': dict(epic='RM', items='sItA:f drOpadI:f kuntI:f gAnDArI:f damayantI:f sAvitrI:f SakuntalA:f tArA:f mandodarI:f UrmilA:f suBadrA:f rukmiRI:f satyaBAmA:f uttarA:f hiqimbA:f ulUpI:f citrANgadA:f mAdrI:f kEkeyI:f kOsalyA:f sumitrA:f SabarI:f anasUyA:f arunDatI:f lopAmudrA:f devayAnI:f SarmizWA:f satyavatI:f ambA:f ambikA:f ambAlikA:f SUrpaRaKA:f trijawA:f manTarA:f rumA:f aYjanA:f SAntA:f mARqavI:f SrutakIrti:f kEkasI:f surasA:f siMhikA:f devakI:f duHSalA:f'),
+ 'purana': dict(closed=True, items='brahmapurARa:n padmapurARa:n vizRupurARa:n SivapurARa:n vAyupurARa:n BAgavatapurARa:n BAgavata:n nAradapurARa:n nAradIyapurARa:n mArkaRqeyapurARa:n agnipurARa:n BavizyapurARa:n brahmavEvartapurARa:n liNgapurARa:n varAhapurARa:n vArAhapurARa:n skandapurARa:n vAmanapurARa:n kUrmapurARa:n matsyapurARa:n garuqapurARa:n brahmARqapurARa:n kAlikApurARa:n narasiMhapurARa:n sAmbapurARa:n kalkipurARa:n gaReSapurARa:n sOrapurARa:n'),
+ 'poet': dict(kw=r'poet|author|grammarian|lexicographer|dramatist|philosopher|astronomer|physician|composer|commentator|teacher|sage|Ṛṣi', items='vAlmIki:m vyAsa:m kAlidAsa:m BAsa:m BavaBUti:m bARa:m BAravi:m mAGa:m daRqin:m SrIharza:m jayadeva:m Bartfhari:m aSvaGoza:m SUdraka:m viSAKadatta:m bilhaRa:m kalhaRa:m somadeva:m vizRuSarman:m rAjaSeKara:m mammawa:m AnandavarDana:m aBinavagupta:m pARini:m pataYjali:m kAtyAyana:m cARakya:m kOwilya:m SaNkara:m SaNkarAcArya:m rAmAnuja:m AryaBawa:m varAhamihira:m BAskara:m brahmagupta:m caraka:m suSruta:m vAgBawa:m amarasiMha:m halAyuDa:m yAska:m piNgala:m jEmini:m kaRAda:m bAdarAyaRa:m vAtsyAyana:m nAgArjuna:m DarmakIrti:m kzemendra:m vararuci:m vedavyAsa:m Barata:m kapila:m gOtama:m'),
+ 'kavya': dict(kw=r'poem|drama|play|work|tale|stories|treatise|collection|comedy|epic|Kāvya|lexicon|grammar', items='raGuvaMSa:m kumArasamBava:m meGadUta:m SAkuntala:n mAlavikAgnimitra:n vikramorvaSI:f ftusaMhAra:m kirAtArjunIya:n SiSupAlavaDa:m BawwikAvya:n mudrArAkzasa:n uttararAmacarita:n mAlatImADava:n harzacarita:n gItagovinda:n paYcatantra:n hitopadeSa:m kaTAsaritsAgara:m nAwyaSAstra:n azwADyAyI:f BagavadgItA:f vetAlapaYcaviMSati:f Sukasaptati:f ratnAvalI:f nAgAnanda:n kAdambarI:f daSakumAracarita:n rAjataraNgiRI:f amarakoSa:m arTaSAstra:n mahABAzya:n yogasUtra:n manusmfti:f nItiSataka:n bfhatsaMhitA:f'),
+ 'vidya': dict(kw=r'system|school|philosoph|science|book|law|doctrine|Vedāṅga|Upaveda|knowledge|art of|treatise|study|Veda|logic|grammar|astronomy|medicine', items='sAMKya:n yoga:m nyAya:m vESezika:n mImAMsA:f vedAnta:m lokAyata:n SikzA:f kalpa:m vyAkaraRa:n nirukta:n Candas:n jyotiza:n Ayurveda:m Danurveda:m gAnDarvaveda:m nItiSAstra:n SilpaSAstra:n vAstuvidyA:f gaRita:n AnvIkzikI:f daRqanIti:f saNgIta:n nAwyaSAstra:n arTaSAstra:n DarmaSAstra:n tarka:m'),
+ 'graha': dict(kw=r'planet|Mars|Mercury|Jupiter|Venus|Saturn|Rāhu|Ketu|sun|moon|node|eclipse', items='sUrya:m candra:m maNgala:m buDa:m bfhaspati:m Sukra:m Sani:m SanEScara:m rAhu:m ketu:m aNgAraka:m kuja:m BOma:m guru:m jIva:m soma:m ravi:m BAskara:m Aditya:m arka:m BAnu:m divAkara:m SaSin:m indu:m candramas:m'),
+ 'yajna': dict(kw=r'sacrifice|ceremony|rite|oblation|Soma|offering|libation|observance', items='aSvameDa:m rAjasUya:m vAjapeya:m agnizwoma:m agnihotra:n jyotizwoma:m somayAga:m sarpasatra:n cAturmAsya:n sOtrAmaRI:f viSvajit:m pravargya:m atirAtra:m ukTya:m zoqaSin:m aptoryAma:m darSa:m pOrRamAsa:m piRqapitfyajYa:m garBADAna:n puMsavana:n jAtakarman:n nAmakaraRa:n annaprASana:n cUqAkaraRa:n upanayana:n samAvartana:n antyezwi:f SrAdDa:n keSAnta:m godAna:n putrakAmezwi:f'),
+ 'naraka': dict(kw=r'hell|Naraka|infernal|region', items='tAmisra:m anDatAmisra:m rOrava:m mahArOrava:m kumBIpAka:m kAlasUtra:n asipatravana:n avIci:m vEtaraRI:f sUkaramuKa:n anDakUpa:m taptakumBa:m lAlABakza:m sArameyAdana:n ayaHpAna:n kzArakardama:m pUyoda:m saMdaMSa:m SAlmalI:f mahAjvAla:m'),
+ 'krishna-story': dict(epic='BHV', kw=r'Kṛṣṇa|Bala-?rāma|Kaṃsa|Yādava|Vṛṣṇi|Gopī|Vraja|Nanda|Vasudeva|Devakī|Dvārakā|Yadu', items='kfzRa:m yaSodA:f nanda:m devakI:f vasudeva:m kaMsa:m pUtanA:f rukmiRI:f satyaBAmA:f pradyumna:m anirudDa:m uzA:f SiSupAla:m jarAsanDa:m kAliya:m keSin:m cARUra:m kuvalayApIqa:m sAndIpani:m rohiRI:f ugrasena:m kftavarman:m akrUra:m udDava:m sAmba:m SamBara:m Sambara:m BIzmaka:m rukmin:m SataDanvan:m satrAjit:m jAmbavatI:f'),
+ 'tithi': dict(closed=True, items='pratipad:f pratipadA:f dvitIyA:f tftIyA:f caturTI:f paYcamI:f zazWI:f saptamI:f azwamI:f navamI:f daSamI:f ekAdaSI:f dvAdaSI:f trayodaSI:f caturdaSI:f pUrRimA:f pOrRamAsI:f amAvAsyA:f amAvasyA:f darSa:m rAkA:f kuhU:f sinIvAlI:f anumati:f paYcadaSI:f pakzati:f'),
+ 'metre': dict(kw=r'metre|metrical', items='gAyatrI:f uzRih:f anuzwuB:f bfhatI:f paNkti:f trizwuB:f jagatI:f virAj:f atijagatI:f SakvarI:f indravajrA:f upendravajrA:f upajAti:f vaMSasTa:n vasantatilakA:f mAlinI:f mandAkrAntA:f SiKariRI:f SArdUlavikrIqita:n sragDarA:f pfTvI:f hariRI:f drutavilambita:n BujaNgaprayAta:n towaka:n raTodDatA:f svAgatA:f AryA:f gIti:f Sloka:m puzpitAgrA:f pramitAkzarA:f praharziRI:f rucirA:f doDaka:n mattamayUra:n vEtAlIya:n OpacCandasika:n SAlinI:f sragviRI:f viyoginI:f indravaMSA:f'),
+ 'raga': dict(kw=r'Rāga|Rāgiṇī|musical mode|melody|mode', items='BErava:m BEravI:f mAlava:m mAlakOSa:m SrI:f vasanta:m hindola:m meGa:m dIpaka:m toqI:f kedAra:m kalyARa:m deSa:m mallAra:m BUpAlI:f kAmoda:m deSAkzI:f gurjarI:f lalita:m velAvalI:f nawanArAyaRa:m'),
+ 'dikpala': dict(closed=True, items='indra:m vahni:m agni:m pitfpati:m yama:m nErfta:m nirfti:f varuRa:m marut:m vAyu:m kubera:m ISa:m ISAna:m ErAvata:m puRqarIka:m vAmana:m kumuda:m aYjana:m puzpadanta:m sArvaBOma:m supratIka:m'),      # AK 1.3.2-4: the eight lords of the quarters and the eight elephants
+ 'weekday': dict(kw=r'day|Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|week', items='BAnuvAra:m BfguvAra:m ravidina:n ravivAra:m AdityavAra:m somavAra:m candravAra:m maNgalavAra:m BOmavAra:m buDavAra:m guruvAra:m bfhaspativAra:m SukravAra:m SanivAra:m SanEScaravAra:m ravivAsara:m somavAsara:m maNgalavAsara:m buDavAsara:m guruvAsara:m SukravAsara:m SanivAsara:m'),
+ 'aditya12': dict(closed=True, gloss='an Āditya', items='DAtf:m mitra:m aryaman:m Sakra:m indra:m varuRa:m aMSa:m Baga:m vivasvat:m pUzan:m savitf:m tvazwf:m vizRu:m'),      # round 6 (P1-5): MBh 1.59.15, the twelve sons of Aditi
+ 'vasu8': dict(kw=r'Vasu', gloss='a Vasu', items='Dara:m Druva:m soma:m anila:m anala:m pratyUza:m praBAsa:m'),
+ 'rudra11': dict(kw=r'Rudra', gloss='a Rudra', items='aja:m ahirbuDnya:m virUpAkza:m rEvata:m hara:m bahurUpa:m tryambaka:m sureSvara:m sAvitra:m jayanta:m pinAkin:m aparAjita:m mfgavyADa:m kapAlin:m Sarva:m'),
+ 'divine-animal': dict(kw=r'horse|elephant|cow|bull|bird|serpent|snake|vulture|steed|Nāga|Garuḍa|Śiva|Indra|wish|monkey', items='ErAvata:m uccEHSravas:m kAmaDenu:f nandinI:f nandin:m garuqa:m jawAyu:m sampAti:m aruRa:m Seza:m vAsuki:m takzaka:m kAliya:m supratIka:m puRqarIka:m kapilA:f SabalA:f ananta:m suraBi:f karkowaka:m'),
+ 'ramayana-place': dict(epic='R', kw=r'town|city|capital|country|people|kingdom|district|forest|grove|mountain|hermitage|lake|river|residence|place', items='ayoDyA:f laNkA:f kizkinDA:f miTilA:f citrakUwa:m daRqaka:m daRqakAraRya:n paYcavawI:f janasTAna:n pampA:f nandigrAma:m SfNgaverapura:n aSokavanikA:f fzyamUka:m prasravaRa:m mahendra:m kosala:m videha:m kekaya:m girivraja:m sarayU:f tamasA:f godAvarI:f mandAkinI:f trikUwa:m suvela:m malaya:m vinDya:m saMkASyA:f maDuvana:n'),
+ 'mahabharata-place': dict(epic='M', kw=r'town|city|capital|country|people|kingdom|district|forest|grove|mountain|hermitage|lake|river|residence|place|Tīrtha', items='hastinApura:n hAstinapura:n indraprasTa:n kurukzetra:n dvArakA:f dvAravatI:f maTurA:f upaplavya:n vAraRAvata:n ekacakrA:f KARqava:n kAmyaka:n dvEtavana:n paYcAla:m matsya:m gAnDAra:m magaDa:m girivraja:m cedi:m vidarBa:m madra:m praBAsa:n nEmiza:n kASi:m aNga:m kaliNga:m trigarta:m kurujANgala:n prAgjyotiza:n maRipura:n'),
+ 'pandava5': dict(closed=True, items='yuDizWira:m DarmarAja:m ajAtaSatru:m BIma:m BImasena:m vfkodara:m arjuna:m pArTa:m DanaYjaya:m PAlguna:m Palguna:m guqAkeSa:m jizRu:m savyasAcin:m kirIwin:m nakula:m sahadeva:m kOnteya:m mAdreya:m bIBatsu:m Darmaputra:m'),      # curated/closed-lists.json pandava (5 + their best-known names) + sons of Kuntī / Mādrī
+ 'kaurava100': dict(closed=True, items='duryoDana:m suyoDana:m duHSAsana:m duHsaha:m duHSala:m jalasanDa:m sama:m saha:m vinda:m anuvinda:m durDarza:m subAhu:m durmarzaRa:m durmuKa:m duzkarRa:m viviMSati:m vikarRa:m Sala:m sulocana:m citra:m upacitra:m citrAkza:m cArucitra:m durmada:m UrRanABa:m citrasena:m citrANga:m yuyutsu:m duHSalA:f'),      # curated/closed-lists.json kaurava (the Mahābhārata's list of Dhṛtarāṣṭra's sons) + Duḥśalā
+})
+R5_LISTS = ['pandava5', 'kaurava100', 'aditya12', 'vasu8', 'rudra11', 'divine-animal', 'dikpala', 'weekday', 'ramayana-place', 'mahabharata-place', 'asura', 'king', 'tirtha', 'janapada', 'epic-city', 'vedic-deity', 'goddess', 'epic-woman', 'purana', 'poet', 'kavya', 'vidya', 'graha', 'yajna', 'naraka', 'krishna-story', 'tithi', 'metre', 'raga']
+for _n in R5_LISTS: LORE[_n]['r5'] = True      # round 5 lists do not change the ranks in older cards (05_catalog.py LOREK)
+R5_LORE = [
+ L5('asura', 'Name an asura (a demon of myth)', 'hiraRyakaSipuH', 'an asura', lists=['asura'], names=[('asura', 'RMHBV')], skdg=['asura', 'dEtya'], vcpg=['asuraBede', 'dAnavaBede', 'dEtyaBede'], namerx=r'Asura|Daitya|Dānava|demon', jewelrx=r'Asura|Daitya|Dānava|demon', excl=['vanara-rakshasa', 'vanara', 'rakshasa', 'ramayana', 'mbh', 'deity', 'sage', 'king', 'naga', 'apsaras']),
+ L5('king', 'Name a king of legend', 'daSaraTaH', 'a king of legend', lists=['king'], names=[('king', 'RMHBV')], skdg=['sUryavaMSIyarAja', 'candravaMSIyarAja', 'rAja'], namerx=r'\b(king|prince|monarch|sovereign)\b', jewelrx=r'\b(king|prince|monarch|sovereign)\b', excl=['deity', 'sage', 'asura', 'vanara-rakshasa', 'vanara', 'rakshasa', 'naga', 'apsaras', 'goddess', 'vedic-deity']),
+ L5('tirtha', 'Name a place of pilgrimage (tīrtha)', 'kASI', 'a place of pilgrimage', lists=['tirtha'], names=[('tirtha', 'RMHBV')], skdg=['tIrTa'], jewelrx=r'Tīrtha|Tirtha|pilgrimage|sacred|bathing|holy'),
+ L5('janapada', 'Name a kingdom of ancient India (janapada)', 'kosalaH', 'an ancient kingdom or people', lists=['janapada'], names=[('country', 'RMH')], skdg=['deSa'], vcpg=['deSaBede'], jewelrx=r'country|people|kingdom|district|region|tribe'),
+ L5('epic-city', 'Name a city of the epics', 'ayoDyA', 'a city of the epics', lists=['epic-city'], names=[('town', 'RMHBV')], jewelrx=r'town|city|capital|residence'),
+ L5('vedic-deity', 'Name a god or goddess of the Vedas', 'indraH', 'a Vedic deity', lists=['vedic-deity']),
+ L5('goddess', 'Name a goddess', 'lakzmIH', 'a goddess', lists=['goddess'], skdg=['devI'], jewelrx=r'goddess|Durgā|Lakṣmī|Pārvatī|Devī|Umā|Śrī|Gaṅgā|Sarasvatī'),
+ L5('epic-woman', 'Name a woman of the epics', 'sItA', 'a woman of the epics', lists=['epic-woman']),
+ L5('purana', 'Name a Purāṇa', 'vizRupurARam', 'a Purāṇa', lists=['purana']),
+ L5('epic-book', 'Name a book of an epic (kāṇḍa or parvan)', 'bAlakARqam', 'a book of an epic', lists=['kanda-parvan']),
+ L5('poet', 'Name a Sanskrit poet or author', 'kAlidAsaH', 'a poet or author', lists=['poet']),
+ L5('kavya', 'Name a classic of Sanskrit literature', 'raGuvaMSaH', 'a classic of Sanskrit literature', lists=['kavya']),
+ L5('vidya', 'Name a branch of traditional learning', 'vyAkaraRam', 'a branch of learning', lists=['vidya']),
+ L5('graha', 'Name a graha (planet) by any name', 'sUryaH', 'a graha', lists=['graha'], heads=['bfhaspatiH', 'maNgalaH', 'rAhuH', 'SanIH', 'buDaH', 'SukrAcAryaH']),
+ L5('yajna', 'Name a Vedic rite or sacrifice', 'aSvameDaH', 'a Vedic rite or sacrifice', lists=['yajna'], skdg=['yajYa']),
+ L5('naraka', 'Name a hell of the Purāṇas', 'rOravaH', 'a hell', lists=['naraka'], skdg=['naraka'], vcpg=['narakaBede']),
+ L5('krishna-story', "Name a figure of Kṛṣṇa's story", 'kfzRaH', "a figure of Kṛṣṇa's story", lists=['krishna-story']),
+ L5('tithi', 'Name a lunar day (tithi)', 'pUrRimA', 'a lunar day', lists=['tithi'], heads=['pUrRimA', 'amAvAsI', 'pratipattiTiH', 'pakzAntatiTiH']),
+ L5('metre', 'Name a Sanskrit metre (chandas)', 'anuzwup', 'a metre', lists=['metre'], skdg=['Cando']),
+ L5('raga', 'Name a rāga or rāginī', 'BEravaH', 'a rāga', lists=['raga'], skdg=['rAgiRI', 'rAga']),
+ L5('rakshasa', 'Name a rākṣasa of the epics', 'rAvaRaH', 'a rākṣasa', lists=['rakshasa'], names=[('rakshasa', 'RM')], skdg=['rAkzasa'], vcpg=['rAkzasaBede'], jewelrx=r'Rākṣas|Rakṣas|demon'),
+ L5('dikpala', 'Name a guardian of a quarter (dikpāla, diggaja)', 'indraH', 'a guardian of a quarter', lists=['dikpala'], heads=['pUrvadiSAyAH_svAmI', 'AgneyadiSAyAH_svAmI', 'dakziRadiSAyAH_svAmI', 'nErftyadiSAyAH_svAmI', 'paScimadiSAyAH_svAmI', 'vAyavyadiSAyAH_svAmI', 'uttaradiSAyAH_svAmI', 'ISAnadiSAyAH_svAmI', 'pUrvadiggajaH', 'AgneyadiggajaH', 'dakziRadiggajaH', 'nErftadiggajaH', 'paScimadiggajaH', 'vAyavyadiggajaH', 'uttaradiggajaH', 'ISAnadiggajaH']),
+ L5('weekday', 'Name a day of the week', 'ravivAsaraH', 'a day of the week', lists=['weekday']),
+ L5('aditya-vasu-rudra', 'Name an Āditya, a Vasu or a Rudra', 'mitraH', 'an Āditya, a Vasu or a Rudra', lists=['aditya12', 'vasu8', 'rudra11']),
+ L5('divine-animal', 'Name a divine animal of myth', 'ErAvataH', 'a divine animal of myth', lists=['divine-animal']),
+ L5('ramayana-place', 'Name a place in the Rāmāyaṇa', 'ayoDyA', 'a place in the Rāmāyaṇa', lists=['ramayana-place']),
+ L5('mahabharata-place', 'Name a place in the Mahābhārata', 'hastinApuram', 'a place in the Mahābhārata', lists=['mahabharata-place']),
+ L5('pandava', 'Name a Pāṇḍava by any of his names', 'yuDizWiraH', 'a Pāṇḍava', lists=['pandava5'], lead='yuDizWira BIma arjuna nakula sahadeva'.split()),
+ L5('kaurava', 'Name a child of Dhṛtarāṣṭra (a Kaurava)', 'duryoDanaH', 'a Kaurava', lists=['kaurava100'], lead='duryoDana duHSAsana vikarRa'.split()),
+]
+FEEDS.update({'lore:goddess': ['syn:parvati', 'syn:lakshmi', 'syn:sarasvati', 'syn:ganga'], 'kind:flower': ['syn:lotus'], 'kind:insect': ['syn:bee']})
+LABELS.update({
+ 'syn:face': 'Face words', 'syn:blood': 'Blood words', 'syn:speech': 'Speech words', 'syn:dawn': 'Dawn words', 'syn:beauty': 'Beauty words', 'syn:welfare': 'Welfare words',
+ 'syn:deceit': 'Deceit words', 'syn:insult': 'Insult words', 'syn:blame': 'Blame words', 'syn:strength': 'Strength words', 'syn:liberation': 'Liberation words', 'syn:love': 'Love words',
+ 'syn:pride': 'Pride words', 'syn:shame': 'Shame words', 'syn:food': 'Food words', 'syn:marriage': 'Marriage words', 'syn:play': 'Play words', 'syn:praise': 'Praise words',
+ 'syn:son': 'Son words', 'syn:daughter': 'Daughter words', 'syn:mother': 'Mother words', 'syn:charioteer': 'Charioteer words', 'syn:fisherman': 'Fisherman words',
+ 'syn:goat-or-sheep': 'Goat, sheep words', 'syn:cloth': 'Cloth words', 'syn:ascetic': 'Ascetic words', 'syn:ravana': 'Names of Rāvaṇa', 'syn:hunter': 'Hunter words',
+ 'syn:cowherd': 'Cowherd words', 'syn:swan': 'Swan words', 'syn:poison': 'Poison words', 'syn:hand-or-foot': 'Hand, foot words', 'syn:head-or-hair': 'Head, hair words',
+ 'syn:milk-or-honey': 'Milk, honey words', 'syn:dust-or-mud': 'Dust, mud words', 'syn:stone-or-gem': 'Stone, gem words', 'syn:pot-or-vessel': 'Pot words',
+ 'syn:teacher-or-pupil': 'Teacher, pupil words', 'syn:minister-or-envoy': 'Minister, envoy words', 'syn:merchant-or-farmer': 'Merchant, farmer words', 'syn:leaf-or-flower': 'Leaf, flower words',
+ 'syn:bed-or-seat': 'Bed, seat words', 'syn:cave-or-hole': 'Cave, hole words', 'syn:hunger-or-thirst': 'Hunger, thirst words', 'syn:white': 'White words', 'syn:gift': 'Gift words',
+ 'syn:birth': 'Birth words', 'syn:actor': 'Actor words',
+ 'kind:fish': 'Fish', 'kind:deer': 'Deer and antelopes', 'kind:grain': 'Grains and pulses', 'kind:vegetable': 'Vegetables', 'kind:fruit': 'Fruits', 'kind:spice': 'Spices',
+ 'kind:poison': 'Poisons', 'kind:vessel': 'Vessels', 'kind:house-part': 'House parts', 'kind:snake': 'Snakes', 'kind:drum': 'Drums', 'kind:flower': 'Flowers',
+ 'kind:insect': 'Insects and worms', 'kind:grass': 'Grasses and reeds', 'kind:water-bird': 'Water birds', 'kind:metal': 'Metals', 'kind:gem': 'Gems', 'kind:drink': 'Drinks',
+ 'kind:fruit-tree': 'Fruit trees', 'kind:bird-of-prey': 'Birds of prey', 'kind:tool': 'Tools', 'kind:wild-beast': 'Wild beasts', 'kind:domestic-animal': 'Domestic animals',
+ 'kind:face-part': 'Face and head', 'kind:limb-part': 'Arms and legs',
+ 'lore:asura': 'Asuras', 'lore:king': 'Kings of legend', 'lore:tirtha': 'Tīrthas', 'lore:janapada': 'Ancient kingdoms', 'lore:epic-city': 'Epic cities', 'lore:vedic-deity': 'Vedic gods',
+ 'lore:goddess': 'Goddesses', 'lore:epic-woman': 'Epic women', 'lore:purana': 'Purāṇas', 'lore:epic-book': 'Epic books', 'lore:poet': 'Poets and authors',
+ 'lore:kavya': 'Sanskrit classics', 'lore:vidya': 'Branches of learning', 'lore:graha': 'Grahas', 'lore:yajna': 'Vedic rites', 'lore:naraka': 'Hells', 'lore:krishna-story': "Kṛṣṇa's story",
+ 'lore:tithi': 'Tithis', 'lore:metre': 'Metres', 'lore:raga': 'Rāgas', 'lore:rakshasa': 'Rākṣasas', 'lore:dikpala': 'Guardians of quarters', 'lore:weekday': 'Weekdays',
+ 'lore:aditya-vasu-rudra': 'Ādityas, Vasus, Rudras', 'lore:divine-animal': 'Divine animals', 'lore:ramayana-place': 'Rāmāyaṇa places', 'lore:mahabharata-place': 'Mahābhārata places',
+ 'lore:pandava': 'Pāṇḍavas', 'lore:kaurava': 'Kauravas',
+})
+SYN += R5_SYN; KIND += R5_KIND; LOREP += R5_LORE
+R5_IDS = [p['id'] for p in R5_SYN + R5_KIND + R5_LORE]
+
+# ==================================================================== round 6 (review-sa-v3 fix round, 16 Dec)
+# Fixes from the independent Sanskrit review of round 5 (notes/review-sa-v3.md). Word-level drops are in overrides.json; the two
+# systemic rules (dictionary rows at 950+ need their FIRST MW sense; a familiar word gets no secondary-sense membership) are in
+# 05_catalog.py. Here: the card groups, the rows a lore card takes from another card, the data engineer's additions, a closed list.
+LORE['kavya6'] = dict(closed=True, r5=True, items='mfcCakawikA:f aBijYAnaSakuntala:n daSakumAracarita:n nEzaDIyacarita:n budDacarita:n rAjataraNgiRI:f kAdambarI:f')      # P1-13: MW "N. of a celebrated Sanskṛt drama" / "title of a play" / "N. of a Kāvya by Aśva-ghoṣa" / "N. of Bāṇa's romance"
+for _n in ('aditya12', 'vasu8', 'rudra11'): LORE[_n]['r5'] = True
+for _p in LOREP:
+    if _p['id'] == 'lore:kavya': _p['lists'] = ['kavya', 'kavya6']
+for _p in KIND:
+    if _p['id'] == 'kind:flower': _p['nojewelfrom'] = ['syn:lotus']      # F: two of three jewels meant "lotus"
+# ---- TAKE: rows the pack already holds on another card, taken by a lore card (05_catalog.py): (source card, SLP1 nominative, own gloss)
+_T = {
+ 'lore:krishna-story': [('lore:goddess', 'rADA'), ('syn:balarama', 'balarAmaH'), ('syn:balarama', 'baladevaH'), ('syn:balarama', 'saNkarzaRaH'), ('syn:balarama', 'balaBadraH'), ('lore:epic-woman', 'suBadrA'), ('lore:king', 'kAlayavanaH'), ('lore:asura', 'narakaH')],
+ 'lore:king': [('syn:shiva', 'pfTuH', 'Pṛthu, the first consecrated king'), ('lore:ramayana-character', 'rAmaH'), ('lore:mahabharata-character', 'pARquH'), ('lore:pandava', 'yuDizWiraH'), ('lore:mahabharata-character', 'virAwaH'), ('lore:krishna-story', 'SiSupAlaH')],
+ 'lore:rakshasa': [('lore:vanara-or-rakshasa', 'tAwakA'), ('lore:vanara-or-rakshasa', 'sumAlI'), ('lore:vanara-or-rakshasa', 'akampanaH'), ('lore:vanara-or-rakshasa', 'alambuzaH'), ('lore:vanara-or-rakshasa', 'kirmIraH'), ('lore:vanara-or-rakshasa', 'mahApArSvaH'), ('lore:ramayana-character', 'saramA')],
+ 'lore:vedic-deity': [('lore:deity', 'aSvinO'), ('syn:sky', 'dyOH'), ('lore:goddess', 'vAk', 'Vāc, the goddess of speech'), ('syn:night', 'rAtriH', 'Rātri, the goddess of night'), ('lore:deity', 'ajEkapAt')],
+ 'lore:aditya-vasu-rudra': [('lore:vedic-deity', 'somaH', 'a Vasu'), ('lore:deity', 'ajEkapAt', 'a Rudra')],
+ 'lore:epic-woman': [('syn:epic-hero', 'jAnakI'), ('syn:epic-hero', 'vEdehI'), ('syn:epic-hero', 'mETilI'), ('syn:epic-hero', 'pAYcAlI'), ('syn:epic-hero', 'yAjYasenI'), ('syn:epic-hero', 'kfzRA'), ('lore:ramayana-character', 'ahalyA'), ('lore:mahabharata-character', 'pfTA'), ('lore:mahabharata-character', 'kfpI'), ('lore:mahabharata-character', 'sudezRA'), ('lore:apsaras', 'urvaSI'), ('lore:apsaras', 'menakA')],
+ 'lore:pandava': [('syn:arjuna', 'vijayaH'), ('syn:arjuna', 'SvetavAhanaH'), ('syn:arjuna', 'gARqIvI')],
+ 'lore:ramayana-place': [('lore:epic-place', 'paYcavawI'), ('lore:epic-place', 'daRqakAraRyam'), ('lore:epic-place', 'aSokavanikA'), ('lore:epic-place', 'SfNgaverapuram')],
+ 'lore:mahabharata-place': [('lore:epic-city', 'hastinApuram'), ('lore:epic-place', 'kAmyakavanam'), ('lore:epic-place', 'nEmizAraRyam')],
+ 'lore:tirtha': [('lore:epic-place', 'nEmizAraRyam'), ('lore:epic-place', 'ayoDyA'), ('lore:epic-place', 'dvArakA'), ('lore:epic-place', 'dvAravatI'), ('lore:epic-place', 'kurukzetram'), ('lore:epic-place', 'badarikASramaH')],
+ 'lore:kavya': [('lore:sacred-text', 'rAmAyaRam'), ('lore:sacred-text', 'mahABAratam')],
+ 'lore:purana': [('lore:sacred-text', 'SrImadBAgavatam')],
+ 'lore:janapada': [('lore:tirtha', 'kASI')],
+ 'lore:goddess': [('lore:river', 'yamunA')],
+ 'lore:yajna': [('syn:marriage', 'vivAhaH')],
+ 'lore:poet': [('lore:sage', 'vedavyAsaH')],
+ 'lore:divine-animal': [('syn:elephant', 'gajendraH'), ('syn:garuda', 'vEnateyaH')],
+}
+TAKE = {t: [(x[0], _dv(x[1]), x[2] if len(x) > 2 else None) for x in lst] for t, lst in _T.items()}
+# ---- the data engineer's additions (05_catalog.py must_accept): words a learner types first, each a verified lexicon row or a form MW prints
+def _de(pid, keys, ev):
+    for k in keys.split(): DE_EXTRA.setdefault(pid, []).append({'sa': _dv(k), 'evidence': ev + ' (review-sa-v3, round 6)'})
+_de('syn:food', 'aSanam Bakzyam', 'lexicon: MW aśana n. "food", bhakṣya n. "food"')
+_de('syn:ascetic', 'saMnyAsI', 'MW:saMnyAsin')
+_de('syn:ascetic', 'parivrAjakaH', 'lexicon: MW parivrājaka "a wandering religious mendicant"')
+_de('syn:bed-or-seat', 'Sayanam', 'lexicon: MW śayana n. "a bed, couch"')
+_de('kind:face-part', 'locanam Srotram aDaraH hanuH tAlu', 'lexicon: MW locana "the eye", śrotra "the ear", adhara "the lower lip", hanu "the jaw", tālu "the palate"')
+_de('kind:limb-part', 'pARiH jaNGA tarjanI maDyamA muzwiH prakozWaH', 'lexicon: MW pāṇi "the hand", jaṅghā "the shank", tarjanī "the fore-finger", madhyamā "the middle finger", muṣṭi "the fist", prakoṣṭha "the forearm"')
+_de('kind:fruit-tree', 'AmalakI', 'MW:AmalakI + AK:2.4.57')
+_de('kind:fruit-tree', 'udumbaraH', 'lexicon: MW udumbara "Ficus glomerata"')
+_de('kind:flower', 'ketakI bakulaH karavIraH pArijAtaH SePAlikA karRikAraH SirIzaH mandAraH', 'lexicon: flowering trees and shrubs of the Amarakośa (MW ketakī, bakula, karavīra, pārijāta, śephālikā, karṇikāra, śirīṣa, mandāra)')
+_de('kind:insect', 'KadyotaH pataNgaH yUkA gaRqUpadaH', 'lexicon: MW khadyota "a fire-fly", pataṅga "a grasshopper, moth", yūkā "a louse", gaṇḍūpada "an earth-worm"')
+_de('kind:water-bird', 'cakravAkaH krOYcaH kAraRqavaH balAkA wiwwiBaH dAtyUhaH', 'lexicon: the water birds of Amarakośa 2.5 (MW cakravāka, krauñca, kāraṇḍava, balākā, ṭiṭṭibha, dātyūha)')
+_de('kind:gem', 'muktA sPawikaH indranIlaH candrakAntaH sUryakAntaH kOstuBaH', 'lexicon: MW muktā "a pearl", sphaṭika "crystal", indranīla "a sapphire", candrakānta "the moon-stone", sūryakānta "the sun-stone", kaustubha "N. of a celebrated jewel"')
+_de('kind:spice', 'jAtIPalam kuNkumam', 'lexicon: MW jātīphala "nutmeg", kuṅkuma "saffron"')
+_de('kind:wild-beast', 'dvIpI tarakzuH', 'lexicon: Amarakośa 2.5.1 (with siṃha and vyāghra); MW dvīpin "a panther", tarakṣu "a hyena"')
+_de('kind:vegetable', 'pawolaH koSAtakI vArtAkI sUraRaH karkawI tumbI', 'lexicon: classical vegetables (MW paṭola, kośātakī, vārtākī, sūraṇa, karkaṭī, tumbī)')
+_de('kind:tool', 'Kanitram paraSuH lavitram aNkuSaH', 'lexicon: MW khanitra "a spade", paraśu "an axe", lavitra "a sickle", aṅkuśa "an elephant-driver\'s hook"')
+_de('kind:bird-of-prey', 'cillaH', 'lexicon: MW cilla "the Pariah kite"')
+_de('lore:krishna-story', 'udDavaH jAmbavatI', 'lexicon: MW uddhava "N. of a Yādava (Kṛṣṇa\'s friend and counsellor)", jāmbavatī "Kṛṣṇa\'s wife"')
+_de('lore:vidya', 'DarmaSAstram', 'lexicon: MW dharma-śāstra (a law-book; DCS 32)')
+_de('lore:metre', 'vasantatilakA', 'MW:vasantatilaka "f(ā). a kind of metre" (Piṅg.)')
+_de('lore:asura', 'vfzaparvA', 'lexicon: MW vṛṣa-parvan "N. of a Dānava"; DCS name lemma in the Mahābhārata (48)')
+_de('lore:asura', 'bARAsuraH', 'lexicon: MW bāṇāsura "the Asura Bāṇa"')
+_de('lore:goddess', 'CinnamastA mAtaNgI', 'lexicon: MW chinnamastā, mātaṅgī, two of the ten Mahāvidyās')
+# ---- groups: near-duplicate cards share one group; the daily planner keeps one group per 7 days (review-sa-v3 F). A card with no
+# near-duplicate is its own group (05_catalog.py writes its id).
+_G = {
+ 'pandavas': 'lore:pandava lore:kaurava lore:pandava-or-kaurava syn:arjuna',
+ 'rakshasas': 'lore:rakshasa lore:vanara-or-rakshasa syn:ravana',
+ 'sacred-texts': 'lore:epic-book lore:sacred-text lore:purana',
+ 'goddesses': 'lore:goddess syn:parvati syn:lakshmi syn:sarasvati syn:ganga',
+ 'epic-places': 'lore:epic-place lore:epic-city lore:ramayana-place lore:mahabharata-place lore:tirtha',
+ 'vedic-gods': 'lore:vedic-deity lore:aditya-vasu-rudra',
+ 'lotus': 'syn:lotus kind:flower kind:flower-or-creeper syn:leaf-or-flower',
+ 'insects': 'syn:bee kind:insect kind:reptile-or-insect',
+ 'limbs': 'syn:hand-or-foot kind:limb-part',
+ 'face': 'syn:face syn:head-or-hair kind:face-part syn:eye-or-ear',
+ 'birds': 'kind:bird kind:water-bird kind:bird-of-prey syn:swan syn:bird',
+ 'animals': 'kind:animal kind:wild-beast kind:domestic-animal kind:deer',
+ 'trees': 'kind:tree kind:fruit-tree syn:tree',
+ 'grasses': 'kind:herb-or-grass kind:grass kind:plant',
+ 'fish': 'kind:fish kind:water-creature-or-plant syn:fish-or-frog',
+ 'gems': 'kind:gem kind:metal kind:gem-or-metal syn:stone-or-gem syn:gold',
+ 'produce': 'kind:produce kind:fruit kind:vegetable kind:grain',
+ 'drink': 'kind:drink kind:food-or-drink syn:milk-or-honey syn:food',
+ 'sun-moon': 'lore:graha syn:sun syn:moon',
+ 'krishna': 'lore:krishna-story syn:krishna syn:balarama',
+ 'heaven-hell': 'lore:naraka lore:heaven-hell-world syn:heaven-or-hell',
+ 'epic-women': 'lore:epic-woman syn:epic-hero',
+}
+GROUPS = {pid: g for g, ids in _G.items() for pid in ids.split()}
+
+# ---- round 6: plain titles (UX review v3 P2-9): no bracket unless the meaning needs it (shape:ends-in-n-or-t keeps "(not -म्)": the gate
+# reads its spelling rule from the title), no "a word of / about", no new "X or Y" (the union cap counts titles). Ids do not change.
+RETITLE = {
+ 'syn:tree': 'Name a word that means tree', 'syn:bird': 'Name a word that means bird', 'syn:epic-hero': 'Name an epic hero by another name',
+ 'syn:liberation': 'Name a word for liberation', 'kind:time': 'Name a period of time', 'kind:army-term': 'Name something in an army',
+ 'kind:speech-word': 'Name a word about speech or language', 'kind:wealth-kind': 'Name a kind of wealth', 'kind:limb-part': 'Name a part of a limb',
+ 'lore:astra': 'Name a divine weapon', 'lore:asura': 'Name an asura of myth', 'lore:tirtha': 'Name a place of pilgrimage',
+ 'lore:janapada': 'Name a kingdom of ancient India', 'lore:epic-book': 'Name a book of an epic', 'lore:graha': 'Name a graha by any of its names',
+ 'lore:tithi': 'Name a lunar day', 'lore:metre': 'Name a Sanskrit metre', 'lore:dikpala': 'Name a guardian of a direction',
+ 'lore:kaurava': 'Name a child of Dhṛtarāṣṭra',
+}
+for _p in SYN + KIND + LOREP + SHAPE:
+    if _p['id'] in RETITLE: _p['title'] = RETITLE[_p['id']]
+
+# ==================================================================== round 7 (review-sa-v3-verify, 16 Dec)
+# BEARERS: the other names Monier-Williams gives a card's bearer in a first sense (05_catalog.py rule (a), matched without diacritics
+# or case): "a form of Durgā", "the god of love", "the Ganges", "a Daitya", "Skanda", MW's "Sitā".
+BEARERS = {
+ 'syn:parvati': r'Durg|Devi\b|Bhavani|Candi|Kali\b|Parvati|Uma\b|Gauri|Ambika|wife of Siva|Siva.s wife',
+ 'syn:kama': r'god of l|Kama\b|Kamadeva|Madana|Smara|Ananga|Kandarpa|Manmatha',
+ 'syn:ganga': r'Ganges|Ganga\b|Bhagirathi|Jahnavi|Mandakini|heavenly river|celestial river',
+ 'syn:demon': r'Daitya|Danava|Asura|Raksas|demon',
+ 'syn:kartikeya': r'Skanda|Karttikeya|Kumara|god of war|Guha\b',
+ 'syn:epic-hero': r'Sita\b|Karna\b|Yudhisthira|Bhima\b|Arjuna|Draupadi|Hanum|Ravana|Bhisma',
+ 'syn:shiva': r'Siva\b|Rudra|Hara\b|Mahadeva', 'syn:vishnu': r'Visnu|Krsna|Hari\b|Narayana|Vasudeva', 'syn:krishna': r'Krsna|Visnu|Hari\b|Vasudeva',
+ 'syn:brahma': r'Brahma\b|Prajapati|creator', 'syn:indra': r'Indra\b|Sakra\b', 'syn:ganesha': r'Ganesa|Ganapati|Vinayaka',
+ 'syn:lakshmi': r'Laksmi|Sri\b', 'syn:sarasvati': r'Sarasvati|goddess of speech', 'syn:yama': r'Yama\b|god of death', 'syn:kubera-or-varuna': r'Kubera|Varuna|god of wealth',
+ 'syn:garuda': r'Garuda', 'syn:balarama': r'Bala-?rama|Baladeva', 'syn:rama': r'Rama\b|Ramacandra', 'syn:arjuna': r'Arjuna|Partha', 'syn:buddha': r'Buddha|Jina\b|Sakyamuni', 'syn:ravana': r'Ravana',
+ 'kind:sky-thing': r'Naksatra|asterism|constellation|star\b|planet|comet|meteor|heaven|sky\b|moon\b|sun\b',
+ 'lore:deity': r'Ganges|Durg|Devi\b|god of love|Skanda|Daitya|Prajapati|Laksmi|Sarasvati|Bhavani|Parvati|Kubera|Narayana',
+}
+# PARENT6: rule (b) does not remove a word from a broader class of the very card where it is familiar (इभः on kind:animal, खदिरः on kind:plant)
+_PA = {
+ 'kind:animal': 'syn:elephant syn:horse syn:cow-or-bull syn:lion syn:dog-or-jackal syn:boar-or-buffalo syn:monkey syn:goat-or-sheep kind:wild-beast kind:domestic-animal kind:deer',
+ 'kind:plant': 'kind:tree syn:tree kind:fruit-tree kind:vegetable kind:spice syn:lotus kind:flower kind:flower-or-creeper kind:herb-or-grass kind:grass kind:grain kind:fruit kind:produce kind:plant-part',
+ 'kind:tree': 'kind:fruit-tree syn:tree', 'kind:water-creature-or-plant': 'syn:lotus kind:fish syn:fish-or-frog',
+ 'kind:bird': 'syn:bird syn:crow-or-owl syn:peacock syn:cuckoo syn:swan kind:water-bird kind:bird-of-prey', 'kind:reptile-or-insect': 'syn:bee kind:insect syn:snake',
+ 'lore:deity': ' '.join(DEITY_SYN) + ' lore:graha lore:goddess lore:vedic-deity lore:aditya-vasu-rudra lore:dikpala lore:krishna-story',
+ 'lore:goddess': 'syn:parvati syn:lakshmi syn:sarasvati syn:ganga', 'syn:parvati': 'syn:mother',
+}
+PARENT6 = {}
+for _b, _ns in _PA.items():
+    for _n in _ns.split(): PARENT6.setdefault(_n, []).append(_b)
+# closed curated entries (05_catalog.py must_accept, the closed branch): the reviewed band and the "curated list" reference, for rows the
+# verifier found scored as rare although they are first answers (P1-4, P2-6, P2-7). They go first, ahead of round 6's entries.
+_R7C = {'lore:purana': 'SrImadBAgavatam', 'lore:rakshasa': 'tAwakA', 'lore:metre': 'vasantatilakA', 'lore:mahabharata-place': 'nEmizAraRyam kAmyakavanam',
+        'lore:tirtha': 'nEmizAraRyam', 'kind:tool': 'paraSuH', 'kind:fruit-tree': 'AmalakI'}
+for _pid, _ks in _R7C.items():
+    _c = [{'sa': _dv(_k), 'evidence': 'curated (review-sa-v3-verify, round 7): a first answer, not a rare one', 'closed': 'round7'} for _k in _ks.split()]
+    _sas = {x['sa'] for x in _c}
+    DE_EXTRA[_pid] = _c + [x for x in DE_EXTRA.get(_pid, []) if x['sa'] not in _sas]
+DE_EXTRA.setdefault('syn:parvati', []).append({'sa': _dv('ambA'), 'evidence': 'lexicon: MW ambā "N. of Durgā" (review-sa-v3-verify P1-3)'})

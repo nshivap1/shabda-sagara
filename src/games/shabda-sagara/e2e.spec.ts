@@ -53,8 +53,9 @@ const keysOf = (word: string): string[] => [...word].map((ch) => UNMATRA[ch] ?? 
 const snap = (g: GameSession): Promise<Snap> => g.state<Snap>();
 const JEWEL = '💎';
 const FOAM = '🫧';
-const MISS = '✖️';
-const OPEN_KINDS = ['syn', 'kind', 'lore', 'shape', 'verb'];
+const MISS = '⬛';
+/** Id prefixes of the open prompts: the five catalogue kinds and the filter cards (`flt:`). */
+const OPEN_KINDS = ['syn', 'kind', 'lore', 'shape', 'verb', 'flt'];
 const GRAMMAR_FAMILIES = ['linga', 'vibhakti', 'shabda', 'lakara', 'dhatu', 'krt', 'upasarga', 'samasa'];
 const DEVANAGARI = /[ऀ-ॿ]/;
 
@@ -131,7 +132,11 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     assert.equal(first.family, 'kind', 'the first prompt names a kind of thing');
     assert.equal(first.promptIds.length, 7);
     assert.ok(first.promptIds.every((id) => OPEN_KINDS.includes(id.split(':')[0] as string)), `the daily has open prompts only: ${first.promptIds.join(' ')}`);
-    for (const kind of ['syn', 'kind', 'lore', 'shape']) assert.ok(first.promptIds.some((id) => id.startsWith(`${kind}:`)), `the daily has a ${kind} prompt`);
+    for (const kind of ['syn', 'kind']) assert.ok(first.promptIds.some((id) => id.startsWith(`${kind}:`)), `the daily has a ${kind} prompt`);
+    // the daily plan (v3): exactly one word-puzzle card, a filter card or a shape card, never the first
+    const puzzles = first.promptIds.filter((id) => id.startsWith('flt:') || id.startsWith('shape:'));
+    assert.equal(puzzles.length, 1, `one filter or shape card: ${first.promptIds.join(' ')}`);
+    assert.ok(!puzzles.includes(first.promptIds[0] as string), 'the puzzle card is not the first');
     const seen = new Set<string>();
     for (let i = 0; i < 7; i++) {
       const s = await start(g);
@@ -170,17 +175,38 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     assert.equal(counts.length, 6, 'the row shows how many answers each tier holds');
     assert.ok(counts.every((c) => /^\d+$/.test(c.trim())) && Number(counts[5]) >= 1, `tier counts ${counts.join(' ')}`);
     assert.ok(await g.page.locator('[data-testid="share"]').isVisible());
-    // one number everywhere: the share card numbers the dive as the title screen did
-    await g.page.evaluate(() => {
-      (navigator as unknown as { share: (d: { text: string }) => Promise<void> }).share = async (d) => {
-        (window as unknown as { __shared: string }).__shared = d.text;
-      };
-    });
+    // Krillion's "Copy result": the card goes to the clipboard, never to a share sheet (a framed page may not open one);
+    // one number everywhere: the card numbers the dive as the title screen did
+    assert.equal((await g.page.locator('[data-testid="share"]').textContent())?.trim(), 'Copy result');
+    // stubs as page-side source text: the test runner's transform names functions written inline here (__name)
+    await g.page.evaluate(`(() => {
+      navigator.share = async () => { window.__sheet = (window.__sheet || 0) + 1; };
+      const clip = {};
+      clip.writeText = async (t) => { window.__shared = t; };
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: clip });
+    })()`);
     await g.tap('share');
     await g.page.waitForFunction(() => typeof (window as unknown as { __shared?: string }).__shared === 'string');
     const shared = await g.page.evaluate(() => (window as unknown as { __shared: string }).__shared);
-    assert.match(shared, new RegExp(`^\\S+ #${diveNo} · `), `title screen Dive #${diveNo}, share card "${shared.split('\n')[0]}"`);
-    assert.match(shared, /\/#\/play\/shabda-sagara$/, 'the card ends with the link to the game');
+    const lines = shared.split('\n');
+    assert.equal(lines[0], `${lines[0]?.split(' ')[0]} #${diveNo} 🌊 700`, `title screen Dive #${diveNo}, card "${lines[0]}"`);
+    assert.equal(lines[1], JEWEL.repeat(7), 'one emoji per prompt on the second line');
+    assert.match(lines[2] ?? '', /\/#\/play\/shabda-sagara$/, 'the card ends with the link to the game');
+    assert.equal(lines.length, 3);
+    assert.equal(await g.page.evaluate(() => (window as unknown as { __sheet?: number }).__sheet ?? 0), 0, 'no share sheet');
+    await g.page.waitForFunction(() => document.querySelector('[data-testid="share"]')?.textContent?.trim() === 'Copied!');
+    // neither the Clipboard API nor the copy command works: the card is shown for copying by hand
+    await g.page.evaluate(`(() => {
+      const clip = {};
+      clip.writeText = async () => { throw new DOMException('no', 'NotAllowedError'); };
+      Object.defineProperty(navigator, 'clipboard', { configurable: true, value: clip });
+      document.execCommand = () => false;
+    })()`);
+    await g.tap('share');
+    await g.page.locator('[data-testid="copy-box"]').waitFor();
+    assert.equal(await g.page.locator('[data-testid="copy-text"]').inputValue(), shared);
+    await g.tap('copy-done');
+    assert.equal(await g.page.locator('[data-testid="copy-box"]').count(), 0);
     await expectNoOverflow(g);
     await g.tap('finish');
     const rec = await g.expectResult();

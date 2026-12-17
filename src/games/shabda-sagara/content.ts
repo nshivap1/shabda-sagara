@@ -7,7 +7,8 @@
  *  - TAIL: words of the game-local kośa pack (`kosha/`, read through `kosha.ts`): attested in the sources,
  *    accepted on exact spelling, shown with the reason they counted.
  *
- * The open prompts (`syn`, `kind`, `lore`, `shape`, `verb`) are read from the kośa catalogue: a prompt
+ * The open prompts (`syn`, `kind`, `lore`, `shape`, `verb`) are read from the kośa catalogue, and the filter cards
+ * (`filter`: a meaning card crossed with a starts-with or ends-with condition) from `kosha/filters.json`: a prompt
  * added there needs no change here. The grammar pack (`linga` … `samasa`) is built from the platform
  * packs as in version 1. Nothing here declines, conjugates or joins anything. The only hand-typed
  * Sanskrit is the short list at the top (title, tier names, the lower worlds, three kṛt suffix names),
@@ -27,7 +28,7 @@ import { GENDER_NAMES, LAKARA_NAMES, PURUSHA_NAMES, VACANA_NAMES, VIBHAKTI_NAMES
 import { VOCAB, VOCAB_CATEGORIES, type VocabEntry } from '@content/vocab';
 import { aksharaParts, cardinal, cardinalVariants, devaToSlp1, ordinal, spellingKey as rawSpellingKey, splitAksharas } from '@sanskrit';
 import type { Level, Skill } from '@sdk';
-import { KOSHA_KINDS, type KoshaKind, type KoshaPrompt, MAX_RARITY, TAIL_RARITY, kosha, koshaReady } from './kosha';
+import { FILTER_KIND, KOSHA_KINDS, type KoshaKind, type KoshaPrompt, MAX_RARITY, TAIL_RARITY, kosha, koshaReady } from './kosha';
 
 // ── Game-local Sanskrit (see PRD.md → Content, and REVIEW.md) ───────────────────────────────
 
@@ -69,12 +70,15 @@ export const LOCAL_SANSKRIT: readonly string[] = [...HOME_SA, ...Object.values(K
 
 // ── Types ───────────────────────────────────────────────────────────────────────────────────
 
-/** The five kinds of open prompt, read from the kośa catalogue. */
+/** The five kinds of open prompt read from the kośa catalogue, and the filter cards. */
 export type KoshaFamily = KoshaKind;
 /** The grammar pack: one grammatical slot, many forms (the version 1 families). */
 export type GrammarFamily = 'linga' | 'vibhakti' | 'shabda' | 'lakara' | 'dhatu' | 'krt' | 'upasarga' | 'samasa';
 export type Family = KoshaFamily | GrammarFamily;
-export const KOSHA_FAMILIES: readonly KoshaFamily[] = KOSHA_KINDS;
+export const KOSHA_FAMILIES: readonly KoshaFamily[] = [...KOSHA_KINDS, FILTER_KIND];
+/** Word-puzzle cards: a daily or a mixed dive holds at most one of them (PRD → Filter cards). */
+export const PUZZLE_FAMILIES: readonly KoshaFamily[] = ['shape', FILTER_KIND];
+export const isPuzzle = (family: Family): boolean => family === 'shape' || family === FILTER_KIND;
 export const GRAMMAR_FAMILIES: readonly GrammarFamily[] = ['linga', 'vibhakti', 'shabda', 'lakara', 'dhatu', 'krt', 'upasarga', 'samasa'];
 export const FAMILIES: readonly Family[] = [...KOSHA_FAMILIES, ...GRAMMAR_FAMILIES];
 const GRAMMAR_SET: ReadonlySet<string> = new Set(GRAMMAR_FAMILIES);
@@ -141,6 +145,8 @@ export interface Prompt {
   generic: string[];
   /** Number of answers in each tier (index = TierId). */
   tierCounts: number[];
+  /** Filter cards: the condition (a letter in Devanagari, or an ending without its hyphen), for the card to show in the player's script. */
+  filter?: { type: 'starts' | 'ends'; value: string };
 }
 
 interface Raw {
@@ -862,7 +868,10 @@ function* koshaSteps(entry: KoshaPrompt): Generator<void, Prompt, void> {
   // the jewel always exists: a catalogue row without a usable one gives its rarest word
   if (jewels.length === 0 && all.length > 0) jewels = [all[all.length - 1] as Answer];
   const jewelSet = new Set(jewels);
-  const rest = all.filter((a) => !jewelSet.has(a));
+  // the word printed on the card's chip scores as foam whatever its rarity: copying the example is worth the least
+  // (UX review v3 P1-6); it heads the list, so that the tiers still never fall along it
+  const chipAnswer = entry.chip === null ? undefined : byKey.get(spellingKey(entry.chip));
+  const rest = [...(chipAnswer !== undefined && !jewelSet.has(chipAnswer) ? [chipAnswer] : []), ...all.filter((a) => !jewelSet.has(a) && a !== chipAnswer)];
   const sizes = koshaTierSizes(rest.length);
   let tier = 0;
   let room = sizes[0];
@@ -890,7 +899,7 @@ function* koshaSteps(entry: KoshaPrompt): Generator<void, Prompt, void> {
   for (const [stem, a] of owner) a.stems.push(stem);
 
   const chipKey = entry.chip === null ? null : spellingKey(entry.chip);
-  return {
+  const prompt: Prompt = {
     id: entry.id,
     family: entry.kind,
     grammar: false,
@@ -904,6 +913,8 @@ function* koshaSteps(entry: KoshaPrompt): Generator<void, Prompt, void> {
     generic: chipKey !== null && byKey.has(chipKey) ? [chipKey] : [],
     tierCounts: [...sizes, jewels.length],
   };
+  if (entry.filter !== undefined) prompt.filter = { type: entry.filter.type, value: entry.filter.value };
+  return prompt;
 }
 
 // ── Prompts: light descriptions, and banks built on demand ──────────────────────────────────
@@ -923,6 +934,12 @@ export interface PromptInfo {
   heads: number;
   /** `spellingKey`s of the jewels (kośa prompts): a dive never holds two prompts that would have to share one. */
   jewels: readonly string[];
+  /** Filter cards: the id of the meaning card they filter (a dive never holds both, nor two cards of one base). */
+  base?: string;
+  /** Kośa prompts: the near-duplicate group of the catalogue (a filter card has its base's); the daily keeps one group a week apart. */
+  group?: string;
+  /** Kośa prompts: the `spellingKey`s of the chip and of the three most familiar members; no two cards of a daily share one. */
+  keys: readonly string[];
 }
 
 /**
@@ -936,7 +953,7 @@ export function locusOf(ref: string): string | null {
   return epic ? (epic[1] ?? null) : null;
 }
 
-const KOSHA_ID = /^(syn|kind|lore|shape|verb):/;
+const KOSHA_ID = /^(syn|kind|lore|shape|verb|flt):/;
 /** True for the id of an open (kośa) prompt, false for a grammar prompt's. */
 export const isKoshaId = (id: string): boolean => KOSHA_ID.test(id);
 
@@ -1022,20 +1039,33 @@ export function* promptSteps(id: string): Generator<void, void, void> {
   }
 }
 
-/** The open prompts of the kośa catalogue, in its order. Reads the member rows once; builds nothing. */
+/** The light description of one catalogue prompt or filter card (reads its member rows; builds nothing). */
+function koshaInfo(e: KoshaPrompt): PromptInfo {
+  const { words } = kosha().pack;
+  let easy = 0;
+  let heads = 0;
+  for (const m of e.members) {
+    if (m[1] < 100) easy += 1;
+    if (m[1] < TAIL_RARITY) heads += 1;
+  }
+  const jewels = e.jewels.map((w) => spellingKey((words[w] as (typeof words)[number])[0]));
+  const keys = new Set<string>(e.chip === null ? [] : [spellingKey(e.chip)]);
+  const head = new Set<string>();
+  for (const m of e.members) {
+    if (head.size === 3) break;
+    head.add(spellingKey((words[m[0]] as (typeof words)[number])[0]));
+  }
+  for (const k of head) keys.add(k);
+  const info: PromptInfo = { id: e.id, family: e.kind, minLevel: 1 as Level, daily: e.daily, size: e.members.length, easy, heads, jewels, keys: [...keys] };
+  if (e.base !== undefined) info.base = e.base;
+  if (e.group !== undefined) info.group = e.group;
+  return info;
+}
+
+/** The open prompts: the kośa catalogue in its order, then the filter cards in theirs. Reads the member rows once; builds nothing. */
 export function koshaInfos(): readonly PromptInfo[] {
   if (KOSHA_INFOS !== null) return KOSHA_INFOS;
-  const { words } = kosha().pack;
-  KOSHA_INFOS = kosha().catalog.map((e) => {
-    let easy = 0;
-    let heads = 0;
-    for (const m of e.members) {
-      if (m[1] < 100) easy += 1;
-      if (m[1] < TAIL_RARITY) heads += 1;
-    }
-    const jewels = e.jewels.map((w) => spellingKey((words[w] as (typeof words)[number])[0]));
-    return { id: e.id, family: e.kind, minLevel: 1 as Level, daily: e.daily, size: e.members.length, easy, heads, jewels };
-  });
+  KOSHA_INFOS = [...kosha().catalog, ...kosha().filters].map(koshaInfo);
   return KOSHA_INFOS;
 }
 
@@ -1048,10 +1078,10 @@ export function grammarInfos(): readonly PromptInfo[] {
   const out: PromptInfo[] = [];
   for (const def of defMap().values()) {
     if (LAZY_FAMILIES.has(def.family)) {
-      out.push({ id: def.id, family: def.family, minLevel: def.floor, daily: false, size: 0, easy: 0, heads: 0, jewels: [] });
+      out.push({ id: def.id, family: def.family, minLevel: def.floor, daily: false, size: 0, easy: 0, heads: 0, jewels: [], keys: [] });
     } else {
       const p = getPrompt(def.id);
-      if (p) out.push({ id: p.id, family: p.family, minLevel: p.minLevel, daily: false, size: 0, easy: 0, heads: 0, jewels: [] });
+      if (p) out.push({ id: p.id, family: p.family, minLevel: p.minLevel, daily: false, size: 0, easy: 0, heads: 0, jewels: [], keys: [] });
     }
   }
   GRAMMAR_INFOS = out;
@@ -1064,26 +1094,19 @@ export function grammarInfos(): readonly PromptInfo[] {
  */
 export function* infoSteps(): Generator<void, void, void> {
   if (KOSHA_INFOS === null) {
-    const { words } = kosha().pack;
     const out: PromptInfo[] = [];
-    const catalog = kosha().catalog;
-    for (let i = 0; i < catalog.length; i++) {
+    const all = [...kosha().catalog, ...kosha().filters];
+    for (let i = 0; i < all.length; i++) {
       if (KOSHA_INFOS !== null) break; // finished meanwhile by a direct call
-      const e = catalog[i] as (typeof catalog)[number];
-      let easy = 0;
-      let heads = 0;
-      for (const m of e.members) {
-        if (m[1] < 100) easy += 1;
-        if (m[1] < TAIL_RARITY) heads += 1;
-      }
-      const jewels = e.jewels.map((w) => spellingKey((words[w] as (typeof words)[number])[0]));
-      out.push({ id: e.id, family: e.kind, minLevel: 1 as Level, daily: e.daily, size: e.members.length, easy, heads, jewels });
-      if (i % 24 === 23) yield;
+      out.push(koshaInfo(all[i] as KoshaPrompt));
+      if (i % 48 === 47) yield;
     }
     KOSHA_INFOS ??= out;
     yield;
   }
   if (GRAMMAR_INFOS === null) {
+    defMap();
+    yield; // the grammar definitions alone are one step; the first prompt's build is the next
     for (const def of defMap().values()) {
       if (!LAZY_FAMILIES.has(def.family) && !BUILT.has(def.id)) {
         yield* promptSteps(def.id);
@@ -1099,7 +1122,16 @@ export function promptInfos(): readonly PromptInfo[] {
   return [...koshaInfos(), ...grammarInfos()];
 }
 
+/** The word numbers of a kośa prompt's bank (each once: a bank lists a word once), or null for any other prompt. */
+export function bankWords(id: string): readonly number[] | null {
+  if (!isKoshaId(id)) return null;
+  const e = kosha().byId.get(id);
+  return e === undefined ? null : e.members.map((m) => m[0]);
+}
+
 const OVERLAPS = new Map<string, number>();
+/** One mark per word of the pack, cleared after each use: `bankOverlap` costs the two banks' sizes, not the pack's. */
+let MARKS: Uint8Array | null = null;
 /** The share (0–1) of the smaller of two kośa banks that is also in the other; 0 when either is not a kośa prompt. */
 export function bankOverlap(idA: string, idB: string): number {
   if (idA === idB) return 1;
@@ -1113,10 +1145,12 @@ export function bankOverlap(idA: string, idB: string): number {
   let share = 0;
   if (a && b) {
     const [small, large] = a.members.length <= b.members.length ? [a, b] : [b, a];
-    const inLarge = new Uint8Array(pack.words.length);
-    for (const m of large.members) inLarge[m[0]] = 1;
+    if (MARKS === null || MARKS.length !== pack.words.length) MARKS = new Uint8Array(pack.words.length);
+    const marks = MARKS;
+    for (const m of large.members) marks[m[0]] = 1;
     let both = 0;
-    for (const m of small.members) both += inLarge[m[0]] as number;
+    for (const m of small.members) both += marks[m[0]] as number;
+    for (const m of large.members) marks[m[0]] = 0;
     share = both / small.members.length;
   }
   OVERLAPS.set(name, share);
@@ -1358,10 +1392,12 @@ export function filedUnder(typed: string, notId?: string): string | undefined {
     if (spellingKey(w[0]) === key || (w[2] !== 'x' && spellingKey(w[1]) === key)) mine.add(i);
   });
   if (mine.size === 0) return undefined;
+  // on a filter card its base is no answer either: the miss is the letter or the ending (see `filterMiss`)
+  const notBase = notId === undefined ? undefined : kosha().byId.get(notId)?.base;
   let best: KoshaPrompt | undefined;
   let bestRarity = Infinity;
   for (const entry of catalog) {
-    if (entry.kind === 'shape' || entry.id === notId) continue;
+    if (entry.kind === 'shape' || entry.id === notId || entry.id === notBase) continue;
     for (const m of entry.members) {
       if (mine.has(m[0]) && m[1] < bestRarity) {
         best = entry;
@@ -1370,6 +1406,27 @@ export function filedUnder(typed: string, notId?: string): string | undefined {
     }
   }
   return best === undefined ? undefined : koshaLabel(best);
+}
+
+/**
+ * On a filter card: the card's condition when the typed word is in its base's bank but not on the card ("Starts with इ,
+ * not ध." / "Doesn't end in -करः."); null otherwise (not a filter card, a word of neither bank, or one of the card's own).
+ * Matches as `filedUnder` does: a nominative, or a stem of a word that is not a verb form.
+ */
+export function filterMiss(typed: string, promptId: string): { type: 'starts' | 'ends'; value: string } | null {
+  if (!koshaReady()) return null;
+  const { pack, byId } = kosha();
+  const card = byId.get(promptId);
+  if (card?.filter === undefined || card.base === undefined) return null;
+  const base = byId.get(card.base);
+  if (base === undefined) return null;
+  const key = spellingKey(typed);
+  const holds = (p: KoshaPrompt): boolean =>
+    p.members.some((m) => {
+      const w = pack.words[m[0]] as (typeof pack.words)[number];
+      return spellingKey(w[0]) === key || (w[2] !== 'x' && spellingKey(w[1]) === key);
+    });
+  return holds(base) && !holds(card) ? { type: card.filter.type, value: card.filter.value } : null;
 }
 
 // ── Packs ───────────────────────────────────────────────────────────────────────────────────

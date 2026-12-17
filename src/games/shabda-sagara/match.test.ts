@@ -883,7 +883,7 @@ test('a word the packs know in any way is never suggested away: it is an answer 
   for (const p of narrow) for (const k of keys) run(p, k);
   for (const p of wide) for (const k of rng.sample(keys, 400)) run(p, k);
   assert.ok(exact > 1000 && elsewhere > 300000, `${exact} answers, ${elsewhere} refusals`);
-  assert.equal(narrow.length, 13, 'five open kinds and eight grammar families');
+  assert.equal(narrow.length, 14, 'five open kinds, the filter cards and eight grammar families');
   // one of each kind the PRD lists: a stem, a root, a sentence word, an ordinal, a tier and a depth of the game, the title
   const nouns = prompt('linga:f');
   for (const [typed, what] of [
@@ -1039,7 +1039,7 @@ test('head over tail (PRD rule 2d), on fixture cards built from real twin words:
       assert.ok(!(j.kind === 'suggest' && j.answer.key === t.b.key && t.dA <= t.dB), `${t.typed}: the jewel ${t.b.sa} was offered although the taught ${t.a.sa} is as close`);
     }
   } finally {
-    installKosha(real.pack, real.catalog);
+    installKosha(real.pack, real.catalog, real.filterFile);
   }
   assert.ok(cases.headWins >= 4 && cases.twoHeads >= 4 && cases.loneTail >= 4 && cases.jewel >= 4, JSON.stringify(cases));
 });

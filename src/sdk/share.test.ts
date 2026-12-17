@@ -115,6 +115,18 @@ test('share: no navigator, or a navigator with neither API → "failed"', async 
   assert.equal(await share('x'), 'failed');
 });
 
+test('share: a share sheet the page may not open (sandboxed frame) falls back to the clipboard', async () => {
+  const written: string[] = [];
+  stubNavigator({
+    share: async () => {
+      throw new DOMException('Permission denied', 'NotAllowedError');
+    },
+    clipboard: { writeText: async (t: string) => void written.push(t) },
+  });
+  assert.equal(await share('x'), 'copied');
+  assert.deepEqual(written, ['x']);
+});
+
 test('share: synchronous throws from a broken implementation are contained too', async () => {
   stubNavigator({
     share: () => {

@@ -1,10 +1,11 @@
 import { type CSSProperties, type ReactElement, type ReactNode, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { type GameProps, dailySeed, daysBetween, share, shareText } from '@sdk';
+import { type GameProps, dailyNumber, daysBetween } from '@sdk';
 import { AVAGRAHA, BACKSPACE, Button, SaMixed, SaText, applyKey, cx, renderSa, useCountdown, useKeydown, usePaused } from '@ui';
 import type { Answer, PackId, Prompt } from './content';
 import type * as EngineModule from './engine';
 import { GlideKeyboard, prebuildGlide } from './GlideKeyboard';
 import type { GlideWord } from './glide';
+import { cardLink, copyText, resultCard } from './card';
 import { Diver, Medal } from './emblems';
 import { Home, type Load } from './Home';
 import { koshaReady, loadKosha } from './kosha';
@@ -52,43 +53,25 @@ const AVOID = new Map<string, ReadonlySet<string>>();
 /** Sessions whose set-up work (prompt infos, the variety set) is done: `${mode}|${dateKey}`. */
 const PREPARED = new Set<string>();
 const prepKey = (ctx: GameProps['ctx']): string => `${ctx.mode}|${ctx.dateKey}`;
-const pad2 = (n: number): string => String(n).padStart(2, '0');
-/** The date key `days` days after `dateKey` (negative: before). */
-function shiftDay(dateKey: string, days: number): string {
-  const [y = 1970, m = 1, d = 1] = dateKey.split('-').map(Number);
-  const t = new Date(Date.UTC(y, m - 1, d + days));
-  return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(t.getUTCDate())}`;
+/** Today's day number counted from the manifest's `firstDay` (day 0; the dive number's #1): the daily plan's input. */
+function dayOf(ctx: GameProps['ctx']): number {
+  return Math.max(0, daysBetween(ctx.manifest.firstDay ?? ctx.dateKey, ctx.dateKey));
 }
-/**
- * The variety rule's input for today: the daily seeds (the shell's `dailySeed`, the same for everyone) from
- * `RECENT_DAYS` days before the last anchor day up to yesterday, and how many of them precede the anchor. Anchors
- * fall every `ANCHOR_DAYS` days counted from the manifest's `firstDay` (the dive number's day #1).
- */
-function historyOf(ctx: GameProps['ctx']): { seeds: number[]; before: number } {
-  const E = eng();
-  const dayNo = Math.max(0, daysBetween(ctx.manifest.firstDay ?? ctx.dateKey, ctx.dateKey));
-  const sinceAnchor = dayNo % E.ANCHOR_DAYS;
-  const seeds: number[] = [];
-  for (let k = sinceAnchor + E.RECENT_DAYS; k >= 1; k--) seeds.push(dailySeed(shiftDay(ctx.dateKey, -k), ctx.manifest.id));
-  return { seeds, before: E.RECENT_DAYS };
-}
-/** What a daily avoids (undefined for the other modes). Worked out at once if the preparation has not run. */
+/** Today's planned seven (undefined for the other modes). Worked out at once if the preparation has not run. */
 function avoidFor(ctx: GameProps['ctx']): ReadonlySet<string> | undefined {
   if (ctx.mode !== 'daily') return undefined;
   let set = AVOID.get(ctx.dateKey);
   if (set === undefined) {
-    const h = historyOf(ctx);
-    set = eng().dailyHistory(h.seeds, h.before);
+    set = eng().dailyPlan(dayOf(ctx)) ?? new Set<string>();
     AVOID.set(ctx.dateKey, set);
   }
   return set;
 }
-/** Set-up work after the rules and word lists arrive, in slices: prompt infos, then the last days' dailies. */
+/** Set-up work after the rules and word lists arrive, in slices: prompt infos, then today's plan. */
 function* prepare(ctx: GameProps['ctx']): Generator<void, void, void> {
   yield* eng().infoSteps();
   if (ctx.mode === 'daily' && !AVOID.has(ctx.dateKey)) {
-    const h = historyOf(ctx);
-    AVOID.set(ctx.dateKey, yield* eng().dailyHistorySteps(h.seeds, h.before));
+    AVOID.set(ctx.dateKey, (yield* eng().dailyPlanSteps(dayOf(ctx))) ?? new Set<string>());
   }
   PREPARED.add(prepKey(ctx));
 }
@@ -319,9 +302,12 @@ const Top = memo(function Top({ state, animate, delayMs }: { state: State; anima
   const z = zoneFor(shown);
   return (
     <div className="g-shabda-sagara__top" data-testid="strip">
+      {/* plain inline text, not a grid: Safari kept the grid's first column at the width of an earlier number while
+          the count-up ran, so "yojanas" drew over "3,000" */}
       <div className="g-shabda-sagara__depth" data-testid="depth" data-depth={d}>
-        <span className="g-shabda-sagara__depth-n">↓ {formatDepth(shown)}</span>
-        <span className="g-shabda-sagara__depth-u">yojanas</span>
+        <span className="g-shabda-sagara__depth-line">
+          <span className="g-shabda-sagara__depth-n">↓ {formatDepth(shown)}</span> <span className="g-shabda-sagara__depth-u">yojanas</span>
+        </span>
         <SaText className="g-shabda-sagara__zone">{z.sa}</SaText>
       </div>
       <ol className="g-shabda-sagara__slots" aria-label="Prompts of this dive">
@@ -404,6 +390,24 @@ function StartButton({ auto, armed, onTap, onExpire }: { auto: boolean; armed: b
   );
 }
 
+/**
+ * The card's title. A "starting with" filter card read in IAST names its letter as a quoted consonant or vowel with a
+ * hyphen ("starting with ‘k-’", not "starting with ka", which reads as an article and as if only ka- words counted).
+ */
+function cardTitle(prompt: Prompt, script: string): string {
+  const f = prompt.filter;
+  if (!f || f.type !== 'starts' || script !== 'iast') return prompt.title;
+  const at = prompt.title.lastIndexOf(f.value);
+  if (at < 0) return prompt.title;
+  return `${prompt.title.slice(0, at)}${startLetter(f.value, script)}${prompt.title.slice(at + f.value.length)}`;
+}
+/** A "starting with" letter as the card shows it: the letter itself, or in IAST a quoted consonant or vowel (‘k-’). */
+function startLetter(value: string, script: string): string {
+  if (script !== 'iast') return value;
+  const vowel = /^[\u0905-\u0914\u0960\u0961]$/u.test(value);
+  return `\u2018${renderSa(vowel ? value : `${value}\u094D`, 'iast')}-\u2019`;
+}
+
 /** The prompt card (title, chip, note, hint): renders again only when one of these changes, not on every key. */
 const PromptCard = memo(function PromptCard({ prompt, index, phase, noteOpen, onNote, h, script }: { prompt: Prompt; index: number; phase: State['phase']; noteOpen: boolean; onNote: () => void; h: HintView | null; script: string }): ReactElement {
   const sa = (t: string): ReactElement => <SaText className="g-shabda-sagara__sa">{t}</SaText>;
@@ -412,7 +416,7 @@ const PromptCard = memo(function PromptCard({ prompt, index, phase, noteOpen, on
     <section className={cx('g-shabda-sagara__prompt', prompt.note && phase !== 'reveal' && 'has-note')} data-testid="prompt" data-prompt={prompt.id} aria-label={`Prompt ${index + 1} of ${ROUNDS}`}>
       <div className="g-shabda-sagara__prompt-top">
         <span className="g-shabda-sagara__title" data-testid="title">
-          <SaMixed text={prompt.title} />
+          <SaMixed text={cardTitle(prompt, script)} />
         </span>
         <Chips head={prompt.head} />
       </div>
@@ -530,11 +534,14 @@ function LogRowView({ row, i, open, onToggle, jewelShown, onShowJewel }: { row: 
 }
 
 /** What the screen says about a refused word, in a few words. (The live region says more.) */
-function refusalText(ev: Extract<GameEvent, { kind: 'refused' }>, prompt: Prompt): string {
+function refusalText(ev: Extract<GameEvent, { kind: 'refused' }>, prompt: Prompt, script: string): string {
   if (ev.reason === 'used') return 'Already used.';
   if (ev.reason === 'ending') return 'Another ending.';
   if (ev.reason === 'near') return 'Check the spelling.';
   if (ev.reason === 'malformed') return 'Not a whole word.';
+  // a filter card: a word of the right class with the wrong letter or ending is told so (not "filed under" its class)
+  const miss = prompt.filter ? eng().filterMiss(ev.typed, prompt.id) : null;
+  if (miss) return miss.type === 'starts' ? `Doesn't start with ${startLetter(miss.value, script)}.` : `Doesn't end in ${miss.value}.`;
   if (ev.reason === 'elsewhere') {
     // on an open prompt, a word the kośa files on another card is told where it belongs
     const label = eng().isKoshaId(prompt.id) ? eng().filedUnder(ev.typed, prompt.id) : undefined;
@@ -589,6 +596,13 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   const [openRow, setOpenRow] = useState<number | null>(null);
   const [jewelsShown, setJewelsShown] = useState<readonly number[]>([]);
   const [shared, setShared] = useState<string | null>(null);
+  /** The result card, shown for copying by hand when neither way of copying worked. */
+  const [copyBox, setCopyBox] = useState<string | null>(null);
+  /** The copy box's own Copy worked. */
+  const [boxCopied, setBoxCopied] = useState(false);
+  /** The dive log's button bar: focus goes back to Copy result when the copy box closes. */
+  const finishRef = useRef<HTMLDivElement>(null);
+  const copyArea = useRef<HTMLTextAreaElement>(null);
   const live = useRef(state);
   live.current = state;
   const homeRef = useRef(home);
@@ -640,7 +654,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   const persist = useCallback(
     (s: State, leftMs: number, rec: boolean): void => {
       // never before the stored dive has been read: an empty log would overwrite it
-      if (isDaily && bootedRef.current) ctx.store.set(DAILY_KEY, eng().saveDaily(ctx.dateKey, ctx.seed, s.level, logRef.current, leftMs, rec));
+      if (isDaily && bootedRef.current) ctx.store.set(DAILY_KEY, eng().saveDaily(ctx.dateKey, ctx.seed, s.level, logRef.current, leftMs, rec, s.rounds.map((r) => r.promptId)));
     },
     [ctx, isDaily],
   );
@@ -884,7 +898,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     return () => clearTimeout(t);
   }, [passArmed]);
 
-  // "Copied" on the share button goes back to "Share".
+  // "Copied!" on the button goes back to "Copy result".
   useEffect(() => {
     if (shared === null) return;
     const t = setTimeout(() => setShared(null), 2200);
@@ -1111,13 +1125,50 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   const onShare = (): void => {
     const s = live.current;
     if (s.phase !== 'log') return;
-    void share(shareText(ctx.manifest, eng().toResult(s), ctx.dateKey, isDaily, 0)).then((how) => {
-      if (alive.current) setShared(how === 'copied' ? 'Copied' : how === 'shared' ? 'Shared' : 'Not shared');
+    // Krillion's "Copy result": the card goes to the clipboard (no share sheet, which a framed page may not open)
+    const text = resultCard(ctx.manifest.title.sa, isDaily ? dailyNumber(ctx.manifest, ctx.dateKey) : null, points(s), tierLine(s), cardLink(ctx.manifest.id));
+    void copyText(text).then((ok) => {
+      if (!alive.current) return;
+      if (ok) {
+        setShared('Copied!');
+        announce('Result copied.');
+      } else {
+        setBoxCopied(false);
+        setCopyBox(text);
+      }
     });
+  };
+  const closeCopy = (): void => {
+    setCopyBox(null);
+    requestAnimationFrame(() => finishRef.current?.querySelector<HTMLButtonElement>('button')?.focus());
+  };
+  /** The box's Copy: select the text and copy it inside this tap (iOS selects and copies only within a gesture). */
+  const copyFromBox = (): void => {
+    const el = copyArea.current;
+    if (!el || copyBox === null) return;
+    el.focus();
+    el.select();
+    el.setSelectionRange(0, copyBox.length);
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch {
+      ok = false;
+    }
+    const done = (): void => {
+      setBoxCopied(true);
+      announce('Result copied.');
+    };
+    if (ok) done();
+    else void navigator.clipboard?.writeText(copyBox).then(done, () => undefined);
   };
 
   useKeydown((e) => {
     const s = live.current;
+    if (copyBox !== null) {
+      if (e.key === 'Escape') closeCopy();
+      return;
+    }
     if (homeRef.current || e.ctrlKey || e.metaKey || e.altKey || ctx.isPaused()) return;
     // a held key must not run through the reveal, the next preview and the dive log
     if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return;
@@ -1229,14 +1280,55 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
             <LogRowView key={i} row={row} i={i} open={openRow === i} onToggle={() => setOpenRow(openRow === i ? null : i)} jewelShown={jewelsShown.includes(i)} onShowJewel={() => setJewelsShown((list) => [...list, i])} />
           ))}
         </ol>
-        <div className="g-shabda-sagara__finish">
+        <div className="g-shabda-sagara__finish" ref={finishRef}>
           <Button variant="secondary" onClick={onShare} data-testid="share">
-            {shared ?? 'Share'}
+            {shared ?? 'Copy result'}
           </Button>
           <Button onClick={finish} data-testid="finish">
             {recorded ? 'Back' : 'Finish'}
           </Button>
         </div>
+        {copyBox !== null ? (
+          <div
+            className="g-shabda-sagara__copy"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="g-shabda-sagara-copy-h"
+            data-testid="copy-box"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') closeCopy();
+            }}
+          >
+            <div className="g-shabda-sagara__copy-box">
+              <p id="g-shabda-sagara-copy-h" className="g-shabda-sagara__copy-h">
+                Copy your result
+              </p>
+              <textarea
+                className="g-shabda-sagara__copy-text"
+                readOnly
+                rows={copyBox.split('\n').length + 1}
+                value={copyBox}
+                data-testid="copy-text"
+                ref={(el) => {
+                  copyArea.current = el;
+                  if (el && document.activeElement !== el) {
+                    el.focus();
+                    el.select();
+                  }
+                }}
+              />
+              <p className="g-shabda-sagara__copy-note">Or press and hold the text to copy it.</p>
+              <div className="g-shabda-sagara__copy-btns">
+                <Button variant="secondary" onClick={closeCopy} data-testid="copy-done">
+                  Done
+                </Button>
+                <Button onClick={copyFromBox} data-testid="copy-again">
+                  {boxCopied ? 'Copied!' : 'Copy'}
+                </Button>
+              </div>
+            </div>
+          </div>
+        ) : null}
       </>
     );
   } else if (!prompt || !round) {
@@ -1251,7 +1343,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
       status = <>Did you mean {sa(pending.sa)}?</>;
     } else if (phase === 'answer' && ev.kind === 'refused' && stale) {
       tone = 'bad';
-      status = <SaMixed text={refusalText(ev, prompt)} />;
+      status = <SaMixed text={refusalText(ev, prompt, script)} />;
     }
     const tier = round.tier === null ? null : tierOf(round.tier);
     const wordTier = round.wordTier === null ? null : tierOf(round.wordTier);

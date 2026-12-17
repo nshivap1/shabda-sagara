@@ -33,7 +33,8 @@ export const TIERS: readonly Tier[] = [
   { id: 4, sa: '\u092E\u0941\u0915\u094D\u0924\u093E' /* मुक्ता */, en: 'pearl', emoji: '🦪', points: 85, after: 'Deep Cut' },
   { id: 5, sa: '\u0930\u0924\u094D\u0928\u092E\u094D' /* रत्नम् */, en: 'jewel', emoji: '💎', points: 100, after: 'One in a Krillion' },
 ];
-export const MISS_EMOJI = '✖️';
+/** A prompt with no accepted answer, as Krillion's ⬛. */
+export const MISS_EMOJI = '⬛';
 export const MAX_TIER_POINTS = 100;
 
 /** One point is this many yojanas of depth (Krillion: 10 m). */
@@ -131,7 +132,7 @@ export function formatDepth(n: number): string {
   return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
-/** One emoji per prompt: its tier, or ✖️ for nothing. */
+/** One emoji per prompt: its tier, or ⬛ for nothing. */
 export function tierLine(state: State): string {
   return state.rounds.map((r) => (r.tier === null ? MISS_EMOJI : tierOf(r.tier).emoji)).join('');
 }

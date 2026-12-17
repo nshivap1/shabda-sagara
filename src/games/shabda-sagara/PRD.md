@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Id** | `shabda-sagara` (permanent; folder name) |
-| **Status** | built v2.2.0 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
+| **Status** | built v2.3.0 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
 | **Kind / inspired by** | daily — after *Krillion* (krillion.io): seven open prompts, one typed answer each, the rarer the answer the deeper you sink |
 | **Skills / levels** | shabdakosha (primary), kriyapada, vibhakti, krdanta, samasa · L1–L5 |
 | **Modes** | daily · endless · practice |
@@ -16,7 +16,9 @@ inputs to this document are `/home/claude/notes/v2-spec.md` (the shared spec), `
 `kosha-research.md` (the word pack), `ui2-report.md` (title screen, animation, copy) and `glide-report.md`
 (swipe typing). Version 2.1 (code round 3, 16 Dec) applies the fix list `/home/claude/notes/v2-fixlist.md`
 (decisions D1–D8, code fixes 1–12) after the UX review `review-ux-v2.md`; what changed and how it was verified is
-in `/home/claude/notes/code-round3.md`. The word pack is described in `kosha/README.md`.
+in `/home/claude/notes/code-round3.md`. The word pack is described in `kosha/README.md`. Version 2.3 (v3 spec,
+16 Dec, part B: `/home/claude/notes/v3-cards-spec.md`) adds **filter cards** and a **daily plan** that keeps every card
+as far from its last showing as the pool allows; the figures are in `/home/claude/notes/filters-report.md`.
 
 ## Learning objective
 
@@ -139,10 +141,11 @@ and `:`. Each key is transliterated on the whole word, so the entry always holds
 
 ## Content
 
-### Six kinds of prompt (mutually exclusive: a prompt has one kind; a word may answer many prompts)
+### Seven kinds of prompt (mutually exclusive: a prompt has one kind; a word may answer many prompts)
 
 | Kind | Held constant | Example | Source |
 |---|---|---|---|
+| `filter` | a meaning card and one spelling condition | Name a tree starting with अ · Name a word for a cloud ending in -दः | `kosha/filters.json` (below) |
 | `syn` | one referent, many words | Name a word for water · Name a name of Viṣṇu | kośa catalogue |
 | `kind` | one class, many things | Name a bird · Name a part of the body | kośa catalogue |
 | `lore` | one world, many named individuals | Name a character of the Rāmāyaṇa | kośa catalogue |
@@ -151,7 +154,8 @@ and `:`. Each key is transliterated on the whole word, so the entry always holds
 | grammar | one grammatical slot, many forms | Name any instrumental form | platform packs, as in version 1 |
 
 The five open kinds are **data**: `content.ts` reads `id`, `kind`, `title`, `chip`, `label`, `daily`, `members`
-and `jewels` from `kosha/catalog.json`. Adding a prompt there needs no code change. Version 1's `cat`, `adi`,
+and `jewels` from `kosha/catalog.json`; the filter cards come from `kosha/filters.json`. Adding a prompt to either
+needs no code change. Version 1's `cat`, `adi`,
 `aksharas` and `sankhya` families are retired with everything only they used.
 
 The grammar pack keeps eight version 1 families (`linga`, `vibhakti`, `shabda`, `lakara`, `dhatu`, `krt`,
@@ -159,11 +163,52 @@ The grammar pack keeps eight version 1 families (`linga`, `vibhakti`, `shabda`, 
 ("Name any instrumental form", chip तृतीया) and the old instruction and small print sit behind the card's "?".
 The grammar pack is offered from level 2 and is never in the daily.
 
+### Filter cards
+
+Krillion's trick, "a broad class plus one filter" ("an animal with spots"): a meaning card (`syn`, `kind` or `lore`;
+never `verb` or `shape`) crossed with one condition on how the answer is written. Its answers are exactly the base
+card's members that meet the condition, with the same rarity, source, gloss and `headId`: a filter card adds no fact
+and no word. Two conditions, compared on the nominative:
+
+- **starts** — the first letter as a learner reads it: each vowel on its own (अ is not आ), a consonant by its first
+  letter, but क्ष, त्र, ज्ञ and श्र are letters of their own (क्षमा starts with क्ष, not क). "Name a tree starting with अ".
+- **ends** — a final member of a compound or a common suffix from a curated list (-पतिः -नाथः -धरः -करः -निधिः
+  -जम् -ईशः -अरिः …; `05b_filters.py`); the word must be longer than the ending (वाचस्पतिः ends in -पतिः, पतिः
+  alone does not), and what comes before the ending must be a real stem (review v3 P0-1 / P1-50): a word of the pack
+  or of the verified lexicon of two akṣaras or more (a few one-akṣara first members such as भू-, गो-, श्री-, वाच्- are
+  listed), with the junction undone (-ओ- → -अस्, a voiced final → its voiceless, a dropped nasal before -गः/-जः…). So
+  मोदः, शब्दः, गजः, महाराजः and व्योमकेशः are not "ending in" -दः, -जः or -ईशः, while गिरीशः, गणेशः and हृषीकेशः are.
+  Endings that cannot be told reliably this way are left out (-दः, -गः, -गा, -हा). A vowel-initial ending is written
+  after a consonant as its vowel sign, so it is matched by its written tails (-ईशः: गिरीशः, गणेशः).
+
+A card is kept when its bank holds at least 12 answers, the filter removes at least 40 % of the base (else it is
+the base card again), a jewel lies inside the overlap (a base jewel, else the rarest member that meets the base
+build's jewel rule) and no member is sensitive; at most 6 per base (8 for a base of 500 members or more), spread
+over letters and endings. It may be drawn for the daily when its base may and it has at least 3 answers under
+rarity 300 (a filter card may be one of the daily's two cards without a first-year word, so none under 200 is
+required). A card whose answers lie 80 % or more inside another filter card's of the same condition is refused (the
+one on the broader base, or the daily one, is kept; reasons in the lock's retirements). The card's title is the
+base's, without its bracket, with the condition joined by a no-break space ("Name a tree starting with अ",
+"Name a god ending in -ईशः"), its label the base's with the letter or ending in Devanagari ("Trees · अ…",
+"Sun words · -करः"; the game shows it in the player's script), and it has no chip. The prompt carries the condition
+(`Prompt.filter`). Build of 16 Dec on the catalogue of data round 6: 293 cards (280 starts, 13 ends), 126 daily; 19 KB
+gzip. A word is never "filed under" a filter card or, on a filter card, under its base: `filterMiss(typed, id)` gives
+the condition instead: the card says "Doesn't start with ध." or "Doesn't end in -करः.". In IAST the letter is a quoted
+consonant or vowel with a hyphen, on the card and in that line ("Name a mountain starting with ‘m-’"; "starting with
+ma" read as an article and as if only ma- words counted; review v3 UX P1-3). Hints on a filter card point at a member with a meaning of its own
+(not the base's gloss), and stage 2 of a "starting with" card shows the first two akṣaras. The Mixed pack and the daily
+hold at most one filter **or shape** card (both are word puzzles), never with its base card, never first; free play
+draws only the filter cards marked for the daily (review v3 P1-51).
+
 ### Pack files (owned by the data build; never edited by hand)
 
 `kosha/pack.json`: `{ version: 1, built, words: [[nominative, stem, gender, frequency]], refs: [string], glosses: [string] }`.
 `kosha/catalog.json`: `[{ id, kind, title, chip|null, label?, gloss, daily, members: [[word, rarity, ref, gloss|-1, headId|null]], jewels: [word] }]`.
-`kosha.ts` imports both as lazy chunks, checks every row for shape, and keeps them as they are. As built on
+`kosha/filters.json` (`kosha/build/05b_filters.py`, run after `05_catalog.py`): `{ version: 1, built, words, bases: { baseId: [memberCount, hash] }, filters: [{ id: 'flt:…', base, filter: { type: 'starts'|'ends', value, tails? }, title, label, daily, pick: [index into the base's members], jewels: [word] }] }`. `hash` is FNV-1a (`hashString`) of the base's member nominatives joined by newlines.
+`kosha.ts` imports the three as lazy chunks, checks every row for shape, and keeps them as they are; each filter record is
+expanded into a prompt of kind `filter` whose members are the base's own rows. A filter file made from another build
+(another `built` or word count, or a base whose members changed) is refused as a whole: outside production the load
+stops with an error that says to re-run `05b_filters.py`; a production build logs it and plays without filter cards. As built on
 2026-12-16 (second build of that day): 154 prompts (syn 74, kind 42, lore 15, shape 16, verb 7), 19,752 words, 31,480 memberships, a `label` on every prompt.
 
 ### Tiers
@@ -198,7 +243,8 @@ from the packs or `@sdk`.
 
 ### One daily for everyone
 
-The daily's seven prompts depend on the date's seed only, never on the level. The level sets the clock and the hints.
+The daily's seven prompts depend on the date only (its day number from the manifest's `firstDay`), never on the level.
+The level sets the clock and the hints.
 
 | Level | Clock per prompt | Hints per dive |
 |---|---|---|
@@ -208,33 +254,78 @@ The daily's seven prompts depend on the date's seed only, never on the level. Th
 | 4 | 30 s | 1 |
 | 5 | 25 s | 0 |
 
-The mix: an opening `kind` prompt with a large bank and an easy head (at least 8 first-year words where a
-`kind` prompt has that many), then 2 `syn`, 1 `kind`, 1 `lore`, 1 `shape` and one of `verb` / `syn` / `kind`,
-in shuffled order. The daily draws only prompts the catalogue marks `daily`. Rules, relaxed in this order when
-a pool cannot meet them: at most one bank under 60; every prompt brings a jewel no earlier prompt has (seven
-jewels stay possible, because a word scores once); no two prompts whose banks share more than half of the
-smaller one (sun-words and names of the Sun); **variety** (relaxed first): no prompt of the previous
-`RECENT_DAYS` = 6 dailies; and, relaxed last, at most `MAX_HARD_DAILY` = 2 prompts with no
-member under rarity 100 (decision D6: a first-year learner can answer at least five of the seven). Over 1,000
-seeds on the 169-prompt pack of 16 Dec 05:42: 0 dives over the cap, 0 that differ by level (2 hard prompts in
-83 % of dives, 1 in 15 %, 0 in 1 %).
+**The daily plan (v3).** Each daily is one **puzzle card** (a filter card; on about one day in 7½ a shape card
+instead), exactly **one lore card** (the epics and the tradition, the owner's wish: in every daily, never two), the
+other cards with no member under rarity 100 up to `MAX_HARD_DAILY` = 2 in all (the puzzle and the lore card count:
+decision D6, a first-year learner can answer at least five of the seven), and meaning cards with a first-year word
+for the rest. The first card is a `kind` card with a first-year word (the one with the most, a large bank first);
+the puzzle and the lore card are never first; the other six are shuffled by the date's seed. Only cards the catalogue (or the
+filter file) marks `daily` are dealt.
 
-**Variety, exactly and cheaply.** The previous six dailies are drawn again, in order, from the last anchor day
-(every `ANCHOR_DAYS` = 14 days counted from the manifest's `firstDay`; the six days before an anchor count as
-drawn without exclusion): `dailyHistorySteps(seeds, before)` in `logic.ts`, at most 20 draws, one per slice,
-fed with the shell's `dailySeed` of those dates by `Game.tsx` (logic stays pure). Over 150 days (from 15 Dec):
-30-day windows hold 115–130 distinct prompts (median 120; without the rule 104–116, median 111), and 6 % of
-prompts repeat one of the previous six days — almost all at anchor boundaries; inside a period a repeat happens
-only when no free prompt of the needed kind satisfies the other daily rules (twice in 150 days, both
-lore:ramayana-character, because few lore prompts have a first-year word). A daily begun before this rule is still
-restored: `restoreDaily` falls back to the dive as drawn without the exclusion.
+Every class of card is dealt from a stream of its own (`daily.ts`): the lore cards (one a day; a lore stream needs
+`MIN_LORE` = 12 of them), the other cards without a first-year word, the `kind` cards with one, the other cards with
+one, the filter cards, the shape cards. A stream is a run of blocks that each
+hold every card of the class once; block 0 is a seeded order, and in each next block a card may not come before
+position ⌊`SPACING` · n⌋ − (n − p), where p was its place in the block before (`SPACING` = 0.8). So two showings of a
+card are at least 80 % of its class's size apart, and about its size apart on average, while the order still changes
+from block to block; keys spread each family (and each filter card's base) evenly over a block. How many cards a day
+takes from each stream depends only on the earlier days' puzzle cards (a hard filter card leaves one hard slot), so a
+day costs one pass over those puzzle cards and nothing is replayed. The two streams of cards with a first-year word
+share their slots in proportion to their sizes, which gives every day a `kind` card to open with.
+
+**Groups.** Every meaning card of the catalogue has a near-duplicate `group` (a card with none has its own id; a filter
+card is in its base's). Cards of one group are kept `NEAR_DAYS` = 7 days apart where the released cards allow, and never
+on one day (without groups, two banks sharing more than half count as one group). The streams are worked out in the
+order lore, filter, hard, kind, other; a block is dealt position by position (the first released card, in key order,
+with no related card of its own stream or of an earlier one within the window; else the least close one), then cards
+still close to a related one swap places within the block where both may stand. A group whose cards cannot fit a week
+apart at their own gaps (drink, birds, animals, lotus, produce, trees, fish: four or five meaning cards that each come
+back every 25 days, plus their filter cards) is spread as evenly as it goes. Days are dealt in groups of four; inside a
+group a card may change day with a card of its class (puzzle, lore, or any other meaning card), the hard cap counting,
+to keep the other rules (a swap also weighs the related cards within a week of the moved cards): never a filter card
+with its base (nor two cards of one base), no two cards of one group, no two banks sharing more than half of the smaller
+(sun-words and names of the Sun), no two cards that share their chip or one of their three most familiar answers (UX
+review v3 P1-7: "a fish" and "a fish or a frog" both open with मत्स्यः), every card a jewel no other card of the day has
+(seven jewels stay possible, because a word scores once), at most `MAX_SMALL_DAILY` = 2 meaning banks under 60 where the
+pool allows.
+
+Over 730 days from 15 Dec on the catalogue of data round 6 (237 daily meaning cards, all with a group; 126 daily filter
+cards, 18 shape cards): every rule kept on every day, a `kind` card first and one lore card on every day, 2 cards without
+a first-year word every day, a filter card on 633 days and a shape card on 97. Related cards (one group; 530 pairs) come
+within a week 302 times in 730 days, 270 of them in the seven crowded groups above (before groups and the spacing:
+about 1,060 by bank overlap); the closest is 1 day (the crowded groups), 4 days for two lore cards. A lore card comes back
+after at least 36 days (median 43); the other meaning cards after at least 17 (median 26); those without a first-year
+word after at least 84 (median 117). A filter card after at least 115 (median 127), a shape card after at least 105
+(median 120). Worked out from nothing in `dailyPlanSteps` in small steps (the table of shared words 24 cards a step, the
+clashes 8 cards a step, a block 24 positions a step, a group's swaps a day a step; each block only after what it looks
+at is dealt, so no step works out another block at once): in Node, day 1500 takes about 150 ms in all and day 3,650 about
+220 ms, the longest step 5–13 ms (a garbage collection; nearly all are under 3 ms); `logic.test.ts` guards day 3,650.
+
+`Game.tsx` asks for the plan through `dailyHistorySteps(seeds, before)` (version 2's call): `ANCHOR_DAYS` is now past
+any day number, so the shell passes the seeds of every day since `firstDay` plus `RECENT_DAYS` = 6, and their number
+minus `before` is today's day number (the seeds themselves are not read). The result is a `DailyPlan`: the seven ids,
+and the ids of the six days before as a set. `dailyPlanSteps(day)` is the direct call. **When cards are added** (a new
+catalogue or filter file), every block of every stream is cut again from the new pool: future dailies change, the
+spacing holds again from that day on, and a card new to the pool can come at once. Today's dive does not change for a
+player who has begun it if the save carries its prompt ids (`saveDaily(…, ids)`, below); without them a dive saved
+before the update is replayed on the new plan, and if its log no longer fits, on the draw without a plan, else lost.
+
+Without a plan (a catalogue too small for the deal, or a test that passes none) the daily is drawn on its own as in
+version 2: an opening `kind` prompt with a large bank and an easy head (at least 8 first-year words where a `kind`
+prompt has that many), then 2 `syn`, 1 `kind`, 1 `lore` and one of `verb` / `syn` / `kind` in shuffled order, and
+the puzzle card last (a filter card twice as often as a shape card). Rules, relaxed in this order when a pool cannot
+meet them: a prompt to avoid (a plain set passed as `avoid`); at most one meaning bank under 60; a jewel no earlier
+prompt has; no two banks sharing more than half; at most `MAX_HARD_DAILY` prompts with no member under rarity 100.
+Never relaxed: one puzzle card, and never a filter card with its base.
 
 ### Packs (endless and practice)
 
 Mixed · Synonyms · Kinds · Epics · Shapes · Verbs · Grammar. A pack of one kind is offered when the catalogue
 has at least `MIN_PACK` = 5 prompts of it; when it has fewer than seven (Verbs has six after D3), the dive takes
 all of them and is topped up to seven from the whole open catalogue under the same rules. Grammar from level 2.
-Mixed is the daily's recipe over every open prompt. Endless has the level's clock; practice has none.
+Mixed is the daily's recipe drawn without a plan over every open prompt: one puzzle card at most (a filter card
+twice as often as a shape card), last. Filter cards are in no other pack (the Shapes pack keeps its shape cards).
+Endless has the level's clock; practice has none.
 
 ### Stars
 
@@ -243,13 +334,30 @@ answers or 20 points, because of the prompts a beginner must pass).
 
 | Level | 2★ | 3★ |
 |---|---|---|
-| 1 | 75 | 90 |
-| 2 | 125 | 210 |
-| 3 | 160 | 250 |
-| 4 | 160 | 250 |
-| 5 | 160 | 255 |
+| 1 | 65 | 70 |
+| 2 | 125 | 200 |
+| 3 | 145 | 245 |
+| 4 | 150 | 245 |
+| 5 | 150 | 245 |
 
-Set with bots on daily seeds (`.e2e/v2-bots.ts`; level 1 also `.e2e/cr4-bots.ts`, 400 seeds). Levels 2–5
+**Copying the examples is 1★ (UX review v3 P1-6, 16 Dec).** The word printed on a card's chip always scores as foam
+(10 points), whatever its rarity: it heads the card's answers and takes a foam place. A player who types only the
+examples scores at most 60 on a daily (six cards with a chip; the filter card has none), so level 1's 2★ is 65; foam-only
+scores at most 50. A chip bot (`sim_daily.mts`, `logic.test.ts`) must stay at 1★ on ≥ 95 % of dailies at every level
+(it is at 100 %). The cost at level 1, on the catalogue with groups: the random known word bot reaches 2★ or more in
+23 % of dailies and the rarest of three in 46 % (3★ in 45 %), so level 1's 2★ band is now ≥ 20 % / ≥ 40 % (it was
+25 % / 50 %): level-1 scores sit on 50 / 60 / 70, and no 2★ line above 60 keeps the old band. Level 1's 3★ stays 70,
+one shell above 2★: a beginner's scores are coarse, and the brief's band (the rarest of three 3★ in 35–75 %) needs it. At levels 2–5 the new
+catalogue raised the rarest of three to 3★ in 70–73 %: 3★ moved to 200 / 245 / 245 / 245 (now 65–69 %).
+
+**Re-set for the daily plan (v3, 16 Dec)** with the bots of `logic.test.ts` on the plan's first 200 days: every
+planned daily has its two cards without a first-year word and a filter card on most days, so the same bots score less
+than on version 2's dailies; 3★ at levels 3–5 moved from 235 to 240 when every daily got its lore card (the rarest of
+three reached 3★ in 72 % at level 3, above the band). Level 1: foam-only at most 50 (1★ in every dive), random known
+word median 55 and 2★ or more in 50 %, rarest of three 2★+ in 68 % and 3★ in 43 %. Levels 2–5: random known word
+exactly 2★ in 58–74 %, rarest of three 3★ in 58–65 %; jewel 700. `kosha/build/sim_daily.mts` prints these figures and the closest thresholds
+that keep the bands; re-run it whenever the pack or the filter file changes. Version 2's tuning, kept for the record:
+set with bots on daily seeds (`.e2e/v2-bots.ts`; level 1 also `.e2e/cr4-bots.ts`, 400 seeds). Levels 2–5
 unchanged and in brief (foam-only 1★ in every dive; random known word 2★ or more in 76–80 %; rarest of three 3★
 in 61–64 %; jewel 700). **Level 1 is 75 / 90** (round 4, owner's brief: foam-only must be 1★): the foam-only bot
 scores at most 70 (in 7 % of dailies, when no prompt is hard), so 2★ at 75 keeps it at 1★ in 100 %. The cost:
@@ -262,15 +370,41 @@ separate them. Re-run the bots whenever the pack changes.
 
 The daily is stored as an event log (`v: 2`) and replayed through the rules on reload; a version 1 record is
 ignored, never replayed. Today's dive is one record (`daily`) whatever the level, resumed at the level it was
-begun at. The share card is the seven emoji with no level suffix; its number is the title screen's: both count
-from the manifest's `firstDay` (2026-12-15 = Dive #1) through `dailyNumber` in `@sdk`. A finished daily reopens
-as a read-only log whose **Back** goes to the title screen (it used to leave the game).
+begun at. A finished daily reopens as a read-only log whose **Back** goes to the title screen (it used to leave
+the game). The record may carry `ids`, the dive's seven prompt ids (`saveDaily(…, ids)`): a restore then replays on
+those prompts whatever today's plan says, as long as the catalogue still has all seven; this is what keeps a begun
+dive whole across a catalogue update during the day (`Game.tsx` passes them); a record without them is replayed on
+today's plan.
+
+**Copy result (as Krillion).** The dive log's button is **Copy result**; it copies the card to the clipboard and
+says **Copied!**. There is no share sheet: a page inside a frame (the claude.ai test build) may not open one, and
+Krillion only copies. The card (`card.ts`), in Krillion's shape:
+
+    शब्दसागरः #2 🌊 600
+    💎💎💎💎💎⬛💎
+    https://samskuru.vercel.app/#/play/shabda-sagara
+
+Line 1 is the name, the dive number (the title screen's: both count from the manifest's `firstDay`, 2026-12-15 =
+Dive #1, through `dailyNumber` in `@sdk`; ∞ for an endless or practice dive, as Krillion's "Krillion ∞"), the
+game's sign 🌊 (Krillion's is 🦐) and the points. Line 2 is one emoji per prompt, the tier scored, ⬛ for a prompt
+with no answer (Krillion's miss; it was ✖️), no level. Line 3 is a link a friend can open: the game in the
+Samskuru app, or the standalone site's own address; a framed page has none, so its card is two lines. Copying tries
+the Clipboard API, then the copy command; when both are refused the card opens in a small box, selected, with its own
+**Copy** (which selects and copies inside that tap, as iOS needs), a line "Or press and hold the text to copy it." and
+**Done** (Escape too; focus goes back to Copy result). "Copied!" is also announced. The two buttons of the dive log
+share the width and never wrap. The manifest's `ownShare: true` removes the shell result screen's own Share button
+(it used `@sdk share()`, which failed in a frame and copied another format; review v3 UX P0-2). `@sdk share()` itself
+now falls back to the clipboard and then the copy command when a share sheet is refused, for the other games.
+
+**Short phones held upright** (≤ 620 px high: iPhone SE in Safari, 320 × 568): the keys are 38 px and the top line
+drops the world's name (the gauge beside the card names it), so a two-line title is never under the 💡/⏭ bar (review
+v3 UX P0-1). Below 330 px wide the depth line drops "yojanas".
 
 ### Standalone site (single-game build)
 
 `SAMSKURU_GAME=shabda-sagara node tools/vercel-build.mjs` writes `dist/` as the game's own site: it opens on
 the title screen, the tab title and the installed app's name are "शब्दसागरः · Śabdasāgaraḥ" (web manifest
-`name`, `short_name`, `description` rewritten), the bar has no ✕ (nothing to go back to), the share link is the
+`name`, `short_name`, `description` rewritten), the bar has no ✕ (nothing to go back to), the card's link is the
 site's own address, and the shell's result screen says **Back** (it restarts the game) instead of "Back to games".
 In the Samskuru app nothing of this changes except that ✕ on the title screen leaves without asking and the
 help sheet does not open by itself (both from the manifest's `titleScreen`). Platform edits are listed in
@@ -307,7 +441,7 @@ help sheet does not open by itself (both from the manifest's `titleScreen`). Pla
 - Seven packs are one row that scrolls sideways, with the picked pack brought into view.
 - Help sheet (the shell's, opened by **?**): description and three steps, 27 words, no level or mode pills.
 - Contrast: the refusal text and "Pass?" in the dark theme 7.4:1 (was 3.1); the placeholder 4.2 light / 5.2 dark
-  (was 2.5 / 3.3). The dive log's Share / Finish bar has its own backing.
+  (was 2.5 / 3.3). The dive log's Copy result / Finish bar has its own backing.
 - Motion: the sky, sun, clouds and waves stop once the dive has begun (11 running animations while answering, none
   off screen; was 19 with 9 on the sky). Under a shell sheet everything pauses except the title screen's one-shot
   entrance, so the title is never left at its empty first frame.
@@ -316,11 +450,11 @@ help sheet does not open by itself (both from the manifest's `titleScreen`). Pla
 
 - **Two chunks.** The title screen's chunk (`Game.tsx` with `light.ts`, `Home`, `Scene`, the keyboard, `kosha.ts`)
   carries no platform pack: 59 KB raw. The rules and banks (`engine.ts` → `logic`, `content`, `match`, with
-  dhatu, vocab, sentences, sandhi, shabda, subhashita, samasa) load with `import()` next to the two word-list
-  files, after the title is up. `light.ts` holds tiers, worlds, the dive's constants and the pure helpers the title
+  dhatu, vocab, sentences, sandhi, shabda, subhashita, samasa) load with `import()` next to the three word-list
+  files (pack, catalogue, filter cards), after the title is up. `light.ts` holds tiers, worlds, the dive's constants and the pure helpers the title
   and frame need (`content.ts` and `logic.ts` re-export them; tests may import from either).
 - **After the lists arrive**, set-up runs in slices of ≤ 5 ms between frames (`prepare`: prompt infos via
-  `infoSteps()`, then the variety set via `dailyHistorySteps`), then the dive is set up, then the swipe index
+  `infoSteps()`, then today's plan via `dailyHistorySteps`), then the dive is set up, then the swipe index
   starts building (`prebuildGlide`) — ready before the first prompt instead of seconds into it. The lexicon's
   vocabulary passes yield every 250 entries.
 - **Typing** re-renders only the entry, the status line and the keyboard wrapper: the key grid (`Keys` in
@@ -348,7 +482,7 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 
 **`content.test.ts`**
 4. `LOCAL_SANSKRIT` is exactly the documented list and every string passes `validateDeva`.
-5. `FAMILIES` is the five open kinds plus the eight grammar families; no `cat`, `adi`, `aksharas`, `sankhya` prompt id exists.
+5. `FAMILIES` is the five open kinds, `filter`, and the eight grammar families; no `cat`, `adi`, `aksharas`, `sankhya` prompt id exists.
 6. Every catalogue entry gives a prompt with the same id, kind, title, chip and `daily`; adding an entry to a fixture catalogue yields a prompt with no code change.
 7. For every open prompt: answer keys are unique; `tier` never falls along `answers`; `tierCounts` equals the counted tiers and, for the non-jewel part, `koshaTierSizes(n)`; the jewels are the catalogue's; `tail` ⇔ rarity ≥ 300; `senses` is non-empty ⇔ the member has a `headId`; every answer has a `gloss` and a `ref`; no stem equals another answer's key; no stem is owned twice; verb rows have no stems.
 8. `koshaTierSizes`: the formula at n = 30, 60, 150, 1,000, 5,000; sums to n; every tier non-empty from n = 5; the first n tiers one each below 5.
@@ -371,7 +505,7 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 21. `check()` p95 under 5 ms on the largest bank over 4,000 mixed inputs; `warmSteps(ids)` run to its end leaves verdicts identical to a cold `check`.
 
 **`logic.test.ts`**
-22. `pickPrompts(seed, level, 'all', true)` is the same for levels 1–5 over ≥ 200 seeds; seven distinct ids; the first is a `kind` prompt; counts per kind are 2–3 `syn`, 2–3 `kind`, 1 `lore`, 1 `shape`, 0–1 `verb`; only `daily` prompts; at most one bank under 60; no pair with `bankOverlap` above 0.5; a jewel bot scores 700 on every seed.
+22. Without a plan, `pickPrompts(seed, level, 'all', true)` is the same for levels 1–5 over ≥ 200 seeds; seven distinct ids; the first is a `kind` prompt; counts per kind are 2–3 `syn`, 2–3 `kind`, 1 `lore`, one filter or shape card, 0–1 `verb`; never a filter card with its base; only `daily` prompts; at most one meaning bank under 60; no pair with `bankOverlap` above 0.5. A jewel bot scores 700 on every planned day.
 22a. **(2.1, D6)** Over ≥ 1,000 seeds no daily holds more than `MAX_HARD_DAILY` (2) prompts whose `easy` is 0.
 23. Packs: `packsFor(1)` has no `grammar`; `packsFor(2)` has it; `grammar` gives only grammar families and respects `minLevel`; an unoffered pack falls back to `all`.
 23a. **(2.1, D9)** A pack of one kind is offered iff the catalogue has ≥ `MIN_PACK` (5) prompts of it; its dive holds every prompt of that kind when there are fewer than seven, is topped up to seven distinct open prompts, and holds only that kind when there are seven or more.
@@ -380,7 +514,7 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 25a. **(2.1, round 3)** `logRows(...).samples`: over ≥ 300 dives no sample outside tier 5 is a tail word; tier 5 holds at most the prompt's first jewel; a tier whose answers are all tails has an empty sample list (its count is still given).
 25b. **(2.1)** `hintView` stage 1 shows the answer's gloss, or its first sense's gloss when the answer has none.
 25c. **(2.1)** `swipeWords()` yields no pack word that no catalogue member holds.
-26. Stars: the bot table of this document holds within a tolerance (foam-only 1★ in every dive at every level; at levels 2–5 random known word median 2★ and rarest of three 3★ in 40–70 % of dives; at level 1 random known word 2★ or more in ≥ 25 % and rarest of three in ≥ 50 %; jewel bot 700 and 3★).
+26. Stars (on the plan's first 200 days): the bot table of this document holds within a tolerance (foam-only 1★ in every dive at every level; at levels 2–5 random known word median 2★ and rarest of three 3★ in 40–70 % of dives; at level 1 random known word 2★ or more in ≥ 20 % and rarest of three in ≥ 40 %; copying only the printed examples 1★ in ≥ 95 % of dives at every level; jewel bot 700 and 3★).
 27. Daily persistence: save, restore and replay as in version 1; a record with `v: 1` restores to null; `idle()` needs no pack.
 28. Simulation: full sessions for levels 1–5 over ≥ 25 seeds in each mode and pack (win, lose, pass, timeout, suggestion taken).
 29. `probe(state, typable)` returns a jewel, a foam word, a `tailWord` that is a non-jewel tail answer, an `elsewhere` word that is not an answer, and a typo that earns a suggestion.
@@ -388,7 +522,7 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 **`glide.test.ts`** (owned by the swipe engineer) — unchanged; its dictionary fixture should be regenerated from `swipeWords()`.
 
 **`e2e.spec.ts`** (done; 21 tests)
-30. Daily: seven jewels on the akṣara keyboard reach the log, 700 points, 3 stars, a seven-emoji share with no suffix; the first prompt is a `kind` prompt; every card is one sentence beginning "Name"; the dive log's share text carries the title screen's dive number (one number).
+30. Daily: seven jewels on the akṣara keyboard reach the log, 700 points, 3 stars, a seven-emoji share with no suffix; the first prompt is a `kind` prompt; the dive has a `syn` and a `kind` card and exactly one filter or shape card; every card is one sentence beginning "Name"; the dive log's share text carries the title screen's dive number (one number).
 31. Refusals cost nothing: unknown; known elsewhere ("Filed under …" or "Not on this card."); reuse; a slip earns a question and a yes scores one tier lower; hint in two stages; pass in two taps; the jewel is shown only on request.
 32. Time up submits the entry; an empty entry scores nothing.
 33. A reload resumes the prompt and its clock; a finished dive is read-only, its Back goes to the title screen, and Dive there shows the log again.
@@ -408,6 +542,8 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 
 **Logic additions (2.2), for `logic.test.ts`** — 22b. `pickPrompts(..., true, avoid)` never returns an id in `avoid` when the pool allows (relaxation order: avoid first, then small bank, jewel, overlap, hard cap); without `avoid` the result is unchanged. 22c. `dailyHistorySteps(seeds, before)` run to its end equals `dailyHistory`; its result is the union of the last `RECENT_DAYS` draws; deterministic. 22d. Over 150 consecutive days drawn as `Game.tsx` draws them (anchor every `ANCHOR_DAYS` from `firstDay`), every 30-day window holds ≥ 110 distinct prompts. 22e. `restoreDaily(raw, …, avoid)` restores a dive saved without the exclusion. 15c. `infoSteps()` run to its end makes `koshaInfos()`/`grammarInfos()` equal to a cold call.
 
+**Filter cards and the daily plan (2.3, v3)** — `kosha.test.ts`: 3c. `firstLetter`/`matchesFilter`: क्षमा starts with क्ष and not क, क्रोधः with क, श्रीः with श्र, अ is not आ; -पतिः matches वाचस्पतिः and सेनापतिः, not पतिः or a bare stem; -ईशः matches गिरीशः and गणेशः, not ईशः. 3d. `installKosha(pack, catalog, filters)` expands a record into a `filter` prompt whose members are the base's own rows at `pick`. 3e. A stale or broken filter file (another `built`, word count, changed or missing base, a pick out of range or out of order, a jewel outside the pick, a duplicate id, no condition, a base that is not a meaning card) is refused with an error that says why; with `strict` false the pack loads without filter cards and the error is logged. 3f. The shipped file: every pick meets its condition and every base member that meets it is picked; the floors of the build step; ids locked. `content.test.ts`: 15d. a filter prompt is built from its base's rows (same rarity, source, gloss), tiers by absolute counts, jewels last, its info names the base. `logic.test.ts`: 22f. 730 planned days keep every daily rule (one puzzle card, never first, never with its base, exactly one lore card, ≤ 2 hard, no overlap, a jewel of its own, a `kind` card first). 22g. Spacing over 730 days: a meaning card after ≥ 10 days (median ≥ 18), a lore card after ≥ 30 (median ≥ 35), a filter or shape card after ≥ 80 (median ≥ 100); cards of one group within a week on ≤ 5 % of days where the group has room; never two of one group, nor two that share a chip or an easiest answer, on one day; every daily card is dealt. 22h. The plan is the same at every level, for every seed (which orders cards 2–7 only), through the shell's history call and in steps; a fresh process works out day 3,650 to the same seven cards in under 1.5 s, no step over 40 ms (typically about 220 ms, steps under 10 ms). 22k. Free play draws only daily filter cards. 15e. `filterMiss`, `Prompt.filter`, `filedUnder` never naming the base; the chip answer is foam. 22i. `daily.ts` alone: a block deals every card once, two showings are ≥ ⌊`SPACING` · n⌋ apart, a family is spread over the block; a group's swaps keep the rules on a synthetic pool. 22j. A save with `ids` restores on them under another plan; unknown ids are ignored; a dive drawn without a plan still restores. Gate: `node --import tsx src/games/shabda-sagara/kosha/build/gates_filters.mts` after `05b_filters.py`.
+
 **Platform (`src/sdk/share.test.ts`, owned by the platform; recommended)** — `dailyNumber` counts from `firstDay` when given (#1 on that day, never below 1) and equals `puzzleNumber` without it; `shareText` ends with the app link unless `standaloneGame()` names the game, then with the page's own address; `validateManifest` rejects a `firstDay` that is not YYYY-MM-DD.
 
 ## Out of scope / later
@@ -421,9 +557,14 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 ## Open questions
 
 1. **Licences** (above): a data licence for the Amarakośa net, and whether the project will ever be commercial.
-2. **Level 1.** 53 of the 165 daily-marked prompts have no first-year word (pack of 16 Dec 07:19). D6 caps them at
-   two per daily, so a beginner passes at most two of seven; the cap bound in 83 % of dives on the 05:42 pack.
+2. **Level 1.** 53 of the 165 daily-marked prompts have no first-year word (pack of 16 Dec 07:19), and 66 of the
+   126 daily filter cards. D6 caps them at two per daily, and the daily plan fills that cap every day (so that such
+   cards come back as often as the others allow); with a filter card most days, level 1's stars were re-set to 55 / 70.
    More first-year heads in the catalogue would let the rule relax.
+5. **Filter cards supported by the data.** The spec hoped for 700 daily filter cards (two years of one a day without
+   a repeat); the 16 Dec pack supports 126 under the rule above (110 under the spec's stricter one, which also wants
+   an answer under rarity 200), because most synonym sets are too small for a letter or an ending to leave 12 answers.
+   Each comes back after about four months. More meaning cards (v3 part A) add more.
 3. **Human review** of the kośa pack: the head of each prompt, the hand-keyed lore lists, the jewels.
 4. **Standalone after a finished daily:** the result screen's Back restarts the game, which opens today's
    read-only log (its Back then goes to the title screen). Opening a finished daily on the title screen instead

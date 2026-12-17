@@ -1,18 +1,28 @@
 /**
- * Śabdasāgaraḥ — loader for the game-local kośa pack (`kosha/pack.json`, `kosha/catalog.json`).
+ * Śabdasāgaraḥ — loader for the game-local kośa pack (`kosha/pack.json`, `kosha/catalog.json`, `kosha/filters.json`).
  *
  * The two files are the deep word lists behind the open prompts: attested words with a verified
  * nominative, and the prompts they answer (see `kosha/README.md` and PRD.md → Sanskrit rules).
  * They are large, so they are not part of the game's own chunk: `loadKosha()` imports them as two
  * lazy chunks, one after the other, and only then can `content.ts` answer anything about a kośa
- * prompt. Nothing here indexes anything: the rows are checked for shape and kept as they are.
+ * prompt. Nothing here indexes anything: the rows are checked for shape and kept as they are. The filter cards
+ * (`filters.json`) are expanded here into prompts of kind `filter` whose members are rows of their base card.
  *
  * This file never changes a row. A row that is not what the schema says stops the load with an
  * error that names the row.
  */
 
-export type KoshaKind = 'syn' | 'kind' | 'lore' | 'shape' | 'verb';
-export const KOSHA_KINDS: readonly KoshaKind[] = ['syn', 'kind', 'lore', 'shape', 'verb'];
+import { hashString } from '@sdk';
+
+/** The kinds of prompt in `catalog.json`. */
+export type CatalogKind = 'syn' | 'kind' | 'lore' | 'shape' | 'verb';
+export const KOSHA_KINDS: readonly CatalogKind[] = ['syn', 'kind', 'lore', 'shape', 'verb'];
+/** A filter card (`filters.json`): a meaning card crossed with one condition on the answer's written form. Its id starts `flt:`. */
+export const FILTER_KIND = 'filter';
+export const FILTER_PREFIX = 'flt:';
+export type KoshaKind = CatalogKind | typeof FILTER_KIND;
+/** The bases a filter card may have: meaning cards, never a verb or a shape card. */
+export const FILTER_BASE_KINDS: readonly CatalogKind[] = ['syn', 'kind', 'lore'];
 
 /** One row per distinct (nominative, stem, gender): nominative, stem, gender, corpus frequency of the lemma. */
 export type WordRow = readonly [sa: string, stem: string, gender: string, freq: number];
@@ -49,12 +59,62 @@ export interface KoshaPrompt {
   members: readonly MemberRow[];
   /** Word indices of the members chosen as jewels. */
   jewels: readonly number[];
+  /** Filter cards: the id of the meaning card whose members these are. */
+  base?: string;
+  /** Filter cards: the condition on the written form. */
+  filter?: KoshaFilter;
+  /**
+   * Near-duplicate group: cards of one group (the Pāṇḍavas and "a Pāṇḍava or a Kaurava") are dealt at least a week apart.
+   * A card with no near-duplicate has its own id; a filter card has its base's group. Optional: older builds have none.
+   */
+  group?: string;
+}
+
+/**
+ * The condition of a filter card. `starts`: the nominative's first letter is `value` (a vowel, a consonant, or one of
+ * the conjunct letters क्ष त्र ज्ञ श्र). `ends`: the nominative ends in one of `tails` (by default `value` itself) and
+ * is longer than it. A vowel-initial ending is written after a consonant as its vowel sign, so it lists its tails.
+ */
+export interface KoshaFilter {
+  type: 'starts' | 'ends';
+  value: string;
+  tails?: readonly string[];
+}
+
+/** One record of `filters.json`: the base card's members at `pick` (indices into its member list) are the bank. */
+export interface FilterRecord {
+  id: string;
+  base: string;
+  filter: KoshaFilter;
+  title: string;
+  label: string;
+  daily: boolean;
+  pick: readonly number[];
+  jewels: readonly number[];
+}
+
+/** `filters.json` (written by `kosha/build/05b_filters.py`). The header says which build of the two other files it was made from. */
+export interface FilterFile {
+  version: 1;
+  /** `pack.json`'s build date. */
+  built: string;
+  /** Rows in `pack.json`'s word table. */
+  words: number;
+  /** Per base card: its member count and the FNV-1a hash (`hashString`) of its members' nominatives joined by newlines. */
+  bases: Readonly<Record<string, readonly [number, number]>>;
+  filters: readonly FilterRecord[];
 }
 
 export interface Kosha {
   pack: KoshaPack;
+  /** The prompts of `catalog.json`, as they are. */
   catalog: readonly KoshaPrompt[];
+  /** The filter cards, expanded into prompts of kind `filter` (empty when no filter file is installed). */
+  filters: readonly KoshaPrompt[];
+  /** Catalogue prompts and filter cards. */
   byId: ReadonlyMap<string, KoshaPrompt>;
+  /** The filter file as it was installed (undefined: none), so that a test that installs a fixture can put the real files back. */
+  filterFile?: unknown;
 }
 
 /** Rarity from which a member is a tail word (kośa only: no hint, no mastery, the reveal says why it counted). */
@@ -91,7 +151,8 @@ function checkPack(raw: unknown): KoshaPack {
 function checkCatalog(raw: unknown, pack: KoshaPack): KoshaPrompt[] {
   if (!Array.isArray(raw)) fail('catalog.json is not a list');
   const seen = new Set<string>();
-  const kinds: ReadonlySet<string> = new Set(KOSHA_KINDS);
+  // a filter card comes from filters.json only: the catalogue's kinds are the five
+  const kinds: ReadonlySet<string> = new Set<string>(KOSHA_KINDS);
   const nWords = pack.words.length;
   const nRefs = pack.refs.length;
   const nGlosses = pack.glosses.length;
@@ -110,6 +171,7 @@ function checkCatalog(raw: unknown, pack: KoshaPack): KoshaPrompt[] {
     // -1: the prompt has no gloss of its own (its members without a gloss then show none)
     if (e.gloss !== -1 && !isIndex(e.gloss, nGlosses)) fail(`${id}: gloss ${String(e.gloss)} is neither -1 nor an index into glosses`);
     if (typeof e.daily !== 'boolean') fail(`${id}: "daily" is not true or false`);
+    if (e.group !== undefined && (typeof e.group !== 'string' || e.group === '')) fail(`${id}: group is not a name`);
     if (!Array.isArray(e.members) || e.members.length === 0) fail(`${id}: no members`);
     if (!Array.isArray(e.jewels)) fail(`${id}: "jewels" is not a list`);
     const members = e.members as unknown[];
@@ -129,6 +191,87 @@ function checkCatalog(raw: unknown, pack: KoshaPack): KoshaPrompt[] {
   return raw as KoshaPrompt[];
 }
 
+// ── Filter cards ─────────────────────────────────────────────────────────────────────────────
+
+const VOWEL_LETTERS: ReadonlySet<string> = new Set(['\u0905', '\u0906', '\u0907', '\u0908', '\u0909', '\u090a', '\u090b', '\u0960', '\u090c', '\u090f', '\u0910', '\u0913', '\u0914']);
+/** क्ष त्र ज्ञ श्र: a learner reads them as letters of their own (क्षमा starts with क्ष, not with क). */
+export const CONJUNCT_LETTERS: readonly string[] = ['\u0915\u094d\u0937', '\u0924\u094d\u0930', '\u091c\u094d\u091e', '\u0936\u094d\u0930'];
+
+/** The letter a learner reads first in a word: a vowel letter, a consonant, or one of `CONJUNCT_LETTERS`; null for anything else. */
+export function firstLetter(sa: string): string | null {
+  for (const c of CONJUNCT_LETTERS) if (sa.startsWith(c)) return c;
+  const ch = sa.charAt(0);
+  if (ch === '') return null;
+  return VOWEL_LETTERS.has(ch) || (ch >= '\u0915' && ch <= '\u0939') ? ch : null;
+}
+
+/** The written tails an `ends` condition compares with. */
+export const filterTails = (f: KoshaFilter): readonly string[] => f.tails ?? [f.value];
+
+/** True when a nominative meets a filter card's condition (the predicate `05b_filters.py` applies; the tests re-check every pick with it). */
+export function matchesFilter(sa: string, f: KoshaFilter): boolean {
+  if (f.type === 'starts') return firstLetter(sa) === f.value;
+  return filterTails(f).some((t) => sa.length > t.length && sa.endsWith(t));
+}
+
+/** The fingerprint of a base card that the filter file records: the nominatives of its members, in order. */
+export function baseFingerprint(entry: KoshaPrompt, pack: KoshaPack): readonly [number, number] {
+  return [entry.members.length, hashString(entry.members.map((m) => (pack.words[m[0]] as WordRow)[0]).join('\n'))];
+}
+
+function failFilters(what: string): never {
+  throw new Error(`kośa filters: ${what}`);
+}
+
+/**
+ * Checks `filters.json` against the pack and catalogue it is installed with and expands every record into a prompt of kind
+ * `filter`: the members at `pick` of its base, rows unchanged. A file made from another build (another date, word table or
+ * base card) is refused as a whole with an error that says so: its indices would point at the wrong words.
+ */
+function expandFilters(raw: unknown, pack: KoshaPack, byId: ReadonlyMap<string, KoshaPrompt>): KoshaPrompt[] {
+  if (typeof raw !== 'object' || raw === null) failFilters('filters.json is not an object');
+  const f = raw as Partial<Record<keyof FilterFile, unknown>>;
+  if (f.version !== 1) failFilters(`filters.json has version ${String(f.version)}; this game reads version 1`);
+  if (f.built !== pack.built || f.words !== pack.words.length) failFilters(`filters.json is stale: made from the pack of ${String(f.built)} with ${String(f.words)} words, the pack is of ${pack.built} with ${pack.words.length} (re-run kosha/build/05b_filters.py)`);
+  if (typeof f.bases !== 'object' || f.bases === null || !Array.isArray(f.filters)) failFilters('filters.json has no "bases" or "filters"');
+  const bases = f.bases as Record<string, unknown>;
+  for (const [id, want] of Object.entries(bases)) {
+    const base = byId.get(id);
+    if (base === undefined) failFilters(`filters.json is stale: its base ${id} is not in the catalogue (re-run kosha/build/05b_filters.py)`);
+    if (!(FILTER_BASE_KINDS as readonly string[]).includes(base.kind)) failFilters(`${id}: a ${base.kind} card cannot be a base`);
+    const have = baseFingerprint(base, pack);
+    if (!Array.isArray(want) || want[0] !== have[0] || want[1] !== have[1]) failFilters(`filters.json is stale: the base ${id} has changed since it was made (re-run kosha/build/05b_filters.py)`);
+  }
+  const seen = new Set<string>();
+  return (f.filters as unknown[]).map((entry, at): KoshaPrompt => {
+    if (typeof entry !== 'object' || entry === null) failFilters(`filters[${at}] is not an object`);
+    const e = entry as Partial<Record<keyof FilterRecord, unknown>>;
+    const id = e.id;
+    if (typeof id !== 'string' || !id.startsWith(FILTER_PREFIX) || id.length <= FILTER_PREFIX.length) failFilters(`filters[${at}] has no id starting "${FILTER_PREFIX}"`);
+    if (seen.has(id) || byId.has(id)) failFilters(`filter id ${id} appears twice`);
+    seen.add(id);
+    const base = typeof e.base === 'string' && e.base in bases ? byId.get(e.base) : undefined;
+    if (base === undefined) failFilters(`${id}: base ${String(e.base)} is not one of the file's bases`);
+    const cond = e.filter as Partial<KoshaFilter> | undefined;
+    if (typeof cond !== 'object' || cond === null || (cond.type !== 'starts' && cond.type !== 'ends') || typeof cond.value !== 'string' || cond.value === '') failFilters(`${id}: no condition`);
+    if (cond.tails !== undefined && (!Array.isArray(cond.tails) || cond.tails.length === 0 || !cond.tails.every((t) => typeof t === 'string' && t !== ''))) failFilters(`${id}: tails are not a list of endings`);
+    if (typeof e.title !== 'string' || e.title.trim() === '') failFilters(`${id}: no title`);
+    if (typeof e.label !== 'string' || e.label.trim() === '') failFilters(`${id}: no label`);
+    if (typeof e.daily !== 'boolean') failFilters(`${id}: "daily" is not true or false`);
+    const pick = e.pick;
+    if (!Array.isArray(pick) || pick.length === 0) failFilters(`${id}: no members picked`);
+    for (let i = 0; i < pick.length; i++) {
+      if (!isIndex(pick[i], base.members.length) || (i > 0 && (pick[i] as number) <= (pick[i - 1] as number))) failFilters(`${id}: pick[${i}] = ${String(pick[i])} is not a rising index into ${base.id}'s ${base.members.length} members`);
+    }
+    const members = (pick as number[]).map((i) => base.members[i] as MemberRow);
+    const words = new Set(members.map((m) => m[0]));
+    if (!Array.isArray(e.jewels) || e.jewels.length === 0 || !e.jewels.every((j) => typeof j === 'number' && words.has(j))) failFilters(`${id}: a jewel is not one of its members`);
+    const out: KoshaPrompt = { id, kind: FILTER_KIND, title: e.title, label: e.label, chip: null, gloss: base.gloss, daily: e.daily, members, jewels: e.jewels as number[], base: base.id, filter: cond as KoshaFilter };
+    if (base.group !== undefined) out.group = base.group;
+    return out;
+  });
+}
+
 let KOSHA: Kosha | null = null;
 let LOADING: Promise<void> | null = null;
 
@@ -143,18 +286,49 @@ export function kosha(): Kosha {
   return KOSHA;
 }
 
-/** Puts an already parsed pack and catalogue in place (the loader's last step; tests may call it with fixtures). */
-export function installKosha(pack: unknown, catalog: unknown): void {
-  const p = checkPack(pack);
-  const c = checkCatalog(catalog, p);
-  KOSHA = { pack: p, catalog: c, byId: new Map(c.map((e) => [e.id, e])) };
+/**
+ * Puts an already parsed pack, catalogue and (optionally) filter file in place (the loader's last step; tests may call it
+ * with fixtures). A filter file that does not belong to this pack and catalogue throws; with `strict` false it is left
+ * out instead (the error is logged) and the game plays without filter cards.
+ */
+export function installKosha(pack: unknown, catalog: unknown, filters?: unknown, strict = true): void {
+  const steps = installSteps(pack, catalog, filters, strict);
+  while (!steps.next().done) {
+    /* the same steps the loader runs in separate tasks */
+  }
 }
+
+/** `installKosha` in three steps (the pack's check, the catalogue's, the filter cards' expansion), for the loader to run in separate tasks. */
+function* installSteps(pack: unknown, catalog: unknown, filters: unknown, strict: boolean): Generator<void, void, void> {
+  const p = checkPack(pack);
+  yield;
+  const c = checkCatalog(catalog, p);
+  const byId = new Map<string, KoshaPrompt>(c.map((e) => [e.id, e]));
+  yield;
+  let fl: KoshaPrompt[] = [];
+  if (filters !== undefined) {
+    try {
+      fl = expandFilters(filters, p, byId);
+    } catch (err) {
+      if (strict) throw err;
+      console.error('[shabda-sagara]', err instanceof Error ? err.message : err);
+      fl = [];
+    }
+  }
+  for (const e of fl) byId.set(e.id, e);
+  KOSHA = { pack: p, catalog: c, filters: fl, byId };
+  if (fl.length > 0) KOSHA.filterFile = filters;
+}
+
+/** Outside a production build a stale filter file stops the load; a production build plays without its filter cards. */
+const STRICT_FILTERS: boolean = process.env.NODE_ENV !== 'production';
 
 const pause = (): Promise<void> => new Promise((done) => setTimeout(done, 0));
 
 /**
- * Loads the two files (once; later calls return the same promise). They arrive as separate chunks and are
- * unpacked in separate tasks, with the shape check in a third, so no single step holds the page for long.
+ * Loads the three files (once; later calls return the same promise). They arrive as separate chunks and are
+ * unpacked in separate tasks, and checked in three more (pack, catalogue, filter cards), so no single step holds the
+ * page for long.
  * Rejects when a file cannot be fetched or is not what the schema says; a later call tries again.
  */
 export function loadKosha(): Promise<void> {
@@ -162,13 +336,18 @@ export function loadKosha(): Promise<void> {
   if (LOADING === null) {
     const packFile = import('./kosha/pack.json');
     const catalogFile = import('./kosha/catalog.json');
+    const filterFile = import('./kosha/filters.json');
     catalogFile.catch(() => undefined); // reported through the await below, not as a stray rejection
+    filterFile.catch(() => undefined);
     LOADING = (async () => {
       const pack: unknown = (await packFile).default;
       await pause();
       const catalog: unknown = (await catalogFile).default;
       await pause();
-      installKosha(pack, catalog);
+      const filters: unknown = (await filterFile).default;
+      const steps = installSteps(pack, catalog, filters, STRICT_FILTERS);
+      do await pause();
+      while (!steps.next().done);
     })().catch((err: unknown) => {
       LOADING = null;
       throw err;

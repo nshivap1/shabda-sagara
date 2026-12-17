@@ -107,6 +107,11 @@ export interface GameManifest {
   titleScreen?: boolean;
   /** Opt-in: date key (YYYY-MM-DD) of the game's daily #1, for the number on the share card. Default: the platform's epoch. */
   firstDay?: string;
+  /**
+   * Opt-in (default false): the game shares its result itself (e.g. a "Copy result" button on its own end screen), so
+   * the shell's result screen shows no Share button of its own.
+   */
+  ownShare?: boolean;
   /** Content pack ids this game reads (for provenance display and validation). */
   content: string[];
   credits?: string[];
