@@ -34,6 +34,14 @@ Devanagari literal may appear in the game's source (code round 3 added none).
 | ☐ | रामायणम् | source name on the reveal | the Rāmāyaṇa | title, nominative |
 | ☐ | महाभारतम् | source name on the reveal | the Mahābhārata | title, nominative |
 
+### Site copy (the standalone site's share image and link preview; not shown in the game)
+
+Lives in `site/site.json` with a source for each word; checked by `tests/contract/site.test.ts`.
+
+| ☐ | String | Where it is shown | Meaning intended | Evidence |
+|---|---|---|---|---|
+| ☐ | शब्दसागरं निमज्ज | tagline: share image, link-preview description | "Dive into the ocean of words!" | accusative of शब्दसागरः (म् as anusvāra before न) + निमज्ज, the Dive button above; ni-√majj with loc. (MW L108908; Apte ni-√masj L16806) or acc. of the goal (Matsyapurāṇa 121.73 nimagnā lavaṇāmbudhim, DCS; Apte √masj L22841 "loc. or acc."). In DCS, X-sāgara with nimajj is otherwise always locative (śokasāgare nimagnaḥ). **Question:** keep the accusative (owner's wording) or use the locative शब्दसागरे निमज्ज? |
+
 ## 2. Things a teacher should look at first (version 2.1)
 
 1. **The kośa pack decides what counts.** Open prompts (synonyms, kinds, epics and lore, shapes, verbs) are

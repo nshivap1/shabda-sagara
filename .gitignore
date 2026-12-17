@@ -7,3 +7,4 @@ dist/
 .e2e/
 src/app/registry.gen.ts
 src/app/styles.gen.css
+src/games/*/site/.og-render.html

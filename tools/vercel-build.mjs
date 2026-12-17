@@ -3,10 +3,15 @@
 //   SAMSKURU_GAME=<id>:   one game only, opening straight into it (a standalone test deployment,
 //                         e.g. the "ramayanam" Vercel project with SAMSKURU_GAME=ramayana-yatra).
 // Set SAMSKURU_GAME in the Vercel project's environment variables; nothing else changes.
+// A game with src/games/<id>/site/site.json gets its own search and link-preview copy and share image (see siteHead
+// below). Absolute links in those tags use SAMSKURU_SITE_URL if set, else the Vercel project's production domain
+// (VERCEL_PROJECT_PRODUCTION_URL, which Vercel sets on every build), else site.json's domain.
 import { execFileSync } from 'node:child_process';
-import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { siteHead, siteUrl } from './site-head.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const game = (process.env.SAMSKURU_GAME ?? '').trim();
@@ -51,6 +56,21 @@ if (game) {
       .replace(/<meta name="apple-mobile-web-app-title" content="[^"]*"\s*\/>/, `<meta name="apple-mobile-web-app-title" content="${esc(sa)}" />`)
       .replace('</title>', `</title>\n    <meta property="og:title" content="${esc(title)}" />\n    <meta property="og:description" content="${esc(desc)}" />\n    <meta property="og:type" content="website" />`);
   }
+  // a game's own site copy (site/site.json): search title and description, link preview (Open Graph, X/Twitter),
+  // share image and site name; replaces the generic tags above
+  const siteDir = join(root, 'src', 'games', game, 'site');
+  if (existsSync(join(siteDir, 'site.json'))) {
+    const site = JSON.parse(readFileSync(join(siteDir, 'site.json'), 'utf8'));
+    const url = siteUrl(site, process.env);
+    const image = join(siteDir, 'og.jpg');
+    const version = existsSync(image) ? createHash('sha256').update(readFileSync(image)).digest('hex').slice(0, 8) : '';
+    html = siteHead(html, site, url, existsSync(image), version);
+    if (existsSync(image)) copyFileSync(image, join(root, 'dist', 'og.jpg'));
+    // the share image names site.json's domain; until that domain serves this site, shared tiles link elsewhere
+    if (site.domain && url && new URL(url).host !== site.domain && existsSync(image)) {
+      console.warn(`site: og.jpg names ${site.domain}, but this build's address is ${url}. Attach ${site.domain} to the Vercel project and redeploy, or change site.json "domain" and run node tools/og-image.mjs ${game}.`);
+    }
+  }
   writeFileSync(file, html);
   // the installed app (web manifest) carries the game's name, not the platform's
   const wm = join(root, 'dist', 'manifest.webmanifest');
@@ -61,7 +81,8 @@ if (game) {
     if (tagline) app.description = `${tagline}.`;
     writeFileSync(wm, JSON.stringify(app, null, 2) + '\n');
   }
-  console.log(`standalone: dist/ opens #/play/${game}${sa ? ` · title "${sa} · ${iast}"` : ''}`);
+  const tabTitle = readFileSync(file, 'utf8').match(/<title>([^<]*)<\/title>/)?.[1];
+  console.log(`standalone: dist/ opens #/play/${game}${tabTitle ? ` · title "${tabTitle}"` : ''}${existsSync(join(root, 'dist', 'og.jpg')) ? ' · share image og.jpg' : ''}`);
 }
 
 // Vercel Web Analytics (cookieless page views), only in builds that run on Vercel (VERCEL=1), never locally or in tests.
@@ -91,3 +112,4 @@ if (process.env.VERCEL === '1' && process.env.SAMSKURU_ANALYTICS !== '0') {
   }
   console.log(`analytics: Vercel Web Analytics script ${src}`);
 }
+

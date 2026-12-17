@@ -596,12 +596,33 @@ v3 UX P0-1). Below 330 px wide the depth line drops "yojanas".
 ### Standalone site (single-game build)
 
 `SAMSKURU_GAME=shabda-sagara node tools/vercel-build.mjs` writes `dist/` as the game's own site: it opens on
-the title screen, the tab title and the installed app's name are "शब्दसागरः · Śabdasāgaraḥ" (web manifest
-`name`, `short_name`, `description` rewritten), the bar has no ✕ (nothing to go back to), the card's link is the
+the title screen, the installed app's name is "शब्दसागरः · Śabdasāgaraḥ" (web manifest `name`, `short_name`,
+`description` rewritten), the tab title and search result are the site copy's (below), the bar has no ✕ (nothing to go back to), the card's link is the
 site's own address, and the shell's result screen says **Back** (it restarts the game) instead of "Back to games".
 In the Samskuru app nothing of this changes except that ✕ on the title screen leaves without asking and the
 help sheet does not open by itself (both from the manifest's `titleScreen`). Platform edits are listed in
 `PLATFORM-BUG-from-shabda-sagara-qa.md` (§6).
+
+**Search result and link preview (owner request, 17 Dec: "show like the Krillion one", tagline शब्दसागरं निमज्ज,
+domain samskrillion).** `site/site.json` holds the copy: search title "शब्दसागरः · the daily Sanskrit dive" and a
+149-character description naming three real daily cards ("like a divine weapon, a word for fire or a colour"; two lore
+cards never share a day); link-preview title "शब्दसागरः · the daily dive"; the share image's words. `node
+tools/og-image.mjs shabda-sagara` renders `site/og.html` (the play screen's sea, the title screen's scallops, the
+jewel emblem; centred, so a square crop keeps the name and tagline) to `site/og.jpg`, 1200 × 630, about 60 kB
+(WhatsApp drops images over about 300 kB), and stamps `site/og.sha256` so a test fails when the image is older than
+the copy. The build copies it to `/og.jpg` and writes the title, description, canonical link, Open Graph and X/Twitter
+tags (the image address carries `?v=<hash>`, so apps that cache previews fetch a new image) and WebSite structured
+data (the site name Google shows; "Ocean of Words" as its fallback, no IAST) through `tools/site-head.mjs`. Absolute
+links use `SAMSKURU_SITE_URL`, else the Vercel production domain, else site.json's domain; the build warns while the
+address is not the domain the image names. `tests/contract/site.test.ts` checks lengths, the image and its stamp, the
+tags, and that every Sanskrit word has a source. The tagline is the Dive button's निमज्ज with the accusative of the
+title, "dive into the ocean of words": ni-√majj takes the locative (MW; Apte ni-√masj) or the accusative of the goal
+(Matsyapurāṇa 121.73 nimagnā lavaṇāmbudhim; Apte √masj "loc. or acc."). The locative शब्दसागरे निमज्ज is the more
+classical idiom; the owner's wording is kept (question in REVIEW.md).
+
+Launch steps for the domain: buy it, attach it to the Vercel project with the bare domain as primary (www redirects to
+it; Vercel takes the shortest custom domain as the production address), redeploy production (the address is read at
+build time), then share links. If another domain is bought, change `domain` and run the image command again.
 
 ## UX notes
 
