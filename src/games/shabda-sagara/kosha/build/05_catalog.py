@@ -83,10 +83,14 @@ def short_gloss(g):
         g = g.split(sep)[0].strip()
     if g != g0: GLOSS_CUT.append((g0, g if len(g.split()) <= 6 else None))
     return g if len(g.split()) <= 6 else None
+PG_IDX = set()      # round 11: indices of the prompts' own glosses (named in Devanagari at the end, with the titles)
 def prompt_gloss(g):
     global PROMPT_GLOSS
     PROMPT_GLOSS = True
-    try: return GL(g)
+    try:
+        i = GL(g)
+        if i >= 0: PG_IDX.add(i)
+        return i
     finally: PROMPT_GLOSS = False
 def GL(g):
     if g is None: return -1
@@ -378,7 +382,7 @@ for pid_, lst_ in sorted(PR.DE_EXTRA.items()): MUSTACC[pid_] += lst_      # the 
 # the build refused, each with its source. Every entry becomes a member of its card (its row is added to the pack if needed), is exempt
 # from the round-6 rules like a must-accept answer, and has its rarity computed as for any member. gates.mts fails an entry whose card
 # does not exist, whose word cannot be typed, or which is sensitive, refused by must-reject.json or missing from the final card.
-RECALLJ = [x for f_ in ('recall-accept.json', 'kin-names.json') if os.path.exists(HERE + '/curated/' + f_) for x in json.load(open(HERE + '/curated/' + f_, encoding='utf-8'))]      # round 9: + kin-names.json (stream A, same contract)
+RECALLJ = [x for f_ in ('recall-accept.json', 'kin-names.json', 'epic-names.json') if os.path.exists(HERE + '/curated/' + f_) for x in json.load(open(HERE + '/curated/' + f_, encoding='utf-8'))]      # round 9: + kin-names.json (stream A, same contract); round 11: + epic-names.json (son / daughter names read in the epic and purāṇa texts, DCS)
 RECALL_REF = {'AK': 'AK', 'MW': 'MW', 'Apte': 'MW', 'SKD': 'ŚKD', 'VCP': 'VCP', 'DCS': 'DCS', 'course': 'pack:vocab'}
 for x_ in RECALLJ:
     src_ = x_.get('source') or {}
@@ -1268,7 +1272,7 @@ SHAPE_REJECT = {x['sa'] for pid_, lst in MREJ.items() if pid_.startswith('shape:
 def title_forms9(title):
     """round 9 (lead's decision on D4): the ending, prefix or cluster the title names, as written (and दुर्- as दुष्-, दुस्-, दुश्-, दुः-)"""
     plain = re.sub(r'\([^()]*\)', ' ', title)
-    if re.search(r'\bof one akṣara\b|\bending in a consonant\b', plain): return set()
+    if re.search(r'\bof one (?:akṣara|syllable)\b|\bending in a consonant\b', plain): return set()
     runs = [r.strip('-') for r in re.findall(r'-?[\u0900-\u097f]+-?', plain)]
     if re.search(r'\bstarting with\b', plain): runs = [y for r in runs for y in ([r] + [r[:-2] + x for x in ('ष्', 'स्', 'श्', 'ः')] if r.endswith('र्') else [r])]
     return set(runs)
@@ -1354,6 +1358,35 @@ used = sorted({m[0] for c in catalog for m in c['members']}); remap = {w: i for 
 for c in catalog:
     for m in c['members']: m[0] = remap[m[0]]
     c['jewels'] = [remap[w] for w in c['jewels']]
+# round 11 (owner, 17 Dec: "no need for transliterated copy"): the Sanskrit names and terms in the cards' titles, labels and
+# own glosses are written in Devanagari ("Name हनुमान् by any of his names", "a name of हनुमान्"). English plurals take the stem ("Rāgas" -> "राग"). Dictionary glosses are left as quoted.
+DEVA_NAMES = {'Balarāma': 'बलराम', 'Bhīṣma': 'भीष्म', 'Brahmā': 'ब्रह्मा', 'Bṛhaspati': 'बृहस्पति', 'Dhṛtarāṣṭra': 'धृतराष्ट्र', 'Draupadī': 'द्रौपदी',
+              'Garuḍa': 'गरुड', 'Gaṅgā': 'गङ्गा', 'Gaṇeśa': 'गणेश', 'Hanumān': 'हनुमान्', 'Karṇa': 'कर्ण', 'Kāma': 'काम', 'Kārttikeya': 'कार्त्तिकेय',
+              'Kṛṣṇa': 'कृष्ण', 'Lakṣmī': 'लक्ष्मी', 'Mahābhārata': 'महाभारत', 'Nakṣatra': 'नक्षत्र', 'Nāga': 'नाग', 'Purāṇa': 'पुराण', 'Pārvatī': 'पार्वती',
+              'Pāṇḍava': 'पाण्डव', 'Kaurava': 'कौरव', 'Rāga': 'राग', 'Rāhu': 'राहु', 'Rākṣasa': 'राक्षस', 'Rāma': 'राम', 'Rāmāyaṇa': 'रामायण', 'Rāvaṇa': 'रावण',
+              'Sarasvatī': 'सरस्वती', 'Sītā': 'सीता', 'Tīrtha': 'तीर्थ', 'Varuṇa': 'वरुण', 'Kubera': 'कुबेर', 'Viṣṇu': 'विष्णु', 'Vyāsa': 'व्यास', 'Vānara': 'वानर',
+              'Yudhiṣṭhira': 'युधिष्ठिर', 'Rāginī': 'रागिणी', 'Rāśi': 'राशि', 'Āditya': 'आदित्य', 'Vasu': 'वसु', 'Rudra': 'रुद्र', 'Śiva': 'शिव',
+              'Apsaras': 'अप्सराः', 'Graha': 'ग्रह'}
+DEVA_RE = re.compile(r"(?<![\w])(" + '|'.join(sorted((re.escape(k[0]) if False else '[' + k[0] + k[0].lower() + ']' + re.escape(k[1:])) for k in DEVA_NAMES)) + r")(?:e?s)?(?![\w])")
+# rewordings first (the Sanskrit review of round 11): an akṣara is one written syllable; "the Purāṇas" keeps its plural as
+# "the पुराण texts"; गङ्गा without "the", like the other name cards; no Latin 's on a Devanagari name
+DEVA_PRE = [('of one akṣara', 'of one syllable'), ('One-akṣara', 'One-syllable'), ('one-akṣara', 'one-syllable'), ('of the Purāṇas', 'of the Purāṇa texts'),
+            ('the Gaṅgā', 'Gaṅgā'), ("of Kṛṣṇa's story", 'in the story of Kṛṣṇa'), ("Kṛṣṇa's story", 'Story of Kṛṣṇa')]
+# the shape cards' own glosses, as their titles spell them (and one gloss that the rewording above would take over six words)
+SHAPE_GLOSS = {'a word ending in -tvam': 'a word ending in -त्वम्', 'a feminine word ending in -tā': 'a feminine word ending in -ता',
+               'a word starting with mahā-': 'a word starting with महा-', 'a word ending in -patiḥ': 'a word ending in -पतिः',
+               'a -kāraḥ or -karaḥ word': 'a -कारः or -करः word', 'a -jaḥ or -jam word': 'a -जः or -जम् word',
+               'a word ending in -daḥ': 'a word ending in -दः', 'a su- or dur- word': 'a सु- or दुर्- word',
+               'a -mān or -vān word': 'a -मान् or -वान् word', 'a one-akṣara word': 'a word of one syllable',
+               'a word containing jña': 'a word containing ज्ञ', 'a word containing kṣa': 'a word containing क्ष', 'a word starting with ṛ': 'a word starting with ऋ',
+               'an ai- or au- word': 'an ऐ- or औ- word', "a figure of Kṛṣṇa's story": 'a figure of the कृष्ण story', 'a word ending in -kaḥ': 'a word ending in -कः', 'a neuter word ending in -nam': 'a neuter word ending in -नम्'}
+def deva_names(t):
+    if not isinstance(t, str): return t
+    for a_, b_ in DEVA_PRE: t = t.replace(a_, b_)
+    return DEVA_RE.sub(lambda m_: DEVA_NAMES[m_.group(1)[0].upper() + m_.group(1)[1:]], t)
+for c in catalog: c['title'] = deva_names(c['title']); c['label'] = deva_names(c['label'])
+for i_ in PG_IDX: glosses[i_] = SHAPE_GLOSS.get(glosses[i_]) or deva_names(glosses[i_])
+# (the source names stay in Roman letters in the pack, where the gates read them: the reveal shows them in Devanagari, Game.tsx devaLocus)
 pack = {'version': 1, 'built': built, 'words': [words[w] for w in used], 'refs': refs, 'glosses': glosses}
 bp = json.dumps(pack, ensure_ascii=False, separators=(',', ':')).encode('utf-8'); bc = json.dumps(catalog, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
 open(KDIR + '/pack.json', 'wb').write(bp); open(KDIR + '/catalog.json', 'wb').write(bc)

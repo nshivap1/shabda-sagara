@@ -2301,6 +2301,60 @@
    "word": "अश्लाघा",
    "action": "nojewel",
    "reason": "\"modesty\" (absence of boasting), not lajjā (review-sa-v4 P1-8, round 10)"
+  },
+  {
+   "prompt": "syn:karna",
+   "word": "vfzasenaH",
+   "action": "drop",
+   "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): वृषसेनः is Karṇa's son, not Karṇa (MBh 7.120, 7.123 name them side by side); MW's 'of Karṇa' means '[a son] of Karṇa'"
+  },
+  {
+   "prompt": "syn:epic-hero",
+   "word": "vfzasenaH",
+   "action": "drop",
+   "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): वृषसेनः is Karṇa's son; the MW line it came from means '[a son] of Karṇa'"
+  },
+  {
+   "prompt": "syn:karna",
+   "word": "sUtaputraH",
+   "action": "drop",
+   "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): no caste words: सूतपुत्रः names Karṇa by birth-rank (sūta, a mixed caste); in the epic it is the caste taunt aimed at him"
+  },
+  {
+   "prompt": "syn:epic-hero",
+   "word": "sUtaputraH",
+   "action": "drop",
+   "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): no caste words: सूतपुत्रः names Karṇa by birth-rank (sūta, a mixed caste)"
+  },
+  {
+   "prompt": "syn:karna",
+   "word": "sOtiH",
+   "action": "drop",
+   "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): no caste words: सौतिः is so called from the sūta Adhiratha; it is also the usual name of Ugraśravas, the narrator"
+  },
+  {
+   "prompt": "syn:vyasa",
+   "word": "drORiH",
+   "action": "drop",
+   "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): द्रौणिः is Aśvatthāman; MW's Vyāsa sense is the Vyāsa of a future Dvāpara, not Kṛṣṇa Dvaipāyana"
+  },
+  {
+   "prompt": "syn:vyasa",
+   "word": "trayyAruRiH",
+   "action": "drop",
+   "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): the Vyāsa of the 15th Dvāpara, a different sage"
+  },
+  {
+   "prompt": "syn:vyasa",
+   "word": "trivfzaH",
+   "action": "drop",
+   "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): the Vyāsa of the 11th Dvāpara, a different sage"
+  },
+  {
+   "prompt": "syn:vyasa",
+   "word": "mahAmuniH",
+   "action": "drop",
+   "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): 'great sage': MW's main sense is the Buddha or a Jina; only one older lexicon gives Vyāsa (it stays on kind:priest-or-scholar)"
   }
  ]
 }

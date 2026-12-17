@@ -87,7 +87,7 @@ function shapeRule(title: string): ((w: any) => boolean) | null {
   const plain = outside(title); const gender = /\bfeminine\b/.test(plain) ? 'f' : /\bneuter\b/.test(plain) ? 'n' : null;
   const runs = (plain.match(/-?[\u0900-\u097f]+-?/g) ?? []).map((x) => x.replace(/^-|-$/g, ''));
   let fits: ((sa: string) => boolean) | null = null;
-  if (/\bof one akṣara\b/.test(plain)) fits = (sa) => splitAksharas(sa).length === 1;
+  if (/\bof one (?:akṣara|syllable)\b/.test(plain)) fits = (sa) => splitAksharas(sa).length === 1;
   else if (/\bending in a consonant\b/.test(plain)) { const not = (title.match(/\(not ([^)]*)\)/)?.[1] ?? '').match(/[\u0900-\u097f]+/g) ?? []; fits = (sa) => { const l = devaToSlp1(sa).slice(-1); return !'aAiIuUfFxXeEoOHM'.includes(l) && !not.some((x) => sa.endsWith(x)); }; }
   else if (/\bending in\b/.test(plain) && runs.length) fits = (sa) => runs.some((x) => sa.endsWith(x)) && !runs.includes(sa);      // D4 (round 9): the ending itself (त्वम्, पतिः) is no answer
   else if (/\bstarting with\b/.test(plain) && runs.length) { const f = runs.flatMap((x) => (x.endsWith('र्') ? [x, ...['ष्', 'स्', 'श्', 'ः'].map((y) => x.slice(0, -2) + y)] : [x])); fits = (sa) => f.some((x) => sa.startsWith(x)) && !f.includes(sa); }
@@ -141,7 +141,7 @@ try {
 // R9 (v4): curated/recall-accept.json -- every entry names a card, is typable, is neither sensitive nor refused, and is a member of that card
 {
   const bad9: string[] = []; let ra: any[] = [];
-  for (const f9 of ['recall-accept.json', 'kin-names.json']) {      // round 9: kin-names.json (stream A) has the same contract
+  for (const f9 of ['recall-accept.json', 'kin-names.json', 'epic-names.json']) {      // round 9: kin-names.json (stream A) has the same contract
     try { const x9 = JSON.parse(readFileSync(HERE + 'curated/' + f9, 'utf8')); if (Array.isArray(x9)) ra.push(...x9); else bad9.push('curated/' + f9 + ' is not a list'); } catch (err) { bad9.push('curated/' + f9 + ': ' + String(err).slice(0, 120)); }
   }
   const byId = new Map(cat.map((c: any) => [c.id, c]));

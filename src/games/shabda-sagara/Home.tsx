@@ -8,7 +8,7 @@ import { type GameMode, type GameProps, type Level, dailyNumber } from '@sdk';
 import { Button, SaText, cx } from '@ui';
 import type { PackId } from './content';
 import { Medal } from './emblems';
-import { ROUNDS, TIERS, TITLE_SA, formatDepth } from './light';
+import { ROUNDS, TIERS, TITLE_SA, WORDS, formatDepth } from './light';
 import { manifest as MANIFEST } from './manifest';
 
 /** Query keys of the current address that a mode or level change must keep (test hooks, debug overrides). */
@@ -111,7 +111,7 @@ export function Home({ ctx, roundMs, packs, pack, onPack, onDive, diving, waitin
         </p>
       </header>
       <div className="g-shabda-sagara__home-sea">
-        <Button className={cx('g-shabda-sagara__dive', waiting && 'is-waiting')} onClick={onDive} disabled={diving || load === 'failed'} aria-busy={waiting} data-testid="begin" autoFocus>
+        <Button className={cx('g-shabda-sagara__dive', waiting && 'is-waiting')} onClick={onDive} disabled={diving || load === 'failed'} aria-busy={waiting} aria-label={WORDS.dive.en} data-testid="begin" autoFocus>
           {waiting ? (
             <span className="g-shabda-sagara__wait" role="status" aria-label="Filling the sea: the word lists are still arriving">
               <i />
@@ -119,7 +119,7 @@ export function Home({ ctx, roundMs, packs, pack, onPack, onDive, diving, waitin
               <i />
             </span>
           ) : (
-            'Dive'
+            <SaText>{WORDS.dive.sa}</SaText>
           )}
         </Button>
         {load === 'failed' ? (

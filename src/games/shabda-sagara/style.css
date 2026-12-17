@@ -489,3 +489,6 @@
 .g-shabda-sagara .g-shabda-sagara__glide-word:disabled { opacity: 0.4; cursor: default; }
 .g-shabda-sagara .g-shabda-sagara__glide-trail polyline { stroke: var(--accent); stroke-width: 7px; stroke-linecap: round; stroke-linejoin: round; opacity: 0.5; }
 .g-shabda-sagara .g-shabda-sagara__glide-trail[data-fading='true'] { opacity: 0; transition: opacity var(--t-med) var(--ease); }
+
+/* the big buttons speak Sanskrit (owner, 17 Dec): Devanagari reads smaller than capitals of the same size */
+.g-shabda-sagara .sk-btn .sk-sa { font-size: 1.15em; line-height: 1.2; }

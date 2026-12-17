@@ -37,6 +37,36 @@ export const TIERS: readonly Tier[] = [
 export const MISS_EMOJI = '⬛';
 export const MAX_TIER_POINTS = 100;
 
+/**
+ * The game's own words on screen, in Sanskrit (owner, 17 Dec: no transliterated copy; the big buttons in Sanskrit). Each has
+ * the English a screen reader says. Rendered through <SaText>, so the IAST setting still shows them in Roman letters.
+ */
+export const WORDS = {
+  /** the unit of depth: "3,000 योजनानि" */
+  unit: { sa: '\u092F\u094B\u091C\u0928\u093E\u0928\u093F' /* योजनानि */, en: 'yojanas' },
+  /** a kośa-only answer's mark on the reveal: "from the kośa" */
+  kosha: { sa: '\u0915\u094B\u0936\u093E\u0924\u094D' /* कोशात् */, en: 'from the kośa' },
+  /** the title screen's big button: "plunge!" (ni-√majj) */
+  dive: { sa: '\u0928\u093F\u092E\u091C\u094D\u091C' /* निमज्ज */, en: 'Dive' },
+  /** start the prompt: "begin!" (ā-√rabh) */
+  start: { sa: '\u0906\u0930\u092D\u0938\u094D\u0935' /* आरभस्व */, en: 'Start' },
+  /** on to the next prompt: "the next one" */
+  next: { sa: '\u0905\u0917\u094D\u0930\u093F\u092E\u092E\u094D' /* अग्रिमम् */, en: 'Next' },
+  /** from the last reveal to the dive log: "the result" */
+  log: { sa: '\u092B\u0932\u092E\u094D' /* फलम् */, en: 'Dive log' },
+  /** record the dive and leave: "bring it to an end" (sam-ā-√āp, causative) */
+  finish: { sa: '\u0938\u092E\u093E\u092A\u092F' /* समापय */, en: 'Finish' },
+  /** after the dive was recorded: "go back" (prati-√gam) */
+  back: { sa: '\u092A\u094D\u0930\u0924\u093F\u0917\u091A\u094D\u091B' /* प्रतिगच्छ */, en: 'Back' },
+} as const;
+
+/** The source works the reveal names, in Devanagari: the pack keeps the Roman names (the gates read them). */
+export const WORKS: readonly (readonly [string, string])[] = [
+  ['Amarakośa', '\u0905\u092E\u0930\u0915\u094B\u0936\u0903' /* अमरकोशः */],
+  ['Rāmāyaṇa', '\u0930\u093E\u092E\u093E\u092F\u0923\u092E\u094D' /* रामायणम् */],
+  ['Mahābhārata', '\u092E\u0939\u093E\u092D\u093E\u0930\u0924\u092E\u094D' /* महाभारतम् */],
+];
+
 /** One point is this many yojanas of depth (Krillion: 10 m). */
 export const YOJANAS_PER_POINT = 100;
 

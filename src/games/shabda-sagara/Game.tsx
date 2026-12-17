@@ -10,7 +10,7 @@ import { Diver, Medal } from './emblems';
 import { Home, type Load } from './Home';
 import { koshaReady, loadKosha } from './kosha';
 import { hasRareVowel, isDevanagari, isRomanKey, mapDevanagari, typeAny, typeDevanagari, typeRoman, typedLength } from './input';
-import { MAX_POINTS, MAX_TYPED_AKSHARAS, MISS_EMOJI, PREVIEW_MS, ROUNDS, TIME_WARN_MS, ZONES, accepted, currentRound, depth, depthOf, formatDepth, idle, points, roundMs, tierLine, tierOf, zoneFor } from './light';
+import { MAX_POINTS, MAX_TYPED_AKSHARAS, MISS_EMOJI, PREVIEW_MS, ROUNDS, TIME_WARN_MS, WORDS, WORKS, ZONES, accepted, currentRound, depth, depthOf, formatDepth, idle, points, roundMs, tierLine, tierOf, zoneFor } from './light';
 import type { GameEvent, HintView, LogRow, LoggedEvent, State } from './logic';
 import { Drift, Scene } from './Scene';
 
@@ -228,6 +228,12 @@ const SOURCES: readonly (readonly [string, string])[] = [
   ['MW', 'Monier-Williams'],
   ['DCS', 'Digital Corpus of Sanskrit'],
 ];
+/** The reveal's locus in Devanagari (owner, 17 Dec: no transliterated copy): "Amarakośa 2.5.1" → "अमरकोशः 2.5.1". */
+function devaLocus(locus: string): string {
+  let out = locus;
+  for (const [roman, deva] of WORKS) out = out.replace(roman, deva);
+  return out;
+}
 function sourceName(ref: string): string {
   const hit = SOURCES.find(([code]) => ref === code || ref.startsWith(`${code} `));
   return hit ? `${hit[1]}${ref.slice(hit[0].length)}` : ref;
@@ -252,7 +258,7 @@ function needsRareVowels(prompt: Prompt): boolean {
   return need;
 }
 
-/** A number that runs up to its target after `delayMs` (at once under reduced motion). */
+/** A depth that runs up to its target after `delayMs`, in steps of 100 (at once under reduced motion). */
 function useCountUp(target: number, animate: boolean, delayMs = 0): number {
   const [shown, setShown] = useState(target);
   const from = useRef(target);
@@ -267,7 +273,8 @@ function useCountUp(target: number, animate: boolean, delayMs = 0): number {
     let raf = 0;
     const step = (now: number): void => {
       const k = Math.max(0, Math.min(1, (now - t0) / 900));
-      const value = Math.round(start + (target - start) * (1 - (1 - k) * (1 - k)));
+      // in whole hundreds (a depth is always one): "1 योजनानि" would be wrong Sanskrit for a frame (योजनम्)
+      const value = k >= 1 ? target : Math.round((start + (target - start) * (1 - (1 - k) * (1 - k))) / 100) * 100;
       setShown(value);
       if (k < 1) raf = requestAnimationFrame(step);
       else from.current = target;
@@ -306,7 +313,7 @@ const Top = memo(function Top({ state, animate, delayMs }: { state: State; anima
           the count-up ran, so "yojanas" drew over "3,000" */}
       <div className="g-shabda-sagara__depth" data-testid="depth" data-depth={d}>
         <span className="g-shabda-sagara__depth-line">
-          <span className="g-shabda-sagara__depth-n">↓ {formatDepth(shown)}</span> <span className="g-shabda-sagara__depth-u">yojanas</span>
+          <span className="g-shabda-sagara__depth-n">↓ {formatDepth(shown)}</span> <SaText className="g-shabda-sagara__depth-u">{WORDS.unit.sa}</SaText>
         </span>
         <SaText className="g-shabda-sagara__zone">{z.sa}</SaText>
       </div>
@@ -384,8 +391,9 @@ const Clock = memo(function Clock({ startMs, totalMs, leftRef, onExpire, onSecon
 function StartButton({ auto, armed, onTap, onExpire }: { auto: boolean; armed: boolean; onTap: () => void; onExpire: () => void }): ReactElement {
   const { leftMs } = useCountdown(PREVIEW_MS, onExpire, auto);
   return (
-    <Button full onClick={onTap} aria-disabled={!armed} data-testid="start">
-      {auto ? `Start · ${Math.max(1, Math.ceil(leftMs / 1000))}` : 'Start'}
+    <Button full onClick={onTap} aria-disabled={!armed} aria-label={WORDS.start.en} data-testid="start">
+      <SaText>{WORDS.start.sa}</SaText>
+      {auto ? ` · ${Math.max(1, Math.ceil(leftMs / 1000))}` : null}
     </Button>
   );
 }
@@ -1279,7 +1287,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
             <Diver />
           </div>
           <div className="g-shabda-sagara__summary-depth" data-testid="final-depth" data-depth={d} aria-label={`${formatDepth(d)} yojanas`}>
-            ↓ {formatDepth(shownTotal)} <span className="g-shabda-sagara__summary-unit">yojanas</span>
+            ↓ {formatDepth(shownTotal)} <SaText className="g-shabda-sagara__summary-unit">{WORDS.unit.sa}</SaText>
           </div>
           <div className="g-shabda-sagara__summary-zone">
             <SaText className="g-shabda-sagara__zone">{zoneNow.sa}</SaText> <span className="g-shabda-sagara__muted">{zoneNow.en}</span>
@@ -1307,8 +1315,8 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
           <Button variant="secondary" onClick={onShare} data-testid="share">
             {shared ?? 'Copy result'}
           </Button>
-          <Button onClick={finish} data-testid="finish">
-            {recorded ? 'Back' : 'Finish'}
+          <Button onClick={finish} aria-label={recorded ? WORDS.back.en : WORDS.finish.en} data-testid="finish">
+            <SaText>{recorded ? WORDS.back.sa : WORDS.finish.sa}</SaText>
           </Button>
         </div>
         {copyBox !== null ? (
@@ -1401,13 +1409,18 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
                       <Gloss answer={answer} prompt={prompt} />
                     </div>
                     <div className="g-shabda-sagara__reveal-gain">
-                      <b data-testid="reveal-points">+{tier.points}</b> · {formatDepth(depthOf(tier.points))} yojanas
+                      <b data-testid="reveal-points">+{tier.points}</b> · {formatDepth(depthOf(tier.points))} <SaText>{WORDS.unit.sa}</SaText>
                     </div>
                     {answer.tail ? (
                       // a kośa-only word: a small mark, and where a reader can look it up when the source says
                       <p className="g-shabda-sagara__reveal-line" data-testid="reveal-reason" aria-label={locus ? `From the kośa: ${locus}` : 'From the kośa'}>
-                        <span className="g-shabda-sagara__kosha">kośa</span>
-                        {locus ? ` · ${locus}` : ''}
+                        <SaText className="g-shabda-sagara__kosha">{WORDS.kosha.sa}</SaText>
+                        {locus ? (
+                          <>
+                            {' · '}
+                            <SaMixed text={devaLocus(locus)} />
+                          </>
+                        ) : null}
                       </p>
                     ) : null}
                     {round.corrected && round.typed && wordTier ? (
@@ -1439,8 +1452,8 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
         </div>
 
         {phase === 'reveal' ? (
-          <Button full onClick={onNext} aria-disabled={!armed} data-testid="continue">
-            {state.index >= ROUNDS - 1 ? 'Dive log' : 'Next'}
+          <Button full onClick={onNext} aria-disabled={!armed} aria-label={state.index >= ROUNDS - 1 ? WORDS.log.en : WORDS.next.en} data-testid="continue">
+            <SaText>{state.index >= ROUNDS - 1 ? WORDS.log.sa : WORDS.next.sa}</SaText>
           </Button>
         ) : phase === 'preview' ? (
           <StartButton key={state.index} auto={autoStart} armed={startArmed} onTap={onStartTap} onExpire={onStart} />

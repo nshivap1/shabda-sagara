@@ -7,21 +7,21 @@ A filter card is a meaning card crossed with one condition on how the answer is 
 - **starts** — the first letter of the nominative: each vowel on its own, a consonant by its first letter, but क्ष, त्र, ज्ञ and श्र are letters of their own.
 - **ends** — a final member of a compound, compared on the nominative, and only where what precedes it is a real stem of two syllables or more (the pack or the verified lexicon; sandhi undone: पयोदः ← पयस्, जगदीशः ← जगत्): जलदः counts for -दः, आनन्दः and मोदः do not; -केशः is never -ईशः (except हृषीकेशः, गुडाकेशः, द्वारकेशः). A vowel-initial ending is matched by how it is written after a consonant (-ईशः: गिरीशः, गणेशः).
 - kept when the bank is at least 12, the filter removes at least 40 % of the base, a jewel is inside the overlap, and no member is sensitive; `daily` when the base is and at least 3 answers are under rarity 300 (a filter card may be one of the daily's two cards without a first-year word). At most 6 cards per base, 8 for a base of 500 members or more.
-- with the stricter rule of the spec (also one answer under rarity 200) 114 of the 132 daily cards would stay daily.
+- with the stricter rule of the spec (also one answer under rarity 200) 114 of the 133 daily cards would stay daily.
 
 | | cards | daily |
 |---|---|---|
-| starts | 294 | 126 |
+| starts | 297 | 127 |
 | ends | 16 | 6 |
-| **total** | **310** | **132** |
+| **total** | **313** | **133** |
 
-By base kind: syn 82 (19 daily) · kind 177 (74 daily) · lore 51 (39 daily). Jewels: jewel_tiers.json (05_catalog.py export). File: 96159 bytes, 20282 gzip.
+By base kind: syn 83 (19 daily) · kind 177 (74 daily) · lore 53 (40 daily). Jewels: jewel_tiers.json (05_catalog.py export). File: 97703 bytes, 20547 gzip.
 
-Letters used: क 35 · प 33 · स 31 · व 28 · म 24 · अ 22 · श 20 · न 16 · द 11 · ग 11 · त 7 · र 7 · आ 7 · उ 7 · ह 6 · भ 6 · ज 6 · च 5 · ब 3 · क्ष 1 · श्र 1 · इ 1 · घ 1 · छ 1 · फ 1 · ख 1 · ध 1 · य 1
+Letters used: क 35 · प 33 · स 31 · व 29 · म 24 · अ 22 · श 20 · न 16 · द 11 · ग 11 · त 7 · र 7 · ह 7 · भ 7 · आ 7 · उ 7 · ज 6 · च 5 · ब 3 · क्ष 1 · श्र 1 · इ 1 · घ 1 · छ 1 · फ 1 · ख 1 · ध 1 · य 1
 
 Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 · -भृत् 1 · -जम् 1 · -पालः 1 · -जः 1 · -प्रियः 1 · -कारः 1 · -वती 1 · -गिरिः 1
 
-## Filter cards on synonym cards (`syn`) — 82
+## Filter cards on synonym cards (`syn`) — 83
 
 | id | title | bank | easy (< 200) | daily | five easiest answers | jewel |
 |---|---|---|---|---|---|---|
@@ -73,35 +73,36 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:joy-or-sorrow:starts-A` | Name a word for joy or sorrow starting with आ | 12 | 1 | no | आनन्दः · आर्तिः · आधिः · आमोदः · आभीलम् | आमनस्यम् |
 | `flt:servant-or-thief:starts-p` | Name a word for a servant or a thief starting with प | 18 | 0 | no | प्रेष्यः · परिचारकः · पाटच्चरः · प्रैष्यः · परिमोषी | परिचारिकः |
 | `flt:wife-or-husband:starts-p` | Name a word for a wife or a husband starting with प | 17 | 2 | no | पत्नी · पतिः · पुरन्ध्रिः · प्राणेशः · प्राणनाथः | प्राणदयितः |
-| `flt:vishnu:starts-k` | Name Viṣṇu by a name starting with क | 23 | 1 | no | केशवः · कुन्दः · कामपालः · कपीन्द्रः · कुन्दरः | कैटभजित् |
-| `flt:vishnu:starts-n` | Name Viṣṇu by a name starting with न | 16 | 1 | no | नारायणः · नन्दः · नरसिंहः · नन्दिः · नरहरिः | नरकान्तकः |
-| `flt:vishnu:starts-p` | Name Viṣṇu by a name starting with प | 32 | 1 | no | पद्मनाभः · पुरुषोत्तमः · पुण्डरीकाक्षः · पीताम्बरः · पुराणपुरुषः | पुराणपुरुषः |
-| `flt:vishnu:starts-m` | Name Viṣṇu by a name starting with म | 24 | 2 | no | माधवः · मुकुन्दः · मुरारिः · मधुसूदनः · मधुरिपुः | मुरमर्दनः |
-| `flt:vishnu:starts-v` | Name Viṣṇu by a name starting with व | 37 | 2 | no | विष्णुः · वासुदेवः · वैकुण्ठः · विधुः · वृषाकपिः | विष्टरश्रवाः |
-| `flt:vishnu:starts-Sr` | Name Viṣṇu by a name starting with श्र | 14 | 0 | no | श्रीधरः · श्रीपतिः · श्रीशः · श्रीगर्भः · श्रीकान्तः | श्रीवत्सलाञ्छनः |
-| `flt:shiva:starts-a` | Name Śiva by a name starting with अ | 30 | 0 | no | अष्टमूर्तिः · अथर्वणः · अहिर्बुध्न्यः · अदम्भः · अन्धकरिपुः | अन्धकरिपुः |
-| `flt:shiva:starts-n` | Name Śiva by a name starting with न | 21 | 1 | no | नीलकण्ठः · नीललोहितः · नन्दीश्वरः · नन्दीशः · नीलग्रीवः | नीललोहितः |
-| `flt:shiva:starts-m` | Name Śiva by a name starting with म | 33 | 2 | no | महेश्वरः · महादेवः · मन्थानः · महाकालः · मृत्युञ्जयः | महानटः |
-| `flt:shiva:starts-v` | Name Śiva by a name starting with व | 54 | 0 | no | वामदेवः · विरूपाक्षः · वृषाकपिः · वृषध्वजः · वृषाङ्कः | व्योमकेशः |
-| `flt:shiva:starts-S` | Name Śiva by a name starting with श | 29 | 4 | yes | शिवः · शङ्करः · शम्भुः · शूली · शर्वः | शितिकण्ठः |
-| `flt:shiva:starts-s` | Name Śiva by a name starting with स | 74 | 0 | no | स्थाणुः · सुप्रतीकः · सर्वज्ञः · सर्वः · सदाशिवः | स्मरहरः |
-| `flt:parvati:starts-k` | Name Pārvatī by a name starting with क | 15 | 1 | no | काली · केशिनी · कात्यायनी · कौटीर्या · काण्डवारिणी | कात्यायनी |
-| `flt:parvati:starts-m` | Name Pārvatī by a name starting with म | 20 | 0 | no | महेश्वरी · मृडानी · मङ्गला · महाकाली · माहेशी | मेनकात्मजा |
-| `flt:parvati:starts-S` | Name Pārvatī by a name starting with श | 24 | 1 | no | शिवा · शुद्धिः · शर्वाणी · शैलसुता · शूलिनी | शर्वाणी |
-| `flt:parvati:starts-s` | Name Pārvatī by a name starting with स | 18 | 0 | no | सत्या · सौम्या · सुरेश्वरी · सर्वमङ्गला · सर्वाणी | सर्वमङ्गला |
-| `flt:brahma:starts-p` | Name Brahmā by a name starting with प | 14 | 2 | no | पितामहः · प्रजापतिः · परमेष्ठी · पद्मयोनिः · पद्मगर्भः | प्रजानाथः |
-| `flt:brahma:starts-v` | Name Brahmā by a name starting with व | 16 | 2 | yes | विधाता · विरिञ्चिः · वेधाः · विधिः · विरिञ्चः | विखनाः |
-| `flt:brahma:starts-s` | Name Brahmā by a name starting with स | 18 | 1 | no | स्वयम्भूः · स्रष्टा · स्वभूः · सदानन्दः · सुरज्येष्ठः | सुरज्येष्ठः |
+| `flt:vishnu:starts-k` | Name विष्णु by a name starting with क | 23 | 1 | no | केशवः · कुन्दः · कामपालः · कपीन्द्रः · कुन्दरः | कैटभजित् |
+| `flt:vishnu:starts-n` | Name विष्णु by a name starting with न | 16 | 1 | no | नारायणः · नन्दः · नरसिंहः · नन्दिः · नरहरिः | नरकान्तकः |
+| `flt:vishnu:starts-p` | Name विष्णु by a name starting with प | 32 | 1 | no | पद्मनाभः · पुरुषोत्तमः · पुण्डरीकाक्षः · पीताम्बरः · पुराणपुरुषः | पुराणपुरुषः |
+| `flt:vishnu:starts-m` | Name विष्णु by a name starting with म | 24 | 2 | no | माधवः · मुकुन्दः · मुरारिः · मधुसूदनः · मधुरिपुः | मुरमर्दनः |
+| `flt:vishnu:starts-v` | Name विष्णु by a name starting with व | 37 | 2 | no | विष्णुः · वासुदेवः · वैकुण्ठः · विधुः · वृषाकपिः | विष्टरश्रवाः |
+| `flt:vishnu:starts-Sr` | Name विष्णु by a name starting with श्र | 14 | 0 | no | श्रीधरः · श्रीपतिः · श्रीशः · श्रीगर्भः · श्रीकान्तः | श्रीवत्सलाञ्छनः |
+| `flt:shiva:starts-a` | Name शिव by a name starting with अ | 30 | 0 | no | अष्टमूर्तिः · अथर्वणः · अहिर्बुध्न्यः · अदम्भः · अन्धकरिपुः | अन्धकरिपुः |
+| `flt:shiva:starts-n` | Name शिव by a name starting with न | 21 | 1 | no | नीलकण्ठः · नीललोहितः · नन्दीश्वरः · नन्दीशः · नीलग्रीवः | नीललोहितः |
+| `flt:shiva:starts-m` | Name शिव by a name starting with म | 33 | 2 | no | महेश्वरः · महादेवः · मन्थानः · महाकालः · मृत्युञ्जयः | महानटः |
+| `flt:shiva:starts-v` | Name शिव by a name starting with व | 54 | 0 | no | वामदेवः · विरूपाक्षः · वृषाकपिः · वृषध्वजः · वृषाङ्कः | व्योमकेशः |
+| `flt:shiva:starts-S` | Name शिव by a name starting with श | 29 | 4 | yes | शिवः · शङ्करः · शम्भुः · शूली · शर्वः | शितिकण्ठः |
+| `flt:shiva:starts-s` | Name शिव by a name starting with स | 74 | 0 | no | स्थाणुः · सुप्रतीकः · सर्वज्ञः · सर्वः · सदाशिवः | स्मरहरः |
+| `flt:parvati:starts-k` | Name पार्वती by a name starting with क | 15 | 1 | no | काली · केशिनी · कात्यायनी · कौटीर्या · काण्डवारिणी | कात्यायनी |
+| `flt:parvati:starts-m` | Name पार्वती by a name starting with म | 22 | 0 | no | महेश्वरी · मृडानी · मङ्गला · महाकाली · माहेशी | मेनकात्मजा |
+| `flt:parvati:starts-S` | Name पार्वती by a name starting with श | 31 | 1 | no | शिवा · शुद्धिः · शर्वाणी · शैलसुता · शूलिनी | शर्वाणी |
+| `flt:parvati:starts-s` | Name पार्वती by a name starting with स | 18 | 0 | no | सत्या · सौम्या · सुरेश्वरी · सर्वमङ्गला · सर्वाणी | सर्वमङ्गला |
+| `flt:parvati:starts-h` | Name पार्वती by a name starting with ह | 13 | 0 | no | हैमवती · हिमाद्रिजा · हिण्डी · हिमवत्पुत्री · हिमशैलपुत्री | हैमवती |
+| `flt:brahma:starts-p` | Name ब्रह्मा by a name starting with प | 14 | 2 | no | पितामहः · प्रजापतिः · परमेष्ठी · पद्मयोनिः · पद्मगर्भः | प्रजानाथः |
+| `flt:brahma:starts-v` | Name ब्रह्मा by a name starting with व | 16 | 2 | yes | विधाता · विरिञ्चिः · वेधाः · विधिः · विरिञ्चः | विखनाः |
+| `flt:brahma:starts-s` | Name ब्रह्मा by a name starting with स | 18 | 1 | no | स्वयम्भूः · स्रष्टा · स्वभूः · सदानन्दः · सुरज्येष्ठः | सुरज्येष्ठः |
 | `flt:indra:starts-d` | Name Indra by a name starting with द | 14 | 1 | no | देवराजः · दिवस्पतिः · देवेन्द्रः · देवपतिः · दुश्च्यवनः | दिवस्पतिः |
 | `flt:indra:starts-p` | Name Indra by a name starting with प | 15 | 2 | no | पुरन्दरः · पाकशासनः · पुरुहूतः · प्राचीनबर्हिः · पूतक्रतुः | प्रबभ्रः |
 | `flt:indra:starts-v` | Name Indra by a name starting with व | 22 | 2 | no | वासवः · वज्री · वृषा · वास्तोष्पतिः · वृत्रहा | वृत्रारिः |
 | `flt:indra:starts-s` | Name Indra by a name starting with स | 20 | 2 | no | सुरेशः · सहस्राक्षः · सुरपतिः · सुत्रामा · सङ्क्रन्दनः | सुनासीरः |
-| `flt:ganesha:starts-g` | Name Gaṇeśa by a name starting with ग | 12 | 3 | yes | गणेशः · गणपतिः · गजाननः · गणाधिपः · गजास्यः | गणाधिपः |
-| `flt:ganesha:starts-v` | Name Gaṇeśa by a name starting with व | 13 | 1 | no | विनायकः · विघ्नराजः · वज्रतुण्डः · विघ्नेश्वरः · विघ्नहारी | विघ्नविनायकः |
-| `flt:kama:starts-m` | Name Kāma by a name starting with म | 17 | 3 | yes | मदनः · मन्मथः · मारः · मनसिजः · मकरध्वजः | मीनकेतनः |
-| `flt:kubera-or-varuna:starts-p` | Name Kubera or Varuṇa by a name starting with प | 12 | 1 | no | पाशी · प्रचेताः · पौलस्त्यः · पराविद्धः · पाशपाणिः | पिशाचकी |
-| `flt:arjuna:starts-k` | Name Arjuna by a name starting with क | 13 | 1 | no | किरीटी · कौन्तेयः · कपिध्वजः · कृष्णसारथिः · कुरुश्रेष्ठः | किरीटभृत् |
-| `flt:ganga:starts-s` | Name the Gaṅgā by a name starting with स | 17 | 1 | no | सुरनदी · सरिद्वरा · स्वर्णदी · सुरापगा · सुरनिम्नगा | सुरनिम्नगा |
+| `flt:ganesha:starts-g` | Name गणेश by a name starting with ग | 12 | 3 | yes | गणेशः · गणपतिः · गजाननः · गणाधिपः · गजास्यः | गणाधिपः |
+| `flt:ganesha:starts-v` | Name गणेश by a name starting with व | 13 | 1 | no | विनायकः · विघ्नराजः · वज्रतुण्डः · विघ्नेश्वरः · विघ्नहारी | विघ्नविनायकः |
+| `flt:kama:starts-m` | Name काम by a name starting with म | 17 | 3 | yes | मदनः · मन्मथः · मारः · मनसिजः · मकरध्वजः | मीनकेतनः |
+| `flt:kubera-or-varuna:starts-p` | Name कुबेर or वरुण by a name starting with प | 12 | 1 | no | पाशी · प्रचेताः · पौलस्त्यः · पराविद्धः · पाशपाणिः | पिशाचकी |
+| `flt:arjuna:starts-k` | Name Arjuna by a name starting with क | 14 | 1 | no | किरीटी · कौन्तेयः · कपिध्वजः · कृष्णसारथिः · कुरुश्रेष्ठः | किरीटभृत् |
+| `flt:ganga:starts-s` | Name गङ्गा by a name starting with स | 17 | 1 | no | सुरनदी · सरिद्वरा · स्वर्णदी · सुरापगा · सुरनिम्नगा | सुरनिम्नगा |
 | `flt:speech:starts-v` | Name a word for speech starting with व | 13 | 4 | yes | वचनम् · वचः · वाणी · वाक्यम् · व्याहृतिः | व्याहारः |
 | `flt:welfare:starts-s` | Name a word for welfare or blessing starting with स | 14 | 0 | no | सौभाग्यम् · सम्पत्तिः · स्वस्ति · सुभूतिः · सौख्यम् | सौमङ्गल्यम् · सुगातुः |
 | `flt:insult:starts-a` | Name a word for contempt or insult starting with अ | 15 | 3 | yes | अपमानः · अवज्ञा · अनादरः · अपमानम् · अत्याकारः | अवमाननम् · अवहेलनम् |
@@ -138,9 +139,9 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:produce:starts-t` | Name a grain, fruit or vegetable starting with त | 14 | 2 | no | तण्डुलः · तिलः · तृणधान्यम् · तिन्दुकम् · तिन्तिडीकम् | तन्तुभः |
 | `flt:produce:starts-n` | Name a grain, fruit or vegetable starting with न | 12 | 3 | yes | नारिकेलः · नारङ्गम् · निम्बूकः · नीवारः · नीलालुः | नीलालुः |
 | `flt:produce:starts-m` | Name a grain, fruit or vegetable starting with म | 12 | 1 | yes | मूलकम् · मुद्गः · माषः · मकरन्दः · मेथिका | मकुष्ठकः |
+| `flt:produce:starts-v` | Name a grain, fruit or vegetable starting with व | 14 | 1 | no | वृन्ताकः · व्रीहिः · वरवर्णिनी · वैणवम् · वेल्लजम् | वेल्लजम् |
 | `flt:produce:starts-S` | Name a grain, fruit or vegetable starting with श | 18 | 1 | no | शाकम् · शिग्रुः · श्यामाकः · शूकः · शूकम् | शूकधान्यम् |
-| `flt:produce:starts-s` | Name a grain, fruit or vegetable starting with स | 16 | 1 | no | सेवम् · सर्षपः · सस्यम् · सिद्धार्थः · सुषवी | सुषवी |
-| `flt:kind-bird:starts-k` | Name a bird starting with क | 101 | 5 | yes | काकः · कपोतः · कुक्कुटः · कोकिलः · कलकण्ठः | काष्ठकुट्टः |
+| `flt:kind-bird:starts-k` | Name a bird starting with क | 102 | 5 | yes | काकः · कपोतः · कुक्कुटः · कोकिलः · कलकण्ठः | काष्ठकुट्टः |
 | `flt:kind-bird:starts-K` | Name a bird starting with ख | 16 | 2 | no | खगः · खगेश्वरः · खजाकः · खगान्तकः · खगपतिः | खगान्तकः |
 | `flt:kind-bird:starts-c` | Name a bird starting with च | 25 | 1 | no | चटकः · चक्रवाकः · चातकः · चकोरः · चटका | चाटकैरः |
 | `flt:kind-bird:starts-j` | Name a bird starting with ज | 16 | 0 | no | जटायुः · जलरङ्कुः · जिह्वारदः · जलकाकः · जलप्रियः | जलकाकः |
@@ -290,23 +291,23 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:plant-part:starts-p` | Name a part of a plant starting with प | 18 | 3 | yes | पुष्पम् · पर्णम् · पत्रम् · पर्व · पल्लवः | परागः |
 | `flt:flower:starts-s` | Name a flower starting with स | 13 | 1 | no | सरोजम् · सप्तला · सरसिजम् · सारसम् · सरसीरुहम् | सप्तला |
 
-## Filter cards on epic and lore cards (`lore`) — 51
+## Filter cards on epic and lore cards (`lore`) — 53
 
 | id | title | bank | easy (< 200) | daily | five easiest answers | jewel |
 |---|---|---|---|---|---|---|
-| `flt:ramayana-character:starts-a` | Name a character of the Rāmāyaṇa starting with अ | 19 | 0 | yes | अङ्गदः · अगस्त्यः · अहल्या · अत्रिः · अक्षः | अनरण्यः |
-| `flt:ramayana-character:starts-k` | Name a character of the Rāmāyaṇa starting with क | 55 | 2 | yes | कुम्भकर्णः · कौसल्या · कैकेयी · कुशः · कबन्धः | कुशध्वजः |
-| `flt:ramayana-character:starts-d` | Name a character of the Rāmāyaṇa starting with द | 16 | 1 | yes | दशरथः · दूषणः · दशग्रीवः · दशाननः · दाशरथिः | द्विविदः |
-| `flt:ramayana-character:starts-m` | Name a character of the Rāmāyaṇa starting with म | 41 | 0 | yes | मन्दोदरी · मारीचः · मन्थरा · मेघनादः · मारुतिः | महापार्श्वः |
-| `flt:ramayana-character:starts-v` | Name a character of the Rāmāyaṇa starting with व | 31 | 2 | yes | विभीषणः · वाली · वसिष्ठः · विश्वामित्रः · वाल्मीकिः | विद्युज्जिह्वः |
-| `flt:mahabharata-character:starts-u` | Name a character of the Mahābhārata starting with उ | 21 | 0 | yes | उत्तरा · उत्तरः · उलूपी · उपचित्रः · उद्दालकः | उपसुन्दः |
-| `flt:mahabharata-character:starts-c` | Name a character of the Mahābhārata starting with च | 21 | 0 | yes | चित्राङ्गदा · च्यवनः · चित्रः · चित्राङ्गः · चित्रसेनः | चारुदेष्णः |
-| `flt:mahabharata-character:starts-j` | Name a character of the Mahābhārata starting with ज | 13 | 0 | yes | जयद्रथः · जनमेजयः · जरासन्धः · जिष्णुः · जैमिनिः | जमदग्निः |
-| `flt:mahabharata-character:starts-d` | Name a character of the Mahābhārata starting with द | 51 | 3 | yes | दुर्योधनः · द्रौपदी · द्रोणः · दुःशासनः · द्रुपदः | देवयानी |
-| `flt:mahabharata-character:starts-n` | Name a character of the Mahābhārata starting with न | 18 | 1 | yes | नकुलः · नलः · नारदः · नहुषः · नरकः | नमुचिः |
-| `flt:mahabharata-character:starts-B` | Name a character of the Mahābhārata starting with भ | 24 | 2 | yes | भीमः · भीष्मः · भीमसेनः · भूरिश्रवाः · भगदत्तः | भीमरथः |
-| `flt:mahabharata-character:starts-S` | Name a character of the Mahābhārata starting with श | 39 | 0 | yes | शकुनिः · शिखण्डी · शन्तनुः · शान्तनुः · शल्यः | शर्यातिः |
-| `flt:mahabharata-character:starts-h` | Name a character of the Mahābhārata starting with ह | 16 | 0 | yes | हिडिम्बा · हिडिम्बः · हलायुधः · हृदिकः · हनुमान् | हृदिकः |
+| `flt:ramayana-character:starts-a` | Name a character of the रामायण starting with अ | 19 | 0 | yes | अङ्गदः · अगस्त्यः · अहल्या · अत्रिः · अक्षः | अनरण्यः |
+| `flt:ramayana-character:starts-k` | Name a character of the रामायण starting with क | 55 | 2 | yes | कुम्भकर्णः · कौसल्या · कैकेयी · कुशः · कबन्धः | कुशध्वजः |
+| `flt:ramayana-character:starts-d` | Name a character of the रामायण starting with द | 16 | 1 | yes | दशरथः · दूषणः · दशग्रीवः · दशाननः · दाशरथिः | द्विविदः |
+| `flt:ramayana-character:starts-m` | Name a character of the रामायण starting with म | 41 | 0 | yes | मन्दोदरी · मारीचः · मन्थरा · मेघनादः · मारुतिः | महापार्श्वः |
+| `flt:ramayana-character:starts-v` | Name a character of the रामायण starting with व | 31 | 2 | yes | विभीषणः · वाली · वसिष्ठः · विश्वामित्रः · वाल्मीकिः | विद्युज्जिह्वः |
+| `flt:mahabharata-character:starts-u` | Name a character of the महाभारत starting with उ | 21 | 0 | yes | उत्तरा · उत्तरः · उलूपी · उपचित्रः · उद्दालकः | उपसुन्दः |
+| `flt:mahabharata-character:starts-c` | Name a character of the महाभारत starting with च | 21 | 0 | yes | चित्राङ्गदा · च्यवनः · चित्रः · चित्राङ्गः · चित्रसेनः | चारुदेष्णः |
+| `flt:mahabharata-character:starts-j` | Name a character of the महाभारत starting with ज | 13 | 0 | yes | जयद्रथः · जनमेजयः · जरासन्धः · जिष्णुः · जैमिनिः | जमदग्निः |
+| `flt:mahabharata-character:starts-d` | Name a character of the महाभारत starting with द | 51 | 3 | yes | दुर्योधनः · द्रौपदी · द्रोणः · दुःशासनः · द्रुपदः | देवयानी |
+| `flt:mahabharata-character:starts-n` | Name a character of the महाभारत starting with न | 18 | 1 | yes | नकुलः · नलः · नारदः · नहुषः · नरकः | नमुचिः |
+| `flt:mahabharata-character:starts-B` | Name a character of the महाभारत starting with भ | 24 | 2 | yes | भीमः · भीष्मः · भीमसेनः · भूरिश्रवाः · भगदत्तः | भीमरथः |
+| `flt:mahabharata-character:starts-S` | Name a character of the महाभारत starting with श | 39 | 0 | yes | शकुनिः · शिखण्डी · शन्तनुः · शान्तनुः · शल्यः | शर्यातिः |
+| `flt:mahabharata-character:starts-h` | Name a character of the महाभारत starting with ह | 16 | 0 | yes | हिडिम्बा · हिडिम्बः · हलायुधः · हृदिकः · हनुमान् | हृदिकः |
 | `flt:sage:starts-k` | Name a sage starting with क | 14 | 1 | yes | कश्यपः · कपिलः · क्रतुः · कण्वः · कणादः | कुण्डिनः |
 | `flt:sage:starts-p` | Name a sage starting with प | 12 | 0 | yes | पराशरः · पुलस्त्यः · पुलहः · पतञ्जलिः · पाणिनिः | पैठीनसिः |
 | `flt:sage:starts-v` | Name a sage starting with व | 13 | 4 | yes | वसिष्ठः · विश्वामित्रः · वाल्मीकिः · व्यासः · वामदेवः | विभाण्डकः |
@@ -316,7 +317,7 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:lore-river:starts-k` | Name a river starting with क | 22 | 2 | no | कावेरी · कृष्णा · कालिन्दी · कौशिकी · करतोया | कलिन्दकन्या |
 | `flt:lore-river:starts-m` | Name a river starting with म | 17 | 0 | no | मन्दाकिनी · महानदी · मलापहा · मुरला · मन्दगा | मलापहा |
 | `flt:lore-river:starts-v` | Name a river starting with व | 33 | 0 | no | वितस्ता · विपाशा · वैतरणी · वेत्रवती · विष्णुपदी | वराणसी |
-| `flt:lore-river:starts-S` | Name a river starting with श | 19 | 1 | no | शोणः · शतद्रुः · शरावती · श्लक्ष्णा · शुतुद्रिः | शमनस्वसा |
+| `flt:lore-river:starts-S` | Name a river starting with श | 21 | 1 | no | शोणः · शतद्रुः · शरावती · शैलेन्द्रदुहिता · शैलराजसुता | शमनस्वसा |
 | `flt:lore-river:ends-vatI` | Name a river ending in -वती | 18 | 1 | no | सरस्वती · वेत्रवती · शरावती · वेगवती · वेदवती | वेदवती |
 | `flt:lore-mountain:starts-m` | Name a mountain starting with म | 18 | 2 | yes | मन्दराचलः · महेन्द्रः · मेरुः · मलयः · मन्दरः | मैनाकः |
 | `flt:lore-mountain:starts-r` | Name a mountain starting with र | 13 | 0 | no | रैवतकः · रुचकः · रैवतः · रैवतगिरिः · रैवताचलः | रोहणः |
@@ -328,12 +329,12 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:deity:starts-c` | Name a god or a goddess starting with च | 36 | 1 | yes | चन्द्रः · चन्द्रमाः · चण्डिका · चक्रपाणिः · चण्डी | चर्ममुण्डा |
 | `flt:deity:starts-D` | Name a god or a goddess starting with ध | 33 | 0 | yes | धन्वन्तरिः · धाता · धर्मराजः · धनदः · धनपतिः | धर्मवाहनः |
 | `flt:deity:starts-b` | Name a god or a goddess starting with ब | 40 | 0 | yes | ब्रह्मा · बृहस्पतिः · बलरामः · बलदेवः · बलः | ब्रह्मण्यदेवः |
-| `flt:deity:starts-B` | Name a god or a goddess starting with भ | 53 | 1 | yes | भगवान् · भगः · भूमिः · भवानी · भवः | भरताग्रजः |
+| `flt:deity:starts-B` | Name a god or a goddess starting with भ | 56 | 1 | yes | भगवान् · भगः · भूमिः · भवानी · भवः | भरताग्रजः |
 | `flt:deity:starts-y` | Name a god or a goddess starting with य | 41 | 1 | yes | यमः · यमुना · यादवः · यक्षः · योगेश्वरः | यक्षराजः |
-| `flt:deity:starts-r` | Name a god or a goddess starting with र | 49 | 2 | yes | रामः · रमा · रुद्रः · रतिः · राधा | रुद्रपत्नी |
+| `flt:deity:starts-r` | Name a god or a goddess starting with र | 51 | 2 | yes | रामः · रमा · रुद्रः · रतिः · राधा | रुद्रपत्नी |
 | `flt:deity:ends-ISaH` | Name a god ending in -ईशः | 37 | 1 | yes | गणेशः · महेशः · हृषीकेशः · देवेशः · भूतेशः | भृङ्गीशः |
 | `flt:deity:ends-patiH` | Name a god ending in -पतिः | 41 | 0 | yes | प्रजापतिः · गणपतिः · पशुपतिः · शचीपतिः · धनपतिः | देवपतिः |
-| `flt:naga:starts-p` | Name a nāga starting with प | 14 | 1 | no | पद्मः · पुष्पदंष्ट्रः · पारिजातः · पुलकम् · पूर्णः | पुष्पदंष्ट्रः |
+| `flt:naga:starts-p` | Name a नाग starting with प | 14 | 1 | no | पद्मः · पुष्पदंष्ट्रः · पारिजातः · पुलकम् · पूर्णः | पुष्पदंष्ट्रः |
 | `flt:lore-king:starts-k` | Name a king of legend starting with क | 12 | 0 | no | कुरुः · कार्तवीर्यः · केकयः · ककुत्स्थः · कुन्तिभोजः | कुशध्वजः |
 | `flt:lore-king:starts-d` | Name a king of legend starting with द | 17 | 2 | yes | दशरथः · दिलीपः · दुष्यन्तः · द्रुपदः · द्विपृष्ठः | दन्तवक्रः |
 | `flt:lore-king:starts-p` | Name a king of legend starting with प | 16 | 0 | yes | पुरूरवाः · पुरुः · प्रतीपः · परीक्षित् · पृथुः | प्रतिविन्ध्यः |
@@ -341,8 +342,10 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:lore-king:starts-s` | Name a king of legend starting with स | 15 | 1 | no | सगरः · सुशर्मा · सत्यवान् · सत्राजित् · सुद्युम्नः | सुदक्षिणः |
 | `flt:janapada:starts-k` | Name a kingdom of ancient India starting with क | 25 | 2 | yes | कोसलः · कलिङ्गः · काम्बोजः · केकयः · कुन्तलः | कुलूतः · कुरुजाङ्गलम् |
 | `flt:goddess:starts-k` | Name a goddess starting with क | 14 | 1 | yes | काली · कामाक्षी · कौशिकी · कात्यायनी · कौमारी | कामाख्या |
-| `flt:goddess:starts-m` | Name a goddess starting with म | 20 | 0 | yes | मीनाक्षी · महेश्वरी · महागौरी · मन्दाकिनी · महाविद्या | माहेशी |
+| `flt:goddess:starts-B` | Name a goddess starting with भ | 13 | 0 | yes | भवानी · भुवनेश्वरी · भागीरथी · भारती · भैरवी | भ्रामरी |
+| `flt:goddess:starts-m` | Name a goddess starting with म | 22 | 0 | yes | मीनाक्षी · महेश्वरी · महागौरी · मन्दाकिनी · महाविद्या | माहेशी |
 | `flt:goddess:starts-v` | Name a goddess starting with व | 17 | 0 | yes | वैष्णवी · वाराही · वाक् · वाणी · विष्णुपदी | वागीश्वरी |
-| `flt:goddess:starts-S` | Name a goddess starting with श | 14 | 1 | yes | शची · शाकम्भरी · शारदा · शिवा · शर्वाणी | शूलिनी |
+| `flt:goddess:starts-S` | Name a goddess starting with श | 22 | 1 | yes | शची · शाकम्भरी · शारदा · शिवा · शर्वाणी | शूलिनी |
 | `flt:goddess:starts-s` | Name a goddess starting with स | 32 | 3 | yes | सरस्वती · स्वाहा · सावित्री · सञ्ज्ञा · सुरनदी | सुरेश्वरी |
+| `flt:graha:starts-s` | Name a ग्रह by any of its names starting with स | 14 | 1 | no | सूर्यः · सोमः · स्वर्भानुः · सौरिः · सौम्यः | सुराचार्यः |
 

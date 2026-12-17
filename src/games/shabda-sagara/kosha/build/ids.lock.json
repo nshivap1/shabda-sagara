@@ -308,7 +308,8 @@
   "syn:yudhishthira",
   "syn:draupadi",
   "syn:brihaspati",
-  "syn:rahu"
+  "syn:rahu",
+  "syn:vyasa"
  ],
  "retired": {
   "shape:five-plus": "dropped at the coordinator's request (16 Dec): not a crisp prompt",
@@ -671,6 +672,14 @@
   "syn:yudhishthira": 12,
   "syn:draupadi": 12,
   "syn:brihaspati": 12,
-  "syn:rahu": 12
+  "syn:rahu": 12,
+  "syn:vyasa": 12
+ },
+ "round11": {
+  "date": "2026-12-17",
+  "note": "owner decision 17 Dec: names of epic persons may be sourced from the epic and purāṇa texts themselves (DCS); son / daughter names in curated/epic-names.json bring Vyāsa over the names floor (12). Karṇa stays out: without सूतपुत्रः (dropped, no caste words) the card has 3 familiar answers, not 4",
+  "added": [
+   "syn:vyasa"
+  ]
  }
 }

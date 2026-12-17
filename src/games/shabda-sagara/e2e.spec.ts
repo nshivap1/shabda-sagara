@@ -127,6 +127,9 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     await g.waitForState("s => s.phase === 'home'");
     const diveNo = Number(/^Dive #(\d+)/.exec(await g.page.locator('[data-testid="dive-no"]').innerText())?.[1]);
     assert.ok(diveNo >= 1, 'the title screen numbers the daily');
+    // the big buttons are in Sanskrit, and a screen reader hears them in English (owner, 17 Dec)
+    assert.equal((await g.page.locator('[data-testid="begin"]').textContent())?.trim(), 'निमज्ज');
+    assert.equal(await g.page.locator('[data-testid="begin"]').getAttribute('aria-label'), 'Dive');
     let first = await snap(g);
     assert.equal(first.phase, 'home', 'a new dive opens on the title screen');
     assert.equal(first.family, 'kind', 'the first prompt names a kind of thing');
@@ -144,6 +147,8 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
       assert.ok(s.timed && s.leftMs > 0 && s.leftMs <= 45000, 'level 2 has a 45 s clock');
       assert.ok(s.promptId && !seen.has(s.promptId), 'seven different prompts');
       seen.add(s.promptId as string);
+      // no transliterated copy: the depth unit is योजनानि
+      assert.match(await g.page.locator('[data-testid="depth"]').innerText(), /^↓ [\d,]+ योजनानि/);
       // the card is one sentence that begins "Name"
       assert.match(await g.page.locator('[data-testid="title"]').innerText(), /^Name \S/);
       const after = await answer(g, s.jewel as string);
@@ -154,13 +159,15 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
       // every jewel is a whole world: the reveal says which one was reached, and the gauge is at the new depth
       assert.equal(await g.page.locator('[data-testid="crossed"]').count(), 1, 'the new world is announced');
       assert.equal(await g.page.locator('[data-testid="gauge"]').getAttribute('data-depth'), String(after.depth));
+      assert.equal((await g.page.locator('[data-testid="continue"]').textContent())?.trim(), i < 6 ? 'अग्रिमम्' : 'फलम्');
       await cont(g);
     }
     first = await snap(g);
     assert.equal(first.phase, 'log');
     assert.equal(first.points, 700);
     assert.equal(first.depth, 70000);
-    assert.match(await g.page.locator('[data-testid="final-depth"]').innerText(), /70,000/);
+    assert.match(await g.page.locator('[data-testid="final-depth"]').innerText(), /70,000 योजनानि/);
+    assert.equal((await g.page.locator('[data-testid="finish"]').textContent())?.trim(), 'समापय');
     // the dive log opens at its top: the depth is on screen, not scrolled away
     const depthBox = await g.page.locator('[data-testid="final-depth"]').boundingBox();
     assert.ok(depthBox && depthBox.y >= 56 && depthBox.y < 400, `final depth at y=${depthBox?.y}`);
@@ -462,7 +469,8 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     assert.equal(await reason.count(), 1, 'the reveal has the kośa line');
     const line = (await reason.innerText()).trim();
     // the source is named only when a reader can look it up (a numbered locus or an epic), never "dictionary" or "corpus"
-    assert.match(line, /^kośa( · \S.*)?$/i, `the kośa mark, then a locus if any: ${line}`);
+    assert.match(line, /^कोशात्( · \S.*)?$/, `the kośa mark in Devanagari, then a locus if any: ${line}`);
+    assert.doesNotMatch(line, /[āīūṛṃḥṅñṭḍṇśṣ]/, `the locus in Devanagari, not transliterated: ${line}`);
     assert.doesNotMatch(line, /dictionary|corpus|curated|course/i, `no boilerplate source: ${line}`);
     assert.match((await reason.getAttribute('aria-label')) ?? '', /^From the kośa(: \S.*)?$/);
     const word = (await g.page.locator('[data-testid="reveal-word"]').innerText()).replace(/\s+/g, ' ').trim();

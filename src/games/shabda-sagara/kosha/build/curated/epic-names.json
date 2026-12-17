@@ -1,0 +1,2147 @@
+[
+ {
+  "card": "lore:pandava",
+  "word": "पाण्डुपुत्रः",
+  "stem": "पाण्डुपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 155 (sent 176272)",
+   "quote": "sadṛśī pāṇḍuputrasya arjunasyeti bhārata"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (244x: Bhāgavatapurāṇa, Bhāratamañjarī, Kirātārjunīya, Mahābhārata, Matsyapurāṇa, Skandapurāṇa (Revākhaṇḍa), Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍuputraḥ"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "कुन्तीपुत्रः",
+  "stem": "कुन्तीपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 122 (sent 172194)",
+   "quote": "tato 'bravīt tadā droṇaṃ kuntīputro yudhiṣṭhiraḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (176x: Mahābhārata, Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "kuntīputraḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "कुन्तीपुत्रः",
+  "stem": "कुन्तीपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 160 (sent 176612)",
+   "quote": "evam uktaḥ sa gandharvaḥ kuntīputraṃ dhanaṃjayam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (176x: Mahābhārata, Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "kuntīputraḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "कुन्तीपुत्रः",
+  "stem": "कुन्तीपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 119 (sent 171615)",
+   "quote": "ayaṃ balavatāṃ śreṣṭhaḥ kuntīputro vṛkodaraḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (176x: Mahābhārata, Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "kuntīputraḥ"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "पाण्डुनन्दनः",
+  "stem": "पाण्डुनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 257 (sent 207861)",
+   "quote": "mārkaṇḍeyam idaṃ vākyam abravīt pāṇḍunandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (160x: Bhāgavatapurāṇa, Bhāratamañjarī, Kirātārjunīya, Kūrmapurāṇa, Mahābhārata, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍunandanaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "पाण्डुनन्दनः",
+  "stem": "पाण्डुनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 123 (sent 172379)",
+   "quote": "yogyāṃ cakre mahābāhur dhanuṣā pāṇḍunandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (160x: Bhāgavatapurāṇa, Bhāratamañjarī, Kirātārjunīya, Kūrmapurāṇa, Mahābhārata, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍunandanaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "पाण्डुनन्दनः",
+  "stem": "पाण्डुनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 119 (sent 171721)",
+   "quote": "evam aṣṭau sa kuṇḍāni hyapibat pāṇḍunandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (160x: Bhāgavatapurāṇa, Bhāratamañjarī, Kirātārjunīya, Kūrmapurāṇa, Mahābhārata, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍunandanaḥ"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "पाण्डुसुतः",
+  "stem": "पाण्डुसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 5, 3 (sent 216138)",
+   "quote": "adya pāṇḍusuto rājyaṃ labhatāṃ vā yudhiṣṭhiraḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (103x: Bhāgavatapurāṇa, Bhāratamañjarī, Kirātārjunīya, Mahābhārata, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍusutaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "पाण्डुसुतः",
+  "stem": "पाण्डुसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 178 (sent 177991)",
+   "quote": "jaharṣa rāmeṇa sa pīḍya hastaṃ hastaṃ gatāṃ pāṇḍusutasya matvā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (103x: Bhāgavatapurāṇa, Bhāratamañjarī, Kirātārjunīya, Mahābhārata, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍusutaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "पाण्डुसुतः",
+  "stem": "पाण्डुसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 178 (sent 177991)",
+   "quote": "jaharṣa rāmeṇa sa pīḍya hastaṃ hastaṃ gatāṃ pāṇḍusutasya matvā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (103x: Bhāgavatapurāṇa, Bhāratamañjarī, Kirātārjunīya, Mahābhārata, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍusutaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "कुन्तीसुतः",
+  "stem": "कुन्तीसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 125 (sent 172719)",
+   "quote": "eṣa kuntīsutaḥ śrīmān eṣa pāṇḍavamadhyamaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (41x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "kuntīsutaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "पृथासुतः",
+  "stem": "पृथासुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 103 (sent 341504)",
+   "quote": "bhārate tu yadā vṛtte prāptarājye pṛthāsute"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (5x: Bhāratamañjarī, Kirātārjunīya, Mahābhārata, Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pṛthāsutaḥ"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "पाण्डुतनयः",
+  "stem": "पाण्डुतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 118 (sent 250998)",
+   "quote": "uvāca pāṇḍutanayaḥ sākṣepam iva phalgunaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (7x: Bhāratamañjarī, Mahābhārata, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍutanayaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "पाण्डुतनयः",
+  "stem": "पाण्डुतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 118 (sent 250998)",
+   "quote": "uvāca pāṇḍutanayaḥ sākṣepam iva phalgunaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (7x: Bhāratamañjarī, Mahābhārata, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍutanayaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "पाण्डुतनयः",
+  "stem": "पाण्डुतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 118 (sent 250998)",
+   "quote": "uvāca pāṇḍutanayaḥ sākṣepam iva phalgunaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (7x: Bhāratamañjarī, Mahābhārata, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍutanayaḥ"
+ },
+ {
+  "card": "syn:yudhishthira",
+  "word": "पाण्डुसूनुः",
+  "stem": "पाण्डुसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 103 (sent 341503)",
+   "quote": "mārkaṇḍeyena kathitaṃ yatpurā pāṇḍusūnave"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (8x: Bhāratamañjarī, Kirātārjunīya, Mahābhārata, Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍusūnuḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "पाण्डुसूनुः",
+  "stem": "पाण्डुसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 120 (sent 251298)",
+   "quote": "taṃ pratyudīyuḥ kuravaḥ pāṇḍusūnuṃ rathair mahārhaiḥ śaravarṣāṇyavarṣan"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (8x: Bhāratamañjarī, Kirātārjunīya, Mahābhārata, Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍusūnuḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "पाण्डुसूनुः",
+  "stem": "पाण्डुसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 120 (sent 251298)",
+   "quote": "taṃ pratyudīyuḥ kuravaḥ pāṇḍusūnuṃ rathair mahārhaiḥ śaravarṣāṇyavarṣan"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (8x: Bhāratamañjarī, Kirātārjunīya, Mahābhārata, Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāṇḍusūnuḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "माद्रीपुत्रः",
+  "stem": "माद्रीपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 1 (sent 157569)",
+   "quote": "yadāśrauṣaṃ drauṇinā dvairathasthaṃ mādrīputraṃ nakulaṃ lokamadhye"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (108x: Bhāratamañjarī, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "mādrīputraḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "माद्रीसुतः",
+  "stem": "माद्रीसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 184 (sent 178426)",
+   "quote": "kuśaistu bhūmau śayanaṃ cakāra mādrīsutaḥ sahadevastarasvī"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (23x: Bhāratamañjarī, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "mādrīsutaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "माद्रीतनयः",
+  "stem": "माद्रीतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 9 (sent 581428)",
+   "quote": "jaghāna mādrītanayo vanavāsadaśāṃ smaran"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "mādrītanayaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "धर्मसुतः",
+  "stem": "धर्मसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 80 (sent 194535)",
+   "quote": "āśvāsayad dharmasutaṃ yuktarūpam ivānagha"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (61x: Bhāgavatapurāṇa, Bhāratamañjarī, Kūrmapurāṇa, Mahābhārata, Matsyapurāṇa, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "dharmasutaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "धर्मजः",
+  "stem": "धर्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 132 (sent 252547)",
+   "quote": "kṣiptāni kṣipyamāṇāni tāni cāstrāṇi dharmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (26x: Bhāgavatapurāṇa, Bhāratamañjarī, Mahābhārata, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "dharmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "धर्मसूनुः",
+  "stem": "धर्मसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 80 (sent 236080)",
+   "quote": "sa saṃvārya raṇe rājā preṣitān dharmasūnunā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (19x: Bhāgavatapurāṇa, Bhāratamañjarī, Garuḍapurāṇa, Kirātārjunīya, Kūrmapurāṇa, Liṅgapurāṇa, Mahābhārata, Skandapurāṇa (Revākhaṇḍa), Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "dharmasūnuḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "धर्मात्मजः",
+  "stem": "धर्मात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 14, 61 (sent 321354)",
+   "quote": "tataḥ saṃcodayāmāsa vyāso dharmātmajaṃ nṛpam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (16x: Bhāratamañjarī, Kirātārjunīya, Liṅgapurāṇa, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "dharmātmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "धर्मनन्दनः",
+  "stem": "धर्मनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 8, 50 (sent 263403)",
+   "quote": "bhūyaś covāca matimān mādhavo dharmanandanam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (20x: Bhāgavatapurāṇa, Bhāratamañjarī, Mahābhārata, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "dharmanandanaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "धर्मतनयः",
+  "stem": "धर्मतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 132 (sent 252551)",
+   "quote": "jighāṃsur dharmatanayaṃ tava putrahite rataḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (17x: Bhāratamañjarī, Mahābhārata, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "dharmatanayaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "पवनात्मजः",
+  "stem": "पवनात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 25 (sent 242595)",
+   "quote": "vyadhamat tānyanīkāni tathaiva pavanātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (34x: Bhāratamañjarī, Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pavanātmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "मारुतात्मजः",
+  "stem": "मारुतात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 15, 30 (sent 324708)",
+   "quote": "sajjayantrāyudhopetaiḥ prayayau mārutātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (31x: Bhāratamañjarī, Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "mārutātmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "वायुपुत्रः",
+  "stem": "वायुपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 5, 103 (sent 223208)",
+   "quote": "bhīmaḥ praharatāṃ śreṣṭho vāyuputro mahābalaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (15x: Kūrmapurāṇa, Mahābhārata, Rāmāyaṇa, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāyuputraḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "वायुसुतः",
+  "stem": "वायुसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 146 (sent 199228)",
+   "quote": "ākrīḍamānaḥ kaunteyaḥ śrīmān vāyusuto yayau"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (15x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāyusutaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "अनिलात्मजः",
+  "stem": "अनिलात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 25 (sent 242600)",
+   "quote": "tathā gajānāṃ kadanaṃ kurvāṇam anilātmajam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (7x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "anilātmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "वातात्मजः",
+  "stem": "वातात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 5, 159 (sent 226762)",
+   "quote": "ārtaṃ vātātmajaṃ dṛṣṭvā krodhenābhihataṃ bhṛśam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (6x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vātātmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "वायुतनयः",
+  "stem": "वायुतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 147 (sent 199345)",
+   "quote": "pāṇḍavo vāyutanayo bhīmasena iti śrutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāyutanayaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "समीरजः",
+  "stem": "समीरज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 138 (sent 174413)",
+   "quote": "mātaraṃ ca vahan bhrātṝn aśrameṇa samīrajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "samīrajaḥ"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "समीरजः",
+  "stem": "समीरज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 216 (sent 182329)",
+   "quote": "hanūmān nāma tejasvī kāmarūpī samīrajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "samīrajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "पवननन्दनः",
+  "stem": "पवननन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 7 (sent 580222)",
+   "quote": "vīrānabhimukhānbāṇaviddhānpavananandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pavananandanaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "वायुनन्दनः",
+  "stem": "वायुनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 7 (sent 580176)",
+   "quote": "tato bhagne kurubale nadantaṃ vāyunandanam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāyunandanaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "समीरात्मजः",
+  "stem": "समीरात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 8 (sent 581208)",
+   "quote": "babhau bhayadavibhramabhramitabhīmabhāsvadgadaḥ priyācikurasaṃyamodyatamatiḥ samīrātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "samīrātmajaḥ"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "गन्धवहात्मजः",
+  "stem": "गन्धवहात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Yu, 61 (sent 140760)",
+   "quote": "āśvāsaya harīn prāṇair yojya gandhavahātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "gandhavahātmajaḥ"
+ },
+ {
+  "card": "syn:hanuman",
+  "word": "प्रभञ्जनसुतः",
+  "stem": "प्रभञ्जनसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS SkPur (Rkh), Revākhaṇḍa, 83 (sent 412961)",
+   "quote": "vanaṃ bhagnaṃ hatāḥ śūrāḥ prabhañjanasutena ca"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "prabhañjanasutaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "शक्रात्मजः",
+  "stem": "शक्रात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 43 (sent 192036)",
+   "quote": "bho bho śakrātmaja śrīmāñśakras tvāṃ draṣṭum icchati"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (5x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakrātmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "शक्रात्मजः",
+  "stem": "शक्रात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 43 (sent 192036)",
+   "quote": "bho bho śakrātmaja śrīmāñśakras tvāṃ draṣṭum icchati"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (5x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakrātmajaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "शक्रसूनुः",
+  "stem": "शक्रसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 100 (sent 238139)",
+   "quote": "tānnivārya śaraugheṇa śakrasūnur mahārathaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (5x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakrasūnuḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "शक्रसूनुः",
+  "stem": "शक्रसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 100 (sent 238139)",
+   "quote": "tānnivārya śaraugheṇa śakrasūnur mahārathaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (5x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakrasūnuḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "शक्रनन्दनः",
+  "stem": "शक्रनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 5 (sent 578243)",
+   "quote": "iti pṛṣṭo nṛpatinā babhāṣe śakranandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (7x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakranandanaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "शक्रनन्दनः",
+  "stem": "शक्रनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 5 (sent 578243)",
+   "quote": "iti pṛṣṭo nṛpatinā babhāṣe śakranandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (7x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakranandanaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "शक्रपुत्रः",
+  "stem": "शक्रपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 212 (sent 181390)",
+   "quote": "vivāhaṃ kārayāmāsuḥ śakraputrasya śāstrataḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakraputraḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "शक्रपुत्रः",
+  "stem": "शक्रपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 212 (sent 181390)",
+   "quote": "vivāhaṃ kārayāmāsuḥ śakraputrasya śāstrataḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakraputraḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "शक्रतनयः",
+  "stem": "शक्रतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 8 (sent 581122)",
+   "quote": "nināya śakratanayaṃ bhīmasenarathāntikam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakratanayaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "शक्रतनयः",
+  "stem": "शक्रतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 8 (sent 581122)",
+   "quote": "nināya śakratanayaṃ bhīmasenarathāntikam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakratanayaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "इन्द्रसूनुः",
+  "stem": "इन्द्रसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Kir, 17 (sent 359641)",
+   "quote": "ucchrāyasthagitanabhodigantarālaṃ cikṣepa kṣitiruhajālam indrasūnuḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Kirātārjunīya); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "indrasūnuḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "इन्द्रसूनुः",
+  "stem": "इन्द्रसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Kir, 17 (sent 359641)",
+   "quote": "ucchrāyasthagitanabhodigantarālaṃ cikṣepa kṣitiruhajālam indrasūnuḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Kirātārjunīya); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "indrasūnuḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "इन्द्रात्मजः",
+  "stem": "इन्द्रात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 56 (sent 234018)",
+   "quote": "tathaiva śakrapratimānakalpam indrātmajaṃ droṇamukhābhisasruḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "indrātmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "इन्द्रात्मजः",
+  "stem": "इन्द्रात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 56 (sent 234018)",
+   "quote": "tathaiva śakrapratimānakalpam indrātmajaṃ droṇamukhābhisasruḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "indrātmajaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "महेन्द्रपुत्रः",
+  "stem": "महेन्द्रपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 154 (sent 176141)",
+   "quote": "mahendraputraḥ pāñcālaṃ jitavān arjunastadā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "mahendraputraḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "महेन्द्रपुत्रः",
+  "stem": "महेन्द्रपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 154 (sent 176141)",
+   "quote": "mahendraputraḥ pāñcālaṃ jitavān arjunastadā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "mahendraputraḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "देवेन्द्रनन्दनः",
+  "stem": "देवेन्द्रनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 179 (sent 178042)",
+   "quote": "samavartata tān sarvāñ śṛṇvan devendranandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "devendranandanaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "देवेन्द्रनन्दनः",
+  "stem": "देवेन्द्रनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 179 (sent 178042)",
+   "quote": "samavartata tān sarvāñ śṛṇvan devendranandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "devendranandanaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "वासवनन्दनः",
+  "stem": "वासवनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 121 (sent 251375)",
+   "quote": "samasteṣvapi lokeṣu triṣu vāsavanandana"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāsavanandanaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "वासवनन्दनः",
+  "stem": "वासवनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 7, 121 (sent 251375)",
+   "quote": "samasteṣvapi lokeṣu triṣu vāsavanandana"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāsavanandanaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "पुरन्दरसुतः",
+  "stem": "पुरन्दरसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 5, 186 (sent 228285)",
+   "quote": "arjunaḥ pāṇḍavaśreṣṭhaḥ puraṃdarasuto balī"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "puraṃdarasutaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "पुरन्दरसुतः",
+  "stem": "पुरन्दरसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 5, 186 (sent 228285)",
+   "quote": "arjunaḥ pāṇḍavaśreṣṭhaḥ puraṃdarasuto balī"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "puraṃdarasutaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "शतमन्युजः",
+  "stem": "शतमन्युज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 6 (sent 578795)",
+   "quote": "niruddhaśarasaṃcāro yatnena śatamanyujaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śatamanyujaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "शतमन्युजः",
+  "stem": "शतमन्युज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 6 (sent 578795)",
+   "quote": "niruddhaśarasaṃcāro yatnena śatamanyujaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śatamanyujaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "आखण्डलसुतः",
+  "stem": "आखण्डलसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 8 (sent 581294)",
+   "quote": "karṇasyākhaṇḍalasuto manorathamivonnatam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "ākhaṇḍalasutaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "आखण्डलसुतः",
+  "stem": "आखण्डलसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 8 (sent 581294)",
+   "quote": "karṇasyākhaṇḍalasuto manorathamivonnatam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "ākhaṇḍalasutaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "शक्रसम्भवः",
+  "stem": "शक्रसम्भव",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 1 (sent 576547)",
+   "quote": "tataḥ prayāte devarṣau kadācicchakrasaṃbhavaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakrasambhavaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "शक्रसम्भवः",
+  "stem": "शक्रसम्भव",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 1 (sent 576547)",
+   "quote": "tataḥ prayāte devarṣau kadācicchakrasaṃbhavaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakrasambhavaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "वासवात्मजः",
+  "stem": "वासवात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 115 (sent 171053)",
+   "quote": "avāpya sarvaśastrāṇi mudito vāsavātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāsavātmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "वासवात्मजः",
+  "stem": "वासवात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 115 (sent 171053)",
+   "quote": "avāpya sarvaśastrāṇi mudito vāsavātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāsavātmajaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "वज्रधरात्मजः",
+  "stem": "वज्रधरात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 207 (sent 180747)",
+   "quote": "prayayau himavatpārśvaṃ tato vajradharātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vajradharātmajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "वज्रधरात्मजः",
+  "stem": "वज्रधरात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 207 (sent 180747)",
+   "quote": "prayayau himavatpārśvaṃ tato vajradharātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vajradharātmajaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "पाकशासननन्दनः",
+  "stem": "पाकशासननन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 2, 25 (sent 185479)",
+   "quote": "iyeṣa jetuṃ taṃ deśaṃ pākaśāsananandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pākaśāsananandanaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "पाकशासननन्दनः",
+  "stem": "पाकशासननन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 2, 25 (sent 185479)",
+   "quote": "iyeṣa jetuṃ taṃ deśaṃ pākaśāsananandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pākaśāsananandanaḥ"
+ },
+ {
+  "card": "syn:arjuna",
+  "word": "वासवजः",
+  "stem": "वासवज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 4, 49 (sent 214862)",
+   "quote": "vasupradā vāsavatulyavīryāḥ parājitā vāsavajena saṃkhye"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāsavajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "वासवजः",
+  "stem": "वासवज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 4, 49 (sent 214862)",
+   "quote": "vasupradā vāsavatulyavīryāḥ parājitā vāsavajena saṃkhye"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vāsavajaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "शक्रसुतः",
+  "stem": "शक्रसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 81 (sent 236191)",
+   "quote": "nipetur ājau rudhirapradigdhās te tāḍitāḥ śakrasutena rājan"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Bhāratamañjarī, Buddhacarita, Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śakrasutaḥ"
+ },
+ {
+  "card": "lore:pandava",
+  "word": "इन्द्रसुतः",
+  "stem": "इन्द्रसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 5, 103 (sent 223209)",
+   "quote": "dhanaṃjayaścendrasuto na hanyātāṃ tu kaṃ raṇe"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Kirātārjunīya, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "indrasutaḥ"
+ },
+ {
+  "card": "syn:sita",
+  "word": "वैदेहसुता",
+  "stem": "वैदेहसुता",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Su, 34 (sent 133529)",
+   "quote": "śaranmukhenāmbudaśeṣacandrā niśeva vaidehasutā babhūva"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vaidehasutā"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "भागीरथीपुत्रः",
+  "stem": "भागीरथीपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 2 (sent 158514)",
+   "quote": "bhīṣmād bhāgīrathīputrāt kururājo yudhiṣṭhiraḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "bhāgīrathīputraḥ"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "शन्तनुसुतः",
+  "stem": "शन्तनुसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 6 (sent 578670)",
+   "quote": "sānugaṃ śantanusutaṃ samantātparyavārayan"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Bhāratamañjarī, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śaṃtanusutaḥ"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "भागीरथीसुतः",
+  "stem": "भागीरथीसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 14, 2 (sent 317542)",
+   "quote": "śrutāśca rājadharmāste bhīṣmād bhāgīrathīsutāt"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "bhāgīrathīsutaḥ"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "जाह्नवीपुत्रः",
+  "stem": "जाह्नवीपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 115 (sent 240204)",
+   "quote": "tān dṛṣṭvā jāhnavīputraḥ provāca vacanaṃ tadā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "jāhnavīputraḥ"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "सरिद्वरासुतः",
+  "stem": "सरिद्वरासुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 12, 161 (sent 288217)",
+   "quote": "punaśca papraccha saridvarāsutaṃ tataḥ paraṃ dharmam ahīnasattvaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "saridvarāsutaḥ"
+ },
+ {
+  "card": "syn:bhishma",
+  "word": "सिद्धसिन्धुसुतः",
+  "stem": "सिद्धसिन्धुसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 13 (sent 583088)",
+   "quote": "vaktāraṃ sarvadharmāṇāṃ siddhasindhusutaṃ nṛpaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "siddhasindhusutaḥ"
+ },
+ {
+  "card": "syn:draupadi",
+  "word": "द्रुपदकन्या",
+  "stem": "द्रुपदकन्या",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 198 (sent 179786)",
+   "quote": "diṣṭyā drupadakanyāṃ ca labdhavanto mahārathāḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "drupadakanyā"
+ },
+ {
+  "card": "syn:draupadi",
+  "word": "पाञ्चालपुत्री",
+  "stem": "पाञ्चालपुत्री",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 15, 17 (sent 324200)",
+   "quote": "sārdhaṃ pāñcālaputryā tvaṃ rājānam upajagmivān"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāñcālaputrī"
+ },
+ {
+  "card": "syn:draupadi",
+  "word": "द्रुपदपुत्री",
+  "stem": "द्रुपदपुत्री",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 14, 69 (sent 321697)",
+   "quote": "kuntī drupadaputrī ca subhadrā cottarā tathā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "drupadaputrī"
+ },
+ {
+  "card": "syn:draupadi",
+  "word": "पाञ्चालकन्या",
+  "stem": "पाञ्चालकन्या",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 4, 1 (sent 211382)",
+   "quote": "prādāḥ pāñcālakanyāyai padmāni subahūnyapi"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāñcālakanyā"
+ },
+ {
+  "card": "syn:rama",
+  "word": "दशरथात्मजः",
+  "stem": "दशरथात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Bā, 1 (sent 112212)",
+   "quote": "śabaryā pūjitaḥ samyag rāmo daśarathātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (49x: Mahābhārata, Matsyapurāṇa, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "daśarathātmajaḥ"
+ },
+ {
+  "card": "syn:krishna",
+  "word": "देवकीसुतः",
+  "stem": "देवकीसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 2, 2 (sent 183213)",
+   "quote": "dārukeṇa ca sūtena sahito devakīsutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (18x: Bhāgavatapurāṇa, Harivaṃśa, Kūrmapurāṇa, Mahābhārata, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "devakīsutaḥ"
+ },
+ {
+  "card": "syn:krishna",
+  "word": "वसुदेवसुतः",
+  "stem": "वसुदेवसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 15 (sent 189905)",
+   "quote": "vāsudevaḥ sumandātmā vasudevasuto gataḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (16x: Harivaṃśa, Mahābhārata, Skandapurāṇa, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vasudevasutaḥ"
+ },
+ {
+  "card": "syn:krishna",
+  "word": "वसुदेवात्मजः",
+  "stem": "वसुदेवात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 8, 57 (sent 264269)",
+   "quote": "mahātmanaḥ śaṅkhacakrāsipāṇer viṣṇor jiṣṇor vasudevātmajasya"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Harivaṃśa, Mahābhārata, Matsyapurāṇa, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vasudevātmajaḥ"
+ },
+ {
+  "card": "syn:krishna",
+  "word": "वसुदेवपुत्रः",
+  "stem": "वसुदेवपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 55 (sent 233876)",
+   "quote": "tataḥ sunābhaṃ vasudevaputraḥ sūryaprabhaṃ vajrasamaprabhāvam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vasudevaputraḥ"
+ },
+ {
+  "card": "syn:krishna",
+  "word": "वसुदेवजः",
+  "stem": "वसुदेवज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS HV, 65 (sent 781069)",
+   "quote": "tāṃ yaśodāsutāṃ viddhi kṛṣṇaṃ ca vasudevajam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Harivaṃśa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vasudevajaḥ"
+ },
+ {
+  "card": "syn:krishna",
+  "word": "देवकीतनयः",
+  "stem": "देवकीतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS KūPur, 2, 11 (sent 457661)",
+   "quote": "nārāyaṇo 'pi bhagavān devakītanayo hariḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Kūrmapurāṇa, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "devakītanayaḥ"
+ },
+ {
+  "card": "syn:balarama",
+  "word": "रोहिणीसुतः",
+  "stem": "रोहिणीसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS HV, 58 (sent 780242)",
+   "quote": "śrīdāmam ajayat kṛṣṇaḥ pralambaṃ rohiṇīsutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (5x: Harivaṃśa, Mahābhārata, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "rohiṇīsutaḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "अग्निपुत्रः",
+  "stem": "अग्निपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 9, 44 (sent 270394)",
+   "quote": "dadāvanucarau merur agniputrāya bhārata"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (11x: Agnipurāṇa, Garuḍapurāṇa, Harivaṃśa, Mahābhārata, Matsyapurāṇa, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "agniputraḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "पावकात्मजः",
+  "stem": "पावकात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 216 (sent 205235)",
+   "quote": "saṃharṣayan devasenāṃ jighāṃsuḥ pāvakātmajam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (5x: Mahābhārata, Matsyapurāṇa, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "pāvakātmajaḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "रुद्रसूनुः",
+  "stem": "रुद्रसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 218 (sent 205355)",
+   "quote": "rudram agniṃ dvijāḥ prāhū rudrasūnus tatas tu saḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "rudrasūnuḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "ज्वलनात्मजः",
+  "stem": "ज्वलनात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 13, 86 (sent 311328)",
+   "quote": "ājagmustatra taṃ draṣṭuṃ kumāraṃ jvalanātmajam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "jvalanātmajaḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "हुताशनसुतः",
+  "stem": "हुताशनसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 9, 44 (sent 270392)",
+   "quote": "himavān pradadau rājan hutāśanasutāya vai"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "hutāśanasutaḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "कृत्तिकासुतः",
+  "stem": "कृत्तिकासुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 221 (sent 205649)",
+   "quote": "anugacchati deveśaṃ brahmaṇyaḥ kṛttikāsutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "kṛttikāsutaḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "वह्निनन्दनः",
+  "stem": "वह्निनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 221 (sent 205765)",
+   "quote": "ekāhnaivājayat sarvaṃ trailokyaṃ vahninandanaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vahninandanaḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "अनलपुत्रः",
+  "stem": "अनलपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 9, 44 (sent 270370)",
+   "quote": "dadāvanalaputrāya vāsavaḥ paravīrahā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "analaputraḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "उमात्मजः",
+  "stem": "उमात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 135 (sent 344840)",
+   "quote": "mayastu devānparirakṣitāram umātmajaṃ devavaraṃ kumāram"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "umātmajaḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "गौरीनन्दनः",
+  "stem": "गौरीनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 159 (sent 349558)",
+   "quote": "skanda jaya gaurīnandana ghaṇṭāpriya priya viśākha vibho dhṛtapatākaprakīrṇapaṭala"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "gaurīnandanaḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "अग्निसूनुः",
+  "stem": "अग्निसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BCar, 1 (sent 477317)",
+   "quote": "dhātryaṅkasaṃviṣṭam avekṣya cainaṃ devyaṅkasaṃviṣṭamivāgnisūnum"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Buddhacarita); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "agnisūnuḥ"
+ },
+ {
+  "card": "syn:kartikeya",
+  "word": "कृत्तिकापुत्रः",
+  "stem": "कृत्तिकापुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 127 (sent 172902)",
+   "quote": "āgneyaḥ kṛttikāputro raudro gāṅgeya ityapi"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "kṛttikāputraḥ"
+ },
+ {
+  "card": "syn:garuda",
+  "word": "विनतात्मजः",
+  "stem": "विनतात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 26 (sent 160650)",
+   "quote": "tatasteṣvapayāteṣu pitaraṃ vinatātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (8x: Bhāratamañjarī, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vinatātmajaḥ"
+ },
+ {
+  "card": "syn:garuda",
+  "word": "विनतासुतः",
+  "stem": "विनतासुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 28 (sent 160848)",
+   "quote": "tān pakṣanakhatuṇḍāgrair abhinad vinatāsutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (8x: Garuḍapurāṇa, Kirātārjunīya, Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vinatāsutaḥ"
+ },
+ {
+  "card": "syn:garuda",
+  "word": "विनतासूनुः",
+  "stem": "विनतासूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 5, 110 (sent 223504)",
+   "quote": "tam āha vinatāsūnur ārohasveti vai dvijam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "vinatāsūnuḥ"
+ },
+ {
+  "card": "syn:garuda",
+  "word": "कश्यपसुतः",
+  "stem": "कश्यपसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS KūPur, 1, 25 (sent 454233)",
+   "quote": "āruhya kaśyapasutaṃ strīgaṇairabhipūjitaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Kūrmapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "kaśyapasutaḥ"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "शैलराजसुता",
+  "stem": "शैलराजसुता",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 12, 274 (sent 296208)",
+   "quote": "śailarājasutā cāsya nityaṃ pārśve sthitā babhau"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (9x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śailarājasutā"
+ },
+ {
+  "card": "syn:ganga",
+  "word": "शैलराजसुता",
+  "stem": "शैलराजसुता",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 3, 108 (sent 197015)",
+   "quote": "prayācasva mahābāho śailarājasutāṃ nadīm"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (9x: Mahābhārata, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śailarājasutā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "गिरीन्द्रजा",
+  "stem": "गिरीन्द्रजा",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS KūPur, 1, 20 (sent 453459)",
+   "quote": "tapasā toṣitā devī janakena girīndrajā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (7x: Kūrmapurāṇa, Liṅgapurāṇa, Skandapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "girīndrajā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "पर्वतात्मजा",
+  "stem": "पर्वतात्मजा",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS HV, 107 (sent 785149)",
+   "quote": "vijñāya tam abhiprāyam uṣāyāḥ parvatātmajā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Harivaṃśa, Kūrmapurāṇa, Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "parvatātmajā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "पर्वतराजकन्या",
+  "stem": "पर्वतराजकन्या",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 178 (sent 177907)",
+   "quote": "cakāśire parvatarājakanyām umāṃ yathā devagaṇāḥ sametāḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "parvatarājakanyā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "गिरिपुत्री",
+  "stem": "गिरिपुत्री",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 156 (sent 349281)",
+   "quote": "apṛcchatsādhu te bhāvo giriputri na kṛtrimaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "giriputrī"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "भूधरात्मजा",
+  "stem": "भूधरात्मजा",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 154 (sent 348594)",
+   "quote": "himācale tapo ghoraṃ tapyate bhūdharātmajā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "bhūdharātmajā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "हिमाद्रिजा",
+  "stem": "हिमाद्रिजा",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 155 (sent 349201)",
+   "quote": "ityuktvā mandirāttasmānnirjagāma himādrijā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "himādrijā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "गिरिनन्दिनी",
+  "stem": "गिरिनन्दिनी",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS SkPur (Rkh), Revākhaṇḍa, 76 (sent 412715)",
+   "quote": "lokopakārahetośca sthīyatāṃ girinandini"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "girinandinī"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "शैलराजतनया",
+  "stem": "शैलराजतनया",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS KumSaṃ, 8 (sent 486255)",
+   "quote": "śailarājatanayā samīpagām ālalāpa vijayām ahetukam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Kumārasaṃbhava); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śailarājatanayā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "हिमवत्पुत्री",
+  "stem": "हिमवत्पुत्री",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS KūPur, 1, 11 (sent 451658)",
+   "quote": "pārvatī himavatputrī paramānandadāyinī"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Kūrmapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "himavatputrī"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "गिरिराजपुत्री",
+  "stem": "गिरिराजपुत्री",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS LiPur, 1, 71 (sent 376518)",
+   "quote": "tataḥ sa nandī saha ṣaṇmukhena tathā ca sārdhaṃ girirājaputryā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Liṅgapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "girirājaputrī"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "हिमशैलपुत्री",
+  "stem": "हिमशैलपुत्री",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS LiPur, 1, 72 (sent 376716)",
+   "quote": "praṇemuruccairabhituṣṭuvuś ca jayeti devīṃ himaśailaputrīm"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Liṅgapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "himaśailaputrī"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "पर्वतराजसम्भवा",
+  "stem": "पर्वतराजसम्भवा",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS LiPur, 1, 72 (sent 376819)",
+   "quote": "vavandire nandinamindubhūṣaṇaṃ vavandire parvatarājasaṃbhavām"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Liṅgapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "parvatarājasambhavā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "मेनजा",
+  "stem": "मेनजा",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS LiPur, 1, 103 (sent 381710)",
+   "quote": "tvadīyaiṣā vivāhārthaṃ menajā hyanujā mama"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Liṅgapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "menajā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "हिमशैलसुता",
+  "stem": "हिमशैलसुता",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 154 (sent 348160)",
+   "quote": "himaśailasutā devī svayaṃpūrvikayā tataḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "himaśailasutā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "अद्रिसुता",
+  "stem": "अद्रिसुता",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 156 (sent 349238)",
+   "quote": "umāpi piturudyānaṃ jagāmādrisutā drutam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "adrisutā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "महीध्रपुत्री",
+  "stem": "महीध्रपुत्री",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS SkPur, 13 (sent 106070)",
+   "quote": "athaivamāghoṣitamātra eva svayaṃvare vyāsa mahīdhraputryāḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Skandapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "mahīdhraputrī"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "शैलनन्दिनी",
+  "stem": "शैलनन्दिनी",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS SkPur (Rkh), Revākhaṇḍa, 38 (sent 409603)",
+   "quote": "nānyo devo na vai dharmo jñāyate śailanandini"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śailanandinī"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "हिमाद्रिसम्भवा",
+  "stem": "हिमाद्रिसम्भवा",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS SkPur (Rkh), Revākhaṇḍa, 186 (sent 419549)",
+   "quote": "himādrisambhavā devī dayādarśitavigrahā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "himādrisambhavā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "शैलराजदुहिता",
+  "stem": "शैलराजदुहितृ",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS KumSaṃ, 8 (sent 486158)",
+   "quote": "pāṇipīḍanavidher anantaraṃ śailarājaduhitur haraṃ prati"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Kumārasaṃbhava); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śailarājaduhitā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "शैलदुहिता",
+  "stem": "शैलदुहितृ",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Bā, 34 (sent 113946)",
+   "quote": "yā cānyā śailaduhitā kanyāsīd raghunandana"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śailaduhitā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "गिरिकन्या",
+  "stem": "गिरिकन्या",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MPur, 154 (sent 348731)",
+   "quote": "ityuktvā pūjitā yātā munayo girikanyayā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "girikanyā"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "शैलेन्द्रनन्दिनी",
+  "stem": "शैलेन्द्रनन्दिनी",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS KūPur, 1, 29 (sent 454788)",
+   "quote": "prasādājjāyate hyetanmama śailendranandini"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Kūrmapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śailendranandinī"
+ },
+ {
+  "card": "syn:parvati",
+  "word": "शैलेन्द्रपुत्री",
+  "stem": "शैलेन्द्रपुत्री",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BCar, 13 (sent 479099)",
+   "quote": "śailendraputrīṃ prati yena viddho devo 'pi śambhuścalito babhūva"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Buddhacarita); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śailendraputrī"
+ },
+ {
+  "card": "syn:ganga",
+  "word": "भगीरथसुता",
+  "stem": "भगीरथसुता",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 5, 179 (sent 227859)",
+   "quote": "atadarhā mahābhāgā bhagīrathasutā nadī"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "bhagīrathasutā"
+ },
+ {
+  "card": "syn:ganga",
+  "word": "जह्नुकन्या",
+  "stem": "जह्नुकन्या",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 13, 14 (sent 304655)",
+   "quote": "vibhūṣitaṃ puṇyapavitratoyayā sadā ca juṣṭaṃ nṛpa jahnukanyayā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Bhāratamañjarī, Kirātārjunīya, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "jahnukanyā"
+ },
+ {
+  "card": "syn:ganga",
+  "word": "शैलेन्द्रदुहिता",
+  "stem": "शैलेन्द्रदुहितृ",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Bā, 36 (sent 114023)",
+   "quote": "jyeṣṭhā śailendraduhitā mānayiṣyati taṃ sutam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śailendraduhitā"
+ },
+ {
+  "card": "syn:lakshmi",
+  "word": "भृगुसुता",
+  "stem": "भृगुसुता",
+  "gender": "f",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS ViPur, 1, 9 (sent 507630)",
+   "quote": "kṣīrābdhau śrīr yathā jātā pūrvaṃ bhṛgusutā satī"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "bhṛgusutā"
+ },
+ {
+  "card": "syn:rahu",
+  "word": "सिंहिकासुतः",
+  "stem": "सिंहिकासुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Utt, 35 (sent 147374)",
+   "quote": "sa indrabhavanaṃ gatvā saroṣaḥ siṃhikāsutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "siṃhikāsutaḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "सिंहिकासुतः",
+  "stem": "सिंहिकासुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Utt, 35 (sent 147374)",
+   "quote": "sa indrabhavanaṃ gatvā saroṣaḥ siṃhikāsutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "siṃhikāsutaḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "सिंहिकापुत्रः",
+  "stem": "सिंहिकापुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS LiPur, 1, 61 (sent 374041)",
+   "quote": "svarbhānuḥ siṃhikāputro bhūtasaṃtāpano 'suraḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Liṅgapurāṇa, Matsyapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "siṃhikāputraḥ"
+ },
+ {
+  "card": "syn:brihaspati",
+  "word": "अङ्गिरःसुतः",
+  "stem": "अङ्गिरःसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS LiPur, 1, 61 (sent 374036)",
+   "quote": "bṛhattejāḥ smṛto devo devācāryo 'ṅgiraḥsutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (7x: Bhāratamañjarī, Harivaṃśa, Liṅgapurāṇa, Mahābhārata, Matsyapurāṇa, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "aṅgiraḥsutaḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "अङ्गिरःसुतः",
+  "stem": "अङ्गिरःसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS LiPur, 1, 61 (sent 374036)",
+   "quote": "bṛhattejāḥ smṛto devo devācāryo 'ṅgiraḥsutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (7x: Bhāratamañjarī, Harivaṃśa, Liṅgapurāṇa, Mahābhārata, Matsyapurāṇa, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "aṅgiraḥsutaḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "सूर्यपुत्रः",
+  "stem": "सूर्यपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 3 (sent 229138)",
+   "quote": "bhāgyaṃ nakṣatram ākramya sūryaputreṇa pīḍyate"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (10x: Garuḍapurāṇa, Mahābhārata, Matsyapurāṇa, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "sūryaputraḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "सूर्यात्मजः",
+  "stem": "सूर्यात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS GarPur, 1, 16 (sent 541473)",
+   "quote": "oṃ śanaiścarāya sūryātmajāya namaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Garuḍapurāṇa, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "sūryātmajaḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "भूमिपुत्रः",
+  "stem": "भूमिपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS GarPur, 1, 59 (sent 544136)",
+   "quote": "tṛtīyā bhūmiputreṇa caturthī ca śanaiścare"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (6x: Garuḍapurāṇa, Matsyapurāṇa, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "bhūmiputraḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "क्षितिसुतः",
+  "stem": "क्षितिसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS GarPur, 1, 16 (sent 541469)",
+   "quote": "oṃ aṅgārakāya kṣitisutāya namaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Garuḍapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "kṣitisutaḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "सोमपुत्रः",
+  "stem": "सोमपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Utt, 79 (sent 149322)",
+   "quote": "tāḥ śrutvā somaputrasya vācaṃ kiṃpuruṣīkṛtāḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (13x: Garuḍapurāṇa, Harivaṃśa, Kūrmapurāṇa, Liṅgapurāṇa, Mahābhārata, Matsyapurāṇa, Rāmāyaṇa, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "somaputraḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "सोमसुतः",
+  "stem": "सोमसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Utt, 79 (sent 149292)",
+   "quote": "dadarśa sā ilā tasmin budhaṃ somasutaṃ tadā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (5x: Garuḍapurāṇa, Matsyapurāṇa, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "somasutaḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "सोमजः",
+  "stem": "सोमज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Utt, 80 (sent 149342)",
+   "quote": "so 'paśyat somajaṃ tatra tapyantaṃ salilāśaye"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Harivaṃśa, Rāmāyaṇa, Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "somajaḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "भृगुसुतः",
+  "stem": "भृगुसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS GarPur, 1, 16 (sent 541472)",
+   "quote": "oṃ śukrāya maharṣaye bhṛgusutāya namaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Garuḍapurāṇa, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "bhṛgusutaḥ"
+ },
+ {
+  "card": "lore:graha",
+  "word": "भृगुसूनुः",
+  "stem": "भृगुसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS LiPur, 1, 92 (sent 380037)",
+   "quote": "sthāpitaṃ liṅgametattu śukreṇa bhṛgusūnunā"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Bhāratamañjarī, Liṅgapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "bhṛgusūnuḥ"
+ },
+ {
+  "card": "syn:buddha",
+  "word": "शुद्धोदनसुतः",
+  "stem": "शुद्धोदनसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS AgniPur, 16 (sent 484587)",
+   "quote": "māyamohasvarupo 'sau śuddhodanasuto 'bhavat"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Agnipurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "śuddhodanasutaḥ"
+ },
+ {
+  "card": "syn:vyasa",
+  "word": "पराशरसुतः",
+  "stem": "पराशरसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 12, 327 (sent 301366)",
+   "quote": "parāśarasutaḥ śrīmān vyāso vākyam uvāca ha"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (12x: Bhāratamañjarī, Kūrmapurāṇa, Liṅgapurāṇa, Mahābhārata, Matsyapurāṇa, Skandapurāṇa (Revākhaṇḍa)); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "parāśarasutaḥ"
+ },
+ {
+  "card": "syn:vyasa",
+  "word": "सत्यवतीपुत्रः",
+  "stem": "सत्यवतीपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 100 (sent 169267)",
+   "quote": "vyāsaḥ satyavatīputra idaṃ vacanam abravīt"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (6x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "satyavatīputraḥ"
+ },
+ {
+  "card": "syn:vyasa",
+  "word": "पराशरात्मजः",
+  "stem": "पराशरात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 1 (sent 157093)",
+   "quote": "parāśarātmajaṃ vande śukatātaṃ taponidhim"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (5x: Kirātārjunīya, Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "parāśarātmajaḥ"
+ },
+ {
+  "card": "syn:vyasa",
+  "word": "सत्यवतीसूनुः",
+  "stem": "सत्यवतीसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS KūPur, 1, 28 (sent 454701)",
+   "quote": "muktvā satyavatīsūnuṃ kṛṣṇaṃ vā devakīsutam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Kūrmapurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "satyavatīsūnuḥ"
+ },
+ {
+  "card": "syn:vyasa",
+  "word": "पराशरसूनुः",
+  "stem": "पराशरसूनु",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 1 (sent 157078)",
+   "quote": "jayati parāśarasūnuḥ satyavatīhṛdayanandano vyāsaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "parāśarasūnuḥ"
+ },
+ {
+  "card": "syn:vyasa",
+  "word": "सत्यवतीसुतः",
+  "stem": "सत्यवतीसुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 1 (sent 157254)",
+   "quote": "itihāsam imaṃ cakre puṇyaṃ satyavatīsutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (45x: Bhāgavatapurāṇa, Bhāratamañjarī, Kūrmapurāṇa, Mahābhārata, Matsyapurāṇa, Skandapurāṇa, Skandapurāṇa (Revākhaṇḍa), Viṣṇupurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "satyavatīsutaḥ"
+ },
+ {
+  "card": "syn:kubera-or-varuna",
+  "word": "विश्रवात्मजः",
+  "stem": "विश्रवात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS Rām, Utt, 3 (sent 144889)",
+   "quote": "samudraparidhānāyāṃ laṅkāyāṃ viśravātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
+  "iast": "viśravātmajaḥ"
+ }
+]

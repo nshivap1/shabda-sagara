@@ -34,7 +34,7 @@ import {
 } from './content';
 import { Deal, type DealCard, GROUP_DAYS, dealPools, shareKeys } from './daily';
 import { type RefusalReason, answerByKey, check, cleanTyped } from './match';
-import { MAX_POINTS, ROUNDS, accepted, clampLevel, currentRound, depth, depthOf, formatDepth, hintsFor, idle, points, roundMs, tierLine } from './light';
+import { MAX_POINTS, ROUNDS, WORDS, accepted, clampLevel, currentRound, depth, depthOf, formatDepth, hintsFor, idle, points, roundMs, tierLine } from './light';
 
 export {
   MAX_POINTS,
@@ -569,7 +569,9 @@ function clueOf(a: Answer, prompt: Prompt): string {
   const spells = (part: string): boolean => terms(part).some((w) => w.length >= 3 && (own.startsWith(w) || w.startsWith(own)));
   meaning = meaning.replace(/\s*\(([^)]*)\)/g, (all, inner: string) => (spells(inner) ? '' : all)).trim();
   if (meaning === '' || spells(meaning)) return '';
-  const known = new Set([...terms(prompt.title), ...terms(prompt.label), ...terms(prompt.gloss ?? '')]);
+  // the title, label and gloss name people and terms in Devanagari ("Name हनुमान् by any of his names"): compare them in Roman letters
+  const roman = (t: string): string => t.replace(/[\u0900-\u097F]+/g, (run) => devaToIast(run));
+  const known = new Set([...terms(roman(prompt.title)), ...terms(roman(prompt.label)), ...terms(roman(prompt.gloss ?? ''))]);
   return terms(meaning).some((w) => !known.has(w)) ? meaning : '';
 }
 
@@ -592,8 +594,11 @@ function grammarClue(meaning: string, prompt: Prompt): string {
 
 /** The Devanagari a card's title (or its filter) gives of the answers: "महा-", "-करः", "श" (the hyphens dropped). */
 function givenParts(prompt: Prompt): string[] {
-  const parts = prompt.title.match(/[\u0900-\u097F]+/g) ?? [];
-  return prompt.filter ? [...parts, prompt.filter.value] : parts;
+  // a filter card gives its letter or ending; a shape or grammar card what its title spells. The other titles name a person
+  // or a term in Devanagari ("Name हनुमान् by any of his names"), which gives no part of an answer.
+  if (prompt.filter) return [prompt.filter.value];
+  if (!isPuzzle(prompt.family) && !(GRAMMAR_FAMILIES as readonly string[]).includes(prompt.family)) return [];
+  return prompt.title.match(/[\u0900-\u097F]+/g) ?? [];
 }
 
 /**
@@ -815,7 +820,7 @@ export function shareLine(state: State): string {
 }
 
 export function summaryLine(state: State): string {
-  return `${formatDepth(depth(state))} yojanas · ${zoneRoman(zone(state))}`;
+  return `${formatDepth(depth(state))} ${WORDS.unit.sa} · ${zone(state).sa}`;
 }
 
 /** What the dive log shows for one prompt. */
@@ -864,9 +869,8 @@ export function logRows(state: State): LogRow[] {
   return rows;
 }
 
-/** English text that may hold Devanagari, as plain Roman text (the shell prints review lines outside <SaText>). */
-const plain = (text: string): string => text.replace(/[\u0900-\u097F]+/g, (run) => devaToIast(run));
-const plainGloss = (a: Answer): string => plain(a.gloss.replace(/\s*\((m|f|n)\.\)$/, ''));
+/** A gloss for the result screen: its Sanskrit stays in Devanagari (owner, 17 Dec: no transliterated copy). */
+const plainGloss = (a: Answer): string => a.gloss.replace(/\s*\((m|f|n)\.\)$/, '');
 
 /** The session result. Call once, when the dive log is left. */
 export function toResult(state: State): SessionResult {
@@ -881,7 +885,7 @@ export function toResult(state: State): SessionResult {
     const a = answerOf(round);
     if (a && round.tier !== null) {
       const tier = tierOf(round.tier);
-      review.push({ sa: a.sa, en: ownGloss(a, prompt), note: `${plain(prompt.label)} · ${tier.en} +${tier.points}${round.corrected ? ' · spelling corrected' : ''}`, correct: true });
+      review.push({ sa: a.sa, en: ownGloss(a, prompt), note: `${prompt.label} · ${tier.en} +${tier.points}${round.corrected ? ' · spelling corrected' : ''}`, correct: true });
       // mastery only where a platform item stands behind the word (the catalogue's headId); never for a kośa-only word
       if (!a.tail) for (const s of a.senses.slice(0, 3)) mastery.push({ skill: s.skill, itemId: s.itemId, correct: !round.corrected });
     } else {
@@ -889,7 +893,7 @@ export function toResult(state: State): SessionResult {
       const taught = shownAnswers(prompt.answers);
       const jewel = prompt.answers.find((x) => x.tier === 5);
       const easy = taught.find((x) => !state.used.includes(x.key)) ?? taught[0] ?? jewel;
-      if (easy) review.push({ sa: easy.sa, en: ownGloss(easy, prompt), note: `${plain(prompt.label)} · missed`, correct: false });
+      if (easy) review.push({ sa: easy.sa, en: ownGloss(easy, prompt), note: `${prompt.label} · missed`, correct: false });
     }
   }
   return {
@@ -898,7 +902,7 @@ export function toResult(state: State): SessionResult {
     correct: ok,
     total: state.rounds.length,
     stars,
-    best: { label: 'Deepest dive (yojanas)', value: depthOf(pts) },
+    best: { label: 'Deepest dive (yojanas)', value: depthOf(pts) },      // the label is the key of the stored best (progress.ts): changing it would reset every player's best
     summary: summaryLine(state),
     share: shareLine(state),
     review,

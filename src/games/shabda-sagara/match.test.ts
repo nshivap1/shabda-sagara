@@ -1166,7 +1166,8 @@ function namedSlips(s: string): Slip[] {
     if (ch === 'j' && next === 'Y') push(`${body.slice(0, i)}gy${body.slice(i + 2)}`, 0.5, 'ज्ञ → ग्य');
     if (SLP_CONSONANTS.includes(ch) && next !== ch && prev !== ch && SLP_VOWELS.includes(prev)) push(body.slice(0, i) + ch + body.slice(i), 0.5, 'doubled');
     if (SLP_CONSONANTS.includes(ch) && next === ch) push(body.slice(0, i) + body.slice(i + 1), 0.5, 'undoubled');
-    if (next !== '' && next !== ch) push(body.slice(0, i) + next + ch + body.slice(i + 2), 1, 'swapped');
+    // a swap right after an anusvāra changes how the anusvāra is spelt (सं-स्थ → सं-थ्स reads सन्थ्स): two changes, not one
+    if (next !== '' && next !== ch) push(body.slice(0, i) + next + ch + body.slice(i + 2), prev === 'M' ? 2 : 1, 'swapped');
   }
   if (SLP_CONSONANTS.includes(s.charAt(s.length - 1))) out.push({ text: `${s}a`, cost: 0.5, row: 'missing virāma' });
   return out;

@@ -45,7 +45,7 @@ export {
   type TierId,
   type Zone,
 } from './light';
-import { TIERS, TITLE_SA, type TierId, ZONES, type Zone } from './light';
+import { TIERS, TITLE_SA, type TierId, WORDS, WORKS, ZONES, type Zone } from './light';
 
 export type KrtSuffix = 'ktva' | 'tumun' | 'kta';
 export const KRT: Readonly<Record<KrtSuffix, { sa: string; en: string; ask: string; note: string }>> = {
@@ -65,8 +65,18 @@ const HOME_SA: readonly string[] = ['शब्दसागरः', 'फेनः
   if (mirrored.length !== HOME_SA.length || mirrored.some((s, i) => s !== HOME_SA[i])) throw new Error('shabda-sagara: light.ts and content.ts disagree on the game-local Sanskrit');
 }
 
+/**
+ * The words on the game's own buttons and marks, and the source works the reveal names (owner, 17 Dec: no transliterated
+ * copy; Sanskrit review in notes/review-sa-epic-names.md), typed here once; `light.ts` spells them as escapes.
+ */
+const UI_SA: readonly string[] = ['योजनानि', 'कोशात्', 'निमज्ज', 'आरभस्व', 'अग्रिमम्', 'फलम्', 'समापय', 'प्रतिगच्छ', 'अमरकोशः', 'रामायणम्', 'महाभारतम्'];
+{
+  const mirrored = [...Object.values(WORDS).map((w) => w.sa), ...WORKS.map(([, sa]) => sa)];
+  if (mirrored.length !== UI_SA.length || mirrored.some((s, i) => s !== UI_SA[i])) throw new Error('shabda-sagara: light.ts and content.ts disagree on the button words');
+}
+
 /** Every hand-typed Devanagari string of the game, for the tests and REVIEW.md. */
-export const LOCAL_SANSKRIT: readonly string[] = [...HOME_SA, ...Object.values(KRT).map((k) => k.sa)];
+export const LOCAL_SANSKRIT: readonly string[] = [...HOME_SA, ...Object.values(KRT).map((k) => k.sa), ...UI_SA];
 
 // ── Types ───────────────────────────────────────────────────────────────────────────────────
 

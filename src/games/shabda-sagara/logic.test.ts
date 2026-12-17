@@ -22,6 +22,7 @@ import { type GameMode, type Level, type Rng, createRng, dailySeed, daysBetween,
 import {
   type Answer,
   type Family,
+  GRAMMAR_FAMILIES,
   KOSHA_FAMILIES,
   isPuzzle,
   MISS_EMOJI,
@@ -926,12 +927,15 @@ test('pickPrompts with a plain avoid set (the draw without a plan): never an avo
   assert.deepEqual([...recentDailyIds(seeds)].sort(), [...new Set(seeds.flatMap((x) => pickPrompts(x, 3, 'all', true)))].sort());
 });
 
-test('the draw without a plan (each day on its own): 30 consecutive days use at least 85 distinct prompts; every daily prompt of the catalogue comes in 1,000 draws', () => {
+test('the draw without a plan (each day on its own): 30 consecutive days use at least 85 distinct prompts; every daily prompt of the catalogue comes in 2,000 draws', () => {
   for (const w of WINDOWS) assert.ok(thirtyDays(w) >= 85, `${w}: ${thirtyDays(w)} distinct prompts in 30 days`);
   // the daily seed is the shell's: pinned so that the puzzle of a date cannot move
   assert.equal(dailySeed('2026-12-01', manifest.id), dailySeed('2026-12-01', 'shabda-sagara'));
   const count = new Map<string, number>();
   for (const ids of DAILIES) for (const id of ids) count.set(id, (count.get(id) ?? 0) + 1);
+  // the two hardest shape cards (-त्वम्, -पतिः: no answer under rarity 200) come about 3 times in 1,000 planless draws, so a
+  // second thousand seeds is drawn for this check (the plan, which the daily uses, deals every card: sim_daily neverDealt)
+  for (let i = 1001; i <= 2000; i++) for (const id of pickPrompts(i, 3, 'all', true)) count.set(id, (count.get(id) ?? 0) + 1);
   // every catalogue prompt marked for the daily turns up (the filter cards share one slot: the plan deals each of them, see "spacing")
   const never = OPEN.filter((i) => i.daily && i.family !== 'filter' && !count.has(i.id)).map((i) => i.id);
   assert.deepEqual(never, [], 'daily prompts that never come');
@@ -1314,7 +1318,8 @@ test('hints: L1 3 · L2 2 · L3–L4 1 · L5 0 per dive; the first tap costs one
 
 // What PRD → Hints says, written out again here.
 /** The Devanagari a card's title (or its filter) gives of its answers: "महा-", "-करः", "श" (hyphens dropped). */
-const givenOf = (p: Prompt): string[] => [...(p.title.match(/[ऀ-ॿ]+/g) ?? []), ...(p.filter ? [p.filter.value] : [])];
+const givenOf = (p: Prompt): string[] =>
+  p.filter ? [p.filter.value] : p.family === 'shape' || (GRAMMAR_FAMILIES as readonly string[]).includes(p.family) ? (p.title.match(/[ऀ-ॿ]+/g) ?? []) : [];      // a name in a title gives nothing
 const STOP = new Set('a an the of or and to for in on with by from as its it is one any some other another word words name kind sort type'.split(' '));
 /** English words, for comparing a gloss with a title: lower case, no diacritics, no Devanagari, no plural -s. */
 const termsOf = (t: string): string[] =>
@@ -1786,12 +1791,12 @@ function playTiers(level: Level, tiers: readonly (TierId | null)[]): State {
 
 test('result: outcome and stars per the PRD rule; score, depth, zone, best and summary agree', () => {
   const pinned: { tiers: (TierId | null)[]; score: number; summary: string; outcome?: string }[] = [
-    { tiers: [null, null, null, null, null, null, null], score: 0, summary: '0 yojanas · Samudraḥ', outcome: 'lost' },
-    { tiers: [0, null, null, null, null, null, null], score: 10, summary: '1,000 yojanas · Samudraḥ' },
-    { tiers: [5, 5, 5, 5, 5, 5, 5], score: 700, summary: '70,000 yojanas · Pātālam', outcome: 'won' },
-    { tiers: [5, 5, 5, 4, 4, null, null], score: 470, summary: '47,000 yojanas · Talātalam', outcome: 'won' },
-    { tiers: [3, 3, 3, 3, 0, 0, 0], score: 270, summary: '27,000 yojanas · Vitalam' },
-    { tiers: [2, 1, null, null, null, null, null], score: 45, summary: '4,500 yojanas · Samudraḥ' },
+    { tiers: [null, null, null, null, null, null, null], score: 0, summary: '0 योजनानि · समुद्रः', outcome: 'lost' },
+    { tiers: [0, null, null, null, null, null, null], score: 10, summary: '1,000 योजनानि · समुद्रः' },
+    { tiers: [5, 5, 5, 5, 5, 5, 5], score: 700, summary: '70,000 योजनानि · पातालम्', outcome: 'won' },
+    { tiers: [5, 5, 5, 4, 4, null, null], score: 470, summary: '47,000 योजनानि · तलातलम्', outcome: 'won' },
+    { tiers: [3, 3, 3, 3, 0, 0, 0], score: 270, summary: '27,000 योजनानि · वितलम्' },
+    { tiers: [2, 1, null, null, null, null, null], score: 45, summary: '4,500 योजनानि · समुद्रः' },
   ];
   for (const level of LEVELS) {
     for (const c of pinned) {
@@ -1890,11 +1895,11 @@ test('result: seven review rows; mastery events only for answers with a headId (
       const p = promptOf(round.promptId);
       assert.ok(row, where);
       assert.equal(validateDeva(row.sa).ok, true, `${where}: review ${row.sa}`);
-      assert.ok(row.note?.startsWith(`${plain(p.label)} · `), `${where}: ${row.note} (label ${p.label})`);
+      assert.ok(row.note?.startsWith(`${p.label} · `), `${where}: ${row.note} (label ${p.label})`);
       const a = answerOf(round);
       if (a) {
         assert.deepEqual([row.sa, row.correct, row.note?.includes('spelling corrected'), row.note?.includes(`+${round.points}`)], [a.sa, true, round.corrected, true], where);
-        assert.equal(row.en, a.gloss === p.gloss ? '' : plain(a.gloss.replace(/\s*\((m|f|n)\.\)$/, '')), `${where}: en of ${a.sa} (PRD 25: empty when it is the prompt's own gloss)`);
+        assert.equal(row.en, a.gloss === p.gloss ? '' : a.gloss.replace(/\s*\((m|f|n)\.\)$/, ''), `${where}: en of ${a.sa} (PRD 25: empty when it is the prompt's own gloss)`);
         if (round.corrected) corrected++;
         if (a.tail) {
           tails++;
@@ -1908,12 +1913,12 @@ test('result: seven review rows; mastery events only for answers with a headId (
         }
       } else {
         // PRD 25: "<label> · missed", with a taught word (unused if one is left) or else the jewel — never a tail word
-        assert.deepEqual([row.correct, row.note], [false, `${plain(p.label)} · missed`], where);
+        assert.deepEqual([row.correct, row.note], [false, `${p.label} · missed`], where);
         const shown = p.answers.find((x) => x.sa === row.sa);
         const taught = p.answers.filter((x) => p.grammar || !x.tail);
         const want = taught.find((x) => !s.used.includes(x.key)) ?? taught[0] ?? p.answers.find((x) => x.tier === 5);
         assert.equal(shown?.key, want?.key, `${where}: the example for ${p.id} is ${row.sa}`);
-        assert.equal(row.en, shown && shown.gloss !== p.gloss ? plain(shown.gloss.replace(/\s*\((m|f|n)\.\)$/, '')) : '', where);
+        assert.equal(row.en, shown && shown.gloss !== p.gloss ? shown.gloss.replace(/\s*\((m|f|n)\.\)$/, '') : '', where);
       }
     });
     assert.equal(mastery.length, m, `${where}: a mastery event without an accepted answer that has a sense`);
@@ -1952,7 +1957,8 @@ test('result: a kośa-only answer gives no mastery event; a taught answer gives 
   assert.deepEqual(toResult(h).mastery, ['3.2', '4.2', '5.2'].map((cell) => ({ skill: 'vibhakti', itemId: `shabda:rama-m:${cell}`, correct: true })));
 });
 
-test('result: every plain-text line is free of Devanagari — the Sanskrit is in `sa`; `en`, `note`, the summary and the share are Roman', () => {
+test('result: the plain-text lines keep their Sanskrit in Devanagari (owner, 17 Dec: no transliterated copy) — `sa` is Devanagari; the summary is "<depth> योजनानि · <world>"; `note` is the card label, with no transliteration', () => {
+  const IAST = /[āīūṛṝḷṃḥṅñṭḍṇśṣĀĪŪṚṜḶṂḤṄÑṬḌṆŚṢ]/;
   const bad: string[] = [];
   let rows = 0;
   for (const { level, seed } of MATRIX.filter((_, i) => i % 2 === 0)) {
@@ -1961,15 +1967,16 @@ test('result: every plain-text line is free of Devanagari — the Sanskrit is in
     for (const row of r.review ?? []) {
       rows++;
       assert.ok(DEVA.test(row.sa), 'the Sanskrit is in `sa`');
-      if (DEVA.test(`${row.en ?? ''}${row.note ?? ''}`)) bad.push(`${row.sa} — ${row.en} — ${row.note}`);
+      if (IAST.test(row.note ?? '')) bad.push(`${row.sa} — ${row.note}`);
     }
-    assert.ok(!DEVA.test(`${r.summary ?? ''}${r.best?.label ?? ''}${r.share ?? ''}`));
+    assert.match(r.summary ?? '', /^[\d,]+ योजनानि · [ऀ-ॿ]+$/u);
+    assert.ok(!IAST.test(r.share ?? ''), 'the share card has no transliteration');
   }
   assert.ok(rows >= 400);
   assert.deepEqual(bad.slice(0, 5), []);
-  // a grammar form answer is described in Roman letters: the pack's label, transliterated
+  // a grammar form answer is described as the pack glosses it, its Sanskrit in Devanagari
   const rama = submit(begin(diveWith(['shabda:rama-m'], 3)), 'रामेण');
-  assert.equal(toResult(rama).review?.[0]?.en, 'tṛtīyā ekavacanam of rāma (m.) “Rāma”');
+  assert.equal(toResult(rama).review?.[0]?.en, 'तृतीया एकवचनम् of राम (m.) “Rāma”');
 });
 
 test('the dive log: seven rows with the answer, its tier, the jewels and up to two samples of every tier', () => {

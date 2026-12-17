@@ -22,6 +22,17 @@ Devanagari literal may appear in the game's source (code round 3 added none).
 | ☐ | क्त्वा | prompt chip | the gerund suffix | Aṣṭādhyāyī 3.4.21 |
 | ☐ | तुमुन् | prompt chip | the infinitive suffix | Aṣṭādhyāyī 3.3.10 |
 | ☐ | क्त | prompt chip | the past-participle suffix | Aṣṭādhyāyī 3.2.102, 1.1.26 |
+| ☐ | योजनानि | depth unit ("3,000 योजनानि") | yojanas | MW *yojana* n.; depth is always a multiple of 100, so always plural (the count-up runs in hundreds) |
+| ☐ | कोशात् | mark of a kośa-only answer on the reveal | "from the kośa" | ablative of *kośa* (Sanskrit review, 17 Dec, chose it over कोशः) |
+| ☐ | निमज्ज | the title screen's big button | "Dive!" | imperative 2 sg. of ni-√majj (parasmaipada) |
+| ☐ | आरभस्व | Start | "Begin!" | imperative 2 sg. of ā-√rabh (ātmanepada) |
+| ☐ | अग्रिमम् | Next | "the next one" | MW *agrima*; the review replaced अग्रे (a bare adverb) |
+| ☐ | फलम् | from the last reveal to the dive log | "the result" | MW *phala* n. |
+| ☐ | समापय | Finish (record the dive) | "Complete it!" | imperative 2 sg. of the causative of sam-ā-√āp |
+| ☐ | प्रतिगच्छ | Back (after the dive was recorded) | "Go back!" | imperative 2 sg. of prati-√gam |
+| ☐ | अमरकोशः | source name on the reveal ("अमरकोशः 2.5.1") | the Amarakośa | title, nominative |
+| ☐ | रामायणम् | source name on the reveal | the Rāmāyaṇa | title, nominative |
+| ☐ | महाभारतम् | source name on the reveal | the Mahābhārata | title, nominative |
 
 ## 2. Things a teacher should look at first (version 2.1)
 

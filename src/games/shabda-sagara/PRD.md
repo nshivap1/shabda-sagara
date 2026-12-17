@@ -205,6 +205,16 @@ The grammar pack keeps eight version 1 families (`linga`, `vibhakti`, `shabda`, 
 ("Name any instrumental form", chip तृतीया) and the old instruction and small print sit behind the card's "?".
 The grammar pack is offered from level 2 and is never in the daily.
 
+### Names from the texts (owner decision, 17 Dec)
+
+A person's names may be sourced from the epics and purāṇas themselves, not only from the dictionaries:
+`kosha/build/curated/epic-names.json` holds "son / daughter of X" names (पवनात्मजः, कुन्तीपुत्रः, शैलराजसुता …) found as a
+whole compound in the DCS text of the Mahābhārata, Rāmāyaṇa, Harivaṃśa, the purāṇas and epic kāvya, each with the
+passage read for its referent. Shared names follow the earlier rule: "son of Pāṇḍu / Kuntī" stands on every elder
+Pāṇḍava's card; Bhīma's "son of the wind" names stand on the Pāṇḍava card. A Sanskrit reviewer checked every entry
+(`notes/review-sa-epic-names.md`). The same source brought the Vyāsa card over its floor; Karṇa's stays out, since
+without सूतपुत्रः (a caste taunt, dropped under the no-caste rule) it has three familiar answers, not four.
+
 ### Filter cards
 
 Krillion's trick, "a broad class plus one filter" ("an animal with spots"): a meaning card (`syn`, `kind` or `lore`;
@@ -277,9 +287,23 @@ tier that can have an answer has one, the easy tiers first. Grammar prompts keep
 | मत्स्यः, रत्नम्, समुद्रः | tier names, the first zone | vocab pack |
 | अतलम्, वितलम्, सुतलम्, तलातलम्, महातलम्, रसातलम्, पातालम् | depth zones | Bhāgavata Purāṇa 5.24.7 |
 | क्त्वा, तुमुन्, क्त | names of the three kṛt suffixes | Aṣṭādhyāyī 3.4.21, 3.3.10, 3.2.102 |
+| निमज्ज, आरभस्व, अग्रिमम्, फलम्, समापय, प्रतिगच्छ | the big buttons: Dive, Start, Next, Dive log, Finish, Back (`light.ts` WORDS; a screen reader hears the English) | imperatives of ni-√majj, ā-√rabh (ātmanepada), sam-ā-√āp (causative), prati-√gam; अग्रिमम् "the next one", फलम् "the result" (Sanskrit review, 17 Dec) |
+| योजनानि, कोशात् | the depth unit ("3,000 योजनानि"; the count-up runs in hundreds, so it is always plural); the mark of a kośa-only answer ("from the kośa") | MW *yojana*; *kośa* |
+| अमरकोशः, रामायणम्, महाभारतम् | the source works the reveal names for a kośa-only answer ("अमरकोशः 2.5.1"; `light.ts` WORKS) | the works' titles, nominative |
 
 Titles, chips and labels of the open prompts are catalogue data. Every other Sanskrit string on screen is read
 from the packs or `@sdk`.
+
+**No transliterated copy (owner, 17 Dec).** Sanskrit on screen is in Devanagari (IAST only under the player's IAST
+setting, through `<SaText>`):
+- The card titles, labels and the cards' own glosses name people and terms in Devanagari: "Name हनुमान् by any of his
+  names", "Name a ग्रह by any of its names", "a name of हनुमान्". The rule (Sanskrit review): a vowel stem is written as the
+  stem (राम, विष्णु, ग्रह), a consonant stem in its nominative (हनुमान्, ब्रह्मा, अप्सराः). An English plural takes the stem
+  ("वानर and राक्षस"). The build does this (`05_catalog.py` DEVA_NAMES); "akṣara" became "syllable" in the one-syllable
+  card. Dictionary glosses of answers are left as the dictionary words them.
+- The reveal's locus is in Devanagari (अमरकोशः 2.5.1, रामायणम्, महाभारतम्); the pack keeps the Roman source names.
+- The result screen (shell): the summary is "<depth> योजनानि · <world>" and the review notes keep their Devanagari.
+- Roman typing stays Roman: its line ("Roman keys work: gacchati, rAmaH.") shows only with a physical keyboard.
 
 ## Modes, levels, scoring
 
