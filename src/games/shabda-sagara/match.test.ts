@@ -1160,7 +1160,8 @@ function namedSlips(s: string): Slip[] {
     const ch = body.charAt(i);
     const next = body.charAt(i + 1);
     const prev = body.charAt(i - 1);
-    for (const pair of HALF_PAIRS) if (pair.includes(ch)) push(body.slice(0, i) + (pair.charAt(0) === ch ? pair.charAt(1) : pair.charAt(0)) + body.slice(i + 1), 0.5, pair);
+    // after an anusvāra a change of the next letter can change how the anusvāra is spelt (सं-वे → सं-बे reads सम्बे): two changes
+    for (const pair of HALF_PAIRS) if (pair.includes(ch)) push(body.slice(0, i) + (pair.charAt(0) === ch ? pair.charAt(1) : pair.charAt(0)) + body.slice(i + 1), prev === 'M' ? 2 : 0.5, pair);
     if (NASALS.includes(ch)) for (const n of NASALS) if (n !== ch) push(body.slice(0, i) + n + body.slice(i + 1), 0.5, 'nasal');
     if (ch === 'f') for (const v of ['ri', 'ru', 'ra']) push(body.slice(0, i) + v + body.slice(i + 1), 0.5, 'ऋ written out');
     if (ch === 'j' && next === 'Y') push(`${body.slice(0, i)}gy${body.slice(i + 2)}`, 0.5, 'ज्ञ → ग्य');

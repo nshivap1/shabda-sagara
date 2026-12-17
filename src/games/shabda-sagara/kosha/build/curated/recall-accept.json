@@ -6483,5 +6483,41 @@
    "quote": "id. (= hallīśa, a circular dance)"
   },
   "note": "round 10 (stream A): review-sa-v4 P0-5"
+ },
+ {
+  "card": "syn:beautiful",
+  "word": "रम्यः",
+  "stem": "रम्य",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L175180 ramya",
+   "quote": "to be enjoyed, enjoyable, pleasing, delightful, beautiful"
+  },
+  "note": "round 12 Sanskrit review: the most familiar word for \"beautiful\" the card missed"
+ },
+ {
+  "card": "syn:beautiful",
+  "word": "सुरूपः",
+  "stem": "सुरूप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L248729 surUpa",
+   "quote": "well-formed, handsome, beautiful"
+  },
+  "note": "round 12 Sanskrit review"
+ },
+ {
+  "card": "syn:small",
+  "word": "क्षुद्रः",
+  "stem": "क्षुद्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L59890 kzudra",
+   "quote": "minute, diminutive, tiny, very small, little"
+  },
+  "note": "round 12 Sanskrit review: MW's first sense, behind a \"(compar. …)\" note the first-sense route skips"
  }
 ]

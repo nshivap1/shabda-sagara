@@ -370,6 +370,17 @@
 /* dark theme: the refusal and "Pass?" in a brighter red than the shell's ink (4.5:1 on the soft red) */
 :root[data-theme='dark'] .g-shabda-sagara .g-shabda-sagara__status.is-bad, :root[data-theme='dark'] .g-shabda-sagara .g-shabda-sagara__tool-ask { color: color-mix(in srgb, var(--bad) 55%, var(--ink)); }
 
+/* ── typing in English (the device's keyboard): the entry, the chips and the field sit right under the card, so a phone
+   keyboard laid over the bottom of the page never hides the prompt; the sea and the gauge give way below ── */
+.g-shabda-sagara .g-shabda-sagara__toggle.is-idle { opacity: 0.45; cursor: default; }
+.g-shabda-sagara.is-roman.g-shabda-sagara--answer .g-shabda-sagara__mid, .g-shabda-sagara.is-roman.g-shabda-sagara--preview .g-shabda-sagara__mid { flex: 0 1 auto; }
+.g-shabda-sagara.is-roman.g-shabda-sagara--answer .g-shabda-sagara__gauge, .g-shabda-sagara.is-roman.g-shabda-sagara--preview .g-shabda-sagara__gauge { display: none; }
+.g-shabda-sagara.is-roman .g-shabda-sagara__roman-in { flex: none; margin-bottom: auto; }
+.g-shabda-sagara--preview .sk-roman__chips, .g-shabda-sagara--reveal .sk-roman__chips { display: none; }
+.g-shabda-sagara .sk-roman__chip { height: 44px; background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+.g-shabda-sagara .sk-roman__chip.is-on { background: var(--g-gold); color: var(--g-on-gold); border-color: var(--g-gold); }
+.g-shabda-sagara .sk-roman__field:focus { border-color: var(--g-gold); box-shadow: 0 0 0 2px var(--g-gold); }
+
 /* ── roomier screens ── */
 @media (hover: hover) and (pointer: fine) and (min-height: 700px) {
   .g-shabda-sagara .g-shabda-sagara__roman { display: block; }
@@ -434,6 +445,8 @@
   .g-shabda-sagara .g-shabda-sagara__bar { grid-column: 1; grid-row: 3; }
   .g-shabda-sagara .g-shabda-sagara__entry-row { grid-column: 1; grid-row: 4; }
   .g-shabda-sagara .g-shabda-sagara__glide { grid-column: 2; grid-row: 1 / -1; align-self: end; }
+  .g-shabda-sagara.is-roman .g-shabda-sagara__roman-in { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; }
+  .g-shabda-sagara.is-roman.g-shabda-sagara--reveal .g-shabda-sagara__roman-in { grid-column: 1; grid-row: 3 / 5; align-self: end; }
   .g-shabda-sagara--reveal .g-shabda-sagara__reveal { grid-column: 2; grid-row: 1 / 4; align-self: stretch; padding: var(--s-2) var(--s-3); gap: 2px; }
   .g-shabda-sagara--reveal .g-shabda-sagara__reveal > .g-shabda-sagara__reveal-medal { width: 48px; height: 48px; }
   .g-shabda-sagara--reveal > .sk-btn { grid-column: 2; grid-row: 4; }
@@ -448,7 +461,8 @@
   .g-shabda-sagara .g-shabda-sagara__home-no { grid-column: 1; grid-row: 2; }
   .g-shabda-sagara .g-shabda-sagara__legend { grid-column: 1; grid-row: 3 / 5; }
   .g-shabda-sagara .g-shabda-sagara__modes { grid-column: 2; grid-row: 1; margin-top: 0; }
-  .g-shabda-sagara .g-shabda-sagara__options { grid-column: 2; grid-row: 2 / 4; flex-wrap: nowrap; gap: 4px var(--s-2); }
+  .g-shabda-sagara .g-shabda-sagara__options { grid-column: 2; grid-row: 2 / 4; gap: 0 2px; }
+  .g-shabda-sagara .g-shabda-sagara__toggle { gap: 6px; padding: 0 4px; }
   .g-shabda-sagara .g-shabda-sagara__packs { grid-column: 2; grid-row: 4; }
   .g-shabda-sagara .g-shabda-sagara__step { width: 40px; }
   .g-shabda-sagara .g-shabda-sagara__legend .g-shabda-sagara__medal { width: 28px; height: 28px; }

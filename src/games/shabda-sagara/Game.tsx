@@ -1,6 +1,7 @@
 import { type CSSProperties, type ReactElement, type ReactNode, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type GameProps, dailyNumber, daysBetween } from '@sdk';
-import { AVAGRAHA, BACKSPACE, Button, SaMixed, SaText, applyKey, cx, renderSa, useCountdown, useKeydown, usePaused } from '@ui';
+import { type RomanIndex, createRomanIndex, romanSpelling } from '@sanskrit';
+import { AVAGRAHA, BACKSPACE, Button, RomanInput, SaMixed, SaText, applyKey, cx, renderSa, useCountdown, useKeydown, usePaused } from '@ui';
 import type { Answer, PackId, Prompt } from './content';
 import type * as EngineModule from './engine';
 import { GlideKeyboard, prebuildGlide } from './GlideKeyboard';
@@ -100,6 +101,39 @@ const HIDDEN_KEYS = [AVAGRAHA] as const;
  * answers. Module-level, because the keyboard builds its index once per reference.
  */
 const GLIDE_WORDS = (): Iterable<GlideWord> => eng().swipeWords();
+/** Typing with the device's own keyboard in English letters (off unless the player turned it on on the title screen). */
+const ROMAN_KEY = 'roman';
+/** Only dictionary words are answers here, so a spelling made up by the rules alone comes after every word that matches loosely. */
+const ROMAN_RULE_COST = 3;
+/**
+ * The Roman-typing dictionary: the swipe dictionary's words (platform spellings a little less likely), built once, in slices between frames, the
+ * first time Roman typing is on after the word lists load. It answers while it grows.
+ */
+let romanIndex: RomanIndex | null = null;
+let romanStop: (() => void) | null = null;
+function buildRomanIndex(done: () => void): void {
+  if (romanIndex?.done === true) {
+    done();
+    return;
+  }
+  if (romanIndex === null) romanIndex = createRomanIndex(eng().romanWords());
+  const index = romanIndex;
+  romanStop?.();
+  romanStop = runBetweenFrames(
+    (function* (): Generator<void, void, void> {
+      while (!index.step(32)) yield; // small steps: the build checks the clock between them
+    })(),
+    () => {
+      romanStop = null;
+      done();
+    },
+  );
+}
+/** A candidate as the entry can hold it: through the akṣara keyboard's rules (no avagraha, no ॐ), within the length cap. */
+const forEntry = (deva: string): string => {
+  const t = typeDevanagari('', deva);
+  return typedLength(t) > MAX_TYPED_AKSHARAS ? '' : t;
+};
 /** Background building (banks, word list) runs this long at a stretch, then gives the frame back for this long. */
 const WARM_SLICE_MS = 5;
 const WARM_GAP_MS = 12;
@@ -388,10 +422,11 @@ const Clock = memo(function Clock({ startMs, totalMs, leftRef, onExpire, onSecon
 });
 
 /** Start on the preview, with its own three-second count when the prompt starts by itself. */
-function StartButton({ auto, armed, onTap, onExpire }: { auto: boolean; armed: boolean; onTap: () => void; onExpire: () => void }): ReactElement {
+function StartButton({ auto, armed, onTap, onExpire, keepFocus: keep = false }: { auto: boolean; armed: boolean; onTap: () => void; onExpire: () => void; keepFocus?: boolean }): ReactElement {
   const { leftMs } = useCountdown(PREVIEW_MS, onExpire, auto);
   return (
-    <Button full onClick={onTap} aria-disabled={!armed} aria-label={WORDS.start.en} data-testid="start">
+    // keepFocus: a tap leaves the focus in the Roman field, so the phone keyboard stays up
+    <Button full onClick={onTap} onPointerDown={keep ? keepFocus : undefined} aria-disabled={!armed} aria-label={WORDS.start.en} data-testid="start">
       <SaText>{WORDS.start.sa}</SaText>
       {auto ? ` · ${Math.max(1, Math.ceil(leftMs / 1000))}` : null}
     </Button>
@@ -657,6 +692,13 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   const [savedPack, setPack] = useState<PackId>(() => ctx.store.get<string>(PACK_KEY, 'all') as PackId);
   const pack: PackId = packs.includes(savedPack) ? savedPack : 'all';
   const [glideOn, setGlideOn] = useState<boolean>(() => ctx.store.get<boolean>(GLIDE_KEY, true) !== false);
+  const [romanOn, setRomanOn] = useState<boolean>(() => ctx.store.get<boolean>(ROMAN_KEY, false) === true);
+  /** Bumped when the Roman dictionary has finished building, so open candidates are read again. */
+  const [romanVersion, setRomanVersion] = useState(0);
+  /** The English letters typed in the Roman field; the entry holds their chosen Devanagari. */
+  const [roman, setRoman] = useState('');
+  /** The last Devanagari the Roman field put in the entry: any other entry came from elsewhere (a hint, ✕, a verdict). */
+  const romanPut = useRef('');
   /** The one-line swipe tip is still to be shown (once ever, on the first prompt answered with swipe typing on). */
   const [tipDue, setTipDue] = useState<boolean>(() => ctx.store.get<boolean>(TIP_KEY, false) !== true);
   const bootedRef = useRef(booted);
@@ -843,6 +885,10 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     setGlideOn(on);
     ctx.store.set(GLIDE_KEY, on);
   };
+  const onRoman = (on: boolean): void => {
+    setRomanOn(on);
+    ctx.store.set(ROMAN_KEY, on);
+  };
   /** The descent from the title screen to the first preview (at once under reduced motion). */
   const descend = (): void => {
     if (!motion) {
@@ -925,8 +971,10 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
 
   // Start and Next take the focus (Enter and a screen reader land there) after the new screen has painted: an
   // autoFocus would force its layout inside the commit that mounts it
+  // (with English keys the Roman field keeps the focus instead, so a phone keyboard stays up; its Enter does the same)
   useEffect(() => {
     if (phase !== 'preview' && phase !== 'reveal') return;
+    if (romanOn) return;
     let t: ReturnType<typeof setTimeout> | undefined;
     const raf = requestAnimationFrame(() => {
       t = setTimeout(() => rootRef.current?.querySelector<HTMLElement>('[data-testid="start"], [data-testid="continue"]')?.focus({ preventScroll: true }), 0);
@@ -935,7 +983,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
       cancelAnimationFrame(raf);
       clearTimeout(t);
     };
-  }, [phase, state.index]);
+  }, [phase, state.index, romanOn]);
 
   // A hint just shown is brought into view in the card (on a small screen the card may scroll inside itself).
   const hintStage = round?.hintStage ?? 0;
@@ -997,7 +1045,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   const pending = askedFor !== null && askedFor === text ? eng().suggestion(state) : null;
   // the swipe tip: up while the entry is empty on that prompt; gone for good once a word is entered, it is
   // dismissed, or the prompt ends
-  const tip = tipDue && glideOn && phase === 'answer' && text === '' && !stale;
+  const tip = tipDue && glideOn && !romanOn && phase === 'answer' && text === '' && !stale;
   const tipShown = useRef(false);
   useEffect(() => {
     if (tip) {
@@ -1023,6 +1071,8 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
       promptGloss: prompt?.gloss ?? null,
       tip,
       glide: glideOn,
+      roman: romanOn,
+      romanText: roman,
       text,
       stale,
       timed,
@@ -1047,7 +1097,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
       jewelsFound,
     };
     ctx.expose(snapRef.current);
-  }, [state, booted, view, pack, pr, pending, prompt, promptIds, glideOn, round, text, stale, timed, totalMs, packs, recorded, jewelsFound, tip, ctx]);
+  }, [state, booted, view, pack, pr, pending, prompt, promptIds, glideOn, romanOn, roman, round, text, stale, timed, totalMs, packs, recorded, jewelsFound, tip, ctx]);
 
   // ── input ────────────────────────────────────────────────────────────────────────────────
   /** Puts `nextText` in the entry. */
@@ -1093,6 +1143,28 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     }
     apply(eng().submit(s, textRef.current), textRef.current);
   }, [apply]);
+
+  // ── Roman typing (the device's keyboard) ──
+  /** The Roman field's choice goes into the entry as if typed. */
+  const onRomanPreview = useCallback(
+    (deva: string): void => {
+      romanPut.current = deva;
+      setEntry(deva);
+    },
+    [setEntry],
+  );
+  // an entry that did not come from the Roman field (a hint, ✕, an accepted word, a new prompt) rewrites the field:
+  // empty for an empty entry, else how the entry is typed, so the next letter carries on from it
+  useEffect(() => {
+    // (a render behind what the field has already reported is not "from elsewhere": textRef holds the latest entry)
+    if (!romanOn || text === romanPut.current || text !== textRef.current) return;
+    romanPut.current = text;
+    setRoman(text === '' ? '' : romanSpelling(text));
+  }, [text, romanOn]);
+  useEffect(() => {
+    if (!romanOn || load !== 'ready') return;
+    buildRomanIndex(() => setRomanVersion((v) => v + 1));
+  }, [romanOn, load]);
   const onStart = useCallback((): void => apply(eng().begin(live.current)), [apply]);
   /** Start by a tap or ⏎: ignored just after a Next, so a double tap there cannot skip the preview. */
   const onStartTap = useCallback((): void => {
@@ -1102,6 +1174,43 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     if (!armed) return;
     apply(eng().next(live.current));
   }, [apply, armed]);
+  /**
+   * The Roman field stays mounted (and the phone's keyboard up) from prompt to prompt: Enter / Go sends the word,
+   * goes on from the reveal, or starts the next prompt, as ⏎ does on a physical keyboard.
+   */
+  const onRomanEnter = useCallback(
+    (deva: string): void => {
+      const phase = live.current.phase;
+      if (phase === 'reveal') onNext();
+      else if (phase === 'preview') onStartTap();
+      else if (phase === 'answer') {
+        if (deva !== '' && deva !== textRef.current) onRomanPreview(deva);
+        onSubmit();
+      }
+    },
+    [onNext, onStartTap, onRomanPreview, onSubmit],
+  );
+  /** Letters typed into the Roman field: during a preview they start the clock and are kept; during a reveal they wait. */
+  const onRomanType = useCallback(
+    (value: string): void => {
+      const phase = live.current.phase;
+      if (phase === 'reveal' || phase === 'log') return;
+      if (phase === 'preview') {
+        if (value === '') return;
+        onStart();
+      }
+      setRoman(value);
+    },
+    [onStart],
+  );
+  const romanField = useRef<HTMLInputElement | null>(null);
+  /** Puts the focus (and the caret, at the end) in the Roman field: a key typed with the focus elsewhere lands there. */
+  const focusRoman = (): void => {
+    const f = romanField.current;
+    if (f === null) return;
+    f.focus({ preventScroll: true });
+    f.setSelectionRange(f.value.length, f.value.length);
+  };
   const onPass = (): void => {
     if (!passArmed) {
       setPassArmed(true);
@@ -1205,6 +1314,12 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     if (e.repeat && (e.key === 'Enter' || e.key === ' ')) return;
     const target = e.target as HTMLElement | null;
     const onButton = target?.tagName === 'BUTTON' && !target.closest('.sk-kbd');
+    // typing in English letters: a letter or ⌫ typed with the focus elsewhere goes to the Roman field (the key's own
+    // default action then types it there)
+    if (romanOn && s.phase !== 'reveal' && (isRomanKey(e.key) || e.key === 'Backspace') && romanField.current !== null) {
+      focusRoman();
+      return;
+    }
     if (s.phase === 'preview') {
       if (e.key === 'Enter' || e.key === ' ') {
         if (onButton) return;
@@ -1249,6 +1364,9 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   useEffect(() => {
     const onPaste = (e: ClipboardEvent): void => {
       if (homeRef.current || live.current.phase !== 'answer' || ctx.isPaused()) return;
+      // a paste into the Roman field is the field's own
+      const t = e.target as HTMLElement | null;
+      if (t?.tagName === 'INPUT' || t?.tagName === 'TEXTAREA') return;
       const pasted = e.clipboardData?.getData('text') ?? '';
       if (pasted.trim() === '') return;
       e.preventDefault();
@@ -1269,14 +1387,14 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   const sa = (t: string): ReactElement => <SaText className="g-shabda-sagara__sa">{t}</SaText>;
   /** The diver has just sunk: a burst of streaks in the scene, once per accepted answer. */
   const rush = view === 'reveal' && round && round.points > 0 ? state.index : null;
-  const rootClass = cx('sk-stage g-shabda-sagara', `g-shabda-sagara--${view}`, paused && 'is-paused', diving && 'is-diving', view === 'log' && floor && 'is-floor');
+  const rootClass = cx('sk-stage g-shabda-sagara', `g-shabda-sagara--${view}`, romanOn && 'is-roman', paused && 'is-paused', diving && 'is-diving', view === 'log' && floor && 'is-floor');
   const shownTotal = useCountUp(view === 'log' ? d : 0, motion && view === 'log', 250);
 
   let body: ReactNode;
   if (view === 'load') {
     body = null;
   } else if (view === 'home') {
-    body = <Home ctx={ctx} roundMs={totalMs} packs={packs} pack={pack} onPack={setPack} onDive={onDive} diving={diving} waiting={waiting && shownLoad !== 'failed'} best={best} load={shownLoad} glide={glideOn} onGlide={onGlide} />;
+    body = <Home ctx={ctx} roundMs={totalMs} packs={packs} pack={pack} onPack={setPack} onDive={onDive} diving={diving} waiting={waiting && shownLoad !== 'failed'} best={best} load={shownLoad} glide={glideOn} onGlide={onGlide} roman={romanOn} onRoman={onRoman} />;
   } else if (view === 'log') {
     const meta = recorded ? 'Done for today.' : best > 0 ? (d > best ? 'New best' : `Best ↓ ${formatDepth(best)}`) : '';
     body = (
@@ -1452,11 +1570,11 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
         </div>
 
         {phase === 'reveal' ? (
-          <Button full onClick={onNext} aria-disabled={!armed} aria-label={state.index >= ROUNDS - 1 ? WORDS.log.en : WORDS.next.en} data-testid="continue">
+          <Button full onClick={onNext} onPointerDown={romanOn ? keepFocus : undefined} aria-disabled={!armed} aria-label={state.index >= ROUNDS - 1 ? WORDS.log.en : WORDS.next.en} data-testid="continue">
             <SaText>{state.index >= ROUNDS - 1 ? WORDS.log.sa : WORDS.next.sa}</SaText>
           </Button>
         ) : phase === 'preview' ? (
-          <StartButton key={state.index} auto={autoStart} armed={startArmed} onTap={onStartTap} onExpire={onStart} />
+          <StartButton key={state.index} auto={autoStart} armed={startArmed} onTap={onStartTap} onExpire={onStart} keepFocus={romanOn} />
         ) : (
           <>
             <div className="g-shabda-sagara__bar">
@@ -1484,10 +1602,10 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
                 {passArmed ? <span className="g-shabda-sagara__tool-ask">Pass?</span> : '⏭'}
               </button>
             </div>
-            <p className="g-shabda-sagara__roman">Roman keys work: gacchati, rAmaH.</p>
+            {romanOn ? null : <p className="g-shabda-sagara__roman">Roman keys work: gacchati, rAmaH.</p>}
             <div className="g-shabda-sagara__entry-row">
               {timed ? <Clock key={state.index} startMs={clockStart} totalMs={totalMs} leftRef={leftRef} onExpire={onTimeUp} onSecond={onSecond} /> : null}
-              <div key={nudge} className={cx('g-shabda-sagara__entry', nudge > 0 && stale && 'is-bad', stale && 'is-stale')} data-testid="entry" aria-live="polite" aria-label={`Your word: ${text ? renderSa(text, script) : 'empty'}`}>
+              <div key={nudge} className={cx('g-shabda-sagara__entry', nudge > 0 && stale && 'is-bad', stale && 'is-stale')} data-testid="entry" aria-live="polite" aria-label={`Your word: ${text ? renderSa(text, script) : 'empty'}`} onPointerDown={romanOn ? keepFocus : undefined} onClick={romanOn ? focusRoman : undefined}>
                 {text ? <SaText>{text}</SaText> : <span className="g-shabda-sagara__placeholder">one word</span>}
                 {text ? (
                   <button type="button" className="g-shabda-sagara__clear" onPointerDown={keepFocus} onClick={onClear} data-testid="clear" aria-label="Clear the word">
@@ -1496,9 +1614,14 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
                 ) : null}
               </div>
             </div>
-            <GlideKeyboard value={text} onChange={onKeyboard} onWord={setEntry} swipeBase={stale || pending ? '' : text} onEnter={onSubmit} hiddenKeys={HIDDEN_KEYS} enterDisabled={text === ''} rareVowels={rare} words={GLIDE_WORDS} glide={glideOn} />
+            {romanOn ? null : (
+              <GlideKeyboard value={text} onChange={onKeyboard} onWord={setEntry} swipeBase={stale || pending ? '' : text} onEnter={onSubmit} hiddenKeys={HIDDEN_KEYS} enterDisabled={text === ''} rareVowels={rare} words={GLIDE_WORDS} glide={glideOn} />
+            )}
           </>
         )}
+        {romanOn ? (
+          <RomanInput className="g-shabda-sagara__roman-in" inputRef={romanField} value={roman} onValueChange={onRomanType} onPreview={onRomanPreview} onEnter={onRomanEnter} index={romanIndex} indexVersion={romanVersion} ruleCost={ROMAN_RULE_COST} adapt={forEntry} autoFocus placeholder="type in English: krishna" label="Type the word in English letters; Enter sends it" />
+        ) : null}
       </>
     );
   }

@@ -18,6 +18,7 @@ returns "no rule / unknown" or attaches a `note` — it never guesses.
 | `sandhi.ts` | External (pada) sandhi with a self-verifying rule registry; ṇatva helper |
 | `chandas.ts` | Laghu / guru scansion, gaṇas, 20 sama-vṛtta metres, anuṣṭubh check |
 | `numbers.ts` | Cardinals 1–100 and 1000, ordinals 1–20 (hard-coded tables) |
+| `roman.ts` | Phonetic input from an English keyboard (`krishna` → कृष्ण), Google-Input-Tools style: rules plus a caller's dictionary; see [ROMAN.md](ROMAN.md) |
 | `testdata.ts` | Fixtures for the tests only (not exported from `index.ts`) |
 
 Run the tests with `node tools/test.mjs unit src/sanskrit` (about 100 tests and

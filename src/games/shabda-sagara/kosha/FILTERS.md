@@ -15,7 +15,7 @@ A filter card is a meaning card crossed with one condition on how the answer is 
 | ends | 16 | 6 |
 | **total** | **313** | **133** |
 
-By base kind: syn 83 (19 daily) · kind 177 (74 daily) · lore 53 (40 daily). Jewels: jewel_tiers.json (05_catalog.py export). File: 97703 bytes, 20547 gzip.
+By base kind: syn 83 (19 daily) · kind 177 (74 daily) · lore 53 (40 daily). Jewels: jewel_tiers.json (05_catalog.py export). File: 97700 bytes, 20576 gzip.
 
 Letters used: क 35 · प 33 · स 31 · व 29 · म 24 · अ 22 · श 20 · न 16 · द 11 · ग 11 · त 7 · र 7 · ह 7 · भ 7 · आ 7 · उ 7 · ज 6 · च 5 · ब 3 · क्ष 1 · श्र 1 · इ 1 · घ 1 · छ 1 · फ 1 · ख 1 · ध 1 · य 1
 
@@ -79,12 +79,12 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:vishnu:starts-m` | Name विष्णु by a name starting with म | 24 | 2 | no | माधवः · मुकुन्दः · मुरारिः · मधुसूदनः · मधुरिपुः | मुरमर्दनः |
 | `flt:vishnu:starts-v` | Name विष्णु by a name starting with व | 37 | 2 | no | विष्णुः · वासुदेवः · वैकुण्ठः · विधुः · वृषाकपिः | विष्टरश्रवाः |
 | `flt:vishnu:starts-Sr` | Name विष्णु by a name starting with श्र | 14 | 0 | no | श्रीधरः · श्रीपतिः · श्रीशः · श्रीगर्भः · श्रीकान्तः | श्रीवत्सलाञ्छनः |
-| `flt:shiva:starts-a` | Name शिव by a name starting with अ | 30 | 0 | no | अष्टमूर्तिः · अथर्वणः · अहिर्बुध्न्यः · अदम्भः · अन्धकरिपुः | अन्धकरिपुः |
+| `flt:shiva:starts-a` | Name शिव by a name starting with अ | 31 | 0 | no | अष्टमूर्तिः · अथर्वणः · अहिर्बुध्न्यः · अदम्भः · अन्धकरिपुः | अन्धकरिपुः |
 | `flt:shiva:starts-n` | Name शिव by a name starting with न | 21 | 1 | no | नीलकण्ठः · नीललोहितः · नन्दीश्वरः · नन्दीशः · नीलग्रीवः | नीललोहितः |
 | `flt:shiva:starts-m` | Name शिव by a name starting with म | 33 | 2 | no | महेश्वरः · महादेवः · मन्थानः · महाकालः · मृत्युञ्जयः | महानटः |
 | `flt:shiva:starts-v` | Name शिव by a name starting with व | 54 | 0 | no | वामदेवः · विरूपाक्षः · वृषाकपिः · वृषध्वजः · वृषाङ्कः | व्योमकेशः |
 | `flt:shiva:starts-S` | Name शिव by a name starting with श | 29 | 4 | yes | शिवः · शङ्करः · शम्भुः · शूली · शर्वः | शितिकण्ठः |
-| `flt:shiva:starts-s` | Name शिव by a name starting with स | 74 | 0 | no | स्थाणुः · सुप्रतीकः · सर्वज्ञः · सर्वः · सदाशिवः | स्मरहरः |
+| `flt:shiva:starts-s` | Name शिव by a name starting with स | 73 | 0 | no | स्थाणुः · सर्वः · सुप्रतीकः · सर्वज्ञः · सदाशिवः | स्मरहरः |
 | `flt:parvati:starts-k` | Name पार्वती by a name starting with क | 15 | 1 | no | काली · केशिनी · कात्यायनी · कौटीर्या · काण्डवारिणी | कात्यायनी |
 | `flt:parvati:starts-m` | Name पार्वती by a name starting with म | 22 | 0 | no | महेश्वरी · मृडानी · मङ्गला · महाकाली · माहेशी | मेनकात्मजा |
 | `flt:parvati:starts-S` | Name पार्वती by a name starting with श | 31 | 1 | no | शिवा · शुद्धिः · शर्वाणी · शैलसुता · शूलिनी | शर्वाणी |
@@ -118,13 +118,13 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:kind-tree:starts-C` | Name a tree starting with छ | 14 | 0 | no | छादनः · छत्त्रपत्रः · छत्त्राकः · छर्दिघ्नः · छिक्कनी | छत्त्राकः |
 | `flt:kind-tree:starts-n` | Name a tree starting with न | 62 | 3 | yes | नारिकेलः · निम्बः · न्यग्रोधः · नालिकेरः · नादेयी | नीलसारः |
 | `flt:kind-tree:starts-p` | Name a tree starting with प | 143 | 3 | yes | पनसः · पिप्पलः · पलाशः · पादपः · प्रियङ्गुः | पट्टिकाख्यः |
-| `flt:kind-tree:starts-P` | Name a tree starting with फ | 14 | 0 | no | फलिनी · फलत्रयम् · फलपूरः · फलः · फलस्नेहः | फलस्नेहः |
+| `flt:kind-tree:starts-P` | Name a tree starting with फ | 14 | 0 | no | फलिनी · फलत्रयम् · फलपूरः · फलः · फली | फलस्नेहः |
 | `flt:kind-tree:ends-jaH` | Name a tree ending in -जः | 15 | 0 | no | कुटजः · कौटजः · कूटजः · अमरजः · पृथ्वीजः | कुटजः |
 | `flt:kind-tree:ends-priyaH` | Name a tree ending in -प्रियः | 15 | 0 | no | क्षौद्रप्रियः · विटप्रियः · वानरप्रियः · अङ्गनाप्रियः · अलकप्रियः | अलकप्रियः |
 | `flt:flower-or-creeper:starts-k` | Name a flower or a creeper starting with क | 61 | 4 | yes | कमलम् · कुन्दम् · कुमुदम् · कुवलयम् · कुसुमम् | कुनाशकः |
 | `flt:flower-or-creeper:starts-g` | Name a flower or a creeper starting with ग | 23 | 0 | no | गुहा · गुडूची · गम्भारी · गोक्षुरकः · गोकर्णी | गुल्मिनी |
 | `flt:flower-or-creeper:starts-t` | Name a flower or a creeper starting with त | 14 | 0 | no | तूलम् · तिलः · तामरसम् · तन्त्रिका · तण्डुलः | तुवरिका |
-| `flt:flower-or-creeper:starts-p` | Name a flower or a creeper starting with प | 36 | 3 | yes | पुष्पम् · पङ्कजम् · पुण्डरीकम् · पद्मः · पिप्पली | पातालगरुडी |
+| `flt:flower-or-creeper:starts-p` | Name a flower or a creeper starting with प | 35 | 3 | yes | पुष्पम् · पङ्कजम् · पुण्डरीकम् · पद्मः · पिप्पली | पातालगरुडी |
 | `flt:flower-or-creeper:starts-m` | Name a flower or a creeper starting with म | 29 | 3 | yes | मल्लिका · मालती · माधवी · मृद्वीका · मृत्स्ना | महिषवल्ली |
 | `flt:flower-or-creeper:starts-r` | Name a flower or a creeper starting with र | 12 | 1 | no | राजीवम् · रेणुका · रोध्रः · रक्तसन्ध्यकम् · रमाप्रियम् | रेणुका |
 | `flt:herb-or-grass:starts-u` | Name a herb or a grass starting with उ | 16 | 0 | no | उत्पलम् · उशीरम् · उलपः · उत्पलः · उग्रगन्धा | उपविषा |
@@ -193,7 +193,7 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:weapon:starts-S` | Name a weapon starting with श | 32 | 3 | yes | शरः · शूलम् · शक्तिः · शस्त्रम् · शल्यम् | शिञ्जिनी |
 | `flt:weapon:starts-s` | Name a weapon starting with स | 17 | 1 | no | सुदर्शनचक्रम् · सायकः · स्वधितिः · स्वरुः · सुदर्शनः | सर्वला |
 | `flt:instrument:starts-k` | Name a musical instrument starting with क | 14 | 0 | no | किङ्किणी · कोलम्बकः · कोहलः · काहलः · करतालः | काराधुनी |
-| `flt:instrument:starts-v` | Name a musical instrument starting with व | 13 | 3 | yes | वीणा · वेणुः · वंशः · वादित्रम् · वाद्यम् | वाणीची |
+| `flt:instrument:starts-v` | Name a musical instrument starting with व | 13 | 3 | yes | वीणा · वेणुः · वंशः · वादित्रम् · वाद्यम् | विपञ्ची |
 | `flt:ornament:starts-k` | Name an ornament starting with क | 20 | 2 | no | कङ्कणम् · कुण्डलम् · कर्णिका · किरीटम् · केयूरः | करभूषणम् |
 | `flt:ornament:starts-p` | Name an ornament starting with प | 12 | 0 | no | पक्षः · परिष्कारः · प्रालम्बम् · प्रवर्तः · पारिहार्यः | पत्रपाश्या |
 | `flt:ornament:starts-m` | Name an ornament starting with म | 13 | 2 | no | माला · मुकुटम् · माल्यम् · मेखला · मण्डनम् | मञ्जीरः |
@@ -253,7 +253,7 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:sky-thing:ends-ISaH` | Name a thing seen in the sky ending in -ईशः | 12 | 0 | no | ओषधीशः · नक्षत्रेशः · दिनेशः · रजनीशः · राकेशः | नक्षत्रेशः |
 | `flt:sky-thing:ends-patiH` | Name a thing seen in the sky ending in -पतिः | 15 | 0 | no | वाचस्पतिः · ग्रहपतिः · अहर्पतिः · निशापतिः · तारापतिः | निशापतिः |
 | `flt:celestial-being:starts-a` | Name a kind of mythical being starting with अ | 22 | 3 | yes | अप्सराः · असुरः · अमरः · अरुणः · अस्वप्नः | अभ्रमुवल्लभः |
-| `flt:celestial-being:starts-d` | Name a kind of mythical being starting with द | 20 | 6 | yes | देवः · देवी · दानवः · दैत्यः · दिवौकाः | दितिसुतः |
+| `flt:celestial-being:starts-d` | Name a kind of mythical being starting with द | 21 | 6 | yes | देवः · देवी · दानवः · दैत्यः · दिवौकाः | दितिसुतः |
 | `flt:celestial-being:starts-n` | Name a kind of mythical being starting with न | 13 | 2 | no | निर्जरः · निशाचरः · नागः · नैरृतः · नारकः | नन्दिकेश्वरः |
 | `flt:celestial-being:starts-s` | Name a kind of mythical being starting with स | 14 | 2 | yes | सिद्धः · सुरः · सुमनाः · स्वाहा · सुपर्वा | सुकेशी |
 | `flt:place-in-nature:starts-a` | Name a place in nature starting with अ | 35 | 2 | no | अरण्यम् · अम्भोधिः · अर्णवः · अद्रिः · अचलः | अपाम्पतिः |
@@ -334,7 +334,7 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:deity:starts-r` | Name a god or a goddess starting with र | 51 | 2 | yes | रामः · रमा · रुद्रः · रतिः · राधा | रुद्रपत्नी |
 | `flt:deity:ends-ISaH` | Name a god ending in -ईशः | 37 | 1 | yes | गणेशः · महेशः · हृषीकेशः · देवेशः · भूतेशः | भृङ्गीशः |
 | `flt:deity:ends-patiH` | Name a god ending in -पतिः | 41 | 0 | yes | प्रजापतिः · गणपतिः · पशुपतिः · शचीपतिः · धनपतिः | देवपतिः |
-| `flt:naga:starts-p` | Name a नाग starting with प | 14 | 1 | no | पद्मः · पुष्पदंष्ट्रः · पारिजातः · पुलकम् · पूर्णः | पुष्पदंष्ट्रः |
+| `flt:naga:starts-p` | Name a नाग starting with प | 13 | 1 | no | पद्मः · पुष्पदंष्ट्रः · पारिजातः · पुलकम् · पूर्णभद्रः | पुष्पदंष्ट्रः |
 | `flt:lore-king:starts-k` | Name a king of legend starting with क | 12 | 0 | no | कुरुः · कार्तवीर्यः · केकयः · ककुत्स्थः · कुन्तिभोजः | कुशध्वजः |
 | `flt:lore-king:starts-d` | Name a king of legend starting with द | 17 | 2 | yes | दशरथः · दिलीपः · दुष्यन्तः · द्रुपदः · द्विपृष्ठः | दन्तवक्रः |
 | `flt:lore-king:starts-p` | Name a king of legend starting with प | 16 | 0 | yes | पुरूरवाः · पुरुः · प्रतीपः · परीक्षित् · पृथुः | प्रतिविन्ध्यः |

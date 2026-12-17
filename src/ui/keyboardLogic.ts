@@ -64,3 +64,15 @@ export function keysFor(deva: string): string[] {
   }
   return keys;
 }
+
+/**
+ * What a Roman-input field keeps of the text typed or pasted into it: Latin letters (with or
+ * without IAST marks) and an apostrophe for the avagraha, at most `max` of them. Spaces, digits
+ * and punctuation are dropped: the field holds one word.
+ */
+export function cleanRoman(text: string, max = 40): string {
+  return text
+    .normalize('NFC')
+    .replace(/[^A-Za-z'\u00c0-\u024f\u1e00-\u1eff]/g, '')
+    .slice(0, max);
+}

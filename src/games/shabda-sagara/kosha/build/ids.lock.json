@@ -309,7 +309,17 @@
   "syn:draupadi",
   "syn:brihaspati",
   "syn:rahu",
-  "syn:vyasa"
+  "syn:vyasa",
+  "syn:beautiful",
+  "syn:excellent",
+  "syn:glad",
+  "syn:hard",
+  "syn:quick",
+  "syn:skilled",
+  "syn:small",
+  "syn:unsteady",
+  "verb:shining",
+  "verb:staying"
  ],
  "retired": {
   "shape:five-plus": "dropped at the coordinator's request (16 Dec): not a crisp prompt",
@@ -673,13 +683,37 @@
   "syn:draupadi": 12,
   "syn:brihaspati": 12,
   "syn:rahu": 12,
-  "syn:vyasa": 12
+  "syn:vyasa": 12,
+  "syn:beautiful": 15,
+  "syn:excellent": 15,
+  "syn:glad": 15,
+  "syn:hard": 15,
+  "syn:quick": 15,
+  "syn:skilled": 15,
+  "syn:small": 15,
+  "syn:unsteady": 15
  },
  "round11": {
   "date": "2026-12-17",
   "note": "owner decision 17 Dec: names of epic persons may be sourced from the epic and purāṇa texts themselves (DCS); son / daughter names in curated/epic-names.json bring Vyāsa over the names floor (12). Karṇa stays out: without सूतपुत्रः (dropped, no caste words) the card has 3 familiar answers, not 4",
   "added": [
    "syn:vyasa"
+  ]
+ },
+ "round12": {
+  "date": "2026-12-17",
+  "note": "owner request 17 Dec (\"a really deep bench of words\"): the Amarakośa adjective rows (vi.) enter the lexicon as masculine citation forms (03); new adjective synonym cards at the synonym floor of 15 (at least 10 primary answers) and verb cards. Held back after the Sanskrit review: verb:making (most prefixed forms of कृ change its meaning; 11 answers left)",
+  "added": [
+   "syn:beautiful",
+   "syn:excellent",
+   "syn:glad",
+   "syn:hard",
+   "syn:quick",
+   "syn:skilled",
+   "syn:small",
+   "syn:unsteady",
+   "verb:shining",
+   "verb:staying"
   ]
  }
 }

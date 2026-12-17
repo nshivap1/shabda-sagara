@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { type GameSession, expectNoOverflow, gameSuite } from '../../../tests/e2e/harness';
+import { romanSpelling } from '@sanskrit';
 
 interface Snap {
   phase: 'home' | 'preview' | 'answer' | 'reveal' | 'log';
@@ -38,6 +39,8 @@ interface Snap {
   tiers: (number | null)[];
   wordTiers: (number | null)[];
   jewelsFound: number;
+  roman: boolean;
+  romanText: string;
   jewel: string | null;
   foam: string | null;
   /** A rare kośa-only answer of the prompt that is not its jewel. */
@@ -735,6 +738,69 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     await g.page.waitForSelector('[data-testid="game-host"][data-game="shabda-sagara"]');
     await g.waitForState("s => s.phase === 'answer' || s.phase === 'home' || s.phase === 'preview'");
     assert.equal((await snap(g)).glide, false);
+    g.expectClean();
+    await g.close();
+  });
+
+  test('typing in English: the device keyboard types, the chips offer Devanagari, Enter sends; a hint and ✕ rewrite the field; the choice is kept', async () => {
+    const g = await open({ mode: 'daily', level: 2, seed: 42, viewport: { width: 360, height: 640 } });
+    await g.waitForState("s => s.phase === 'home'");
+    assert.equal((await snap(g)).roman, false, 'off by default');
+    await g.tap('roman-toggle');
+    await g.waitForState('s => s.roman === true');
+    assert.equal(await g.page.locator('[data-testid="roman-toggle"]').getAttribute('aria-checked'), 'true');
+    assert.equal(await g.page.locator('[data-testid="glide-toggle"]').getAttribute('aria-disabled'), 'true', 'the swipe switch stays in place, idle');
+    let s = await start(g);
+    assert.equal(await g.page.locator('[data-testid="glide-keyboard"]').count(), 0, 'no akṣara keyboard');
+    const field = g.page.locator('[data-testid="roman-field"]');
+    await g.page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'roman-field');
+    for (const [attr, want] of [['autocapitalize', 'none'], ['autocorrect', 'off'], ['autocomplete', 'off'], ['spellcheck', 'false'], ['enterkeyhint', 'go']] as const) assert.equal(await field.getAttribute(attr), want, attr);
+    // a careful spelling of the jewel: its chip is offered (and chosen when it is the best match)
+    const jewel = s.jewel as string;
+    await field.pressSequentially(romanSpelling(jewel), { delay: 20 });
+    const chip = g.page.locator('[data-testid="roman-chip"]', { hasText: jewel });
+    await chip.first().waitFor();
+    if ((await snap(g)).text !== jewel) await chip.first().click();
+    await g.waitForState(`s => s.text === ${JSON.stringify(jewel)}`);
+    assert.equal(await g.page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'roman-field', 'a chip keeps the focus in the field');
+    await expectNoOverflow(g);
+    await field.press('Enter');
+    await g.waitForState("s => s.phase === 'reveal'");
+    assert.equal((await snap(g)).last, 'accepted');
+    // the field stays (and keeps the focus, so a phone keyboard stays up): Enter goes on, and Enter starts the next prompt
+    assert.equal(await g.page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'roman-field', 'the field keeps the focus through the reveal');
+    await g.page.locator('[data-testid="continue"][aria-disabled="false"]').waitFor();
+    await field.press('Enter');
+    await g.waitForState("s => s.phase === 'preview' && s.index === 1");
+    await g.page.locator('[data-testid="start"][aria-disabled="false"]').waitFor();
+    await field.press('Enter');
+    await g.waitForState("s => s.phase === 'answer'");
+    s = await snap(g);
+    assert.equal(s.romanText, '', 'a new prompt starts with an empty field');
+    // typed fast, the field keeps exactly the letters typed (the game never writes its own spelling over them)
+    await field.pressSequentially('hanumaan', { delay: 0 });
+    await g.page.waitForTimeout(300);
+    assert.equal(await field.inputValue(), 'hanumaan');
+    await g.tap('clear');
+    await g.waitForState("s => s.text === '' && s.romanText === ''");
+    // ✕ empties the field with the entry; a hint's letters land in the field as their spelling
+    // letters typed with the focus elsewhere (a desktop) go to the field, not to the akṣara transliteration
+    await g.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+    await g.page.keyboard.type('gaja', { delay: 20 });
+    await g.waitForState("s => s.text !== ''");
+    assert.equal(await field.inputValue(), 'gaja');
+    await g.tap('clear');
+    await g.waitForState("s => s.text === '' && s.romanText === ''");
+    assert.equal(await field.inputValue(), '');
+    await g.tap('hint');
+    await g.page.waitForTimeout(300);
+    const after = await snap(g);
+    if (after.text !== '') assert.equal(after.romanText, romanSpelling(after.text), 'the hint is in the field as typed letters');
+    // the setting is the player's: still on after a reload
+    await g.page.reload();
+    await g.page.waitForSelector('[data-testid="game-host"][data-game="shabda-sagara"]');
+    await g.waitForState("s => s.phase === 'answer' || s.phase === 'home' || s.phase === 'preview'");
+    assert.equal((await snap(g)).roman, true);
     g.expectClean();
     await g.close();
   });

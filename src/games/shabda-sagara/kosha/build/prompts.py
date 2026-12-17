@@ -1021,3 +1021,69 @@ for _k, _ev in _R9_KAVYA:
     DE_EXTRA.setdefault('lore:kavya', []).append({'sa': _dv(_k), 'evidence': 'title form (round 9): ' + _ev, 'closed': 'round9-kavya-title'})
 # round 9: recall-accept made these pairs overlap by more than half: one group each, so the daily spaces them
 GROUPS['syn:cloth'] = GROUPS.get('kind:clothing', 'kind:clothing'); GROUPS['syn:cow-or-bull'] = GROUPS.get('kind:domestic-animal', 'kind:domestic-animal')
+
+# ---- round 12 (v5, 17 Dec; owner: "a really deep bench of words"): adjective synonym cards. 03 now reads the
+# Amarakośa's adjective rows (vi., mostly the viśeṣyanighna-varga, which was 20% covered) as masculine citation forms,
+# like every adjective answer (शुक्लः, धवलः). Each card: the Amarakośa group(s) that hold its words, MW's first-sense
+# route, Śabdakalpadruma / Vācaspatyam one-word definitions and a familiar list; floor 15, at least 10 primary.
+def _loc12(w):
+    if w.endswith('aH'): return w[:-2] + 'e'
+    if w.endswith('A'): return w + 'yAm'
+    return None
+_R12 = [
+ # (id, meaning (title: "Name a word meaning …"), gloss, familiar words (chip first), MW first-sense words, Amarakośa heads)
+ ('skilled', 'skilled', 'skilled', 'kuSalaH nipuRaH pravIRaH dakzaH caturaH pawuH', r'\b(skilful|skilled|clever|expert|dexterous|proficient)\b', ['kuSalaH', 'caturaH']),
+ ('excellent', 'best or excellent', 'best or excellent', 'uttamaH SrezWaH muKyaH pravaraH varaH agraH', r'\b(best|excellent|chief|foremost|most excellent|principal)\b', ['SrezWam', 'atiSoBanaH']),
+ ('beautiful', 'beautiful', 'beautiful', 'sundaraH ruciraH cAruH manojYaH manoramaH kAntaH SoBanaH', r'\b(beautiful|lovely|charming|handsome|pretty)\b', ['manoramam']),
+ ('near', 'near', 'near', 'samIpaH nikawaH AsannaH antikaH', r'\b(near|close|proximate|neighbouring|adjacent)\b', ['samIpaH']),
+ ('whole', 'all or whole', 'all or whole', 'sarvaH samastaH sakalaH aKilaH niKilaH pUrRaH kftsnaH', r'\b(all|whole|entire|complete)\b', ['samagram']),
+ ('crooked', 'crooked or bent', 'crooked or bent', 'vakraH kuwilaH jihmaH BugnaH nataH', r'\b(crooked|curved|bent|tortuous)\b', ['vakram']),
+ ('terrible', 'terrible', 'terrible', 'BayaMkaraH GoraH BIzaRaH dAruRaH BEravaH BayAnakaH', r'\b(terrible|dreadful|frightful|horrible|formidable)\b', ['BayAnakarasaH']),
+ ('many', 'many or much', 'many or much', 'bahuH bahulaH pracuraH praBUtaH BUriH', r'\b(much|many|abundant|numerous|plentiful|ample)\b', ['bahulam']),
+ ('unsteady', 'unsteady', 'unsteady', 'calaH caYcalaH lolaH taralaH capalaH', r'\b(unsteady|tremulous|fickle|wavering|shaking|trembling)\b', ['calanam']),
+ ('hard', 'hard or harsh', 'hard or harsh', 'kaWinaH kaWoraH krUraH nizWuraH dfQaH', r'\b(hard|harsh|cruel|stiff|rough|firm)\b', ['kaWinam']),
+ ('cold', 'cold', 'cold', 'SItaH SItalaH SiSiraH himaH tuzAraH', r'\b(cold|cool|chilly|frigid|frosty)\b', ['SItaladravyam']),
+ ('new', 'new', 'new', 'navaH nUtanaH navInaH navyaH aBinavaH', r'\b(new|fresh|recent|novel)\b', ['nUtanaH']),
+ ('small', 'small or thin', 'small or thin', 'alpaH sUkzmaH kfSaH tanuH stokaH', r'\b(small|little|tiny|thin|slender)\b', ['sUkzmam']),
+ ('large', 'large or wide', 'large or wide', 'mahAn bfhan viSAlaH vipulaH pfTuH', r'\b(large|great|big|vast|wide|broad|huge|extensive)\b', ['vistftam']),
+ ('glad', 'glad', 'glad', 'hfzwaH muditaH prItaH tfptaH prasannaH', r'\b(glad|joyful|delighted|rejoicing|pleased|happy|cheerful)\b', ['pramuditaH', 'harzitamanaH']),
+ ('ancient', 'old or ancient', 'old or ancient', 'purAtanaH purARaH prAcInaH cirantanaH', r'\b(old|ancient|former|antique|primeval)\b', ['purAtanaH']),
+ ('famous', 'famous', 'famous', 'prasidDaH viSrutaH KyAtaH vijYAtaH', r'\b(famous|celebrated|renowned|well-known|known)\b', ['prasidDaH']),
+ ('foolish', 'foolish', 'foolish', 'mUrKaH mUQaH ajYaH bAliSaH jaqaH', r'\b(foolish|stupid|dull|ignorant|silly)\b', ['mUrKaH']),
+ ('eternal', 'eternal', 'eternal', 'nityaH SASvataH sanAtanaH DruvaH', r'\b(eternal|perpetual|everlasting|constant|permanent|lasting)\b', ['nityam']),
+ ('high', 'high or tall', 'high or tall', 'uccaH unnataH tuNgaH prAMSuH', r'\b(high|lofty|tall|elevated)\b', ['unnataH']),
+ ('quick', 'quick', 'quick', 'SIGraH tvaritaH kzipraH drutaH vegavAn', r'\b(quick|swift|speedy|rapid|hasty)\b', ['SIGram', 'tvaritavanmAtraH']),
+ ('alike', 'alike', 'alike', 'samaH tulyaH sadfSaH samAnaH', r'\b(like|similar|resembling|equal|alike)\b', ['sadfSaH']),
+ ('blooming', 'in full bloom', 'in bloom', 'PullaH praPullaH vikacaH sPuwaH utPullaH', r'\b(blown|blossoming|expanded|in bloom|flowering)\b', ['praPullitavfkzaH']),
+ ('kind', 'kind or merciful', 'kind or merciful', 'dayAluH kfpAluH kAruRikaH', r'\b(compassionate|merciful|kind|tender-hearted)\b', ['dayAluH']),
+ ('poor', 'poor', 'poor', 'daridraH dInaH niHsvaH durgataH', r'\b(poor|needy|indigent|destitute)\b', ['daridraH']),
+ ('greedy', 'greedy', 'greedy', 'lubDaH gfDnuH tfzRak lolupaH', r'\b(greedy|covetous|avaricious)\b', ['lubDaH']),
+ ('timid', 'timid', 'timid', 'BIruH BIrukaH trastaH', r'\b(timid|fearful|cowardly|shy)\b', ['BayaSAlI']),
+ ('talkative', 'talkative', 'talkative', 'vAcAlaH jalpAkaH vAcAwaH', r'\b(talkative|loquacious|garrulous|chattering|babbling)\b', ['bahuBAzI']),
+ ('free', 'free or independent', 'free', 'svatantraH svacCandaH svErI', r'\b(independent|free|self-willed|unrestrained)\b', ['svatantraH']),
+ ('adorned', 'adorned', 'adorned', 'BUzitaH alaNkftaH maRqitaH parizkftaH', r'\b(adorned|decorated|ornamented|embellished)\b', ['BUzitaH']),
+]
+R12_SYN = []
+for _pid, _mean, _gl, _ws, _kw, _hs in _R12:
+    _w = _ws.split()
+    _p = S8(_pid, 'Name a word meaning ' + _mean, _w[0], _gl, heads=_hs, skd=_w, vcp=[x for x in map(_loc12, _w) if x], kw=_kw, fam=_ws, famkw=_kw.replace('\\b', ''), group=None)
+    _p['adjcard'] = True
+    R12_SYN.append(_p)
+    LABELS[_p['id']] = {'whole': 'Whole, all words', 'blooming': 'Blooming words', 'free': 'Free words', 'hard': 'Hard or harsh', 'small': 'Small or thin', 'excellent': 'Best or excellent'}.get(_pid, (_gl.split(' or ')[0] + ' words').capitalize())
+SYN += R12_SYN
+R12_IDS = [p['id'] for p in R12_SYN]
+R5_IDS = list(R5_IDS) + R12_IDS      # round 5's freezes: a new card never changes an older one
+# round 12: verb cards. A root belongs by the first meaning word of its Dhātupāṭha entry, or by the platform's own
+# first gloss (as for the six older verb cards).
+R12_VERB = [
+ V('shining', 'Name a verb of shining', 'a verb of shining', ['दीप्तौ', 'दीप्ति', 'प्रकाशन', 'भासन', 'द्युति', 'शोभा', 'शोभायाम्', 'ज्वलन', 'दीपन', 'कान्ति'], r'\b(shine|shines|glitter|glow|blaze|gleam|sparkle|be bright|flash|be radiant|be resplendent)\b'),
+ V('making', 'Name a verb of making or doing', 'a verb of making or doing', ['करण', 'निर्माण', 'रचन', 'सर्जन', 'विसर्ग', 'सृष्टि'], r'\b(make|makes|do|does|build|create|form|fashion|compose|produce|construct|prepare|write|paint|weave|sew)\b'),
+ V('staying', 'Name a verb of staying or resting', 'a verb of staying or resting', ['निवास', 'स्थाने', 'स्थिति', 'स्वप्ने', 'उपवेशन', 'विश्राम', 'शयन', 'वासे'], r'\b(dwell|dwells|live|lives|stay|remain|stand|sit|lie|sleep|rest|abide|wait|inhabit)\b'),
+ V('growing', 'Name a verb of growing', 'a verb of growing or arising', ['वृद्धि', 'वृद्धौ', 'वर्धन', 'उद्भव', 'प्रादुर्भाव', 'उत्पत्ति'], r'\b(grow|grows|increase|swell|flourish|thrive|be born|arise|spring up|prosper)\b'),
+]
+for _v, _chip in zip(R12_VERB, ('BAti', 'karoti', 'vasati', 'varDate')):
+    _v['chip'] = _chip
+    LABELS[_v['id']] = {'verb:shining': 'Shining verbs', 'verb:making': 'Making verbs', 'verb:staying': 'Staying verbs', 'verb:growing': 'Growing verbs'}[_v['id']]
+VERB += R12_VERB
+R12_IDS += [v['id'] for v in R12_VERB]
+R5_IDS = list(R5_IDS) + [v['id'] for v in R12_VERB]

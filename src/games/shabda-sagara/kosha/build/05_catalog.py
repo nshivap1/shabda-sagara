@@ -202,7 +202,9 @@ def headnoun_index():
             mm = re.fullmatch(r'(?:a |an |the )?([a-z][a-z-]*(?: [a-z][a-z-]*)?)', clause)
             ls = rows[0][2]; nigh = bool(re.search(r'Naigh|Nigh|Uṇ\.|Sāy\.', ls)) and not re.search(r'RV|AV|VS|MBh|\bR\.|Kāv|Ragh|Pur|Hariv|\bMn\.|Śak|Kum|Bhaṭṭ|Kathās|Rājat', ls)
             if mm: HEADN[mm.group(1)].append((k, rows[0][1] or nigh))      # round 4: a sense the Nighaṇṭu alone gives counts as lexicographers' only
+            if mm and not re.match(r'(?:a|an|the) ', clause): BARE1.add((k, mm.group(1)))      # round 12: a first sense with no article ("skilful, clever"), as an adjective's is
     return HEADN
+BARE1 = set()
 def kw_alts(kw):
     inner = re.sub(r'\\b|\^|\(a \)\?|\(the \)\?', '', kw or '')
     return sorted({a for a in re.split(r'[|()]', inner) if re.fullmatch(r'[a-z][a-z ]*[a-z]', a)})
@@ -236,7 +238,8 @@ def collect(bank, p):
     if p['kind'] == 'syn' and p.get('kw'):                                   # round 4: the first-sense route
         for alt in kw_alts(p['kw']):
             for k, L in headnoun_index().get(alt, []):
-                for g in 'mfn':
+                if p.get('adjcard') and ((k, alt) not in BARE1 or not LX.get((k, 'm'), {}).get('adjtoo')): continue      # round 12: an adjective card takes MW adjectives only
+                for g in ('m' if p.get('adjcard') else 'mfn'):
                     if (k, g) not in OK and (k, g) in LX and 'mw' in LX[(k, g)]['att'] and not L:
                         e_ = LX[(k, g)]; rn = rule_nom(e_['stem'], g)          # MW headword + the certain rule nominative (क्ष्माधरः, महीशः, उडुराजः)
                         if rn and not UNTYPABLE.search(disp(rn) or '') and slp2deva(rn): OK[(k, g)] = dict(e_, nom=undouble(rn), ok=True, ns=['mw', 'rule']); FIRST_ADDED.append(disp(rn))

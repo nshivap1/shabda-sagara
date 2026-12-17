@@ -471,6 +471,7 @@
   {
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "hal",
     "skd",
@@ -1574,6 +1575,7 @@
   {
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "skd",
     "dcs"
@@ -1730,6 +1732,92 @@
    "nominative": "बादरायणः",
    "nominative_by": "ap90+dcs+rule",
    "stem": "बादरायण"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "dcs"
+   ],
+   "list": "familiar:syn:excellent",
+   "mw_gloss_keyword": "best",
+   "nominative": "वरः",
+   "nominative_by": "dcs+rule+shabda+skd",
+   "stem": "वर"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "skd"
+   ],
+   "list": "familiar:syn:unsteady",
+   "mw_gloss_keyword": "shaking",
+   "nominative": "चपलः",
+   "nominative_by": "rule+shabda+skd",
+   "stem": "चपल"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "skd",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:glad",
+   "mw_gloss_keyword": "pleased",
+   "nominative": "प्रसन्नः",
+   "nominative_by": "dcs+rule+skd",
+   "stem": "प्रसन्न"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:foolish",
+   "mw_gloss_keyword": "stupid",
+   "nominative": "जडः",
+   "nominative_by": "dcs+rule+skd",
+   "stem": "जड"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "mw",
+    "dcs"
+   ],
+   "list": "familiar:syn:quick",
+   "mw_gloss_keyword": "rapid",
+   "nominative": "वेगवान्",
+   "nominative_by": "dcs+rule",
+   "stem": "वेगवत्"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "dcs"
+   ],
+   "list": "familiar:syn:greedy",
+   "mw_gloss_keyword": "covetous",
+   "nominative": "लोलुपः",
+   "nominative_by": "dcs+rule+skd",
+   "stem": "लोलुप"
   },
   {
    "dcs_lemma_in_epic": {
@@ -4247,6 +4335,7 @@
    "dcs_name_lemma": {},
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "skd",
     "dcs"
@@ -4450,6 +4539,7 @@
    "dcs_name_lemma": {},
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "skd",
     "dcs"
@@ -7427,6 +7517,7 @@
    "dcs_name_lemma": {},
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "hal",
     "skd",
@@ -16305,6 +16396,7 @@
    },
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "skd",
     "dcs"
@@ -17316,6 +17408,7 @@
    "dcs_name_lemma": {},
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "skd",
     "dcs"
@@ -20502,8 +20595,8 @@
   {
    "dcs_lemma_in_epic": {
     "H": 17,
-    "M": 47,
-    "R": 9
+    "M": 48,
+    "R": 10
    },
    "dcs_name_lemma": {
     "H": 17,
@@ -27957,6 +28050,7 @@
    },
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "skd",
     "vcp",
@@ -29731,8 +29825,8 @@
   {
    "dcs_lemma_in_epic": {
     "H": 17,
-    "M": 47,
-    "R": 9
+    "M": 48,
+    "R": 10
    },
    "dcs_name_lemma": {
     "H": 17,
@@ -32429,6 +32523,7 @@
    },
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "hal",
     "skd",
@@ -32569,6 +32664,7 @@
    "dcs_name_lemma": {},
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "hal",
     "skd",
@@ -32679,6 +32775,7 @@
    "dcs_name_lemma": {},
    "gender": "m",
    "headword_in": [
+    "amara",
     "mw",
     "hal",
     "skd",
@@ -33576,6 +33673,7 @@
   {
    "gender": "m",
    "headword_in": [
+    "amara",
     "hal",
     "ap90",
     "vcp"
@@ -33875,21 +33973,6 @@
   {
    "gender": "m",
    "headword_in": [
-    "mw",
-    "hal",
-    "ap90",
-    "vcp",
-    "dcs"
-   ],
-   "list": "familiar:kind:vessel",
-   "mw_gloss_keyword": "pot",
-   "nominative": "कलशः",
-   "nominative_by": "ap90+dcs+rule",
-   "stem": "कलश"
-  },
-  {
-   "gender": "m",
-   "headword_in": [
     "amara",
     "mw",
     "hal",
@@ -33918,6 +34001,18 @@
    "nominative": "कटाहः",
    "nominative_by": "ap90+dcs+rule+skd",
    "stem": "कटाह"
+  },
+  {
+   "gender": "m",
+   "headword_in": [
+    "amara",
+    "ap90"
+   ],
+   "list": "familiar:kind:house-part",
+   "mw_gloss_keyword": "door",
+   "nominative": "कपाटः",
+   "nominative_by": "ap90+rule",
+   "stem": "कपाट"
   },
   {
    "gender": "m",

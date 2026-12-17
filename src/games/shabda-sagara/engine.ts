@@ -4,5 +4,5 @@
  * chunk does not carry the platform's grammar packs (dhatu, vocab, sentences, sandhi, shabda, subhashita, samasa).
  */
 export * from './logic';
-export { filedUnder, filterMiss, infoSteps, isKoshaId, lexiconSteps, locusOf, swipeWords } from './content';
+export { filedUnder, filterMiss, infoSteps, isKoshaId, lexiconSteps, locusOf, romanWords, swipeWords } from './content';
 export { warmSteps } from './match';

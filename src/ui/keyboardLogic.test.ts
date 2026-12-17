@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { validateDeva } from '../sanskrit';
 import { createRng } from '../sdk/rng';
-import { ANUSVARA, AVAGRAHA, BACKSPACE, CANDRABINDU, CONSONANT_ROWS, ENTER, MARK_KEYS, RARE_VOWEL_KEYS, VIRAMA, VISARGA, VOWEL_KEYS, applyKey, keysFor } from './keyboardLogic';
+import { ANUSVARA, AVAGRAHA, BACKSPACE, CANDRABINDU, CONSONANT_ROWS, ENTER, MARK_KEYS, RARE_VOWEL_KEYS, VIRAMA, VISARGA, VOWEL_KEYS, applyKey, cleanRoman, keysFor } from './keyboardLogic';
 
 const CONSONANTS = CONSONANT_ROWS.flat();
 /** Vowel keys that have a dependent sign (everything except अ). */
@@ -341,4 +341,13 @@ test('boundary: the keyboard lets a learner type the common misspelling श्�
   assert.equal(validateDeva(misspelt).ok, false, 'validateDeva flags the spelling');
   assert.deepEqual(structuralErrors(misspelt), [], '…but the string is structurally sound');
   assert.equal(validateDeva(type(keysFor('शृणोति'))).ok, true);
+});
+
+test('cleanRoman keeps one word of Latin letters', () => {
+  assert.equal(cleanRoman('Krishna'), 'Krishna');
+  assert.equal(cleanRoman(' rama krishna 108! '), 'ramakrishna');
+  assert.equal(cleanRoman("so'ham"), "so'ham");
+  assert.equal(cleanRoman('kṛṣṇaḥ'), 'kṛṣṇaḥ');
+  assert.equal(cleanRoman('राम'), '');
+  assert.equal(cleanRoman('a'.repeat(60)).length, 40);
 });

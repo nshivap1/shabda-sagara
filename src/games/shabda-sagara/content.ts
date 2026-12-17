@@ -1174,6 +1174,8 @@ let LEXICON: Map<string, string> | null = null;
 let LEXICON_STEPS: Generator<void, Map<string, string>, void> | null = null;
 /** Familiarity of every platform spelling in the lexicon (lower = better known, roughly 0–250): filled with it. */
 const PLATFORM_RANK = new Map<string, number>();
+/** Platform spellings known only as a stem or a root (कृष्ण, गम्): words, but never a form a prompt asks for. */
+const PLATFORM_STEMS = new Set<string>();
 /** Kośa rows read between two pauses of the word-list build. */
 const STEP_WORDS = 1500;
 
@@ -1181,12 +1183,13 @@ const STEP_WORDS = 1500;
 const LEXICON_SLICE = 250;
 
 function* buildLexicon(): Generator<void, Map<string, string>, void> {
-  const readings = new Map<string, { gloss: string; rank: number }[]>();
-  const add = (sa: string, gloss: string, rank: number): void => {
+  const readings = new Map<string, { gloss: string; rank: number; stem: boolean }[]>();
+  const add = (sa: string, gloss: string, rank: number, stem = false): void => {
     const k = spellingKey(sa);
     const list = readings.get(k);
-    if (list === undefined) readings.set(k, [{ gloss, rank }]);
-    else if (!list.some((r) => r.gloss === gloss)) list.push({ gloss, rank });
+    if (list === undefined) readings.set(k, [{ gloss, rank, stem }]);
+    else if (!list.some((r) => r.gloss === gloss)) list.push({ gloss, rank, stem });
+    else if (!stem) for (const r of list) if (r.gloss === gloss) r.stem = false;
   };
   // words under their own spelling first; a stem only for nominals (a pronoun's "stem" is another word: किम्, इदम्)
   // in slices of LEXICON_SLICE entries: one pass over the whole vocabulary is a long task on a slow phone
@@ -1198,7 +1201,7 @@ function* buildLexicon(): Generator<void, Map<string, string>, void> {
   yield;
   for (let i = 0; i < VOCAB.length; i++) {
     const v = VOCAB[i] as VocabEntry;
-    if (!/\s/.test(v.sa) && v.stem !== undefined && v.pos !== 'pronoun') add(v.stem, v.en, wordRarity(v) / 8 + 1);
+    if (!/\s/.test(v.sa) && v.stem !== undefined && v.pos !== 'pronoun') add(v.stem, v.en, wordRarity(v) / 8 + 1, v.stem !== v.sa);
     if (i % LEXICON_SLICE === LEXICON_SLICE - 1) yield;
   }
   yield;
@@ -1225,12 +1228,12 @@ function* buildLexicon(): Generator<void, Map<string, string>, void> {
   }
   yield;
   // everything else the packs print or contain: a typed word that is any of these is a word, not a slip
-  for (const p of SHABDA) add(p.stem, `the stem of ${p.citation} “${p.en}”`, 60);
-  for (const d of DHATUS) add(d.dhatu, `the root “${d.en}”`, 60);
+  for (const p of SHABDA) add(p.stem, `the stem of ${p.citation} “${p.en}”`, 60, true);
+  for (const d of DHATUS) add(d.dhatu, `the root “${d.en}”`, 60, true);
   for (const c of VOCAB_CATEGORIES) for (const w of c.sa.split(/\s+/)) add(w, `in the topic name “${c.en}”`, 90);
   for (const x of SAMASAS) {
     // known words, but the pack glosses the compound, not its parts: no meaning is claimed for them
-    for (const m of x.members) add(m, '', 150);
+    for (const m of x.members) add(m, '', 150, true);
     for (const w of x.vigraha.split(/\s+/)) add(w, '', 150);
   }
   yield;
@@ -1255,6 +1258,7 @@ function* buildLexicon(): Generator<void, Map<string, string>, void> {
     const first = glossed[0];
     lex.set(k, first === undefined ? '' : glossed.length > 1 ? `${first.gloss} (and ${glossed.length - 1} other reading${glossed.length === 2 ? '' : 's'})` : first.gloss);
     PLATFORM_RANK.set(k, Math.min(...list.map((r) => r.rank)));
+    if (list.every((r) => r.stem)) PLATFORM_STEMS.add(k);
     done += 1;
     if (done % 1500 === 0) yield;
   }
@@ -1321,9 +1325,10 @@ const SWIPE_STEP = 48;
  * Every word the game knows, for the glide keyboard: all kośa words (weight = a quarter of the word's lowest
  * rarity in any prompt) and all platform spellings (weight = their rank in the lexicon). Always the whole
  * dictionary, never one prompt's answers. Read lazily: the word list is built along the way, one small step per
- * `SWIPE_STEP` words, so no single pull is long.
+ * `SWIPE_STEP` words, so no single pull is long. `platformExtra` is added to every platform spelling's weight;
+ * `stems: false` leaves out the platform spellings known only as a stem or a root.
  */
-export function* swipeWords(): Generator<SwipeWord, void, void> {
+export function* swipeWords(platformExtra = 0, stems = true): Generator<SwipeWord, void, void> {
   const building = lexiconSteps();
   if (koshaReady()) {
     const { pack, catalog } = kosha();
@@ -1341,7 +1346,19 @@ export function* swipeWords(): Generator<SwipeWord, void, void> {
     }
   }
   lexicon();
-  for (const [text, rank] of PLATFORM_RANK) yield { text, weight: Math.max(0, Math.min(250, rank)) };
+  for (const [text, rank] of PLATFORM_RANK) if (stems || !PLATFORM_STEMS.has(text)) yield { text, weight: Math.max(0, Math.min(250, rank)) + platformExtra };
+}
+
+/** How much less likely a platform spelling (a stem, a root, an inflected form) is than a kośa word of the same familiarity, for Roman typing. */
+export const ROMAN_PLATFORM_PENALTY = 100;
+
+/**
+ * Every word the game knows, for typing in English letters (`@sanskrit`'s Roman index): the swipe dictionary, with
+ * the platform's spellings made less likely than the kośa's words and its bare stems and roots left out. Answers are
+ * forms (nominatives, verb forms), so "krishna" should offer कृष्णः, never the stem कृष्ण that the platform also knows.
+ */
+export function romanWords(): Generator<SwipeWord, void, void> {
+  return swipeWords(ROMAN_PLATFORM_PENALTY, false);
 }
 
 // ── "Filed under …": where a refused word does belong ───────────────────────────────────────

@@ -148,9 +148,13 @@ BLOCK_HEADS = {'purIzam', 'svEriRI', 'rajasvalA', 'caRqAlaH', 'mUtram', 'veSyA',
 senses = []; cand = set(); headMembers = dd(set); amRows = dd(list)
 def add(stem, g, cls, src, ref, **kw):
     cand.add((stem, g)); senses.append(dict(k=lk2(stem), g=g, cls=cls, src=src, ref=ref, **kw))
+akadj = set()          # round 12: Amarakośa adjective rows (vi.), cited in the masculine like every adjective answer (शुक्लः, धवलः)
 for r in U:
-    gs = [x for x in r['g'] if x in 'mfn'] if r['g'] in ('m', 'f', 'n', 'mn', 'mf', 'fn') else []
+    if r['g'] == 'adj' and r['stem'] == 'avyaya': stat['ak_skipped_avyaya_label'] += 1; continue      # round 12 (Sanskrit review): "…तदव्ययम्" says a word is indeclinable; not a word of the group
+    adjrow = r['g'] == 'adj' and r['varga'] != 'nAnArTavargaH'
+    gs = ['m'] if adjrow else ([x for x in r['g'] if x in 'mfn'] if r['g'] in ('m', 'f', 'n', 'mn', 'mf', 'fn') else [])
     if not gs: stat['ak_skipped_' + r['g']] += 1; continue
+    if adjrow: akadj.add(r['stem']); stat['ak_adjective_rows'] += 1
     if 'bahu' in r['graw'] or 'xvi' in r['graw']: stat['ak_skipped_plural_or_dual_only'] += 1; continue
     if r['stem'].endswith('nAmaka'): stat['ak_skipped_meta_entry'] += 1; continue
     K = closure(r['kindof'], hk_); P = closure(r['partof'], hp_); nan = r['varga'] == 'nAnArTavargaH'
@@ -159,8 +163,8 @@ for r in U:
         cand.add((r['stem'], g)); amRows[(lk2(r['stem']), g)].append({'head': r['head'], 'nan': nan, 'ref': ref})
         if blocked: stat['ak_sense_blocked'] += 1; continue          # the sense, not the word
         for cid, test in RULES:
-            if test(r, K, P): add(r['stem'], g, cid, 'ak', ref, head=r['head'], nan=nan)
-        add(r['stem'], g, 'syn:' + r['head'], 'ak', ref, head=r['head'], nan=nan); headMembers[r['head']].add((lk2(r['stem']), g))
+            if not adjrow and test(r, K, P): add(r['stem'], g, cid, 'ak', ref, head=r['head'], nan=nan)      # an adjective names no kind of thing
+        add(r['stem'], g, 'syn:' + r['head'], 'ak', ref, head=r['head'], nan=nan, **({'adj': True} if adjrow else {})); headMembers[r['head']].add((lk2(r['stem']), g))
 # ---------------- MW gloss patterns (class), epithets, proper names
 A = r'(?:a|an|the|N\. of a|N\. of an|a kind of|a species of|a sort of|a partic\.|a particular|another)'
 A2 = r'(?:a|an|the|a kind of|a species of|a sort of|a partic\.|a particular|another)'
@@ -327,9 +331,9 @@ for stem, g in sorted(cand):
     if k in lex and lex[k]['ok']: continue
     e = evaluate(stem, g)
     if k not in lex or e['ok']: lex[k] = e
-for stem in sorted(adjc):
+for stem in sorted(adjc | akadj):
     k = (lk2(stem), 'm')
-    if k in lex and lex[k]['ok']: continue
+    if k in lex and lex[k]['ok'] and stem not in adjc: continue      # round 12: a -mat/-vat adjective stays one (mfn) when an Amarakośa row also verifies its masculine
     e = evaluate(stem, 'm', adj=True)
     if e['ok']: lex[k] = e
 # ---------------- Sabdakalpadruma / Vacaspatyam definitions -> senses on verified words (looked up, never copied)

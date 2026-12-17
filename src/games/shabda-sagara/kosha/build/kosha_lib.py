@@ -81,6 +81,7 @@ def rule_nom(stem, g):
         return stem[:-1] if g == 'n' else stem[:-2] + 'A'
     if len(stem) >= 4 and re.search(r'[mv]at$', stem) and g == 'm': return stem[:-2] + 'An'       # हनुमत् -> हनुमान्, इरावत् -> इरावान्
     if g == 'm' and re.search(r'(?:vidvas|mIQvas|dASvas|[iI]vas)$', stem): return stem[:-2] + 'An'       # round 9: perfect participles in -vas: विद्वस् -> विद्वान् (7.1.70), not *विद्वाः
+    if g == 'm' and len(stem) >= 4 and re.search(r'(?:Iyas|eyas|yAyas|Uyas)$', stem): return stem[:-2] + 'An'      # round 12 (Sanskrit review): comparatives in -(ī)yas: श्रेयस् -> श्रेयान्, अल्पीयस् -> अल्पीयान् (7.1.70), not *श्रेयाः
     if len(stem) >= 4 and stem.endswith('as') and stem not in ('uSanas', 'anehas', 'purudaMsas'):   # विश्रवस् -> विश्रवाः, उषस् f. -> उषाः; n. मनस् -> मनः
         return stem[:-1] + 'H' if g == 'n' else stem[:-2] + 'AH'
     if len(stem) >= 4 and stem[-2:] in ('is', 'us'): return stem[:-1] + 'H'                         # हविस् -> हविः, धनुस् -> धनुः

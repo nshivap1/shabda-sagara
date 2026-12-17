@@ -19,6 +19,8 @@ inputs to this document are `/home/claude/notes/v2-spec.md` (the shared spec), `
 in `/home/claude/notes/code-round3.md`. The word pack is described in `kosha/README.md`. Version 2.3 (v3 spec,
 16 Dec, part B: `/home/claude/notes/v3-cards-spec.md`) adds **filter cards** and a **daily plan** that keeps every card
 as far from its last showing as the pool allows; the figures are in `/home/claude/notes/filters-report.md`.
+Version 2.4 (17 Dec) adds typing in English letters with the device's own keyboard ("Typing in English"), the
+Amarakośa's adjectives, and ten new cards ("Adjectives and more verbs").
 
 ## Learning objective
 
@@ -121,6 +123,55 @@ Unchanged from version 1 except rule 2d.
 Harvard-Kyoto letters on a physical keyboard (`gacchati`, `rAmaH`), with `aa ii uu ee oo`, `sh`/`Sh`, `w`, `x`
 and `:`. Each key is transliterated on the whole word, so the entry always holds well-formed Devanagari.
 
+### Typing in English (the device's keyboard; owner request, 17 Dec)
+
+"English keys", a switch on the title screen kept in the store as `roman`, is off by default. When it is on, the
+akṣara keyboard gives way to a text field that uses the phone's own keyboard. The field turns off autocorrect,
+autocapitalisation and spell-check, and a row of up to five Devanagari candidate chips sits above it. The
+"Swipe" switch stays in its place but idles, so nothing moves under the finger.
+
+**Layout.** The entry, the chips and the field sit right under the prompt card, with the sea below them. A phone
+keyboard laid over the bottom of the page therefore never hides the prompt. In landscape the field takes the
+right-hand column.
+
+**Typing.** The player types a word the way they would text it (`krishna`, `sita`, `gyaan`, `arjun`).
+- The best candidate goes into the entry as it is typed, and a chip changes the choice.
+- Enter (the keyboard's Go key) sends the word. During a reveal it goes on, and during a preview it starts the
+  prompt.
+- The field stays mounted and focused from prompt to prompt, so the phone keyboard stays up for the whole dive.
+- Letters typed during a preview start the clock and are kept.
+- On a desktop, a letter or ⌫ typed with the focus elsewhere goes to the field.
+- Tapping the entry puts the focus back in the field.
+
+**When the field empties or changes.**
+- After an accepted word, ✕, a pass or a new prompt, the field is emptied.
+- A hint's letters go into the field as their typed spelling (गण → `gana`), so the next letter carries on from
+  them.
+- The game never writes over letters the player has just typed. It checks the entry it holds, not the last
+  rendered one, before rewriting the field.
+- Chips are out of the Tab order: Alt+←/→ in the field changes the choice, so Enter never lands on a chip.
+
+**The engine.** The candidates come from the shared engine in `@sanskrit` (`roman.ts`, see
+`src/sanskrit/ROMAN.md`). It is modelled on Google Input Tools' Sanskrit, measured on 904 inputs, and works in two
+layers: rules (`ri` gives ṛ, a final `h` gives a visarga, `n` before a stop takes that stop's nasal), and this
+game's dictionary.
+- The dictionary is every kośa word plus the platform's word forms, with bare stems and roots left out because no
+  prompt asks for them (`romanWords()` in `content.ts`).
+- It is built 32 words at a time between frames the first time the switch is on.
+- Only dictionary words are answers here, so the game raises the cost of a reading from the rules alone
+  (`ROMAN_RULE_COST` = 3). A loosely typed word (`dhumakethuh`) still beats a made-up spelling.
+- The candidates are adapted through the akṣara keyboard's rules, so the entry never holds a sign it could not
+  type (avagraha, ॐ).
+
+**Measured.**
+- On the 904 fixture inputs, the meant answer is the first candidate for 894 and in the first three for all of
+  them.
+- Typed without the visarga (`rama` for रामः), it comes first for 397 of 423.
+- On 185 casual spellings from the Sanskrit review, it comes first for 166.
+
+The phone keyboard's own swipe typing gives English words, so nothing is built for it. The Devanagari swipe
+keyboard is one switch away.
+
 ### Glide (swipe) typing
 
 - **Input (v4, 16 Dec: swipes add).** A finger or mouse drawn over keys types them. A swipe *adds* to the entry;
@@ -174,7 +225,7 @@ and `:`. Each key is transliterated on the whole word, so the entry always holds
   0.75; a key farther than 2.0 from the whole path is on no candidate's path; a best whole word farther than
   0.70 from the path (a best beginning farther than 0.60) is offered but not inserted, farther than 1.15
   nothing is offered; a runner-up within 1.0 of the best cost marks the strip as ambiguous.
-- **Off switch.** "Swipe typing" (a switch) on the title screen, kept in the game's store (`glide`). Off: the plain keyboard, no strip.
+- **Off switch.** "Swipe" (a switch named "Swipe typing") on the title screen, kept in the game's store (`glide`). Off: the plain keyboard, no strip.
 - **Known weakness.** Words one neighbouring key apart: -थः/-तः, -थाम्/-ताम्, इ/ई, ए/ऐ, final -म् against -ः.
   The right word is nearly always in the strip, but the first guess between such twins is decided by
   familiarity. A piece whose path is also the path of a whole word (शिखि against शिखा) becomes the word
@@ -214,6 +265,32 @@ passage read for its referent. Shared names follow the earlier rule: "son of Pā
 Pāṇḍava's card; Bhīma's "son of the wind" names stand on the Pāṇḍava card. A Sanskrit reviewer checked every entry
 (`notes/review-sa-epic-names.md`). The same source brought the Vyāsa card over its floor; Karṇa's stays out, since
 without सूतपुत्रः (a caste taunt, dropped under the no-caste rule) it has three familiar answers, not four.
+
+### Adjectives and more verbs (round 12, owner request 17 Dec: "a really deep bench of words")
+
+The Amarakośa's adjective rows (gender *vi.*, 1,565 rows, mostly the viśeṣyanighna-varga) used to be skipped, so
+that chapter was only 20% covered. They now enter the lexicon in the masculine, the citation form every adjective
+answer already used (शुक्लः on "Name a word for white").
+
+That makes eight new adjective synonym cards possible: "Name a word meaning skilled / best or excellent /
+beautiful / unsteady / hard or harsh / small or thin / glad / quick". Each is built from its Amarakośa group or groups, from
+MW's first-sense route, and from Śabdakalpadruma and Vācaspatyam definitions. The MW route takes only MW adjectives
+whose first sense has no article, so "a fine" never answers "small".
+
+Two new verb cards join them: shining, and staying or resting. Their platform verbs are placed
+in `curated/verb-classes.json`.
+
+Every card keeps the usual rules: a floor of 15 answers, at least 10 primary answers, and at least 4 familiar ones.
+Twenty-four more candidates (near, all or whole, crooked, terrible, many, cold, new, large, old, famous, foolish,
+eternal, high, alike, in bloom, kind, poor, greedy, timid, talkative, free, adorned, and the verb cards growing and making)
+fall short today and are kept in `prompts.py` for when the sources grow.
+
+Side effects on older cards:
+- A few by-reading names (कुशलः or सूक्ष्मः for Śiva, पटुः as a plant) left the name cards, because the word now has
+  its own Amarakośa adjective row.
+- A few adjectives joined spelling cards.
+
+`overrides.json` holds the round-12 drops, each with its reason. A Sanskrit reviewer read every new card (`kosha/build/docs/review-sa-round12.md`); its drops and three additions (रम्यः, सुरूपः, क्षुद्रः) are applied, and the making-or-doing verb card is held back (most prefixed forms of कृ change its meaning).
 
 ### Filter cards
 
@@ -552,7 +629,8 @@ help sheet does not open by itself (both from the manifest's `titleScreen`). Pla
   and Start does the same after Next (a double tap on Next lands on Start). Both show `aria-disabled` meanwhile.
 - Swipe tip: "Swipe across letters to type a word" with ✕, in the status slot of the first prompt answered with
   swipe typing on; gone for good once a word is entered, it is dismissed or the prompt ends (store `swipeTip`).
-- The title-screen switch reads "Swipe typing" (a switch, `role="switch"`), the level "Level 2"; under Dive only
+- The title-screen switches read "English keys" and "Swipe" (switches, `role="switch"`, named "English keys: type in
+  English letters" and "Swipe typing"; "Swipe" idles, dimmed, while English keys are on), the level "Level 2"; under Dive only
   the daily's number and the best depth (the mode is named once, in the mode switch).
 - Seven packs are one row that scrolls sideways, with the picked pack brought into view.
 - Help sheet (the shell's, opened by **?**): description and three steps, 27 words, no level or mode pills.

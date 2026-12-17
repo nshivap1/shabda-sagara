@@ -1,5 +1,5 @@
 {
- "note": "Rule R8 verb classes: every present 3rd-singular form of the platform dhātu pack (Parasmaipada and, where the pack has it, Ātmanepada), every prefixed verb and every vocab verb, with the verb prompt ids its primary meaning fits (verb:motion, verb:speaking [speaking or sound], verb:eating [eating or drinking], verb:knowing [perceiving or knowing], verb:giving [giving or taking], verb:feeling). Empty list = the verb fits no action class (भवति, करोति). Ātmanepada forms of a root take the class of the root. Then the non-platform forms the reviewers named as refused, each only with a source: \"DP:<index><P|A>\" = the form in the Dhātupāṭha forms table (ashtadhyayi-data, vidyut kartari lat 3sg) for that root and pada; \"DCS:<lemma>(lat3 xN)\" = attested N times as a present 3sg in the DCS corpus (prefixed lemmas included). Forms with no such source are under \"not_attested\" (they stay refused). Causatives keep their own meaning (घोषयति \"proclaims\" = speaking) but a causative of a feeling verb is not a feeling (तर्पयति is excluded, must-reject).",
+ "note": "Rule R8 verb classes: every present 3rd-singular form of the platform dhātu pack (Parasmaipada and, where the pack has it, Ātmanepada), every prefixed verb and every vocab verb, with the verb prompt ids its primary meaning fits (verb:motion, verb:speaking [speaking or sound], verb:eating [eating or drinking], verb:knowing [perceiving or knowing], verb:giving [giving or taking], verb:feeling). Empty list = the verb fits no action class (भवति, करोति). Ātmanepada forms of a root take the class of the root. Then the non-platform forms the reviewers named as refused, each only with a source: \"DP:<index><P|A>\" = the form in the Dhātupāṭha forms table (ashtadhyayi-data, vidyut kartari lat 3sg) for that root and pada; \"DCS:<lemma>(lat3 xN)\" = attested N times as a present 3sg in the DCS corpus (prefixed lemmas included). Forms with no such source are under \"not_attested\" (they stay refused). Causatives keep their own meaning (घोषयति \"proclaims\" = speaking) but a causative of a feeling verb is not a feeling (तर्पयति is excluded, must-reject). Round 12 (17 Dec): the four new verb cards (shining, making or doing, staying or resting, growing) take the platform forms whose first platform gloss names that action.",
  "forms": {
   "अङ्गीकरोति": {
    "prompts": [],
@@ -408,7 +408,9 @@
    "en": "to enter into, to take possession of"
   },
   "आस्ते": {
-   "prompts": [],
+   "prompts": [
+    "verb:staying"
+   ],
    "evidence": "platform:dhatu:aas-2a",
    "en": "to sit",
    "pada": "A"
@@ -491,7 +493,9 @@
    "en": "to fly up, to jump up"
   },
   "उत्पद्यते": {
-   "prompts": [],
+   "prompts": [
+    "verb:growing"
+   ],
    "evidence": "platform:prefixed:ut-pad",
    "en": "to arise, to be produced"
   },
@@ -524,7 +528,9 @@
    "en": "to lift out, to rescue"
   },
   "उद्भवति": {
-   "prompts": [],
+   "prompts": [
+    "verb:growing"
+   ],
    "evidence": "platform:prefixed:ud-bhu",
    "en": "to arise, to spring up"
   },
@@ -586,7 +592,9 @@
    "en": "to fast"
   },
   "उपविशति": {
-   "prompts": [],
+   "prompts": [
+    "verb:staying"
+   ],
    "evidence": "platform:prefixed:upa-vis",
    "en": "to sit down"
   },
@@ -617,7 +625,9 @@
    "pada": "P"
   },
   "एधते": {
-   "prompts": [],
+   "prompts": [
+    "verb:growing"
+   ],
    "evidence": "platform:dhatu:edh-1a",
    "en": "to grow, to prosper",
    "pada": "A"
@@ -648,7 +658,9 @@
    "note": "कपि चलने: trembling is motion, not feeling"
   },
   "करोति": {
-   "prompts": [],
+   "prompts": [
+    "verb:making"
+   ],
    "evidence": "platform:dhatu:kr-8u",
    "en": "to do, to make",
    "pada": "P"
@@ -674,7 +686,9 @@
    "evidence": "DP:01.0511A + DCS:kāmay(lat3 x137)"
   },
   "काशते": {
-   "prompts": [],
+   "prompts": [
+    "verb:shining"
+   ],
    "evidence": "platform:dhatu:kas-1a",
    "en": "to shine (with प्र: प्रकाशते)",
    "pada": "A"
@@ -694,7 +708,9 @@
    "pada": "P"
   },
   "कुरुते": {
-   "prompts": [],
+   "prompts": [
+    "verb:making"
+   ],
    "evidence": "platform:dhatu:kr-8u",
    "en": "to do, to make",
    "pada": "A"
@@ -1026,7 +1042,9 @@
    "evidence": "DP:01.0039P + DCS:cit(lat3 x13)"
   },
   "चेष्टते": {
-   "prompts": [],
+   "prompts": [
+    "verb:making"
+   ],
    "evidence": "platform:dhatu:cest-1a",
    "en": "to act, to make an effort",
    "pada": "A"
@@ -1114,7 +1132,9 @@
    "note": "Ā of ज्ञा (DP 09.0043A)"
   },
   "जायते": {
-   "prompts": [],
+   "prompts": [
+    "verb:growing"
+   ],
    "evidence": "platform:dhatu:jan-4a",
    "en": "to be born, to arise",
    "pada": "A"
@@ -1149,7 +1169,9 @@
    "evidence": "DP:01.0544P"
   },
   "ज्वलति": {
-   "prompts": [],
+   "prompts": [
+    "verb:shining"
+   ],
    "evidence": "platform:dhatu:jval-1p",
    "en": "to burn, to blaze",
    "pada": "P"
@@ -1205,7 +1227,9 @@
    "en": "to scorn, to disregard"
   },
   "तिष्ठति": {
-   "prompts": [],
+   "prompts": [
+    "verb:staying"
+   ],
    "evidence": "platform:dhatu:stha-1p",
    "en": "to stand, to stay",
    "pada": "P"
@@ -1345,7 +1369,9 @@
    "pada": "A"
   },
   "दीप्यते": {
-   "prompts": [],
+   "prompts": [
+    "verb:shining"
+   ],
    "evidence": "platform:dhatu:dip-4a",
    "en": "to shine, to blaze",
    "pada": "A"
@@ -1567,7 +1593,9 @@
    "en": "to turn back, to cease"
   },
   "निवसति": {
-   "prompts": [],
+   "prompts": [
+    "verb:staying"
+   ],
    "evidence": "platform:prefixed:ni-vas",
    "en": "to dwell, to live (in)"
   },
@@ -1579,7 +1607,9 @@
    "en": "to ascertain, to decide"
   },
   "निषीदति": {
-   "prompts": [],
+   "prompts": [
+    "verb:staying"
+   ],
    "evidence": "platform:prefixed:ni-sad",
    "en": "to sit down"
   },
@@ -1758,7 +1788,9 @@
    "en": "to honour, to place in front"
   },
   "पुष्यति": {
-   "prompts": [],
+   "prompts": [
+    "verb:growing"
+   ],
    "evidence": "platform:dhatu:pus-4p",
    "en": "to nourish, to thrive",
    "pada": "P"
@@ -1784,7 +1816,9 @@
    "pada": "P"
   },
   "प्रकाशते": {
-   "prompts": [],
+   "prompts": [
+    "verb:shining"
+   ],
    "evidence": "platform:prefixed:pra-kas",
    "en": "to shine, to become visible"
   },
@@ -1893,7 +1927,9 @@
    "en": "to wake up"
   },
   "प्रभवति": {
-   "prompts": [],
+   "prompts": [
+    "verb:growing"
+   ],
    "evidence": "platform:prefixed:pra-bhu",
    "en": "to arise; to be able, to prevail"
   },
@@ -2321,13 +2357,17 @@
    "pada": "P"
   },
   "रचयति": {
-   "prompts": [],
+   "prompts": [
+    "verb:making"
+   ],
    "evidence": "platform:dhatu:rac-10u",
    "en": "to compose, to arrange",
    "pada": "P"
   },
   "रचयते": {
-   "prompts": [],
+   "prompts": [
+    "verb:making"
+   ],
    "evidence": "platform:dhatu:rac-10u",
    "en": "to compose, to arrange",
    "pada": "A"
@@ -2384,7 +2424,8 @@
   },
   "रोहति": {
    "prompts": [
-    "verb:motion"
+    "verb:motion",
+    "verb:growing"
    ],
    "evidence": "platform:dhatu:ruh-1p",
    "en": "to grow, to climb",
@@ -2535,13 +2576,17 @@
    "pada": "A"
   },
   "वर्धते": {
-   "prompts": [],
+   "prompts": [
+    "verb:growing"
+   ],
    "evidence": "platform:dhatu:vrdh-1a",
    "en": "to grow, to increase",
    "pada": "A"
   },
   "वसति": {
-   "prompts": [],
+   "prompts": [
+    "verb:staying"
+   ],
    "evidence": "platform:dhatu:vas-1p",
    "en": "to dwell, to live",
    "pada": "P"
@@ -2629,7 +2674,9 @@
    "en": "to distribute, to bestow"
   },
   "विदधाति": {
-   "prompts": [],
+   "prompts": [
+    "verb:making"
+   ],
    "evidence": "platform:prefixed:vi-dha",
    "en": "to arrange, to do, to prescribe"
   },
@@ -2661,7 +2708,9 @@
    "pada": "A"
   },
   "विरचयति": {
-   "prompts": [],
+   "prompts": [
+    "verb:making"
+   ],
    "evidence": "platform:prefixed:vi-rac",
    "en": "to compose"
   },
@@ -2694,7 +2743,9 @@
    "pada": "P"
   },
   "विश्राम्यति": {
-   "prompts": [],
+   "prompts": [
+    "verb:staying"
+   ],
    "evidence": "platform:prefixed:vi-sram",
    "en": "to rest"
   },
@@ -2836,7 +2887,9 @@
    "pada": "P"
   },
   "शेते": {
-   "prompts": [],
+   "prompts": [
+    "verb:staying"
+   ],
    "evidence": "platform:dhatu:si-2a",
    "en": "to lie down, to sleep",
    "pada": "A"
@@ -2850,7 +2903,9 @@
    "pada": "P"
   },
   "शोभते": {
-   "prompts": [],
+   "prompts": [
+    "verb:shining"
+   ],
    "evidence": "platform:dhatu:subh-1a",
    "en": "to shine, to look beautiful",
    "pada": "A"
@@ -2945,7 +3000,9 @@
    "en": "to come together, to assemble"
   },
   "समाचरति": {
-   "prompts": [],
+   "prompts": [
+    "verb:making"
+   ],
    "evidence": "platform:prefixed:sam-a-car",
    "en": "to practise, to do"
   },
@@ -3043,7 +3100,8 @@
   },
   "सीदति": {
    "prompts": [
-    "verb:feeling"
+    "verb:feeling",
+    "verb:staying"
    ],
    "evidence": "platform:dhatu:sad-1p",
    "en": "to sit; to sink, to despair",
@@ -3075,7 +3133,9 @@
    "pada": "A"
   },
   "सृजति": {
-   "prompts": [],
+   "prompts": [
+    "verb:making"
+   ],
    "evidence": "platform:dhatu:srj-6p",
    "en": "to create, to let go",
    "pada": "P"
@@ -3166,7 +3226,9 @@
    "pada": "P"
   },
   "स्वपिति": {
-   "prompts": [],
+   "prompts": [
+    "verb:staying"
+   ],
    "evidence": "platform:dhatu:svap-2p",
    "en": "to sleep",
    "pada": "P"

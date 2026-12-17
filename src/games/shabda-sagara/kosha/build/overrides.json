@@ -2355,6 +2355,570 @@
    "word": "mahAmuniH",
    "action": "drop",
    "reason": "round 11 Sanskrit review (notes/review-sa-epic-names.md): 'great sage': MW's main sense is the Buddha or a Jina; only one older lexicon gives Vyāsa (it stays on kind:priest-or-scholar)"
+  },
+  {
+   "prompt": "verb:shining",
+   "word": "tarpayati",
+   "action": "drop",
+   "reason": "round 12: तर्पयति is \"satisfies\" to every reader; the Dhātupāṭha gloss दीप्तौ is a by-reading"
+  },
+  {
+   "prompt": "verb:shining",
+   "word": "tarpayate",
+   "action": "drop",
+   "reason": "round 12: as तर्पयति"
+  },
+  {
+   "prompt": "verb:shining",
+   "word": "ejate",
+   "action": "drop",
+   "reason": "round 12: एजते is \"stirs, trembles\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "cikitsati",
+   "action": "drop",
+   "reason": "round 12: चिकित्सति is \"heals, treats\" (desiderative of कित् निवासे)"
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "vicikitsati",
+   "action": "drop",
+   "reason": "round 12: विचिकित्सति is \"doubts\""
+  },
+  {
+   "prompt": "syn:skilled",
+   "word": "uzRaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): uṣṇa \"clever\" is an Amarakośa by-reading; every reader knows it as \"hot\""
+  },
+  {
+   "prompt": "syn:skilled",
+   "word": "kOSalyam",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): a noun, \"skill\""
+  },
+  {
+   "prompt": "syn:excellent",
+   "word": "praDAnam",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): a noun, \"the chief thing\""
+  },
+  {
+   "prompt": "syn:excellent",
+   "word": "vasizWaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): reads as the sage Vasiṣṭha"
+  },
+  {
+   "prompt": "syn:excellent",
+   "word": "praTamaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"first\", not \"excellent\""
+  },
+  {
+   "prompt": "syn:small",
+   "word": "mAtrA",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): a noun, \"a measure, a particle\""
+  },
+  {
+   "prompt": "syn:small",
+   "word": "kaRaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): a noun, \"a grain\""
+  },
+  {
+   "prompt": "syn:small",
+   "word": "lavaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): a noun, \"a bit\""
+  },
+  {
+   "prompt": "syn:small",
+   "word": "leSaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): a noun, \"a trace\""
+  },
+  {
+   "prompt": "syn:small",
+   "word": "truwiH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): a noun, \"an atom\""
+  },
+  {
+   "prompt": "syn:large",
+   "word": "vistaraH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): a noun, \"extent\""
+  },
+  {
+   "prompt": "syn:large",
+   "word": "mahaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): a noun, \"a festival; greatness\""
+  },
+  {
+   "prompt": "syn:large",
+   "word": "ukzaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): reads as \"an ox\""
+  },
+  {
+   "prompt": "syn:large",
+   "word": "mahAntaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): reads as the plural of महान्"
+  },
+  {
+   "prompt": "syn:hard",
+   "word": "jaWaraH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): reads as \"the belly\""
+  },
+  {
+   "prompt": "syn:glad",
+   "word": "nandanaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): reads as \"a son\""
+  },
+  {
+   "prompt": "syn:glad",
+   "word": "nandI",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): reads as Nandī, Śiva's bull"
+  },
+  {
+   "prompt": "syn:glad",
+   "word": "mattaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"intoxicated\" first"
+  },
+  {
+   "prompt": "syn:quick",
+   "word": "gfDnuH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"greedy\" first"
+  },
+  {
+   "prompt": "syn:quick",
+   "word": "tfzu",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"greedy, thirsty\" first"
+  },
+  {
+   "prompt": "syn:quick",
+   "word": "vAjI",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): reads as \"a horse\""
+  },
+  {
+   "prompt": "syn:unsteady",
+   "word": "kzoBakaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"agitating\", not unsteady"
+  },
+  {
+   "prompt": "syn:unsteady",
+   "word": "kzoBaRaH",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"agitating\", not unsteady"
+  },
+  {
+   "prompt": "verb:making",
+   "word": "upasfjati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "apisfjati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "sfjyate",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "saMsfjyate",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "utsfjyate",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "avasfjati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "visfjyate",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "atisfjati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "prasfjati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "upasfjyate",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "aDisfjyate",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "anusfjati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "pratisfjyate",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "saMsfjati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): सृज् here is \"to release, let go\", not \"to make\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "pariliKati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): लिख् is writing, not making"
+  },
+  {
+   "prompt": "verb:making",
+   "word": "AliKati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): लिख् is writing, not making"
+  },
+  {
+   "prompt": "verb:making",
+   "word": "upaliKati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): लिख् is writing, not making"
+  },
+  {
+   "prompt": "verb:making",
+   "word": "vicezwate",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"moves about, struggles\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "upajIvati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"lives on, by\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "atijIvati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"outlives\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "samuttizWati",
+   "action": "drop",
+   "reason": "round 12 (adjective and verb cards): \"rises up\""
+  },
+  {
+   "prompt": "syn:shiva",
+   "word": "nagnaH",
+   "action": "drop",
+   "reason": "round 12: \"naked\" — an epithet the Amarakośa adjective rows now bring in; not for this audience"
+  },
+  {
+   "prompt": "lore:deity",
+   "word": "nagnaH",
+   "action": "drop",
+   "reason": "round 12: \"naked\" — an epithet the Amarakośa adjective rows now bring in; not for this audience"
+  },
+  {
+   "prompt": "syn:beautiful",
+   "word": "yaSasvI",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): read as \"famous\""
+  },
+  {
+   "prompt": "syn:beautiful",
+   "word": "pudgalaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"matter, person\" (Jaina, Buddhist)"
+  },
+  {
+   "prompt": "syn:beautiful",
+   "word": "jAtarUpaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): read as जातरूपम् \"gold\""
+  },
+  {
+   "prompt": "syn:beautiful",
+   "word": "sADuH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): read as \"a holy man\", \"good\""
+  },
+  {
+   "prompt": "syn:beautiful",
+   "word": "ramaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"pleasing\" only at the end of compounds"
+  },
+  {
+   "prompt": "syn:excellent",
+   "word": "vasuH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"excellent\" is Vedic only; read as a Vasu or \"wealth\""
+  },
+  {
+   "prompt": "syn:excellent",
+   "word": "goprakARqam",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"an excellent cow\", a praśasta compound"
+  },
+  {
+   "prompt": "syn:excellent",
+   "word": "utsadaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"excellent\" from one Buddhist Hybrid Sanskrit text"
+  },
+  {
+   "prompt": "syn:unsteady",
+   "word": "manTI",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"agitating\""
+  },
+  {
+   "prompt": "syn:hard",
+   "word": "mUrtimAn",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): read as \"embodied\""
+  },
+  {
+   "prompt": "syn:hard",
+   "word": "sTAsnuH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"stationary\", not hard"
+  },
+  {
+   "prompt": "syn:quick",
+   "word": "jIraH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): read as \"cumin\""
+  },
+  {
+   "prompt": "syn:quick",
+   "word": "jajjaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): an etymologist's coinage"
+  },
+  {
+   "prompt": "syn:quick",
+   "word": "SIGram",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): the neuter adverb beside शीघ्रः"
+  },
+  {
+   "prompt": "syn:quick",
+   "word": "tvaritam",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): the neuter adverb beside त्वरितः"
+  },
+  {
+   "prompt": "syn:quick",
+   "word": "drutam",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): the neuter adverb beside द्रुतः"
+  },
+  {
+   "prompt": "shape:ends-ja",
+   "word": "jajjaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): an etymologist's coinage"
+  },
+  {
+   "prompt": "verb:making",
+   "word": "vyAkaroti",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"explains, separates\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "upAkaroti",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"brings near; begins\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "upAkurute",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"brings near; begins\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "aDikurute",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"appoints; is entitled\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "vikurute",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"alters\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "upakurute",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"helps\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "nizkaroti",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"drives away; atones\""
+  },
+  {
+   "prompt": "verb:making",
+   "word": "Akaroti",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"brings near\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "atiSete",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"surpasses\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "nistizWati",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"grows forth; finishes\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "upAste",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): read as \"worships\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "aBitizWati",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"treads upon\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "atitizWati",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"governs\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "pratizWati",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"sets out\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "paritizWati",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"stands round, obstructs\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "aByAtizWati",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"mounts; resorts to\""
+  },
+  {
+   "prompt": "verb:staying",
+   "word": "upaSete",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): a sense not for this audience"
+  },
+  {
+   "prompt": "lore:naga",
+   "word": "manoramaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): an everyday adjective with its own Amarakośa row (as सुन्दरः, पूर्णः)"
+  },
+  {
+   "prompt": "lore:naga",
+   "word": "samfdDaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): an everyday adjective with its own Amarakośa row"
+  },
+  {
+   "prompt": "lore:mahabharata-character",
+   "word": "manoramaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): an everyday adjective with its own Amarakośa row"
+  },
+  {
+   "prompt": "lore:mahabharata-character",
+   "word": "samfdDaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): an everyday adjective with its own Amarakośa row"
+  },
+  {
+   "prompt": "lore:mountain",
+   "word": "manoramaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"N. of a mountain\" in lexicographers only"
+  },
+  {
+   "prompt": "kind:plant",
+   "word": "SayitaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"lying, asleep\"; the plant sense is Wilson only"
+  },
+  {
+   "prompt": "kind:plant",
+   "word": "nuttaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"pushed\"; the plant sense is Wilson only"
+  },
+  {
+   "prompt": "kind:bird",
+   "word": "varizWaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): read as \"best\"; the bird sense is Śabdakalpadruma only"
+  },
+  {
+   "prompt": "kind:animal",
+   "word": "pramItaH",
+   "action": "drop",
+   "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"dead; an immolated animal\""
   }
  ]
 }

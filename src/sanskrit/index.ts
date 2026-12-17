@@ -32,3 +32,6 @@ export type { Weight, Syllable, Meter } from './chandas';
 export { scanLine, weights, ganas, METERS, matchMeter, checkAnustubh, identifyVerse } from './chandas';
 
 export { spellingKey, sameSpelling } from './equivalence';
+
+export type { RomanWord, RomanTier, RomanCandidate, RomanIndex } from './roman';
+export { romanLiteral, romanCandidates, romanToDeva, romanKey, romanSpelling, createRomanIndex, ROMAN_TIER_COST, ROMAN_WEIGHT_SCALE, ROMAN_LENGTH_COST } from './roman';
