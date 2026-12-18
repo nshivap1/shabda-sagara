@@ -1228,8 +1228,11 @@ test('performance: a 60,000-word index builds in small slices and decodes a swip
 // ── The component cannot be told the answers ────────────────────────────────────────────────
 
 type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
-/** Compile-time: GlideKeyboard adds exactly four props to the platform keyboard's. A prop for "this prompt's answers" would not type-check here. */
-const API_IS_CLOSED: Same<Exclude<keyof GlideKeyboardProps, keyof AksharaKeyboardProps>, 'words' | 'onWord' | 'glide' | 'swipeBase'> = true;
+/**
+ * Compile-time: GlideKeyboard adds exactly these props to the platform keyboard's (the swipe helper's two draw a fixed
+ * word, जलम्, never a prompt's). A prop for "this prompt's answers" would not type-check here.
+ */
+const API_IS_CLOSED: Same<Exclude<keyof GlideKeyboardProps, keyof AksharaKeyboardProps>, 'words' | 'onWord' | 'glide' | 'swipeBase' | 'demo' | 'onDemoEnd'> = true;
 
 test('no spoilers: the keyboard takes one dictionary and nothing about the prompt', () => {
   assert.ok(API_IS_CLOSED);
@@ -1246,7 +1249,7 @@ test('no spoilers: the keyboard takes one dictionary and nothing about the promp
   const props = /export interface GlideKeyboardProps extends AksharaKeyboardProps \{([\s\S]*?)\n\}/.exec(component);
   assert.ok(props);
   const members = [...(props[1] as string).matchAll(/^ {2}(\w+)\??:/gm)].map((m) => m[1]);
-  assert.deepEqual(members, ['words', 'onWord', 'glide', 'swipeBase']);
+  assert.deepEqual(members, ['words', 'onWord', 'glide', 'swipeBase', 'demo', 'onDemoEnd']);
   // the decoder's answer does not depend on which prompt is on screen: there is no such input
   assert.equal(createGlideIndex.length, 2);
 });

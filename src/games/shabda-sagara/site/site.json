@@ -1,6 +1,6 @@
 {
   "about": "The standalone site's search and link-preview copy and its share image. tools/vercel-build.mjs writes the head tags from it; tools/og-image.mjs renders og.html to og.jpg (`line` keeps its line break on the image).",
-  "domain": "samskrillion.com",
+  "domain": "samskrillion.io",
   "siteName": "शब्दसागरः",
   "alternateNames": [
     "Ocean of Words"
@@ -8,13 +8,13 @@
   "title": "शब्दसागरः · the daily Sanskrit dive",
   "description": "Seven prompts a day, like a divine weapon, a word for fire or a colour. Answer each with one Sanskrit word. The rarer your word, the deeper you dive.",
   "shareTitle": "शब्दसागरः · the daily dive",
-  "shareDescription": "शब्दसागरं निमज्ज · Seven prompts a day, one Sanskrit word each. The rarer your word, the deeper you dive.",
-  "tagline": "शब्दसागरं निमज्ज",
+  "shareDescription": "प्रतिदिनं निमज्ज · Seven prompts a day, one Sanskrit word each. The rarer your word, the deeper you dive.",
+  "tagline": "प्रतिदिनं निमज्ज",
   "line": "Seven prompts a day.\nThe rarer your word, the deeper you dive.",
-  "imageAlt": "शब्दसागरः, the daily Sanskrit word dive. शब्दसागरं निमज्ज: Seven prompts a day. The rarer your word, the deeper you dive.",
+  "imageAlt": "शब्दसागरः, the daily Sanskrit word dive. प्रतिदिनं निमज्ज: Seven prompts a day. The rarer your word, the deeper you dive.",
   "sources": {
     "शब्दसागरः": "the game's name (manifest title.sa)",
-    "शब्दसागरं": "accusative of शब्दसागरः, म् written as anusvāra before न",
+    "प्रतिदिनं": "प्रतिदिनम् ind. 'day by day, daily, every day' (MW L131512), म् written as anusvāra before न; with निमज्ज, 'Dive every day!' (owner, 17 Dec, evening: the tile's tagline, in place of शब्दसागरं निमज्ज)",
     "निमज्ज": "imperative 2nd singular of ni-√majj (6P -majjati), 'dive, plunge into', also the game's Dive button: MW L108908 (with loc.); Apte ni-√masj L16806; with the accusative of the goal: Matsyapurāṇa 121.73 nimagnā lavaṇāmbudhim (DCS); cf. Apte √masj L22841 'plunge (with loc. or acc.)', Manu 4.81"
   }
 }

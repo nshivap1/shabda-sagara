@@ -58,6 +58,8 @@ export const WORDS = {
   finish: { sa: '\u0938\u092E\u093E\u092A\u092F' /* समापय */, en: 'Finish' },
   /** after the dive was recorded: "go back" (prati-√gam) */
   back: { sa: '\u092A\u094D\u0930\u0924\u093F\u0917\u091A\u094D\u091B' /* प्रतिगच्छ */, en: 'Back' },
+  /** the keyboard switch's Devanagari half (the other half reads "En"): short for संस्कृतम्, as on the platform's icon */
+  kbd: { sa: '\u0938\u0902' /* सं */, en: 'Sanskrit keyboard' },
 } as const;
 
 /** The source works the reveal names, in Devanagari: the pack keeps the Roman names (the gates read them). */

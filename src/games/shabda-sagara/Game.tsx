@@ -91,23 +91,30 @@ const BEST_KEY = 'best';
 const JEWELS_KEY = 'jewels';
 /** Set once the player has started a first prompt: until then the first preview waits for a tap. */
 const SEEN_KEY = 'seen';
-/** Swipe typing on the akṣara keyboard: on unless the player turned it off on the title screen. */
-const GLIDE_KEY = 'glide';
-/** Set once the one-line swipe tip has been shown (it is shown on one prompt, once ever). */
-const TIP_KEY = 'swipeTip';
+/**
+ * Set once the swipe helper has been shown: the first time the akṣara keyboard is up on a prompt, a see-through
+ * fingertip draws a word over its keys and the bar says "Swipe across letters to type a word" (once ever). Swipe
+ * typing itself is always on (owner, 17 Dec: no switch for it). A new key: players who saw v4's one-line tip see the
+ * drawn helper once too.
+ */
+const TIP_KEY = 'swipeDemo';
 const HIDDEN_KEYS = [AVAGRAHA] as const;
 /**
  * The swipe dictionary: every word the game knows (all kośa words, all platform spellings), never one prompt's
  * answers. Module-level, because the keyboard builds its index once per reference.
  */
 const GLIDE_WORDS = (): Iterable<GlideWord> => eng().swipeWords();
-/** Typing with the device's own keyboard in English letters (off unless the player turned it on on the title screen). */
+/**
+ * Typing with the device's own keyboard in English letters: the default (owner, 17 Dec); the सं | En switch in the
+ * play screen's bar changes it, and the choice is kept.
+ */
 const ROMAN_KEY = 'roman';
 /** Only dictionary words are answers here, so a spelling made up by the rules alone comes after every word that matches loosely. */
 const ROMAN_RULE_COST = 3;
 /**
- * The Roman-typing dictionary: the swipe dictionary's words (platform spellings a little less likely), built once, in slices between frames, the
- * first time Roman typing is on after the word lists load. It answers while it grows.
+ * The Roman-typing dictionary: the swipe dictionary's words (platform spellings a little less likely), built once, in slices between frames, from
+ * the first preview with Roman typing on (not on the title screen, where it cost dropped frames and 13 MB before any dive: performance
+ * review v2.5). It answers while it grows; the first chips are right from the first word typed.
  */
 let romanIndex: RomanIndex | null = null;
 let romanStop: (() => void) | null = null;
@@ -211,7 +218,9 @@ function useEngine(ctx: GameProps['ctx']): Load {
       stop = runBetweenFrames(steps, () => {
         if (!on) return;
         setLoad('ready');
-        prebuildGlide(GLIDE_WORDS);
+        // the swipe index only for a player whose keyboard is the akṣara one; with English letters (the default) the
+        // keyboard builds it the first time it is shown, and taps work meanwhile (performance review v2.5 P1)
+        if (ctx.store.get<boolean>(ROMAN_KEY, true) === false) prebuildGlide(GLIDE_WORDS);
       }, failed);
     }, failed);
     return () => {
@@ -431,6 +440,62 @@ function StartButton({ auto, armed, onTap, onExpire, keepFocus: keep = false }: 
       {auto ? ` · ${Math.max(1, Math.ceil(leftMs / 1000))}` : null}
     </Button>
   );
+}
+
+/**
+ * The keyboard switch in the bar, by the hint and pass tools: सं (the akṣara keyboard, with swipe typing) or En (the
+ * device's keyboard, in English letters). A tap keeps the focus where it is, so the field's keyboard stays up until
+ * the field itself goes.
+ */
+function KeyboardSwitch({ english, onChange }: { english: boolean; onChange: (english: boolean) => void }): ReactElement {
+  return (
+    <div className="g-shabda-sagara__kbd" role="group" aria-label="Keyboard" data-testid="kbd-mode" data-mode={english ? 'en' : 'sa'}>
+      <button type="button" className={cx('g-shabda-sagara__kbd-opt', !english && 'is-on')} aria-pressed={!english} aria-label={WORDS.kbd.en} onPointerDown={keepFocus} onClick={() => onChange(false)} data-testid="kbd-sa">
+        <SaText>{WORDS.kbd.sa}</SaText>
+      </button>
+      <button type="button" className={cx('g-shabda-sagara__kbd-opt', english && 'is-on')} aria-pressed={english} aria-label="English letters" onPointerDown={keepFocus} onClick={() => onChange(true)} lang="en" data-testid="kbd-en">
+        En
+      </button>
+    </div>
+  );
+}
+
+/**
+ * A phone that raises its keyboard may scroll the page to keep the focused field in view, and leave it scrolled when
+ * the screen under the field changes (the prompt then sits under the top edge, with room to spare below). While the
+ * Roman field has the focus, whenever the visible area or the screen changes: if the field would be in view with the
+ * page at the top, the page goes back to the top.
+ */
+function useFieldInView(field: { readonly current: HTMLInputElement | null }, on: boolean, screen: string): void {
+  useEffect(() => {
+    if (!on) return;
+    const vv = window.visualViewport ?? null;
+    let raf = 0;
+    const settle = (): void => {
+      raf = 0;
+      const f = field.current;
+      const page = document.scrollingElement ?? document.documentElement;
+      if (f === null || document.activeElement !== f) return;
+      if (page.scrollTop <= 0 && (vv?.offsetTop ?? 0) <= 0) return;
+      const bottomAtTop = f.getBoundingClientRect().bottom + page.scrollTop;
+      if (bottomAtTop + 8 <= (vv?.height ?? window.innerHeight)) window.scrollTo(0, 0);
+    };
+    const later = (): void => {
+      if (raf === 0) raf = requestAnimationFrame(settle);
+    };
+    later();
+    vv?.addEventListener('resize', later);
+    vv?.addEventListener('scroll', later);
+    window.addEventListener('scroll', later, { passive: true });
+    document.addEventListener('focusin', later);
+    return () => {
+      vv?.removeEventListener('resize', later);
+      vv?.removeEventListener('scroll', later);
+      window.removeEventListener('scroll', later);
+      document.removeEventListener('focusin', later);
+      cancelAnimationFrame(raf);
+    };
+  }, [field, on, screen]);
 }
 
 /**
@@ -691,12 +756,13 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   const packs = useMemo<PackId[]>(() => (booted ? eng().packsFor(state.level) : []), [booted, state.level]);
   const [savedPack, setPack] = useState<PackId>(() => ctx.store.get<string>(PACK_KEY, 'all') as PackId);
   const pack: PackId = packs.includes(savedPack) ? savedPack : 'all';
-  const [glideOn, setGlideOn] = useState<boolean>(() => ctx.store.get<boolean>(GLIDE_KEY, true) !== false);
-  const [romanOn, setRomanOn] = useState<boolean>(() => ctx.store.get<boolean>(ROMAN_KEY, false) === true);
+  const [romanOn, setRomanOn] = useState<boolean>(() => ctx.store.get<boolean>(ROMAN_KEY, true) !== false);
   /** Bumped when the Roman dictionary has finished building, so open candidates are read again. */
   const [romanVersion, setRomanVersion] = useState(0);
   /** The English letters typed in the Roman field; the entry holds their chosen Devanagari. */
   const [roman, setRoman] = useState('');
+  /** The Roman field, while it is on screen (a preview or a prompt being answered, with English keys). */
+  const romanField = useRef<HTMLInputElement | null>(null);
   /** The last Devanagari the Roman field put in the entry: any other entry came from elsewhere (a hint, ✕, a verdict). */
   const romanPut = useRef('');
   /** The one-line swipe tip is still to be shown (once ever, on the first prompt answered with swipe typing on). */
@@ -881,13 +947,19 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     // `warmFor` names the prompts and the pack; the state itself changes with every answer
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [warmFor]);
-  const onGlide = (on: boolean): void => {
-    setGlideOn(on);
-    ctx.store.set(GLIDE_KEY, on);
-  };
-  const onRoman = (on: boolean): void => {
-    setRomanOn(on);
-    ctx.store.set(ROMAN_KEY, on);
+  /**
+   * The सं | En switch. To English: the field mounts and takes the focus inside this tap (RomanInput focuses in a
+   * layout effect, which React runs within the event), so a phone raises its keyboard at once. To the akṣara
+   * keyboard: the field goes, and the phone's keyboard with it.
+   */
+  const onKeyboardMode = (english: boolean): void => {
+    if (english === romanOn) {
+      if (english) focusRoman();
+      return;
+    }
+    ctx.store.set(ROMAN_KEY, english);
+    setRomanOn(english);
+    ctx.sfx('tap');
   };
   /** The descent from the title screen to the first preview (at once under reduced motion). */
   const descend = (): void => {
@@ -971,10 +1043,10 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
 
   // Start and Next take the focus (Enter and a screen reader land there) after the new screen has painted: an
   // autoFocus would force its layout inside the commit that mounts it
-  // (with English keys the Roman field keeps the focus instead, so a phone keyboard stays up; its Enter does the same)
+  // (with English keys a preview's focus is the Roman field's instead, so a phone keyboard comes up; its Enter starts)
   useEffect(() => {
     if (phase !== 'preview' && phase !== 'reveal') return;
-    if (romanOn) return;
+    if (romanOn && phase === 'preview') return;
     let t: ReturnType<typeof setTimeout> | undefined;
     const raf = requestAnimationFrame(() => {
       t = setTimeout(() => rootRef.current?.querySelector<HTMLElement>('[data-testid="start"], [data-testid="continue"]')?.focus({ preventScroll: true }), 0);
@@ -1045,7 +1117,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   const pending = askedFor !== null && askedFor === text ? eng().suggestion(state) : null;
   // the swipe tip: up while the entry is empty on that prompt; gone for good once a word is entered, it is
   // dismissed, or the prompt ends
-  const tip = tipDue && glideOn && !romanOn && phase === 'answer' && text === '' && !stale;
+  const tip = tipDue && !romanOn && phase === 'answer' && text === '' && !stale;
   const tipShown = useRef(false);
   useEffect(() => {
     if (tip) {
@@ -1070,7 +1142,6 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
       kosha: eng().isKoshaId(promptIds[state.index] ?? ''),
       promptGloss: prompt?.gloss ?? null,
       tip,
-      glide: glideOn,
       roman: romanOn,
       romanText: roman,
       text,
@@ -1097,7 +1168,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
       jewelsFound,
     };
     ctx.expose(snapRef.current);
-  }, [state, booted, view, pack, pr, pending, prompt, promptIds, glideOn, romanOn, roman, round, text, stale, timed, totalMs, packs, recorded, jewelsFound, tip, ctx]);
+  }, [state, booted, view, pack, pr, pending, prompt, promptIds, romanOn, roman, round, text, stale, timed, totalMs, packs, recorded, jewelsFound, tip, ctx]);
 
   // ── input ────────────────────────────────────────────────────────────────────────────────
   /** Puts `nextText` in the entry. */
@@ -1161,13 +1232,31 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     romanPut.current = text;
     setRoman(text === '' ? '' : romanSpelling(text));
   }, [text, romanOn]);
+  const typingView = view === 'preview' || view === 'answer';
   useEffect(() => {
-    if (!romanOn || load !== 'ready') return;
+    if (!romanOn || load !== 'ready' || !typingView) return;
     buildRomanIndex(() => setRomanVersion((v) => v + 1));
-  }, [romanOn, load]);
+  }, [romanOn, load, typingView]);
   const onStart = useCallback((): void => apply(eng().begin(live.current)), [apply]);
-  /** Start by a tap or ⏎: ignored just after a Next, so a double tap there cannot skip the preview. */
+  /**
+   * Start by a tap or ⏎: ignored just after a Next, so a double tap there cannot skip the preview. With English keys
+   * the tap also puts the focus in the Roman field, inside the tap, so a phone raises its keyboard (the first prompt
+   * comes up after the descent, where a focus without a tap opens no keyboard on iOS).
+   */
   const onStartTap = useCallback((): void => {
+    const f = romanField.current;
+    if (f !== null) {
+      // a field that already has the focus without a keyboard (the first preview's, given after the descent) is let go
+      // and focused again inside this tap: focusing the focused element does nothing (UX review v2.5 P1-1). With a
+      // keyboard plainly up (the visible area much shorter than the page) it is left alone, so it does not flicker.
+      const vv = window.visualViewport;
+      const keyboardUp = vv !== null && vv !== undefined && vv.height < window.innerHeight * 0.8;
+      if (document.activeElement === f && !keyboardUp) f.blur();
+      if (document.activeElement !== f) {
+        f.focus({ preventScroll: true });
+        f.setSelectionRange(f.value.length, f.value.length);
+      }
+    }
     if (startArmedRef.current) onStart();
   }, [onStart]);
   const onNext = useCallback((): void => {
@@ -1190,7 +1279,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     },
     [onNext, onStartTap, onRomanPreview, onSubmit],
   );
-  /** Letters typed into the Roman field: during a preview they start the clock and are kept; during a reveal they wait. */
+  /** Letters typed into the Roman field: during a preview they start the clock and are kept (the field is not there in a reveal). */
   const onRomanType = useCallback(
     (value: string): void => {
       const phase = live.current.phase;
@@ -1203,7 +1292,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     },
     [onStart],
   );
-  const romanField = useRef<HTMLInputElement | null>(null);
+  useFieldInView(romanField, romanOn, `${view}:${state.index}`);
   /** Puts the focus (and the caret, at the end) in the Roman field: a key typed with the focus elsewhere lands there. */
   const focusRoman = (): void => {
     const f = romanField.current;
@@ -1342,7 +1431,8 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
     }
     if (s.phase !== 'answer') return;
     if (e.key === 'Enter') {
-      // with a word in the entry, Enter always sends it, wherever the focus is
+      // with a word in the entry, Enter always sends it, wherever the focus is; but on the keyboard switch it switches
+      if (target?.closest('.g-shabda-sagara__kbd')) return;
       if (textRef.current === '' && onButton) return;
       e.preventDefault();
       onSubmit();
@@ -1394,7 +1484,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   if (view === 'load') {
     body = null;
   } else if (view === 'home') {
-    body = <Home ctx={ctx} roundMs={totalMs} packs={packs} pack={pack} onPack={setPack} onDive={onDive} diving={diving} waiting={waiting && shownLoad !== 'failed'} best={best} load={shownLoad} glide={glideOn} onGlide={onGlide} roman={romanOn} onRoman={onRoman} />;
+    body = <Home ctx={ctx} roundMs={totalMs} packs={packs} pack={pack} onPack={setPack} onDive={onDive} diving={diving} waiting={waiting && shownLoad !== 'failed'} best={best} load={shownLoad} />;
   } else if (view === 'log') {
     const meta = recorded ? 'Done for today.' : best > 0 ? (d > best ? 'New best' : `Best ↓ ${formatDepth(best)}`) : '';
     body = (
@@ -1595,6 +1685,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
                   </Button>
                 ) : null}
               </div>
+              <KeyboardSwitch english={romanOn} onChange={onKeyboardMode} />
               <button type="button" className="g-shabda-sagara__tool" onPointerDown={keepFocus} onClick={onHint} disabled={!hintable} data-testid="hint" data-state={hv ? (hv.more ? 'more' : 'done') : 'ready'} aria-label={hv ? (hv.more ? 'More of the hint, free' : `Hint shown; ${state.hintsLeft} left for other prompts`) : `Hint, ${state.hintsLeft} left`}>
                 💡<span className="g-shabda-sagara__tool-n">{hv ? (hv.more ? '+' : '✓') : state.hintsLeft}</span>
               </button>
@@ -1615,11 +1706,13 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
               </div>
             </div>
             {romanOn ? null : (
-              <GlideKeyboard value={text} onChange={onKeyboard} onWord={setEntry} swipeBase={stale || pending ? '' : text} onEnter={onSubmit} hiddenKeys={HIDDEN_KEYS} enterDisabled={text === ''} rareVowels={rare} words={GLIDE_WORDS} glide={glideOn} />
+              <GlideKeyboard value={text} onChange={onKeyboard} onWord={setEntry} swipeBase={stale || pending ? '' : text} onEnter={onSubmit} hiddenKeys={HIDDEN_KEYS} enterDisabled={text === ''} rareVowels={rare} words={GLIDE_WORDS} demo={tip ? (motion ? 'move' : 'still') : null} onDemoEnd={() => setTip(false)} />
             )}
           </>
         )}
-        {romanOn ? (
+        {/* the field is on screen for a preview and an answer only: in a reveal it goes, and the phone's keyboard with
+            it, so the result is seen whole; Next brings it back with the focus, inside the tap (UX, owner 17 Dec) */}
+        {romanOn && (phase === 'answer' || phase === 'preview') ? (
           <RomanInput className="g-shabda-sagara__roman-in" inputRef={romanField} value={roman} onValueChange={onRomanType} onPreview={onRomanPreview} onEnter={onRomanEnter} index={romanIndex} indexVersion={romanVersion} ruleCost={ROMAN_RULE_COST} adapt={forEntry} autoFocus placeholder="type in English: krishna" label="Type the word in English letters; Enter sends it" />
         ) : null}
       </>

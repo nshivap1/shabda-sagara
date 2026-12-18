@@ -15,7 +15,7 @@
  * turn "rama" into "Ramada". Its own swipe typing would give English words, so the component says
  * nothing about it; tapping is the way in.
  */
-import { type KeyboardEvent, type ReactElement, type Ref, useEffect, useMemo, useRef, useState } from 'react';
+import { type KeyboardEvent, type ReactElement, type Ref, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { type RomanCandidate, type RomanIndex, romanCandidates } from '@sanskrit';
 import { cleanRoman } from './keyboardLogic';
 import { cx } from './primitives';
@@ -95,7 +95,9 @@ export function RomanInput({ value, onValueChange, onPreview, onEnter, index = n
 
   const live = typed.current === value;
   const own = useRef<HTMLInputElement | null>(null);
-  useEffect(() => {
+  // a layout effect: React runs it within the tap that mounted the field, so a phone treats the focus as the tap's
+  // and raises its keyboard
+  useLayoutEffect(() => {
     if (autoFocus && !disabled) own.current?.focus({ preventScroll: true });
   }, [autoFocus, disabled]);
 

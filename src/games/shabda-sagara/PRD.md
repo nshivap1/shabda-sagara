@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Id** | `shabda-sagara` (permanent; folder name) |
-| **Status** | built v2.3.0 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
+| **Status** | built v2.5.0 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
 | **Kind / inspired by** | daily — after *Krillion* (krillion.io): seven open prompts, one typed answer each, the rarer the answer the deeper you sink |
 | **Skills / levels** | shabdakosha (primary), kriyapada, vibhakti, krdanta, samasa · L1–L5 |
 | **Modes** | daily · endless · practice |
@@ -20,7 +20,10 @@ in `/home/claude/notes/code-round3.md`. The word pack is described in `kosha/REA
 16 Dec, part B: `/home/claude/notes/v3-cards-spec.md`) adds **filter cards** and a **daily plan** that keeps every card
 as far from its last showing as the pool allows; the figures are in `/home/claude/notes/filters-report.md`.
 Version 2.4 (17 Dec) adds typing in English letters with the device's own keyboard ("Typing in English"), the
-Amarakośa's adjectives, and ten new cards ("Adjectives and more verbs").
+Amarakośa's adjectives, and ten new cards ("Adjectives and more verbs"). Version 2.5 (17 Dec, evening; owner's test
+on a phone) makes English letters the default, moves the choice to a सं | En switch on the play screen, takes the
+field out of the reveal (it was dead there, and the phone kept the page scrolled up so the next prompt hid under the
+top edge), turns swipe typing on for good, and adds a drawn swipe helper.
 
 ## Learning objective
 
@@ -125,10 +128,13 @@ and `:`. Each key is transliterated on the whole word, so the entry always holds
 
 ### Typing in English (the device's keyboard; owner request, 17 Dec)
 
-"English keys", a switch on the title screen kept in the store as `roman`, is off by default. When it is on, the
-akṣara keyboard gives way to a text field that uses the phone's own keyboard. The field turns off autocorrect,
-autocapitalisation and spell-check, and a row of up to five Devanagari candidate chips sits above it. The
-"Swipe" switch stays in its place but idles, so nothing moves under the finger.
+English letters are the default (owner, 17 Dec, evening): a text field that uses the phone's own keyboard. The
+field turns off autocorrect, autocapitalisation and spell-check, and a row of up to five Devanagari candidate chips
+sits above it. The akṣara keyboard is one tap away: the **सं | En** switch in the play screen's bar, beside 💡 and
+⏭ (two pressed-state buttons in a group named "Keyboard"; a screen reader hears "Sanskrit keyboard" and "English
+letters"). The choice is kept in the store as `roman` (a player who never chose gets English). Switching keeps the
+entry; to En the field takes the focus inside the tap, so a phone raises its keyboard. The title screen has no
+switches.
 
 **Layout.** The entry, the chips and the field sit right under the prompt card, with the sea below them. A phone
 keyboard laid over the bottom of the page therefore never hides the prompt. In landscape the field takes the
@@ -136,9 +142,14 @@ right-hand column.
 
 **Typing.** The player types a word the way they would text it (`krishna`, `sita`, `gyaan`, `arjun`).
 - The best candidate goes into the entry as it is typed, and a chip changes the choice.
-- Enter (the keyboard's Go key) sends the word. During a reveal it goes on, and during a preview it starts the
-  prompt.
-- The field stays mounted and focused from prompt to prompt, so the phone keyboard stays up for the whole dive.
+- Enter (the keyboard's Go key) sends the word, and during a preview it starts the prompt.
+- The field is on screen for a preview and an answer only. A reveal has none: the phone's keyboard goes down and
+  the result is seen whole (owner's test, 17 Dec: the field was dead in the reveal, and the phone scrolled the page
+  to reach it at the bottom and left it scrolled, so the next prompt sat under the top edge). Next brings the field
+  back with the focus inside the tap, so the keyboard comes up again; Start does the same (on iOS the first
+  prompt, which comes up after the descent, opens no keyboard without a tap).
+- While the field has the focus, a page the phone left scrolled goes back to the top whenever the field would be
+  in view there (`useFieldInView`, on the visual viewport's resize and scroll and on each new screen).
 - Letters typed during a preview start the clock and are kept.
 - On a desktop, a letter or ⌫ typed with the focus elsewhere goes to the field.
 - Tapping the entry puts the focus back in the field.
@@ -157,7 +168,10 @@ layers: rules (`ri` gives ṛ, a final `h` gives a visarga, `n` before a stop ta
 game's dictionary.
 - The dictionary is every kośa word plus the platform's word forms, with bare stems and roots left out because no
   prompt asks for them (`romanWords()` in `content.ts`).
-- It is built 32 words at a time between frames the first time the switch is on.
+- It is built 32 words at a time between frames from the first preview with English letters on (not on the title
+  screen: there it dropped frames and held 13 MB before any dive; performance review v2.5). The swipe index is
+  built at load only for a player whose stored keyboard is सं; otherwise the akṣara keyboard builds it the first
+  time it is shown, and taps work meanwhile.
 - Only dictionary words are answers here, so the game raises the cost of a reading from the rules alone
   (`ROMAN_RULE_COST` = 3). A loosely typed word (`dhumakethuh`) still beats a made-up spelling.
 - The candidates are adapted through the akṣara keyboard's rules, so the entry never holds a sign it could not
@@ -225,7 +239,11 @@ keyboard is one switch away.
   0.75; a key farther than 2.0 from the whole path is on no candidate's path; a best whole word farther than
   0.70 from the path (a best beginning farther than 0.60) is offered but not inserted, farther than 1.15
   nothing is offered; a runner-up within 1.0 of the best cost marks the strip as ambiguous.
-- **Off switch.** "Swipe" (a switch named "Swipe typing") on the title screen, kept in the game's store (`glide`). Off: the plain keyboard, no strip.
+- **Always on** (owner, 17 Dec, evening: no switch). The old store key `glide` is no longer read.
+- **The swipe helper.** The first time the akṣara keyboard is up on a prompt (store `swipeDemo`, once ever; a new
+  key, so players who saw v4's line see the helper once too), a see-through fingertip draws जलम् over its keys
+  (ज → ल → म → ्), leaving a dotted path, three passes of 2.6 s; transform and opacity only, standing still under
+  reduced motion. It never takes a touch, and the first touch on the keys ends it with the tip line.
 - **Known weakness.** Words one neighbouring key apart: -थः/-तः, -थाम्/-ताम्, इ/ई, ए/ऐ, final -म् against -ः.
   The right word is nearly always in the strip, but the first guess between such twins is decided by
   familiarity. A piece whose path is also the path of a whole word (शिखि against शिखा) becomes the word
@@ -366,6 +384,7 @@ tier that can have an answer has one, the easy tiers first. Grammar prompts keep
 | क्त्वा, तुमुन्, क्त | names of the three kṛt suffixes | Aṣṭādhyāyī 3.4.21, 3.3.10, 3.2.102 |
 | निमज्ज, आरभस्व, अग्रिमम्, फलम्, समापय, प्रतिगच्छ | the big buttons: Dive, Start, Next, Dive log, Finish, Back (`light.ts` WORDS; a screen reader hears the English) | imperatives of ni-√majj, ā-√rabh (ātmanepada), sam-ā-√āp (causative), prati-√gam; अग्रिमम् "the next one", फलम् "the result" (Sanskrit review, 17 Dec) |
 | योजनानि, कोशात् | the depth unit ("3,000 योजनानि"; the count-up runs in hundreds, so it is always plural); the mark of a kośa-only answer ("from the kośa") | MW *yojana*; *kośa* |
+| सं | the keyboard switch in the play screen's bar: सं (the akṣara keyboard) or En (English letters); a screen reader hears "Sanskrit keyboard" | short for संस्कृतम्, as on the platform's icon; a label, not a word (owner, 17 Dec, asked for it) |
 | अमरकोशः, रामायणम्, महाभारतम् | the source works the reveal names for a kośa-only answer ("अमरकोशः 2.5.1"; `light.ts` WORKS) | the works' titles, nominative |
 
 Titles, chips and labels of the open prompts are catalogue data. Every other Sanskrit string on screen is read
@@ -603,8 +622,8 @@ In the Samskuru app nothing of this changes except that ✕ on the title screen 
 help sheet does not open by itself (both from the manifest's `titleScreen`). Platform edits are listed in
 `PLATFORM-BUG-from-shabda-sagara-qa.md` (§6).
 
-**Search result and link preview (owner request, 17 Dec: "show like the Krillion one", tagline शब्दसागरं निमज्ज,
-domain samskrillion).** `site/site.json` holds the copy: search title "शब्दसागरः · the daily Sanskrit dive" and a
+**Search result and link preview (owner request, 17 Dec: "show like the Krillion one", tagline प्रतिदिनं निमज्ज,
+domain samskrillion.io).** `site/site.json` holds the copy: search title "शब्दसागरः · the daily Sanskrit dive" and a
 149-character description naming three real daily cards ("like a divine weapon, a word for fire or a colour"; two lore
 cards never share a day); link-preview title "शब्दसागरः · the daily dive"; the share image's words. `node
 tools/og-image.mjs shabda-sagara` renders `site/og.html` (the play screen's sea, the title screen's scallops, the
@@ -615,12 +634,10 @@ tags (the image address carries `?v=<hash>`, so apps that cache previews fetch a
 data (the site name Google shows; "Ocean of Words" as its fallback, no IAST) through `tools/site-head.mjs`. Absolute
 links use `SAMSKURU_SITE_URL`, else the Vercel production domain, else site.json's domain; the build warns while the
 address is not the domain the image names. `tests/contract/site.test.ts` checks lengths, the image and its stamp, the
-tags, and that every Sanskrit word has a source. The tagline is the Dive button's निमज्ज with the accusative of the
-title, "dive into the ocean of words": ni-√majj takes the locative (MW; Apte ni-√masj) or the accusative of the goal
-(Matsyapurāṇa 121.73 nimagnā lavaṇāmbudhim; Apte √masj "loc. or acc."). The locative शब्दसागरे निमज्ज is the more
-classical idiom; the owner's wording is kept (question in REVIEW.md).
+tags, and that every Sanskrit word has a source. The tagline is प्रतिदिनं निमज्ज, "dive every day" (owner, 17 Dec, evening; it replaced शब्दसागरं निमज्ज): the
+indeclinable प्रतिदिनम् "day by day, daily" (MW) with the Dive button's निमज्ज, म् as anusvāra before न.
 
-Launch steps for the domain: buy it, attach it to the Vercel project with the bare domain as primary (www redirects to
+Launch steps for the domain (samskrillion.io, owner, 17 Dec, evening): buy it, attach it to the Vercel project with the bare domain as primary (www redirects to
 it; Vercel takes the shortest custom domain as the production address), redeploy production (the address is read at
 build time), then share links. If another domain is bought, change `domain` and run the image command again.
 
@@ -645,14 +662,15 @@ build time), then share links. If another domain is bought, change `domain` and 
   two-line title, its chip and a two-line hint fit the card; a hint just shown is scrolled into view in the card.
 - Phones held sideways (`orientation: landscape` and height ≤ 500 px): two columns. Play: depth, card, status and
   entry on the left, the keyboard on the right (keys 40 px high at ≤ 400 px); reveal and Next on the right.
-  Title screen: a 112 px sky, Dive and the points on the left, mode, level, swipe and packs on the right.
+  Title screen: a 112 px sky, Dive and the points on the left, mode, level and packs on the right.
 - Arming: Next ignores input for `ARM_MS` = 900 ms after a verdict (a second tap on ⏎ lands where Next appears),
   and Start does the same after Next (a double tap on Next lands on Start). Both show `aria-disabled` meanwhile.
-- Swipe tip: "Swipe across letters to type a word" with ✕, in the status slot of the first prompt answered with
-  swipe typing on; gone for good once a word is entered, it is dismissed or the prompt ends (store `swipeTip`).
-- The title-screen switches read "English keys" and "Swipe" (switches, `role="switch"`, named "English keys: type in
-  English letters" and "Swipe typing"; "Swipe" idles, dimmed, while English keys are on), the level "Level 2"; under Dive only
-  the daily's number and the best depth (the mode is named once, in the mode switch).
+- Swipe tip: "Swipe across letters to type a word" with ✕, in the status slot, with the drawn helper over the keys,
+  the first time the akṣara keyboard is up; gone for good once the keys are touched, it is dismissed or the prompt
+  ends (store `swipeDemo`).
+- The keyboard switch reads "सं" and "En" (pressed-state buttons named "Sanskrit keyboard" and "English letters").
+  The title screen reads the level "Level 2"; under Dive only the daily's number and the best depth (the mode is
+  named once, in the mode switch).
 - Seven packs are one row that scrolls sideways, with the picked pack brought into view.
 - Help sheet (the shell's, opened by **?**): description and three steps, 27 words, no level or mode pills.
 - Contrast: the refusal text and "Pass?" in the dark theme 7.4:1 (was 3.1); the placeholder 4.2 light / 5.2 dark
@@ -758,13 +776,14 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 35. A kośa word is accepted and the reveal shows the kośa mark, then a locus only if there is one, never "dictionary"/"corpus"; the reveal does not print the prompt's own gloss; a well-known word has no such line.
 36. Practice offers seven packs, has no clock, and the grammar pack gives only grammar prompts; level 1 has no grammar pack; the synonyms pack gives seven `syn` prompts.
 37. Physical keyboard, IAST script, title-screen links, and the 360 × 640 fit, as in version 1.
-38. A word swiped with real touch events lands in the entry, the strip marks it, ⏎ is still on screen; with Swipe off a path types nothing, taps still type, and the choice survives a reload.
+38. A word swiped with real touch events lands in the entry, the strip marks it, ⏎ is still on screen. **(2.5)** The title screen has no keyboard switches; the first time the akṣara keys are up the swipe helper's dotted path runs from ज to ्, takes no touch, still under reduced motion; a key tap types and ends it; never again after a reload.
 39. First visit in the app (no `e2e`): the title screen with Dive drawn (opacity 1), no help sheet; ✕ on the title screen leaves without "Leave this game?".
 40. Single-game build (`window.__SAMSKURU_GAME__` set, storage empty): title screen, no help sheet, no ✕, **?** present.
-41. 640 × 360 and 844 × 390: Dive, a mode link, the level step and the swipe switch on screen; while answering the card, entry, hint, pass, a key of each of the five rows, ⌫ and ⏎ on screen; the reveal and Next on screen; no sideways scroll.
+41. 640 × 360 and 844 × 390: Dive, a mode link and both level steps on screen; while answering the card, entry, the keyboard switch, hint, pass, a key of each of the five rows, ⌫ and ⏎ on screen; the reveal and Next on screen; no sideways scroll.
 42. 360 × 640: on a prompt whose title wraps to two lines, a hint (both stages) lies wholly inside the card and the title is still in view.
 43. A forced tap on Next and an Enter right after a verdict leave the reveal up; a forced tap on Start right after Next leaves the preview up; both work once armed.
 44. The swipe tip shows on the first prompt, takes no height (⏎ ≤ 640 at 360 × 640), goes when a word is typed, does not come back after clearing or a reload.
+47. **(2.5)** English letters by default: the field has the focus in the preview and after Start, ends in the top 62 % of a 360 × 640 screen, and sends with Enter; the reveal has no field and Next has the focus; Next brings the field back focused; सं shows the akṣara keyboard with the entry kept, En brings the field back focused; the choice survives a reload. (Most other browser tests start with the akṣara keyboard stored as the choice: `OpenOptions.storage`.)
 45. Word-list chunks aborted on a reload in the middle of a daily: the title screen with "did not load", a Reload button, Dive disabled, no crash screen; with the chunks back, Reload resumes the daily at its second prompt.
 46. **(2.2)** Rules and word-list chunks held back: Dive tapped → the title stays, the button is `aria-busy` with the waiting dots; released → the preview.
 
@@ -779,7 +798,6 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 - An online judge, or any model deciding whether a word fits.
 - A review queue for unknown words (needs a backend and a privacy note).
 - Adjectives, indeclinables and plural-only words in the kośa pack.
-- The phone's own keyboard as an input option (evaluated in `glide-report.md` §10; not built).
 - Player-frequency rarity; an archive of past dives.
 
 ## Open questions

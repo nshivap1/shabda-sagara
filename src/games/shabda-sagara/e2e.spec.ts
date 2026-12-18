@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { type GameSession, expectNoOverflow, gameSuite } from '../../../tests/e2e/harness';
+import { type GameSession, type OpenOptions, expectNoOverflow, gameSuite } from '../../../tests/e2e/harness';
 import { romanSpelling } from '@sanskrit';
 
 interface Snap {
@@ -17,8 +17,6 @@ interface Snap {
   family: string | null;
   /** The prompt is an open (kośa) prompt, not one of the grammar pack. */
   kosha: boolean;
-  /** Swipe typing is on. */
-  glide: boolean;
   /** The catalogue's gloss of the prompt itself (open prompts): a member without its own gloss carries it, and the reveal leaves it out. */
   promptGloss: string | null;
   /** The once-only swipe tip is on screen. */
@@ -123,7 +121,15 @@ async function cont(g: GameSession): Promise<void> {
   await g.waitForState("s => s.phase !== 'reveal'");
 }
 
-gameSuite('shabda-sagara', ({ open, openRoute }) => {
+gameSuite('shabda-sagara', ({ open: openGame, openRoute }) => {
+  /**
+   * Most tests type on the akṣara keyboard, so they start with it stored as the player's choice; `english` opens as a
+   * new player does, with English letters (the default since 17 Dec).
+   */
+  const open = (opts: OpenOptions & { english?: boolean } = {}): Promise<GameSession> => {
+    const { english = false, ...rest } = opts;
+    return openGame(english ? rest : { ...rest, storage: { 'samskuru:v1:game:shabda-sagara:roman': 'false', ...rest.storage } });
+  };
   test('daily: seven jewels typed on the akṣara keyboard reach the dive log, 3 stars and a seven-emoji share', async () => {
     const g = await open({ mode: 'daily', level: 2, seed: 42 });
     // the title screen is up at once; the snapshot appears when the word lists are in memory
@@ -717,44 +723,57 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     await g.close();
   });
 
-  test('swipe typing can be turned off on the title screen: a drawn path types nothing, taps still do, and the choice is kept', async () => {
+  test('the swipe helper: the first time the akṣara keys are up, a fingertip draws a word over them; a touch ends it; once ever', async () => {
     const g = await open({ mode: 'daily', level: 2, seed: 42, viewport: { width: 360, height: 640 } });
     await g.waitForState("s => s.phase === 'home'");
-    assert.equal((await snap(g)).glide, true, 'on by default');
-    await g.tap('glide-toggle');
-    await g.waitForState('s => s.glide === false');
-    assert.equal(await g.page.locator('[data-testid="glide-toggle"]').getAttribute('aria-checked'), 'false');
+    assert.equal(await g.page.locator('[data-testid="glide-toggle"], [data-testid="roman-toggle"]').count(), 0, 'no keyboard switches on the title screen: swipe typing is always on');
     await start(g);
-    assert.equal(await g.page.locator('[data-testid="glide-keyboard"]').getAttribute('data-glide'), 'off');
-    assert.equal(await g.page.locator('[data-testid="glide-strip"]').count(), 0, 'no suggestion strip');
-    await swipeWord(g, 'पुस्तकम्');
-    await g.page.waitForTimeout(300);
-    assert.equal((await snap(g)).text, '', 'a path over the keys is not a word when swipe typing is off');
-    await typeWord(g, 'गजः');
-    const enter = await g.page.locator('[data-testid="key-enter"]').boundingBox();
-    assert.ok(enter && enter.y + enter.height <= 640 + 0.5);
-    // the setting is the player's: it is still off after a reload
+    await g.waitForState('s => s.tip === true');
+    const demo = g.page.locator('[data-testid="swipe-demo"]');
+    await g.page.waitForSelector('[data-testid="swipe-demo"][data-drawn="true"]');
+    assert.equal(await demo.getAttribute('data-mode'), 'still', 'under reduced motion the path stands still');
+    assert.ok((await g.page.locator('.g-shabda-sagara__demo-dot').count()) >= 8, 'a dotted path');
+    assert.equal(await demo.evaluate((e) => getComputedStyle(e).pointerEvents), 'none', 'the helper never takes a touch');
+    // its path runs over जलम्'s keys: the first dot is on ज, the last on ्
+    const dots = await g.page.locator('.g-shabda-sagara__demo-dot').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }));
+    for (const [key, dot] of [['ज', dots[0]], ['्', dots[dots.length - 1]]] as const) {
+      const b = await g.page.locator(`[data-testid="key-${key}"]`).boundingBox();
+      assert.ok(b && dot && dot.x > b.x && dot.x < b.x + b.width && dot.y > b.y && dot.y < b.y + b.height, `a dot on ${key}`);
+    }
+    // a key under the helper still types; the first touch ends the helper and the tip
+    await g.tap('key-ज');
+    await g.waitForState("s => s.tip === false && s.text === 'ज'");
+    assert.equal(await demo.count(), 0);
     await g.page.reload();
     await g.page.waitForSelector('[data-testid="game-host"][data-game="shabda-sagara"]');
     await g.waitForState("s => s.phase === 'answer' || s.phase === 'home' || s.phase === 'preview'");
-    assert.equal((await snap(g)).glide, false);
+    await start(g);
+    await g.page.waitForTimeout(200);
+    assert.equal(await demo.count(), 0, 'once ever');
     g.expectClean();
     await g.close();
   });
 
-  test('typing in English: the device keyboard types, the chips offer Devanagari, Enter sends; a hint and ✕ rewrite the field; the choice is kept', async () => {
-    const g = await open({ mode: 'daily', level: 2, seed: 42, viewport: { width: 360, height: 640 } });
+  test('typing in English, the default: the device keyboard types, the chips offer Devanagari, Enter sends; the reveal has no field and Next brings it back; सं | En switches', async () => {
+    const g = await open({ english: true, mode: 'daily', level: 2, seed: 42, viewport: { width: 360, height: 640 } });
     await g.waitForState("s => s.phase === 'home'");
-    assert.equal((await snap(g)).roman, false, 'off by default');
-    await g.tap('roman-toggle');
-    await g.waitForState('s => s.roman === true');
-    assert.equal(await g.page.locator('[data-testid="roman-toggle"]').getAttribute('aria-checked'), 'true');
-    assert.equal(await g.page.locator('[data-testid="glide-toggle"]').getAttribute('aria-disabled'), 'true', 'the swipe switch stays in place, idle');
-    let s = await start(g);
-    assert.equal(await g.page.locator('[data-testid="glide-keyboard"]').count(), 0, 'no akṣara keyboard');
+    assert.equal((await snap(g)).roman, true, 'English letters by default');
+    await dive(g);
     const field = g.page.locator('[data-testid="roman-field"]');
+    const focused = (): Promise<string | null | undefined> => g.page.evaluate(() => document.activeElement?.getAttribute('data-testid'));
     await g.page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'roman-field');
+    await g.page.locator('[data-testid="start"][aria-disabled="false"]').click();
+    await g.waitForState("s => s.phase === 'answer'");
+    let s = await snap(g);
+    assert.equal(await g.page.locator('[data-testid="glide-keyboard"]').count(), 0, 'no akṣara keyboard');
+    assert.equal(await g.page.locator('[data-testid="kbd-mode"]').getAttribute('data-mode'), 'en');
+    assert.equal(await g.page.locator('[data-testid="kbd-en"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await g.page.locator('[data-testid="kbd-sa"]').getAttribute('aria-label'), 'Sanskrit keyboard');
+    assert.equal(await focused(), 'roman-field', 'Start leaves the focus in the field');
     for (const [attr, want] of [['autocapitalize', 'none'], ['autocorrect', 'off'], ['autocomplete', 'off'], ['spellcheck', 'false'], ['enterkeyhint', 'go']] as const) assert.equal(await field.getAttribute(attr), want, attr);
+    // the field sits under the card, in the top part of the screen (a phone's keyboard covers the bottom 40 % or so)
+    const fb = await field.boundingBox();
+    assert.ok(fb && fb.y + fb.height <= 640 * 0.62, `the field ends at ${fb ? fb.y + fb.height : '?'} px of 640`);
     // a careful spelling of the jewel: its chip is offered (and chosen when it is the best match)
     const jewel = s.jewel as string;
     await field.pressSequentially(romanSpelling(jewel), { delay: 20 });
@@ -762,16 +781,20 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     await chip.first().waitFor();
     if ((await snap(g)).text !== jewel) await chip.first().click();
     await g.waitForState(`s => s.text === ${JSON.stringify(jewel)}`);
-    assert.equal(await g.page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'roman-field', 'a chip keeps the focus in the field');
+    assert.equal(await focused(), 'roman-field', 'a chip keeps the focus in the field');
     await expectNoOverflow(g);
     await field.press('Enter');
     await g.waitForState("s => s.phase === 'reveal'");
     assert.equal((await snap(g)).last, 'accepted');
-    // the field stays (and keeps the focus, so a phone keyboard stays up): Enter goes on, and Enter starts the next prompt
-    assert.equal(await g.page.evaluate(() => document.activeElement?.getAttribute('data-testid')), 'roman-field', 'the field keeps the focus through the reveal');
+    // the reveal has no field (the phone's keyboard goes down and the result is seen whole); Next has the focus
+    await g.page.waitForTimeout(150);
+    assert.equal(await field.count(), 0, 'no field in the reveal');
     await g.page.locator('[data-testid="continue"][aria-disabled="false"]').waitFor();
-    await field.press('Enter');
+    await g.page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'continue');
+    // Next brings the field back with the focus, inside the tap (so a phone raises its keyboard), and Enter starts
+    await g.page.locator('[data-testid="continue"]').click();
     await g.waitForState("s => s.phase === 'preview' && s.index === 1");
+    assert.equal(await focused(), 'roman-field', 'the field is back with the focus');
     await g.page.locator('[data-testid="start"][aria-disabled="false"]').waitFor();
     await field.press('Enter');
     await g.waitForState("s => s.phase === 'answer'");
@@ -783,24 +806,36 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
     assert.equal(await field.inputValue(), 'hanumaan');
     await g.tap('clear');
     await g.waitForState("s => s.text === '' && s.romanText === ''");
-    // ✕ empties the field with the entry; a hint's letters land in the field as their spelling
     // letters typed with the focus elsewhere (a desktop) go to the field, not to the akṣara transliteration
     await g.page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
     await g.page.keyboard.type('gaja', { delay: 20 });
     await g.waitForState("s => s.text !== ''");
     assert.equal(await field.inputValue(), 'gaja');
+    // सं: the akṣara keyboard, the entry kept; En: the field again, with the focus and the entry's spelling
+    const word = (await snap(g)).text;
+    await g.tap('kbd-sa');
+    await g.waitForState('s => s.roman === false');
+    assert.equal(await field.count(), 0);
+    await g.page.locator('[data-testid="glide-keyboard"]').waitFor();
+    assert.equal((await snap(g)).text, word, 'the word stays in the entry');
+    await g.tap('kbd-en');
+    await g.waitForState('s => s.roman === true');
+    await g.page.waitForFunction(() => document.activeElement?.getAttribute('data-testid') === 'roman-field');
+    assert.equal((await snap(g)).text, word, 'and back: the entry is kept');
+    assert.notEqual(await field.inputValue(), '', 'the field holds the word in letters');
     await g.tap('clear');
     await g.waitForState("s => s.text === '' && s.romanText === ''");
-    assert.equal(await field.inputValue(), '');
     await g.tap('hint');
     await g.page.waitForTimeout(300);
     const after = await snap(g);
     if (after.text !== '') assert.equal(after.romanText, romanSpelling(after.text), 'the hint is in the field as typed letters');
-    // the setting is the player's: still on after a reload
+    // the choice is the player's: the akṣara keyboard is still there after a reload
+    await g.tap('kbd-sa');
+    await g.waitForState('s => s.roman === false');
     await g.page.reload();
     await g.page.waitForSelector('[data-testid="game-host"][data-game="shabda-sagara"]');
     await g.waitForState("s => s.phase === 'answer' || s.phase === 'home' || s.phase === 'preview'");
-    assert.equal((await snap(g)).roman, true);
+    assert.equal((await snap(g)).roman, false);
     g.expectClean();
     await g.close();
   });
@@ -853,10 +888,10 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
         assert.ok(b && b.y >= 0 && b.x >= 0 && b.y + b.height <= viewport.height + 0.5 && b.x + b.width <= viewport.width + 0.5, `${sel} on screen at ${viewport.width} × ${viewport.height}: ${JSON.stringify(b)}`);
       };
       await g.waitForState("s => s.phase === 'home'");
-      for (const id of ['begin', 'mode-practice', 'level-up', 'glide-toggle']) await onScreen(`[data-testid="${id}"]`);
+      for (const id of ['begin', 'mode-practice', 'level-up', 'level-down']) await onScreen(`[data-testid="${id}"]`);
       const s = await start(g);
       await g.page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done(null)))));
-      for (const id of ['prompt', 'entry', 'hint', 'pass', 'key-अ', 'key-क', 'key-ट', 'key-प', 'key-श', 'key-backspace', 'key-enter']) await onScreen(`[data-testid="${id}"]`);
+      for (const id of ['prompt', 'entry', 'kbd-mode', 'hint', 'pass', 'key-अ', 'key-क', 'key-ट', 'key-प', 'key-श', 'key-backspace', 'key-enter']) await onScreen(`[data-testid="${id}"]`);
       await expectNoOverflow(g);
       await answer(g, s.foam as string);
       for (const id of ['reveal', 'continue']) await onScreen(`[data-testid="${id}"]`);
@@ -866,7 +901,8 @@ gameSuite('shabda-sagara', ({ open, openRoute }) => {
   });
 
   test('360 × 640: a hint under a prompt title that wraps to two lines is shown whole', async () => {
-    const g = await open({ mode: 'daily', level: 2, seed: 11, viewport: { width: 360, height: 640 } });
+    // practice, not the daily: a daily's prompts follow the date, and some days have no two-line title at 360 px
+    const g = await open({ mode: 'practice', level: 2, seed: 11, viewport: { width: 360, height: 640 } });
     let checked = 0;
     for (let i = 0; i < 7 && checked === 0; i++) {
       await start(g);

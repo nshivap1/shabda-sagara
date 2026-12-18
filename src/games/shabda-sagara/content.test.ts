@@ -2174,7 +2174,7 @@ test('the source scanner sees code and ignores comments (self-test)', () => {
 });
 
 test('game-local Sanskrit: LOCAL_SANSKRIT is exactly the PRD table, pinned, and each string is valid NFC Devanagari', () => {
-  const pinned = ['शब्दसागरः', 'फेनः', 'शुक्तिः', 'मत्स्यः', 'प्रवालः', 'मुक्ता', 'रत्नम्', 'समुद्रः', 'अतलम्', 'वितलम्', 'सुतलम्', 'तलातलम्', 'महातलम्', 'रसातलम्', 'पातालम्', 'क्त्वा', 'तुमुन्', 'क्त', 'योजनानि', 'कोशात्', 'निमज्ज', 'आरभस्व', 'अग्रिमम्', 'फलम्', 'समापय', 'प्रतिगच्छ', 'अमरकोशः', 'रामायणम्', 'महाभारतम्'];
+  const pinned = ['शब्दसागरः', 'फेनः', 'शुक्तिः', 'मत्स्यः', 'प्रवालः', 'मुक्ता', 'रत्नम्', 'समुद्रः', 'अतलम्', 'वितलम्', 'सुतलम्', 'तलातलम्', 'महातलम्', 'रसातलम्', 'पातालम्', 'क्त्वा', 'तुमुन्', 'क्त', 'योजनानि', 'कोशात्', 'निमज्ज', 'आरभस्व', 'अग्रिमम्', 'फलम्', 'समापय', 'प्रतिगच्छ', 'सं', 'अमरकोशः', 'रामायणम्', 'महाभारतम्'];
   assert.deepEqual([...LOCAL_SANSKRIT], pinned, 'a change here needs PRD.md, REVIEW.md and a human reviewer');
   assert.equal(new Set(LOCAL_SANSKRIT).size, LOCAL_SANSKRIT.length, 'no string twice');
   for (const s of LOCAL_SANSKRIT) {
@@ -2183,7 +2183,7 @@ test('game-local Sanskrit: LOCAL_SANSKRIT is exactly the PRD table, pinned, and 
     assert.match(s, /^[ऀ-ॿ]+$/, `${s} holds something that is not Devanagari`);
   }
   const fromPrd = tableStrings(PRD, /^### Game-local Sanskrit/m, 0);
-  assert.equal(fromPrd.length, 29, `the PRD table lists ${fromPrd.length} strings`);
+  assert.equal(fromPrd.length, 30, `the PRD table lists ${fromPrd.length} strings`);
   assert.deepEqual(sorted(fromPrd), sorted(LOCAL_SANSKRIT), 'PRD.md → Game-local Sanskrit and content.ts disagree');
   // the list is assembled from the constants the game actually shows
   assert.equal(TITLE_SA, 'शब्दसागरः');

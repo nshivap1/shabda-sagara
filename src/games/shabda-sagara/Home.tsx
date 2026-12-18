@@ -69,15 +69,9 @@ export interface HomeProps {
   /** Deepest dive so far at this level, in yojanas. */
   best: number;
   load: Load;
-  /** Swipe typing is on. */
-  glide: boolean;
-  onGlide: (on: boolean) => void;
-  /** Typing with the device's own keyboard in English letters. */
-  roman: boolean;
-  onRoman: (on: boolean) => void;
 }
 
-export function Home({ ctx, roundMs, packs, pack, onPack, onDive, diving, waiting, best, load, glide, onGlide, roman, onRoman }: HomeProps): ReactElement {
+export function Home({ ctx, roundMs, packs, pack, onPack, onDive, diving, waiting, best, load }: HomeProps): ReactElement {
   const { manifest, mode, level } = ctx;
   // the picked pack is in view when the row is wider than the screen
   const packsRef = useRef<HTMLDivElement>(null);
@@ -167,15 +161,6 @@ export function Home({ ctx, roundMs, packs, pack, onPack, onDive, diving, waitin
             </span>
             {step(higher, '›', `Level ${higher ?? ''}`, 'level-up')}
           </div>
-          <button type="button" className={cx('g-shabda-sagara__toggle', roman && 'is-on')} role="switch" aria-checked={roman} onClick={() => onRoman(!roman)} aria-label="English keys: type in English letters" data-testid="roman-toggle">
-            <i aria-hidden="true" />
-            English keys
-          </button>
-          {/* kept in place while English keys are on (dimmed), so the switch above never moves under the finger */}
-          <button type="button" className={cx('g-shabda-sagara__toggle', glide && !roman && 'is-on', roman && 'is-idle')} role="switch" aria-checked={glide && !roman} aria-disabled={roman} onClick={() => !roman && onGlide(!glide)} aria-label={roman ? 'Swipe typing, off while English keys are on' : 'Swipe typing'} data-testid="glide-toggle">
-            <i aria-hidden="true" />
-            Swipe
-          </button>
         </div>
         {mode !== 'daily' && packs.length > 1 ? (
           <div className="g-shabda-sagara__packs" role="radiogroup" aria-label="Pack" ref={packsRef}>

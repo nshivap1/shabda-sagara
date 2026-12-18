@@ -69,7 +69,7 @@ const HOME_SA: readonly string[] = ['शब्दसागरः', 'फेनः
  * The words on the game's own buttons and marks, and the source works the reveal names (owner, 17 Dec: no transliterated
  * copy; Sanskrit review in notes/review-sa-epic-names.md), typed here once; `light.ts` spells them as escapes.
  */
-const UI_SA: readonly string[] = ['योजनानि', 'कोशात्', 'निमज्ज', 'आरभस्व', 'अग्रिमम्', 'फलम्', 'समापय', 'प्रतिगच्छ', 'अमरकोशः', 'रामायणम्', 'महाभारतम्'];
+const UI_SA: readonly string[] = ['योजनानि', 'कोशात्', 'निमज्ज', 'आरभस्व', 'अग्रिमम्', 'फलम्', 'समापय', 'प्रतिगच्छ', 'सं', 'अमरकोशः', 'रामायणम्', 'महाभारतम्'];
 {
   const mirrored = [...Object.values(WORDS).map((w) => w.sa), ...WORKS.map(([, sa]) => sa)];
   if (mirrored.length !== UI_SA.length || mirrored.some((s, i) => s !== UI_SA[i])) throw new Error('shabda-sagara: light.ts and content.ts disagree on the button words');

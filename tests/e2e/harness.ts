@@ -31,6 +31,8 @@ export interface OpenOptions {
   /** Viewport; default is a phone (390×844). */
   viewport?: { width: number; height: number };
   labs?: boolean;
+  /** localStorage entries written before the page loads (a stored setting a test needs, e.g. a game's keyboard). */
+  storage?: Record<string, string>;
 }
 
 export interface GameSession {
@@ -54,12 +56,20 @@ export interface Harness {
   url: string;
   open(opts?: OpenOptions): Promise<GameSession>;
   /** Open an arbitrary hash route (e.g. '#/games'). `fresh` = first-run state (welcome screen shown). */
-  openRoute(hash: string, viewport?: { width: number; height: number }, fresh?: boolean): Promise<GameSession>;
+  openRoute(hash: string, viewport?: { width: number; height: number }, fresh?: boolean, storage?: Record<string, string>): Promise<GameSession>;
 }
 
-async function session(context: BrowserContext, url: string, fresh = false): Promise<GameSession> {
+async function session(context: BrowserContext, url: string, fresh = false, storage: Record<string, string> = {}): Promise<GameSession> {
   // Returning-user state by default; pass fresh=true to see the first-run welcome screen.
   if (!fresh) await context.addInitScript(() => window.localStorage.setItem('samskuru:v1:onboarded', 'test'));
+  // only on the first load: a test that changes a setting and reloads sees its own change, not the seed again
+  if (Object.keys(storage).length > 0) {
+    await context.addInitScript((entries: Record<string, string>) => {
+      if (window.sessionStorage.getItem('e2e:seeded') !== null) return;
+      window.sessionStorage.setItem('e2e:seeded', '1');
+      for (const [k, v] of Object.entries(entries)) window.localStorage.setItem(k, v);
+    }, storage);
+  }
   const page = await context.newPage();
   const errors: string[] = [];
   page.on('console', (m) => {
@@ -129,7 +139,7 @@ export function suite(name: string, body: (h: Harness) => void): void {
       contexts.push(c);
       return c;
     };
-    h.openRoute = async (hash, viewport = { width: 390, height: 844 }, fresh = false) => session(await newContext(viewport), `${h.url}/${hash}`, fresh);
+    h.openRoute = async (hash, viewport = { width: 390, height: 844 }, fresh = false, storage = {}) => session(await newContext(viewport), `${h.url}/${hash}`, fresh, storage);
     body(h);
   });
 }
@@ -144,7 +154,7 @@ export function gameSuite(gameId: string, body: (h: Harness & { open(opts?: Open
       if (opts.seed !== undefined) q.set('seed', String(opts.seed));
       if (opts.script) q.set('script', opts.script);
       if (opts.labs) q.set('labs', '1');
-      const s = await h.openRoute(`#/play/${gameId}?${q.toString()}`, opts.viewport);
+      const s = await h.openRoute(`#/play/${gameId}?${q.toString()}`, opts.viewport, false, opts.storage);
       await s.page.waitForSelector(`[data-testid="game-host"][data-game="${gameId}"]`);
       await s.page.waitForFunction(() => !document.querySelector('[data-testid="game-loading"]'), undefined, { timeout: 15000 });
       return s;

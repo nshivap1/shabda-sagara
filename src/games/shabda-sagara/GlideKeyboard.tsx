@@ -69,6 +69,12 @@ export interface GlideKeyboardProps extends AksharaKeyboardProps {
    * so a swipe starts a new word there, as any key does.
    */
   swipeBase?: string;
+  /**
+   * The swipe helper over the keys: a see-through fingertip drawing a word ('move'), or the drawn path standing
+   * still ('still', under reduced motion); null for none. The first touch on the keys ends it (`onDemoEnd`).
+   */
+  demo?: 'move' | 'still' | null;
+  onDemoEnd?: () => void;
 }
 
 // ── The index: one per word source, built in slices between frames ──────────────────────────
@@ -204,7 +210,7 @@ const keyOf = (target: EventTarget | null): string | null => (target instanceof 
 /** A press on a suggestion must not take the focus: Enter has to keep submitting the word. */
 const keepFocus = (e: { preventDefault(): void }): void => e.preventDefault();
 
-export function GlideKeyboard({ words, onWord, glide = true, swipeBase, ...keyboard }: GlideKeyboardProps): ReactElement {
+export function GlideKeyboard({ words, onWord, glide = true, swipeBase, demo = null, onDemoEnd, ...keyboard }: GlideKeyboardProps): ReactElement {
   const { value, onChange, disabled } = keyboard;
   const { value: _value, onChange: _onChange, onEnter, ...look } = keyboard;
   const { script } = useSettings();
@@ -555,6 +561,7 @@ export function GlideKeyboard({ words, onWord, glide = true, swipeBase, ...keybo
         onPointerUp={live ? onPointerUp : undefined}
         onPointerCancel={live ? onPointerLost : undefined}
         onLostPointerCapture={live ? onPointerLost : undefined}
+        onPointerDownCapture={demo !== null ? onDemoEnd : undefined}
         onClickCapture={(e) => {
           if (on) onClickCapture(e);
           pressKey(e);
@@ -566,7 +573,130 @@ export function GlideKeyboard({ words, onWord, glide = true, swipeBase, ...keybo
             <polyline ref={lineRef} fill="none" />
           </svg>
         ) : null}
+        {demo !== null && on ? <SwipeDemo mode={demo} /> : null}
       </div>
+    </div>
+  );
+}
+
+// ── The swipe helper ──────────────────────────────────────────────────────────────────────
+
+/** The word the helper draws: जलम् ("water"), down, across and down again over four keys of the akṣara keyboard. */
+export const DEMO_KEYS = ['\u091C' /* ज */, '\u0932' /* ल */, '\u092E' /* म */, '\u094D' /* ् */] as const;
+/** One pass of the helper: the fingertip draws for the first 60 %, rests, fades, then a pause. Three passes. */
+const DEMO_MS = 2600;
+const DEMO_PASSES = 3;
+const DEMO_IN = 0.06;
+const DEMO_DRAWN = 0.6;
+const DEMO_REST = 0.78;
+const DEMO_OUT = 0.88;
+/** Dots of the drawn path, about this far apart (px). */
+const DEMO_STEP = 14;
+interface DemoPoint {
+  x: number;
+  y: number;
+  /** How far along the path, 0–1. */
+  at: number;
+}
+
+/**
+ * A see-through fingertip that draws a word over the keys, leaving a dotted path, three times; transform and
+ * opacity only (Web Animations). It never takes a touch: the keys under it work as ever. Under reduced motion the
+ * path and the fingertip stand still. Key positions are read from the keys themselves, again when the pad resizes;
+ * a keyboard without one of the keys shows no helper.
+ */
+function SwipeDemo({ mode }: { mode: 'move' | 'still' }): ReactElement {
+  const ref = useRef<HTMLDivElement>(null);
+  const [path, setPath] = useState<{ keys: DemoPoint[]; dots: DemoPoint[] } | null>(null);
+  /** The key positions last drawn: a resize that moves nothing does not restart the animations (performance review v2.5). */
+  const drawn = useRef('');
+  useLayoutEffect(() => {
+    const host = ref.current?.parentElement;
+    if (!host) return;
+    const measure = (): void => {
+      const box = host.getBoundingClientRect();
+      const rects = DEMO_KEYS.map((k) => host.querySelector(`[data-testid="key-${k}"]`)?.getBoundingClientRect() ?? null);
+      if (rects.some((r) => r === null || r.width === 0)) {
+        drawn.current = '';
+        setPath(null);
+        return;
+      }
+      const xy = rects.map((r) => ({ x: (r as DOMRect).left + (r as DOMRect).width / 2 - box.left, y: (r as DOMRect).top + (r as DOMRect).height / 2 - box.top }));
+      const sig = xy.map((p) => `${Math.round(p.x)},${Math.round(p.y)}`).join(' ');
+      if (sig === drawn.current) return;
+      drawn.current = sig;
+      const legs = xy.slice(1).map((b, i) => Math.hypot(b.x - (xy[i] as { x: number }).x, b.y - (xy[i] as { y: number }).y));
+      const total = legs.reduce((a, b) => a + b, 0) || 1;
+      const keys: DemoPoint[] = [];
+      const dots: DemoPoint[] = [];
+      let run = 0;
+      xy.forEach((p, i) => {
+        keys.push({ ...p, at: run / total });
+        const leg = legs[i];
+        const next = xy[i + 1];
+        if (leg === undefined || next === undefined) return;
+        const n = Math.max(1, Math.round(leg / DEMO_STEP));
+        for (let k = i === 0 ? 0 : 1; k < n; k++) dots.push({ x: p.x + ((next.x - p.x) * k) / n, y: p.y + ((next.y - p.y) * k) / n, at: (run + (leg * k) / n) / total });
+        run += leg;
+      });
+      const last = xy[xy.length - 1] as { x: number; y: number };
+      dots.push({ ...last, at: 1 });
+      setPath({ keys, dots });
+    };
+    measure();
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    ro?.observe(host);
+    return () => ro?.disconnect();
+  }, []);
+  useEffect(() => {
+    const el = ref.current;
+    if (mode !== 'move' || path === null || el === null || typeof el.animate !== 'function') return;
+    const when = (at: number): number => DEMO_IN + (DEMO_DRAWN - DEMO_IN) * at;
+    const first = path.keys[0] as DemoPoint;
+    const last = path.keys[path.keys.length - 1] as DemoPoint;
+    const tr = (p: { x: number; y: number }): string => `translate(${p.x.toFixed(1)}px, ${p.y.toFixed(1)}px)`;
+    const timing: KeyframeAnimationOptions = { duration: DEMO_MS, iterations: DEMO_PASSES, fill: 'both', easing: 'linear' };
+    const anims: Animation[] = [];
+    const tip = el.querySelector<HTMLElement>('[data-demo="tip"]');
+    if (tip !== null) {
+      anims.push(
+        tip.animate(
+          [
+            { transform: tr(first), opacity: 0, offset: 0 },
+            { transform: tr(first), opacity: 0.9, offset: DEMO_IN },
+            ...path.keys.slice(1).map((p) => ({ transform: tr(p), opacity: 0.9, offset: when(p.at) })),
+            { transform: tr(last), opacity: 0.9, offset: DEMO_REST },
+            { transform: tr(last), opacity: 0, offset: DEMO_OUT },
+            { transform: tr(last), opacity: 0, offset: 1 },
+          ],
+          timing,
+        ),
+      );
+    }
+    el.querySelectorAll<HTMLElement>('[data-demo="dot"]').forEach((dot, i) => {
+      const at = when((path.dots[i] as DemoPoint).at);
+      anims.push(
+        dot.animate(
+          [
+            { opacity: 0, offset: 0 },
+            { opacity: 0, offset: at },
+            { opacity: 0.55, offset: Math.min(at + 0.02, DEMO_REST) },
+            { opacity: 0.55, offset: DEMO_REST },
+            { opacity: 0, offset: DEMO_OUT },
+            { opacity: 0, offset: 1 },
+          ],
+          timing,
+        ),
+      );
+    });
+    return () => anims.forEach((a) => a.cancel());
+  }, [mode, path]);
+  const still = mode === 'still';
+  const end = path?.keys[path.keys.length - 1];
+  return (
+    <div ref={ref} className="g-shabda-sagara__demo" aria-hidden="true" data-testid="swipe-demo" data-mode={mode} data-drawn={path === null ? 'false' : 'true'}>
+      {path?.dots.map((d, i) => <i key={i} data-demo="dot" className="g-shabda-sagara__demo-dot" style={{ left: `${d.x}px`, top: `${d.y}px`, opacity: still ? 0.5 : 0 }} />)}
+      {end ? <i data-demo="tip" className="g-shabda-sagara__demo-tip" style={{ transform: `translate(${end.x}px, ${end.y}px)`, opacity: still ? 0.35 : 0 }} /> : null}
     </div>
   );
 }

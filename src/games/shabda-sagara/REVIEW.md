@@ -30,6 +30,7 @@ Devanagari literal may appear in the game's source (code round 3 added none).
 | ☐ | फलम् | from the last reveal to the dive log | "the result" | MW *phala* n. |
 | ☐ | समापय | Finish (record the dive) | "Complete it!" | imperative 2 sg. of the causative of sam-ā-√āp |
 | ☐ | प्रतिगच्छ | Back (after the dive was recorded) | "Go back!" | imperative 2 sg. of prati-√gam |
+| ☐ | सं | the keyboard switch's Sanskrit half (the other half reads "En") | "Sanskrit" (the akṣara keyboard) | short for संस्कृतम्, the abbreviation the platform's icon uses; a label, not a word (owner's request, 17 Dec) |
 | ☐ | अमरकोशः | source name on the reveal ("अमरकोशः 2.5.1") | the Amarakośa | title, nominative |
 | ☐ | रामायणम् | source name on the reveal | the Rāmāyaṇa | title, nominative |
 | ☐ | महाभारतम् | source name on the reveal | the Mahābhārata | title, nominative |
@@ -40,7 +41,7 @@ Lives in `site/site.json` with a source for each word; checked by `tests/contrac
 
 | ☐ | String | Where it is shown | Meaning intended | Evidence |
 |---|---|---|---|---|
-| ☐ | शब्दसागरं निमज्ज | tagline: share image, link-preview description | "Dive into the ocean of words!" | accusative of शब्दसागरः (म् as anusvāra before न) + निमज्ज, the Dive button above; ni-√majj with loc. (MW L108908; Apte ni-√masj L16806) or acc. of the goal (Matsyapurāṇa 121.73 nimagnā lavaṇāmbudhim, DCS; Apte √masj L22841 "loc. or acc."). In DCS, X-sāgara with nimajj is otherwise always locative (śokasāgare nimagnaḥ). **Question:** keep the accusative (owner's wording) or use the locative शब्दसागरे निमज्ज? |
+| ☐ | प्रतिदिनं निमज्ज | tagline: share image, link-preview description | "Dive every day!" | प्रतिदिनम् ind. "day by day, daily" (MW L131512), म् as anusvāra before न, + निमज्ज, the Dive button above (owner's wording, 17 Dec; it replaced शब्दसागरं निमज्ज) |
 
 ## 2. Things a teacher should look at first (version 2.1)
 

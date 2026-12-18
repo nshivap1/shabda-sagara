@@ -98,3 +98,13 @@ clipboard. Every game whose result screen shares through `@sdk` had the same fai
 
 `shabda-sagara` itself no longer calls `share()`: as Krillion, its dive log has **Copy result** (clipboard, then the
 copy command, then a box to copy by hand; `src/games/shabda-sagara/card.ts`).
+
+## 9. Platform edits for typing in English as the default (17 Dec 2026, v2.5)
+
+| File | Edit | Effect on other games |
+|---|---|---|
+| `src/ui/RomanInput.tsx` | `autoFocus` focuses in a layout effect (was a passive effect) | none outside this game (its only user). React runs it within the tap that mounted the field, so iOS raises its keyboard. |
+| `tests/e2e/harness.ts` | `OpenOptions.storage`: localStorage entries written before the first load (once per tab, so a test's own reload keeps the game's changes) | additive; unused by other suites |
+
+The shell itself still sizes `.app` with `100dvh`, which a phone keyboard does not shrink; a game with a text field
+keeps it in the top half of the screen (as this one does) or reads `window.visualViewport`.
