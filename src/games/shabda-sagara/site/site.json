@@ -1,6 +1,6 @@
 {
   "about": "The standalone site's search and link-preview copy and its share image. tools/vercel-build.mjs writes the head tags from it; tools/og-image.mjs renders og.html to og.jpg (`line` keeps its line break on the image).",
-  "domain": "samskrillion.com",
+  "domain": "samskrillion.io",
   "siteName": "शब्दसागरः",
   "alternateNames": [
     "Ocean of Words"
