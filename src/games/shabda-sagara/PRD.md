@@ -623,7 +623,7 @@ help sheet does not open by itself (both from the manifest's `titleScreen`). Pla
 `PLATFORM-BUG-from-shabda-sagara-qa.md` (§6).
 
 **Search result and link preview (owner request, 17 Dec: "show like the Krillion one", tagline प्रतिदिनं निमज्ज,
-domain samskrillion.io).** `site/site.json` holds the copy: search title "शब्दसागरः · the daily Sanskrit dive" and a
+domain samskrillion.com).** `site/site.json` holds the copy: search title "शब्दसागरः · the daily Sanskrit dive" and a
 149-character description naming three real daily cards ("like a divine weapon, a word for fire or a colour"; two lore
 cards never share a day); link-preview title "शब्दसागरः · the daily dive"; the share image's words. `node
 tools/og-image.mjs shabda-sagara` renders `site/og.html` (the play screen's sea, the title screen's scallops, the
@@ -637,8 +637,10 @@ address is not the domain the image names. `tests/contract/site.test.ts` checks 
 tags, and that every Sanskrit word has a source. The tagline is प्रतिदिनं निमज्ज, "dive every day" (owner, 17 Dec, evening; it replaced शब्दसागरं निमज्ज): the
 indeclinable प्रतिदिनम् "day by day, daily" (MW) with the Dive button's निमज्ज, म् as anusvāra before न.
 
-Launch steps for the domain (samskrillion.io, owner, 17 Dec, evening): buy it, attach it to the Vercel project with the bare domain as primary (www redirects to
-it; Vercel takes the shortest custom domain as the production address), redeploy production (the address is read at
+Launch steps for the domain (samskrillion.com, owner, 18 Dec: .com for people who type the name from memory, and
+sanskrillion.com, the spelling most English speakers will guess, redirecting to it; Google ranks .io and .com alike):
+buy both, attach them to the Vercel project with the bare samskrillion.com as primary (www and sanskrillion.com
+redirect to it; Vercel takes the shortest custom domain as the production address), redeploy production (the address is read at
 build time), then share links. If another domain is bought, change `domain` and run the image command again.
 
 ## UX notes
