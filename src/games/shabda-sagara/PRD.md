@@ -639,7 +639,8 @@ indeclinable प्रतिदिनम् "day by day, daily" (MW) with the Di
 
 Domain: samskrillion.io (owner, 18 Dec: the address Krillion players will guess; registered at Cloudflare, so its DNS
 stays there). On the Vercel project `shabda-sagara`: samskrillion.io, with www.samskrillion.io redirecting to it
-(308). In the Cloudflare zone, DNS-only (grey cloud, so Vercel issues the certificate): A records for the bare
+(308), and shabda-sagara.vercel.app redirecting to it too (a host redirect in `vercel.json`), so .io is the one
+address (live 18 Dec). In the Cloudflare zone, DNS-only (grey cloud, so Vercel issues the certificate): A records for the bare
 domain to Vercel's recommended addresses (216.198.79.1 and 64.29.17.1 on 18 Dec) and a CNAME for www to the
 project's Vercel target. Absolute links in the head come from the Vercel production domain at build time, so a
 production build after the domain is attached carries samskrillion.io. If the domain changes, change `domain` and

@@ -2,8 +2,21 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "npm install",
-  "buildCommand": "SAMSKURU_GAME=shabda-sagara node tools/vercel-build.mjs",
+  "buildCommand": "node tools/vercel-build.mjs",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "shabda-sagara.vercel.app"
+        }
+      ],
+      "destination": "https://samskrillion.io/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
