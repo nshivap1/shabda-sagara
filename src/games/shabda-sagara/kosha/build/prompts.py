@@ -213,7 +213,7 @@ SHAPE = [
  SH('ends-man-van', 'Name a word ending in -मान् or -वान्', 'ends_man_van', 'a word ending in -mān or -vān', fam='hanumAn BagavAn balavAn budDimAn DanavAn guRavAn SrImAn DImAn himavAn rUpavAn AyuzmAn SaktimAn kIrtimAn'),
  SH('one-akshara', 'Name a word of one akṣara', 'one_akshara', 'a one-akṣara word', fam='strI SrIH DIH BUH gOH vAk dik nOH dyOH BIH hrIH tvak srak ruk kzut Kam'),
  SH('has-jna-ksha', 'Name a word containing ज्ञ or क्ष', 'has_jna_ksha', 'a word containing jña or kṣa'),
- SH('starts-number', 'Name a word starting with द्वि-, त्रि-, चतुर्- or पञ्च-', 'starts_number', 'a word starting with a number word', fam='dvijaH dvipaH dviradaH triSUlam trinetraH trilocanaH triBuvanam triPalA trikoRaH tridaSaH caturBujaH caturmuKaH paYcavawI paYcatantram paYcAnanaH triveRI tripaTagA dvIpaH'),
+ SH('starts-number', 'Name a word starting with द्वि-, त्रि-, चतुर्- or पञ्च-', 'starts_number', 'a word starting with a number word', fam='dvijaH dvipaH dviradaH triSUlam trinetraH trilocanaH triBuvanam triPalA trikoRam tridaSaH caturBujaH caturmuKaH paYcavawI paYcatantram paYcAnanaH triveRI tripaTagA dvIpaH'),
  SH('starts-rare', 'Name a word starting with ऋ, ऐ, औ, झ, ठ or ढ', 'starts_rare', 'a word starting with a rare sound', fam='fziH ftuH fRam fkzaH fgvedaH ErAvataH ESvaryam Ekyam OzaDam OdAryam Otsukyam JazaH JaraH WakkuraH QakkA fdDiH ftvik fzaBaH'),
  SH('ends-in-n-or-t', 'Name a word ending in a consonant (not म् or a visarga)', 'ends_consonant', 'a word ending in a consonant'),
  SH('ends-aka', 'Name a word ending in -कः', 'ends_ka', 'a word ending in -kaḥ'),
@@ -1087,3 +1087,13 @@ for _v, _chip in zip(R12_VERB, ('BAti', 'karoti', 'vasati', 'varDate')):
 VERB += R12_VERB
 R12_IDS += [v['id'] for v in R12_VERB]
 R5_IDS = list(R5_IDS) + [v['id'] for v in R12_VERB]
+# ---- round 13 (owner, 18 Dec: "too generic: a lot of words end in this but are not accepted"). The abstract nouns in -त्व and -ता
+# are retired. Pāṇini 5.1.119 (तस्य भावस्त्वतलौ) forms them from any noun or adjective, so no list can hold the right answers: of the
+# 819 such nouns a learner can form from the course's nouns and adjectives, Monier-Williams and Apte print 200 and the card took 21
+# (shape audit of 18 Dec). The other spelling cards keep the dictionary standard of 05_catalog.py (round 13).
+R13_RETIRED = {
+    'shape:ends-tvam': 'retired in round 13: -त्व makes an abstract noun of any noun or adjective (Pāṇini 5.1.119), so no list of answers is complete',
+    'shape:ends-ta': 'retired in round 13: -ता makes an abstract noun of any noun or adjective (Pāṇini 5.1.119), so no list of answers is complete',
+}
+SHAPE = [p for p in SHAPE if p['id'] not in R13_RETIRED]
+RETIRED.update(R13_RETIRED)

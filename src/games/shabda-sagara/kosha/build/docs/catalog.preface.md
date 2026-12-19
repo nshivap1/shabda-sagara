@@ -33,6 +33,7 @@ These are not in the kosha pack. They are listed here from the titles in the gam
 | a verb prompt of "making or doing" and one of "being or staying" | the Dhātupāṭha classes do not read as one kind of action; "feeling" (joy, love, fear, anger, shame, grief) is shipped |
 | `syn:eye`, `syn:ear`, `syn:ray`, `syn:joy` … as separate cards | kept as paired cards (`syn:eye-or-ear`, `syn:ray-or-light`, `syn:joy-or-sorrow` …) so each bank stays deep once lexicographer-only senses are removed; paired cards stay under the cap of 35 % of the catalogue |
 | `shape:five-plus` (a word of five or more syllables) | not a crisp ask |
+| `shape:ends-tvam`, `shape:ends-ta` (a word ending in -त्वम्; a feminine word ending in -ता) | retired in round 13: Pāṇini 5.1.119 (तस्य भावस्त्वतलौ) makes an abstract noun in -त्व or -ता of any noun or adjective, so no list of answers is complete. Of the 819 such nouns a learner can form from the course's nouns and adjectives, Monier-Williams and Apte print 200, and the -त्वम् card took 21 |
 | a number word above one hundred | the platform's number engine covers 1–100 and 1000 only |
 | the Upaniṣads as a card | no source prints the nominatives of a principal-Upaniṣad list; a few (ईशोपनिषत्) are answers of `lore:sacred-text`. Round 5 tried again: only छान्दोग्यम् confirms (the X-उपनिषत् compound rule does not see the sandhi in ईशोपनिषद्), so no card |
 | son / wife / brother of X | the relations are written in long glosses that cannot be parsed reliably; key by hand with verse references later |

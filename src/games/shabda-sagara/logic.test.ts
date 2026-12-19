@@ -933,7 +933,7 @@ test('the draw without a plan (each day on its own): 30 consecutive days use at 
   assert.equal(dailySeed('2026-12-01', manifest.id), dailySeed('2026-12-01', 'shabda-sagara'));
   const count = new Map<string, number>();
   for (const ids of DAILIES) for (const id of ids) count.set(id, (count.get(id) ?? 0) + 1);
-  // the two hardest shape cards (-त्वम्, -पतिः: no answer under rarity 200) come about 3 times in 1,000 planless draws, so a
+  // the hardest shape cards (-पतिः: no answer under rarity 200; -त्वम् until its retirement in v2.6) come about 3 times in 1,000 planless draws, so a
   // second thousand seeds is drawn for this check (the plan, which the daily uses, deals every card: sim_daily neverDealt)
   for (let i = 1001; i <= 2000; i++) for (const id of pickPrompts(i, 3, 'all', true)) count.set(id, (count.get(id) ?? 0) + 1);
   // every catalogue prompt marked for the daily turns up (the filter cards share one slot: the plan deals each of them, see "spacing")

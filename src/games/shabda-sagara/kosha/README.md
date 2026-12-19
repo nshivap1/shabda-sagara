@@ -55,6 +55,23 @@ A consonant-stem or ṛ-stem nominative must be *printed* by a source (a declens
 `-mat`/`-vat` masculines take the regular `-mān`/`-vān` only when a source prints it; ī-stems take the visarga where a source prints it (लक्ष्मीः) and always when monosyllabic (श्रीः, ह्रीः).
 No nominative may end in a consonant cluster (a bare stem such as हनुमन्त्). Words with a vowel letter after another letter (तितउः) are left out: the game keyboard cannot type them.
 
+**The spelling cards (`shape`) take the dictionary standard** (round 13, 18 Dec: the owner found the -त्वम् card refusing real words).
+A shape card asks for a spelling, not a meaning, so it accepts what a dictionary has:
+(1) every verified word above, adjectives too (cited in the masculine), where the corpus or a non-lexicographic MW sense attests it; and
+(2) a word of *one* dictionary, checked further (it is single-source plus morphology, and waits for the human reviewer with the rest of the pack):
+Monier-Williams prints it with its gender, or as an adjective (m. f. n.); it is a regular vowel stem (-a m./n., -ā f., -i, -u), or a possessive in
+-मत्/-वत् with a verified base, whose nominative the rule engine gives and no source prints differently; the MW row that gives the gender is not
+lexicographers' only (L.), doubtful, a wrong reading, a word used only at the end of a compound, a cross-reference or an oblique case, and for a
+neuter or feminine not an adjective row; the corpus (DCS) does not contradict the gender; no MW sense is sexual, scatological or about caste and the
+word has none of the Devanagari fragments of round 13's screen (गुद, मूत्र, पुरीष, क्षत्रिय …); and either the corpus uses it in that gender, or on a
+formation card (महा-, सु-/दुर्-, a number, -पतिः, -करः/-कारः, -जः, -दः) its other part is a verified word (भयदः = भय + -दः).
+These one-dictionary words rank 800 or deeper and are never jewels. They are members of the spelling cards only, but the game knows every pack word
+everywhere ("filed under" its card), so a new word one named slip or one ending away from a course word is left out (सुक्ष्मः, ज्ञानः): the game's
+"did you mean" and "wrong ending" still work. The course's past active participles (क्तवतु, 3.2.102: कृतवान्, पठितवान्) come from the platform's dhātu pack. A word the corpus uses 20 times or more, and a verified word, is never left out as a slip-shadow. The one-akṣara card keeps the pool of three sources or five corpus uses (new one-akṣara rows were bare
+compound members and roots). Counts per card: `catalog_report.json` → `round13_one_dictionary`; the review is `/home/claude/reviews/review-r13-sanskrit.md`.
+`shape:ends-tvam` and `shape:ends-ta` are retired: Pāṇini 5.1.119 (तस्य भावस्त्वतलौ) makes an abstract noun in -त्व or -ता of any noun or adjective,
+so no list holds the right answers (of the 819 such nouns a learner forms from the course's words, MW and Apte print 200; the card took 21).
+
 **A word is a member of a prompt** through a *route*. Routes listed with `"use": true` in `build/routes.json` count on their own; any other route counts only together with a second route of a different kind.
 In class (`kind`) prompts about beings, a word whose only sense there is a proper name is left out (वासुकिः is a named nāga, an answer of the lore prompts).
 

@@ -346,7 +346,9 @@
   "syn:ear": "not split: the union stays (anger 15, fear 17 members)",
   "kind:snake": "round 6 (review-sa-v3 F): a near-duplicate of syn:snake (10 of its 11 easy answers shared; its \"kinds\" were synonyms)",
   "syn:poison": "round 6 (review-sa-v3 F): a near-duplicate of kind:poison (4 of the 5 easiest answers the same); kind:poison stays",
-  "syn:pot-or-vessel": "round 6 (review-sa-v3 F): a near-duplicate of kind:vessel (the same easy heads); kind:vessel stays"
+  "syn:pot-or-vessel": "round 6 (review-sa-v3 F): a near-duplicate of kind:vessel (the same easy heads); kind:vessel stays",
+  "shape:ends-tvam": "retired in round 13: -त्व makes an abstract noun of any noun or adjective (Pāṇini 5.1.119), so no list of answers is complete",
+  "shape:ends-ta": "retired in round 13: -ता makes an abstract noun of any noun or adjective (Pāṇini 5.1.119), so no list of answers is complete"
  },
  "split": {
   "syn:peacock-or-cuckoo": [
@@ -714,6 +716,14 @@
    "syn:unsteady",
    "verb:shining",
    "verb:staying"
+  ]
+ },
+ "round13": {
+  "date": "2026-12-18",
+  "note": "owner, 18 Dec (\"too generic: a lot of words end in this but are not accepted\"): the spelling cards take the dictionary standard (05_catalog.py round 13): every verified word, adjectives too, and one-dictionary words with a second confirmation (the corpus, or a verified other part on a formation card). -त्वम् and -ता are retired: Pāṇini 5.1.119 forms them from any noun or adjective, so no list is complete.",
+  "retired": [
+   "shape:ends-ta",
+   "shape:ends-tvam"
   ]
  }
 }

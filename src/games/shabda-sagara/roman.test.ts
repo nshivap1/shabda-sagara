@@ -24,7 +24,7 @@ test('the dictionary is the whole game vocabulary and builds quickly', () => {
   assert.ok(BUILD_MS < 4000, `${Math.round(BUILD_MS)} ms`);
 });
 
-test('904 spellings of 595 familiar answers: the meant word comes first (≥ 98.5%; the rest are real ambiguities: sa is सः or सा) and always in the first three', () => {
+test('898 spellings of 591 familiar answers: the meant word comes first (≥ 98.5%; the rest are real ambiguities: sa is सः or सा) and always in the first three', () => {
   let first = 0;
   const misses: string[] = [];
   for (const [input, meant] of ROMAN_INTENDED) {

@@ -2629,6 +2629,168 @@
     "reason": "ekākṣara-kośa letter name: any consonant + ः would be accepted (gameable); review-sa-kind P1-7",
     "in_pack": true,
     "member_now": true
+   },
+   {
+    "sa": "स्तिः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "स्थः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "घ्नः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "घ्नम्",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "त्रः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ज्यः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "ह्वा",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "क्यम्",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "स्यः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "स्यम्",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "व्रः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "द्रः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "लीः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वीः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "रीः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दीः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मूः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "द्रूः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गूः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गु",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सम्",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "टम्",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "धम्",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "रम्",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "व्यः",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "आ",
+    "reason": "a bare compound member, a root entry or a letter name, not a one-akṣara word; taken as a misspelling (round 13 review P1-3)",
+    "in_pack": true,
+    "member_now": true
    }
   ],
   "syn:anger-or-fear": [
@@ -4916,6 +5078,622 @@
     "reason": "not speaking or sound (reviewer probe)",
     "in_pack": true,
     "member_now": false
+   }
+  ],
+  "shape:starts-maha": [
+   {
+    "sa": "महादेवम्",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "महापुत्रः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "महायानः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "महाभूतः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:has-jna": [
+   {
+    "sa": "ज्ञानः",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "याज्ञवल्क्यम्",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सञ्ज्ञकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सञ्ज्ञः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विज्ञानीयः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अज्ञानः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:ends-ja": [
+   {
+    "sa": "रामानुजम्",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विभुजः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "द्वाजः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "यञ्जः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भेषजः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पङ्कजः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:has-ksha": [
+   {
+    "sa": "गवाक्षम्",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पुण्डरीकाक्षम्",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "परिक्षा",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "चक्षुषः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "लक्षणकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "निक्षः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कौक्षकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "तुविक्षः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नक्षत्रः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "क्षयम्",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अक्षरः",
+    "reason": "an adjective's masculine that shadows अक्षरम्, taken as a misspelling so that the game's \"wrong ending\" correction to अक्षरम् still works (round 13 review P1-1, verification P2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भक्षणः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "रक्षणः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "राक्षसम्",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:ends-ana": [
+   {
+    "sa": "शत्रुघ्नम्",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विशनम्",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "अन्ववायनम्",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "विकसनम्",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वधस्नम्",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "न्यह्नम्",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "फाल्गुनम्",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:starts-su-dur": [
+   {
+    "sa": "सुक्ष्मः",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुभम्",
+    "reason": "a wrong-gender form, misparse or misspelling of a common word (round 13 Sanskrit review P0-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुवनम्",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुपप्तनिः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुसंस्था",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुरोत्तमम्",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "दुःखः",
+    "reason": "an adjective's masculine that shadows दुःखम्, taken as a misspelling so that the game's \"wrong ending\" correction to दुःखम् still works (round 13 review P1-1, verification P2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुखः",
+    "reason": "an adjective's masculine that shadows सुखम्, taken as a misspelling so that the game's \"wrong ending\" correction to सुखम् still works (round 13 review P1-1, verification P2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुश्रुतम्",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सुतम्",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:ends-da": [
+   {
+    "sa": "आदः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शरदः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "छिदः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "तापदः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "साददः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रहारदः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मुदः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "आस्पदः",
+    "reason": "a neuter noun cited as an adjective, or a form that shadows a course word, taken as a misspelling (round 13 review P1-2, P1-5)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:ends-aka": [
+   {
+    "sa": "मात्रकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नामकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पत्नीकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कर्तृकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कायकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "धातुकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वलीकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "धनुष्कः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "द्वारकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वस्तुकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "भाषकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "प्रशंसकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "निषूदकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "मृणालकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सत्ताकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नारीकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "गामिकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शौचकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "नियोजकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वेल्लकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कौरवकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "शैरीषकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "न्यग्रोधकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सितकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "पानकः",
+    "reason": "a neuter noun cited as an adjective, or a form that shadows a course word, taken as a misspelling (round 13 review P1-2, P1-5)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "सिक्थकः",
+    "reason": "a neuter noun cited as an adjective, or a form that shadows a course word, taken as a misspelling (round 13 review P1-2, P1-5)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "तोकः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:ends-kara": [
+   {
+    "sa": "वाक्यकरः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "वशङ्करः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "जन्मकरः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "समाकारः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "कर्तृकरः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "आपकरः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:starts-ai-au": [
+   {
+    "sa": "औक्थ्यम्",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "औषधः",
+    "reason": "an adjective's masculine that shadows औषधम्, taken as a misspelling so that the game's \"wrong ending\" correction to औषधम् still works (round 13 review P1-1, verification P2)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:starts-number": [
+   {
+    "sa": "त्रिशिरः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "त्रिशङ्कुका",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "त्रिशूलः",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "त्रिदशम्",
+    "reason": "a wrong-gender form, taken as a misspelling: the corpus does not use this gender, and another gender of the word is verified (round 13 review P1-1)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:ends-pati": [
+   {
+    "sa": "धन्वपतिः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   },
+   {
+    "sa": "उर्वरापतिः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:starts-ri": [
+   {
+    "sa": "ऋजीकः",
+    "reason": "not a word of its own, taken as a misspelling: MW gives it only at the end of a compound, as a cross-reference or gaṇa form, in an oblique case, or as doubtful (round 13 review P1-2)",
+    "in_pack": true,
+    "member_now": true
+   }
+  ],
+  "shape:ends-man-van": [
+   {
+    "sa": "महिमान्",
+    "reason": "a neuter noun cited as an adjective, or a form that shadows a course word, taken as a misspelling (round 13 review P1-2, P1-5)",
+    "in_pack": true,
+    "member_now": true
    }
   ]
  },

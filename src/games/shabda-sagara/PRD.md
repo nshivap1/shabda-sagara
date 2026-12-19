@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Id** | `shabda-sagara` (permanent; folder name) |
-| **Status** | built v2.5.0 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
+| **Status** | built v2.6.0 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
 | **Kind / inspired by** | daily — after *Krillion* (krillion.io): seven open prompts, one typed answer each, the rarer the answer the deeper you sink |
 | **Skills / levels** | shabdakosha (primary), kriyapada, vibhakti, krdanta, samasa · L1–L5 |
 | **Modes** | daily · endless · practice |
@@ -23,7 +23,11 @@ Version 2.4 (17 Dec) adds typing in English letters with the device's own keyboa
 Amarakośa's adjectives, and ten new cards ("Adjectives and more verbs"). Version 2.5 (17 Dec, evening; owner's test
 on a phone) makes English letters the default, moves the choice to a सं | En switch on the play screen, takes the
 field out of the reveal (it was dead there, and the phone kept the page scrolled up so the next prompt hid under the
-top edge), turns swipe typing on for good, and adds a drawn swipe helper.
+top edge), turns swipe typing on for good, and adds a drawn swipe helper. Version 2.6 (18 Dec; the owner found the
+-त्वम् card refusing real words) gives the spelling cards the dictionary standard (`kosha/README.md` → The spelling cards):
+a shape card takes every verified word of its shape, adjectives too, and the one-dictionary words that pass a second
+check; the -त्वम् and -ता cards are retired, because Pāṇini 5.1.119 makes those abstract nouns of any noun or adjective
+and no list can hold them.
 
 ## Learning objective
 
@@ -163,7 +167,7 @@ right-hand column.
 - Chips are out of the Tab order: Alt+←/→ in the field changes the choice, so Enter never lands on a chip.
 
 **The engine.** The candidates come from the shared engine in `@sanskrit` (`roman.ts`, see
-`src/sanskrit/ROMAN.md`). It is modelled on Google Input Tools' Sanskrit, measured on 904 inputs, and works in two
+`src/sanskrit/ROMAN.md`). It is modelled on Google Input Tools' Sanskrit, measured on 898 inputs, and works in two
 layers: rules (`ri` gives ṛ, a final `h` gives a visarga, `n` before a stop takes that stop's nasal), and this
 game's dictionary.
 - The dictionary is every kośa word plus the platform's word forms, with bare stems and roots left out because no
@@ -178,8 +182,8 @@ game's dictionary.
   type (avagraha, ॐ).
 
 **Measured.**
-- On the 904 fixture inputs, the meant answer is the first candidate for 894 and in the first three for all of
-  them.
+- On the 898 fixture inputs, the meant answer is the first candidate for 888 and in the first three for all of
+  them (v2.6 took out the 6 inputs of words only the retired -त्वम् and -ता cards held).
 - Typed without the visarga (`rama` for रामः), it comes first for 397 of 423.
 - On 185 casual spellings from the Sanskrit review, it comes first for 166.
 
@@ -260,7 +264,7 @@ keyboard is one switch away.
 | `syn` | one referent, many words | Name a word for water · Name a name of Viṣṇu | kośa catalogue |
 | `kind` | one class, many things | Name a bird · Name a part of the body | kośa catalogue |
 | `lore` | one world, many named individuals | Name a character of the Rāmāyaṇa | kośa catalogue |
-| `shape` | one word shape, any meaning; the word is longer than the ending, prefix or cluster the title names (D4: त्वम् is no answer to -त्वम्, पतिः none to -पतिः) | Name a word ending in -कः | kośa catalogue |
+| `shape` | one word shape, any meaning; the word is longer than the ending, prefix or cluster the title names (D4: पतिः is no answer to -पतिः, महा none to महा-). The dictionary standard (v2.6): every verified word of the shape, and one-dictionary words that pass a second check. No card for an ending that makes a word of any noun (-त्वम्, -ता: retired in v2.6) | Name a word ending in -कः | kośa catalogue |
 | `verb` | one kind of action, many verbs | Name a verb of motion (he/she form) | kośa catalogue |
 | grammar | one grammatical slot, many forms | Name any instrumental form | platform packs, as in version 1 |
 
@@ -639,8 +643,8 @@ indeclinable प्रतिदिनम् "day by day, daily" (MW) with the Di
 
 Domain: samskrillion.io (owner, 18 Dec: the address Krillion players will guess; registered at Cloudflare, so its DNS
 stays there). On the Vercel project `shabda-sagara`: samskrillion.io, with www.samskrillion.io redirecting to it
-(308), and shabda-sagara.vercel.app redirecting to it too (a host redirect in `vercel.json`), so .io is the one
-address (live 18 Dec). In the Cloudflare zone, DNS-only (grey cloud, so Vercel issues the certificate): A records for the bare
+(308), and shabda-sagara.vercel.app redirecting to it too (a host redirect in the standalone repo's `vercel.json`, which
+also holds the single-game build command), so .io is the one address (live 18 Dec). In the Cloudflare zone, DNS-only (grey cloud, so Vercel issues the certificate): A records for the bare
 domain to Vercel's recommended addresses (216.198.79.1 and 64.29.17.1 on 18 Dec) and a CNAME for www to the
 project's Vercel target. Absolute links in the head come from the Vercel production domain at build time, so a
 production build after the domain is attached carries samskrillion.io. If the domain changes, change `domain` and

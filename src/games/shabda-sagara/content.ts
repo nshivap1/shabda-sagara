@@ -1176,8 +1176,9 @@ let LEXICON_STEPS: Generator<void, Map<string, string>, void> | null = null;
 const PLATFORM_RANK = new Map<string, number>();
 /** Platform spellings known only as a stem or a root (कृष्ण, गम्): words, but never a form a prompt asks for. */
 const PLATFORM_STEMS = new Set<string>();
-/** Kośa rows read between two pauses of the word-list build. */
-const STEP_WORDS = 1500;
+/** Kośa rows read between two pauses of the word-list build (500 since v2.6: at 31,000 rows the lexicon Map grows past 65,536 entries, and a
+ * rehash inside a 1,500-row step made a 53–77 ms slice at 4× CPU; performance review r13). */
+const STEP_WORDS = 500;
 
 /** Vocabulary entries per step of the lexicon build. */
 const LEXICON_SLICE = 250;

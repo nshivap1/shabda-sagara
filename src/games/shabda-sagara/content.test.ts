@@ -90,19 +90,19 @@ const PINNED = {
   kindFloor: { syn: 115, kind: 58, lore: 38, shape: 14, verb: 5 } as Record<KoshaKind, number>,
   /** kosha/README.md → Rarity: 300–799 tail in the word's primary sense, 800–999 a secondary sense (D1 counts only primary senses) */
   secondarySense: 800,
-  /** word rows in pack.json: at least, at most (07:19: 20,971; round 5: 22,096; round 8: 22,037) */
-  words: [15000, 26000],
-  /** memberships (member rows of all prompts): at least, at most (07:19: 36,234; round 5: 40,461; round 8: 39,632) */
-  memberships: [33000, 50000],
+  /** word rows in pack.json: at least, at most (07:19: 20,971; round 5: 22,096; round 8: 22,037; round 13, the dictionary standard on the spelling cards: 31,499) */
+  words: [15000, 36000],
+  /** memberships (member rows of all prompts): at least, at most (07:19: 36,234; round 5: 40,461; round 8: 39,632; round 13: 51,131) */
+  memberships: [33000, 58000],
   /** v2-spec §2: "bank ≥ 20 answers"; D3 lowers the floor of verb cards to 15 (verb:eating); round 8 (v4): a card of one person's names 12, an Amarakośa synonym card 15 (kosha/build/ids.lock.json "floors", checked card by card in gates.mts and validate.py; smallest now syn:draupadi, 13) */
   smallestBank: 12,
   smallestVerbBank: 15,
   /** at least this share of the prompts is marked for the daily */
   dailyShare: 0.9,
-  /** bytes on disk: the two chunks are loaded on every first visit (06:29: 1.21 MB and 0.81 MB) */
-  maxBytes: { 'pack.json': 1_600_000, 'catalog.json': 1_100_000 } as Record<string, number>,
-  /** gzipped bytes, what a phone downloads (07:19: about 220 KB and 200 KB) */
-  maxGzip: { 'pack.json': 270_000, 'catalog.json': 250_000 } as Record<string, number>,
+  /** bytes on disk: the two chunks are loaded on every first visit (06:29: 1.21 MB and 0.81 MB; round 13: 1.95 MB and 1.22 MB) */
+  maxBytes: { 'pack.json': 2_200_000, 'catalog.json': 1_350_000 } as Record<string, number>,
+  /** gzipped bytes, what a phone downloads (07:19: about 220 KB and 200 KB; round 13: 317 KB and 268 KB) */
+  maxGzip: { 'pack.json': 350_000, 'catalog.json': 290_000 } as Record<string, number>,
 } as const;
 
 /** The grammar pack is built from the platform packs, which do not move with the kośa build: exact counts. */
@@ -832,8 +832,8 @@ test('verb cards (decision D3) are classes of action, never a form: no title nam
 /**
  * What a `shape` card asks, read from its title alone: "ending in -X or -Y", "starting with X- or Y-",
  * "containing X or Y", "of one akṣara", "ending in a consonant (not म् or a visarga)", with "feminine" / "neuter".
- * D4 (lead's decision, round 9): the word must be longer than what the title names -- त्वम् is no answer to "ending in -त्वम्",
- * पतिः none to "-पतिः", महा none to "starting with महा-".
+ * D4 (lead's decision, round 9): the word must be longer than what the title names -- पतिः is no answer to "ending in -पतिः",
+ * महा none to "starting with महा-" (the round-9 example, त्वम् for -त्वम्, went with that card in v2.6).
  * Null for a title this reader does not know.
  */
 function shapeRule(title: string): ((w: WordRow) => boolean) | null {
@@ -909,7 +909,7 @@ const WORD_SET: readonly WordRow[] = [
   ...VOCAB.filter((v) => !/\s/.test(v.sa) && v.pos !== 'verb').map((v): WordRow => [v.sa, v.stem ?? v.sa, (v.gender ?? 'x') as WordRow[2], 0]),
 ];
 
-test('shape cards are complete (decision D4): a shape card is the spelling filter over the whole verified word set — every kośa word and every platform head word with the stated shape is an answer, and the word is longer than the ending, prefix or cluster the title names (त्वम् is no answer to -त्वम्)', () => {
+test('shape cards are complete (decision D4): a shape card is the spelling filter over the whole verified word set — every kośa word and every platform head word with the stated shape is an answer, and the word is longer than the ending, prefix or cluster the title names (पतिः is no answer to -पतिः)', () => {
   const bad: string[] = [];
   for (const e of ofKind('shape')) {
     const rule = shapeRule(e.title);

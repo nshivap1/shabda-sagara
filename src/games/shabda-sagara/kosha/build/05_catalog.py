@@ -1303,10 +1303,148 @@ def T(name, nom, g):
     if name == 'ends_ka': return nom.endswith('कः')
     if name == 'ends_nam': return 'n' in g and nom.endswith('नम्')
     raise KeyError(name)
-SHAPE_POOL = [(kg, e) for kg, e in sorted(OK.items()) if len(e['att']) >= 3 or e['n'] >= 5]
+# ---- round 13 (owner, 18 Dec: "too generic: a lot of words end in this but are not accepted"): the DICTIONARY STANDARD on the spelling
+# cards. A shape card asks for a spelling, not a meaning, so it takes the words a dictionary has:
+#  (1) every verified word of the lexicon: the pool no longer asks for three sources or five corpus hits, and adjectives count, cited in
+#      the masculine (they counted on -मान्/-वान् only);
+#  (2) a word of ONE dictionary, checked further (single-source plus morphology; the round-13 Sanskrit review's P0/P1 rules are in): Monier-
+#      Williams prints it with its gender, or as an adjective (m. f. n., cited in the masculine); a regular vowel stem (-a m./n., -ā f., -i, -u)
+#      or a -मत्/-वत् possessive with a verified base, whose nominative the rule engine gives, and no source prints another; the MW row that gives
+#      the gender is not L., doubtful, a wrong reading, ifc. only, a cross-reference or an oblique case (and for n./f. not an adjective row);
+#      the DCS does not contradict the gender; the content screen passes; and either the DCS uses it in that gender, or, on a formation card
+#      (महा-, सु-/दुर्-, a number, -पतिः, -करः/-कारः, -जः, -दः), its other part is a verified word (भय + -दः, महा- + भय). Such a word is a
+#      deep-sea word (rarity 800+), never a jewel, and left out when it is one slip or one ending from a course word (the matcher's corrections).
+#      The one-akṣara card keeps the old pool. The cards that no dictionary can complete (-त्वम्, -ता) are retired in prompts.py.
+SHAPE_POOL = [(kg, e) for kg, e in sorted(OK.items())]
+def r13_old(e): return (len(e['att']) >= 3 or e['n'] >= 5) and (not e.get('adj') or disp(e['nom']).endswith(('मान्', 'वान्')))      # the shape pool before round 13 (adjectives only on -मान्/-वान्)
+# the content screen (round 13 Sanskrit review P0-1): English MW glosses, and Devanagari fragments MW abbreviates inside compound glosses (u˚)
+R13_GL = re.compile(r'\b(?:penis|vulva|pudend\w*|privities|harlot|prostitute|whore|courtezan\w*|excrement|excretions?|ordure|f[a]?eces|urine|urethra|semen|menstru\w*|menses|her courses|catamite|coitus|coition|copulat\w*|sexual\w*|cunnus|anus|rectum|diarrh\w*|prolapsus|breaking wind|adulter\w*|incest\w*|lustful|lewd\w*|libidin\w*|wanton\w*|naked|testicles?|scrotum|breasts?|nipples?|vagina|membrum|male organ|female organ|phallus|erotic|seducer|seduces|libertine|cuckold|unchaste|paramour|aphrodisiac|virility|outcast\w*|out-caste|Caṇḍāla|castes?|Śūdr\w*|Vaiśy\w*|Kshatriy\w*|Kṣatriy\w*|low-born|low origin|Niṣāda|Śabara|barbarian)\b', re.I)
+R13_VARNA = re.compile(r'Brāhman|twice-born|\bcaste|varṇa|mixed tribe|eunuch|catamite|impoten')      # a sense that makes the word a varṇa word, or an unfit one (a name, "N. of a Brāhman", is not)
+R13_FRAG = {'गुद': ('इङ्गुद', 'ऐङ्गुद', 'फल्गुद', 'वाल्गुद', 'वाग्गुद'), 'मूत्र': (), 'पुरीष': (), 'कुलटा': (), 'जारज': (), 'स्मरकूप': (), 'क्षत्रिय': ('नक्षत्रिय', 'क्षत्रियवरा')}
+R13_DOUBT = re.compile(r'\(\?\)|w\.r\.|wrong reading|perhaps|prob\. |doubtful|v\.l\.')
+# not a word of its own (review P1-2): used only at the end of a compound, a cross-reference or gaṇa entry, attested only in an oblique case, invented
+R13_NOTWORD = re.compile(r"^\W*\(?\s*(?:only |mostly |generally )?ifc\.(?!\s*\))|\(only ifc\.?\)|\bonly ifc\b|^\W*\(ifc\.\)\s*(?:=|\w)|ifc\. =|^\W*in \{|^\W*See (?:p\.|\{|under)|^\W*g\. \{|\(only (?:in )?(?:acc|instr|dat|abl|gen|loc|voc)\b|\(\{I\} instr\.\)|invented to explain|wrong explanation|^\W*\?\W*$|:\s*\?\s*$|\(prob\.\)|\(for \{|often w\.r\.")
+R13_NOTWORD_KEEP = {'gAnDAraka', 'Kadiraka', 'parisAraka'}      # names the pattern catches
+R13_NAME = re.compile(r"^[\s(),;‘’]*(N\. of|of |patr\.|metron\.)")
+R13_FORMATION = {'starts_maha', 'starts_su_dur', 'starts_number', 'ends_pati', 'ends_kara', 'ends_ja', 'ends_da'}
+R13_NUMP = ('dvi', 'tri', 'catur', 'catuz', 'catus', 'catuS', 'paYca')
+def r13_parts(s, t):
+    """the other part of a formation card's word, as stem keys (महाभय -> भय; भयद -> भय; भयङ्कर -> भय; राजपति -> राज, राजन्)"""
+    out = []
+    if t == 'starts_maha' and s.startswith('mahA'): out = [s[4:]]
+    elif t == 'starts_su_dur':
+        if s.startswith('su'): out.append(s[2:])
+        if s[:3] in ('dur', 'duz', 'dus', 'duS'): out.append(s[3:])
+    elif t == 'starts_number': out = [s[len(x):] for x in R13_NUMP if s.startswith(x)]
+    elif t == 'ends_kara':
+        for suf in ('kAra', 'kara'):
+            if s.endswith(suf): x = s[:-len(suf)]; out += [x] + ([x[:-1]] if x[-1:] in ('M', 'N') else [])
+    else:
+        suf = {'ends_pati': 'pati', 'ends_ja': 'ja', 'ends_da': 'da'}.get(t)
+        if suf and s.endswith(suf): x = s[:-len(suf)]; out = [x] + ([x[:-1] + 'an'] if x.endswith('a') else [])
+    return [o for o in out if len(o) >= 2]
+R13_SENSK = {lk2(re.sub(r'(H|m)$', '', deva2slp(x) or '')) for x in SENS if deva2slp(x)}
+R13_OKS = ({lk2(e['stem']) for e in OK.values()} | VOCSTEM) - R13_SENSK
+R13_MW = dd(list); _l13 = {}
+for r in json.load(open(W + '/tmp/sources.json'))['mw']:
+    lx = r['lex']; hk = r['k1'] + '|' + str(r.get('h'))
+    if lx == 'inh': lx = _l13.get(hk, '')
+    elif lx: _l13[hk] = lx
+    R13_MW[lk2(r['k1'])].append((r['k1'], r['gl'] or '', bool(r.get('L_only')), lx or ''))
+R13_DCS = C(); R13_G = dd(C)      # corpus uses per stem key: in all, and per gender (review P1-1: a confirmation of the gender, not of a homonym)
+for v in json.load(open(W + '/tmp/dcs_lemma.json'))['lemmas'].values():
+    s_ = iast2slp(v['lemma'] or '')
+    if s_ and SLPOK.match(s_):
+        R13_DCS[lk2(s_)] += v['n']
+        for gg, n_ in (v.get('g') or {}).items(): R13_G[lk2(s_)][{'Masc': 'm', 'Fem': 'f', 'Neut': 'n'}.get(gg, gg)] += n_
+def r13_gender_ok(k, g):
+    """the corpus does not contradict the cited gender: a word the DCS uses at least 5 times is never cited in a gender it does not show,
+    nor in one it shows in under a tenth of its uses when another gender of the stem is a verified word (ज्ञानः beside ज्ञानम्)"""
+    gc = R13_G.get(k, C()); tot = sum(gc.values())
+    if tot >= 5 and gc[g] < 0.10 * tot and any((LX.get((k, o)) or {}).get('ok') for o in 'mfn' if o != g): return False
+    return not (tot >= 5 and gc[g] == 0)
+def r13_frag_bad(dv): return any(f in dv and not any(x in dv for x in exc) for f, exc in R13_FRAG.items())
+def r13_content_ok(k, dv=''):
+    """round 13's content screen for a word that enters a spelling card through the widening: no MW sense is sexual or scatological,
+    none (but a name) makes it a varṇa word, and the word has none of the fragments R13_FRAG"""
+    if dv and r13_frag_bad(dv): return False
+    rows = R13_MW.get(k, [])
+    return not any(R13_GL.search(r[1]) or (R13_VARNA.search(r[1]) and not r[1].lstrip(' (),;‘’').startswith('N. of')) for r in rows)
+def r13_rows(k):
+    """the MW rows that can confirm a one-dictionary word: in literature (not L.), not doubtful, a word of its own"""
+    return [r for r in R13_MW.get(k, []) if not r[2] and not R13_DOUBT.search(r[1][:160]) and (k in R13_NOTWORD_KEEP or not R13_NOTWORD.search(r[1][:200]))]
+def r13_lit(e):
+    """round 13 (review P2-1): a word the widening takes is used in literature: the corpus has it, or MW gives it a sense that is not lexicographers' only"""
+    return e['n'] >= 1 or any(not r[2] for r in R13_MW.get(e['k'], []))
+def r13_isadjrow(lx): return {'m', 'n'} <= set(lx) and ('f' in lx or any(x.startswith('f#') for x in lx))
+R13_ONE = []           # (nominative, stem (Devanagari), gender, corpus count, lexicon key or None, nominative SLP1, stem key)
+for kg, e in sorted(LX.items()):
+    if e['ok'] or e.get('adj') or 'mw' not in e['att']: continue
+    st, g = e['stem'], e['g']; k = lk2(st)
+    if g not in ('m', 'f', 'n') or len(st) < 3 or not ((st[-1] == 'a' and g in 'mn') or (st[-1] == 'A' and g == 'f') or st[-1] in 'iu'): continue
+    rn = rule_nom(st, g)
+    if not rn or (e.get('nom') and lk2(e['nom']) != lk2(rn)) or not r13_gender_ok(k, g): continue
+    other_ok = any((LX.get((k, o)) or {}).get('ok') for o in 'mfn' if o != g)
+    rows = [r for r in r13_rows(k) if g in r[3].split(':') and not (g in 'nf' and r13_isadjrow(r[3].split(':'))) and not (other_ok and R13_NAME.match(r[1]))]
+    if not rows or not r13_content_ok(k, disp(rn)): continue
+    R13_ONE.append((disp(rn), disp(st), g, R13_G.get(k, C())[g], kg, rn, k))
+_have13 = {x[6] for x in R13_ONE if x[2] == 'm'} | {kg[0] for kg in OK if kg[1] == 'm'}      # the masculine is already a word (an adjective is cited in it)
+for k, rows0 in sorted(R13_MW.items()):
+    st = rows0[0][0]
+    if k in _have13 or len(st) < 3 or not SLPOK.match(st): continue
+    matvat = len(st) >= 5 and st.endswith(('mat', 'vat'))       # review P1-5: possessives in -मत्/-वत् (धनवान्), with a verified base and a corpus use
+    if not (st.endswith('a') or matvat): continue
+    rows = [r for r in r13_rows(k) if r13_isadjrow(r[3].split(':'))]
+    if not rows or not r13_content_ok(k, disp(st + 'H')): continue
+    if matvat:
+        if R13_DCS.get(k, 0) < 1 or st[:-3] not in R13_OKS or any('pr. p.' in r[1] for r in R13_MW[k]): continue
+        rn = rule_nom(st, 'm')
+        if not rn or not rn.endswith('An'): continue
+    else:
+        rn = st + 'H'
+        if not st.endswith('ta') and not r13_gender_ok(k, 'm'): continue      # a past participle (क्षतः) is an adjective of every gender
+    R13_ONE.append((disp(rn), disp(st), 'mfn', R13_DCS.get(k, 0), None, rn, k))
+# review P1-4: a new word one named slip or one ending away from a course word would hide the game's "did you mean" on every card
+_T13 = str.maketrans({'A': 'a', 'I': 'i', 'U': 'u', 'F': 'f', 'E': 'e', 'O': 'o', 'K': 'k', 'G': 'g', 'C': 'c', 'J': 'j', 'W': 'w', 'Q': 'q', 'T': 't', 'D': 'd', 'P': 'p', 'B': 'b', 'w': 't', 'q': 'd', 'S': 's', 'z': 's', 'N': 'n', 'Y': 'n', 'R': 'n', 'm': 'n', 'M': 'n', 'v': 'b'})
+_V13 = set('aAiIuUfFxXeEoO')
+def r13_slipkey(dv):
+    """match.ts's view of a slip: the first sound and the ending (from the last vowel on) exact, the sounds between folded"""
+    s_ = nkey(deva2slp(dv) or '')
+    if len(s_) < 3: return None
+    j = max(i for i, ch in enumerate(s_) if ch in _V13) if any(ch in _V13 for ch in s_) else len(s_)
+    return (s_[0], s_[1:j].translate(_T13), s_[j:]) if j > 1 else None
+R13_VOC = {v['sa'] for v in P['vocab'] if v['pos'] != 'verb' and v.get('sa') and ' ' not in v['sa']}      # the course's words (VOCALL below)
+R13_VOCSK = {r13_slipkey(x) for x in R13_VOC} - {None}
+R13_VOCST = {lk2(deva2slp(v['stem']) or '') for v in P['vocab'] if v['pos'] != 'verb' and v.get('stem') and (deva2slp(v['stem']) or '')[-1:] in ('a', 'A')}
+def r13_shadow(dv, stem_slp, n=0, verified=False):
+    """a new word that hides one of the game's corrections of a course word: one slip away (सुक्ष्मः for सूक्ष्मः), or another ending of the
+    same a-/ā-stem (ज्ञानः for ज्ञानम्). A word the corpus uses 20 times or more, or a verified word, is a word in its own right."""
+    if dv in R13_VOC or n >= 20 or verified: return False
+    return r13_slipkey(dv) in R13_VOCSK or (stem_slp[-1:] in ('a', 'A') and lk2(stem_slp) in R13_VOCST)
+def r13_one_akshara(x_nom): return aksharas(deva2slp(x_nom) or '') == 1      # review P1-3: the one-akṣara card keeps the old pool (the new ones were bare members and roots)
+R13_ONE = [x for x in R13_ONE if x[0] and not UNTYPABLE.search(x[0]) and not sensitive(x[0]) and aksharas(x[5]) <= 14 and not r13_shadow(x[0], deva2slp(x[1]) or '', x[3]) and not r13_one_akshara(x[0])]
+def r13_fits(x, t):
+    """a one-dictionary word on the shape card with test t: the spelling, and the second confirmation"""
+    if not T(t, x[0], x[2]): return False
+    return x[3] >= 1 or (t in R13_FORMATION and any(o in R13_OKS for o in r13_parts(x[6], t)))
+R13_FITS = {p['test']: [x for x in R13_ONE if r13_fits(x, p['test'])] for p in PR.SHAPE}
+_kv13 = open(os.path.dirname(os.path.dirname(os.path.dirname(KDIR))) + '/content/dhatu/data.ts', encoding='utf-8').read()
+R13_KTAVATU = sorted(set(re.findall(r"ktavatu: '([\u0900-\u097f]+वान्)'", _kv13)))      # भूतवान्, पठितवान्, कृतवान् … (क्तवतु, 3.2.102)
+R13_PLAT = [(f, f[:-3] + 'वत्', 'mfn', 0, None, deva2slp(f) or '', lk2(deva2slp(f[:-3] + 'वत्') or '')) for f in R13_KTAVATU if not sensitive(f)]
+for p in PR.SHAPE:
+    have_ = {x[0] for x in R13_FITS[p['test']]}
+    R13_FITS[p['test']] += [x for x in R13_PLAT if x[0] not in have_ and T(p['test'], x[0], x[2])]
+for p in PR.SHAPE:
+    for x in R13_FITS[p['test']]: word(x[0], x[1], x[2], x[3])
+R13_LOG = {p['id']: len(R13_FITS[p['test']]) for p in PR.SHAPE}
+def r13_widen_ok(kg, e, nom, g):
+    """a verified word that only round 13's widening brings onto the spelling cards passes its screens"""
+    if r13_old(e): return True
+    return r13_lit(e) and r13_content_ok(kg[0], nom) and r13_gender_ok(kg[0], 'm' if e.get('adj') else e['g']) and not r13_one_akshara(nom)      # a verified word is no slip-shadow (verification P1-d)
 for kg, e in SHAPE_POOL:                   # genders final before any card is filtered (a row may be m. in one source and n. in another)
     nom = disp(e['nom']); g = 'mfn' if e.get('adj') else e['g']
-    if any(T(p['test'], nom, g) for p in PR.SHAPE) and not (e.get('adj') and not any(p['test'] == 'ends_man_van' and T('ends_man_van', nom, g) for p in PR.SHAPE)): lexword(e)
+    if not r13_widen_ok(kg, e, nom, g): continue
+    if any(T(p['test'], nom, g) for p in PR.SHAPE): lexword(e)
 for w_, i_ in sorted(R5ROW.items()): ROWINFO.setdefault(w_, i_)      # round 5: rows only round-5 cards ship
 ROWS_BEFORE = sorted(ROWINFO)
 def gcode(w): return 'x' if wmeta[w]['g'] == {'x'} else ''.join(c for c in 'mfn' if c in wmeta[w]['g'])
@@ -1325,11 +1463,16 @@ for p in PR.SHAPE:
             e = OK.get(info['lex']) if info['lex'] else None
             rar = shape_rar(e['n'], len(e['att']), aksharas(e['nom'])) if e else shape_rar(words[w][3], 2, aksharas(deva2slp(nom) or ''))
             mem[w] = new_member(w, rar, info['ref'], nk, routes={'shape'}, lex=info['lex'], ev=p['test'])
-    for kg, e in SHAPE_POOL:
-        if e.get('adj') and p['test'] != 'ends_man_van': continue
+    for kg, e in SHAPE_POOL:               # round 13: adjectives too (cited in the masculine)
         nom = disp(e['nom']); g = 'mfn' if e.get('adj') else e['g']
         if not T(p['test'], nom, g): continue
+        if not r13_widen_ok(kg, e, nom, g): continue      # round 13: the widening passes its screens
         add_lex(mem, e, shape_rar(e['n'], len(e['att']), aksharas(e['nom'])), 'AK' if 'amara' in e['att'] else 'MW' if 'mw' in e['att'] else 'ŚKD', True, {'shape'}, None, False, p['test'])
+    for x in R13_FITS[p['test']]:          # round 13 (2): one-dictionary words, a deep-sea rarity, never a jewel
+        w = word(x[0], x[1], x[2], x[3])
+        if w in mem: continue
+        if x in R13_PLAT: mem[w] = new_member(w, shape_rar(x[3], 2, aksharas(x[5])), 'pack:dhatu', lk2(x[5]), sprim=False, routes={'shape'}, ev=p['test'] + ' (course verbs: क्तवतु)')
+        else: mem[w] = new_member(w, max(800, shape_rar(x[3], 1, aksharas(x[5]))), 'MW', lk2(x[5]), sprim=False, routes={'shape'}, lex=x[4], ev=p['test'] + ' (one dictionary)')
     for v in VOCALL:                     # D4: every one-word platform head word that is not a verb (pronouns and particles too: ते, तत्)
         if v['sa'] in AKS and T(p['test'], v['sa'], vocab_gender(v)): add_vocab(mem, v)
     must_accept(p, mem)
@@ -1404,7 +1547,7 @@ for pid_, v_ in sorted(MUSTJ['prompts'].items()):
 json.dump({'note': 'must-accept entries the FINAL catalogue refuses, with the reason (R6, DATA-5). The gate accepts exactly these as refused.', 'unresolved': REFUSED_FINAL}, open(HERE + '/must-accept-unresolved.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
 os.makedirs(HERE + '/lore', exist_ok=True)
 json.dump({'note': 'Machine confirmation of every hand-keyed or copied item (lore lists, reviewed-familiar lists). No dictionary text is stored: only where the headword was found, how the nominative was confirmed, DCS counts per epic (R, M, H) and the single keyword that matched a Monier-Williams gloss.', 'confirmed': evidence, 'not_confirmed': unconfirmed}, open(HERE + '/lore/evidence.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
-json.dump({'reports': reports, 'missing_keys': missing_keys, 'sizes': {'pack_raw': len(bp), 'pack_gz': len(gzip.compress(bp, 9, mtime=0)), 'catalog_raw': len(bc), 'catalog_gz': len(gzip.compress(bc, 9, mtime=0))}, 'reads': dict(reads), 'words': len(used), 'untypable': untypable, 'names_removed_from_kind_prompts': removed_names, 'inherited': inherited, 'gloss_cut': GLOSS_CUT, 'junk_refused': dict(JUNK), 'fed': fed, 'bare_removed': BARE_REMOVED, 'compounds_added': COMPOUNDS_ADDED, 'first_sense_added': FIRST_ADDED, 'prefixed_added': PREFIXED_ADDED, 'placement': dict(PLACE_LOG), 'curated_conflicts': CONFLICTS, 'longer_than_14': LONG_REMOVED, 'must_accept_added': ACC_ADDED, 'sensitive_removed': SENS_REMOVED}, open(W + '/tmp/catalog_report.json', 'w'), ensure_ascii=False)
+json.dump({'reports': reports, 'missing_keys': missing_keys, 'sizes': {'pack_raw': len(bp), 'pack_gz': len(gzip.compress(bp, 9, mtime=0)), 'catalog_raw': len(bc), 'catalog_gz': len(gzip.compress(bc, 9, mtime=0))}, 'reads': dict(reads), 'words': len(used), 'untypable': untypable, 'names_removed_from_kind_prompts': removed_names, 'inherited': inherited, 'gloss_cut': GLOSS_CUT, 'junk_refused': dict(JUNK), 'fed': fed, 'bare_removed': BARE_REMOVED, 'compounds_added': COMPOUNDS_ADDED, 'first_sense_added': FIRST_ADDED, 'prefixed_added': PREFIXED_ADDED, 'placement': dict(PLACE_LOG), 'curated_conflicts': CONFLICTS, 'longer_than_14': LONG_REMOVED, 'must_accept_added': ACC_ADDED, 'sensitive_removed': SENS_REMOVED, 'round13_one_dictionary': R13_LOG}, open(W + '/tmp/catalog_report.json', 'w'), ensure_ascii=False)
 print(json.dumps({'prompts': len(catalog), 'by_kind': dict(C(c['kind'] for c in catalog)), 'words': len(used), 'memberships': sum(len(c['members']) for c in catalog), 'pack_gz': len(gzip.compress(bp, 9, mtime=0)), 'catalog_gz': len(gzip.compress(bc, 9, mtime=0)), 'dropped': [r['id'] for r in reports if r.get('dropped')], 'lore_confirmed': len(evidence), 'lore_unconfirmed': len(unconfirmed)}, ensure_ascii=False))
 # ------------------------------------------------------------------ export for 05b_filters.py (filter cards; added 16 Dec, filters engineer)
 # Writes $KOSHA_WORK/tmp/jewel_tiers.json: for every syn / kind / lore prompt, the members that meet the jewel rule of finish(),
