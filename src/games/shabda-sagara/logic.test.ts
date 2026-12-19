@@ -33,6 +33,7 @@ import {
   type PromptInfo,
   TIERS,
   type TierId,
+  YOJANAS_PER_POINT,
   ZONES,
   bankOverlap,
   getPrompt,
@@ -271,7 +272,7 @@ function assertInvariants(s: State, where: string): void {
   if (currentRound(s)?.suggest === null || currentRound(s) === null) assert.equal(suggestion(s), null, `${where}: suggestion() without a pending one`);
   assert.equal(points(s), sum, `${where}: points are the sum of the tiers scored`);
   assert.ok(sum <= MAX_POINTS);
-  assert.equal(depth(s), sum * 100, `${where}: depth`);
+  assert.equal(depth(s), sum * YOJANAS_PER_POINT, `${where}: depth`);
   assert.equal(depthOf(points(s)), depth(s));
   assert.deepEqual(s.used, keys, `${where}: used = the accepted keys, in order`);
   assert.equal(new Set(s.used).size, s.used.length, `${where}: a word scored twice`);
@@ -1698,7 +1699,7 @@ function walk(start: State, rng: Rng, where: string, onStep?: (before: State, af
   return { s, steps };
 }
 
-test('random-walk bot (garbage, passes, timeouts, hints, suggestions taken and ignored, illegal moves): ends in ≤ 200 steps; points = the sum of the tiers scored, depth = points × 100, every key used once — every level × 25 daily seeds', () => {
+test('random-walk bot (garbage, passes, timeouts, hints, suggestions taken and ignored, illegal moves): ends in ≤ 200 steps; points = the sum of the tiers scored, depth = points × YOJANAS_PER_POINT, every key used once — every level × 25 daily seeds', () => {
   const outcomes = new Set<string>();
   const lasts = new Set<string>();
   let longest = 0;
@@ -1795,11 +1796,12 @@ function playTiers(level: Level, tiers: readonly (TierId | null)[]): State {
 test('result: outcome and stars per the PRD rule; score, depth, zone, best and summary agree', () => {
   const pinned: { tiers: (TierId | null)[]; score: number; summary: string; outcome?: string }[] = [
     { tiers: [null, null, null, null, null, null, null], score: 0, summary: '0 योजनानि · समुद्रः', outcome: 'lost' },
-    { tiers: [0, null, null, null, null, null, null], score: 10, summary: '1,000 योजनानि · समुद्रः' },
-    { tiers: [5, 5, 5, 5, 5, 5, 5], score: 700, summary: '70,000 योजनानि · पातालम्', outcome: 'won' },
-    { tiers: [5, 5, 5, 4, 4, null, null], score: 470, summary: '47,000 योजनानि · तलातलम्', outcome: 'won' },
-    { tiers: [3, 3, 3, 3, 0, 0, 0], score: 270, summary: '27,000 योजनानि · वितलम्' },
-    { tiers: [2, 1, null, null, null, null, null], score: 45, summary: '4,500 योजनानि · समुद्रः' },
+    { tiers: [0, null, null, null, null, null, null], score: 10, summary: '2,000 योजनानि · समुद्रः' },
+    { tiers: [5, 5, 5, 5, 5, 5, 5], score: 700, summary: '140,000 योजनानि · पातालम्', outcome: 'won' },
+    { tiers: [5, 5, 5, 4, 4, null, null], score: 470, summary: '94,000 योजनानि · पातालम्', outcome: 'won' },
+    { tiers: [3, 3, 3, 3, 0, 0, 0], score: 270, summary: '54,000 योजनानि · महातलम्' },
+    { tiers: [2, 1, null, null, null, null, null], score: 45, summary: '9,000 योजनानि · समुद्रः' },
+    { tiers: [3, 3, 3, 0, 0, 0, 0], score: 220, summary: '44,000 योजनानि · तलातलम्' },
   ];
   for (const level of LEVELS) {
     for (const c of pinned) {
@@ -1812,8 +1814,8 @@ test('result: outcome and stars per the PRD rule; score, depth, zone, best and s
       assert.deepEqual([points(s), r.score, r.stars, r.correct, r.total], [c.score, c.score, stars, n, ROUNDS], where);
       assert.equal(r.outcome, n === 0 ? 'lost' : stars >= 2 ? 'won' : 'completed', where);
       if (c.outcome) assert.equal(r.outcome, c.outcome, where);
-      assert.deepEqual([r.summary, summaryLine(s), zone(s).sa], [c.summary, c.summary, zoneFor(c.score * 100).sa], where);
-      assert.deepEqual(r.best, { label: 'Deepest dive (yojanas)', value: c.score * 100 }, where);
+      assert.deepEqual([r.summary, summaryLine(s), zone(s).sa], [c.summary, c.summary, zoneFor(c.score * YOJANAS_PER_POINT).sa], where);
+      assert.deepEqual(r.best, { label: 'Deepest dive (yojanas)', value: c.score * YOJANAS_PER_POINT }, where);
       assert.equal(r.share, c.tiers.map((t) => (t === null ? MISS_EMOJI : TIERS[t]?.emoji)).join(''), where);
       assert.deepEqual(toResult(s), r, 'toResult is a pure function of the state');
     }

@@ -37,6 +37,7 @@ export {
   MISS_EMOJI,
   TIERS,
   TITLE_SA,
+  FLOOR_DEPTH,
   YOJANAS_PER_POINT,
   ZONES,
   tierOf,

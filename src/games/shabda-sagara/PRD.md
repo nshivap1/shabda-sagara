@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Id** | `shabda-sagara` (permanent; folder name) |
-| **Status** | built v2.7.1 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
+| **Status** | built v2.7.2 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
 | **Kind / inspired by** | daily — after *Krillion* (krillion.io): seven open prompts, one typed answer each, the rarer the answer the deeper you sink |
 | **Skills / levels** | shabdakosha (primary), kriyapada, vibhakti, krdanta, samasa · L1–L5 |
 | **Modes** | daily · endless · practice |
@@ -31,7 +31,8 @@ and no list can hold them. Version 2.6.1 (18 Dec, evening) downloads the word li
 below): 150 KB less on a first visit and no ~190 ms code-cache task on a return visit (performance review r13 P1).
 Version 2.7 (18 Dec, night; owner: "the sahasra naama of common gods", every name to count) puts the names of three
 sahasranāmas on their god's card ("Names from the hymns" below), adds a card for Lalitā and a card of the course's
-school words, and ships three Amarakośa synonym cards that the round-8 floors had held back. Version 2.7.1 (19 Dec;
+school words, and ships three Amarakośa synonym cards that the round-8 floors had held back. Version 2.7.2 (19 Dec; owner: "switch to x2") doubles depth: 200 yojanas a point, so the lower worlds are reached
+("Core loop" below). Version 2.7.1 (19 Dec;
 owner: "It's ok to do karna") ships the Karṇa card ("Names from the texts" below) and writes इन्द्र, यम, अर्जुन and
 बुद्ध in Devanagari on their cards' titles, as every other name card already was.
 
@@ -59,7 +60,7 @@ prompt that the dive log keeps hidden until asked for.
    - Anything else is **refused** and the round stays open: only time is lost. A real word that belongs to
      another card is told where ("Filed under Trees.").
    - Hint (a word's skeleton, typed into the entry, then more of it: see Hints) and pass (two taps) are on the status row.
-4. **Reveal.** Tier, word, points, and the diver sinks by 100 yojanas per point. The word's meaning is printed
+4. **Reveal.** Tier, word, points, and the diver sinks by 200 yojanas per point (100 until 2.7.2). The word's meaning is printed
    only when it is the word's own (a member whose gloss is the prompt's own gloss is printed alone). A kośa-only
    word carries a small "kośa" mark, followed by its source only when a reader can look it up: a numbered locus
    ("Amarakośa 2.5.1") or the epic it is attested in ("Rāmāyaṇa"); "dictionary", "corpus (DCS)", "curated list"
@@ -67,7 +68,12 @@ prompt that the dive log keeps hidden until asked for.
 5. **Dive log.** Depth, world, the seven rows, each prompt's jewel on request, share, finish.
 
 A word scores once per dive. The seven worlds below the sea are 10,000 yojanas apart (Bhāgavata Purāṇa 5.24.7);
-seven jewels reach Pātāla.
+a point is 200 yojanas, so a jewel is two worlds and 350 points reach Pātāla. Until 2.7.2 a point was 100 yojanas
+and Pātāla took seven jewels: in 300 simulated dailies a learner who knows the course words and picks the rarest of
+three ended in the second world on 74 % of dives and never below the third, and a scholar picking the rarest of five
+from every accepted word never reached Pātāla. At 200 that learner ends in the third world 10 %, the fourth 34 %,
+the fifth 39 %, the sixth 15 % and Pātāla 2 % of the time (owner, 19 Dec: "switch to x2"). Points, stars and the
+shared score did not change; the gauge and the scene's sea floor are Pātāla, and a deeper dive stays there.
 
 ## Sanskrit rules
 
@@ -810,6 +816,9 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 25. `toResult`: mastery events only for answers with `senses` (a `headId`), none for a tail word, `correct: false` for a corrected spelling; review notes use the prompt's `label` (an unanswered prompt: "<label> · missed", with a taught word or else the jewel as its example, never a tail word); a review `en` is empty when the answer's gloss is the prompt's own; `share` is seven emoji with no level suffix.
 25a. **(2.1, round 3)** `logRows(...).samples`: over ≥ 300 dives no sample outside tier 5 is a tail word; tier 5 holds at most the prompt's first jewel; a tier whose answers are all tails has an empty sample list (its count is still given).
 25b. **(v4)** `hintView` gives the meaning (the answer's gloss, or its first sense's) only when it has a word the title, label and gloss lack and does not spell the word in Roman letters; `head` / `hidden` / `size` / `more` are the skeleton.
+25d. **(2.7.2)** A point is 200 yojanas: one jewel reaches वितलम्, four reach पातालम्, seven read "140,000 योजनानि · पातालम्";
+the gauge and the scene's floor end at पातालम्'s 70,000; a best saved in the old unit is doubled once, and a new
+player's store gets only the unit mark.
 25c. **(2.1)** `swipeWords()` yields no pack word that no catalogue member holds.
 26. Stars (on the plan's first 200 days): the bot table of this document holds within a tolerance (foam-only 1★ in every dive at every level; at levels 2–5 random known word median 2★ and rarest of three 3★ in 40–70 % of dives; at level 1 random known word 2★ or more in ≥ 20 % and rarest of three in ≥ 40 %; copying only the printed examples 1★ in ≥ 95 % of dives at every level; jewel bot 700 and 3★).
 27. Daily persistence: save, restore and replay as in version 1; a record with `v: 1` restores to null; `idle()` needs no pack.

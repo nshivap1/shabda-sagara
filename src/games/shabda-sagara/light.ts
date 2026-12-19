@@ -71,8 +71,14 @@ export const WORKS: readonly (readonly [string, string])[] = [
   ['Brahmāṇḍapurāṇa', '\u092C\u094D\u0930\u0939\u094D\u092E\u093E\u0923\u094D\u0921\u092A\u0941\u0930\u093E\u0923\u092E\u094D' /* ब्रह्माण्डपुराणम् */],
 ];
 
-/** One point is this many yojanas of depth (Krillion: 10 m). */
-export const YOJANAS_PER_POINT = 100;
+/**
+ * One point is this many yojanas of depth (Krillion: 10 m). 100 until 2.7.2; the owner doubled it (19 Dec) so that the lower
+ * worlds are reached: a learner's dive used to end in the second world and never below the third, and पातालम् took seven
+ * jewels. Points, stars and the shared score are unchanged.
+ */
+export const YOJANAS_PER_POINT = 200;
+/** The depth unit before 2.7.2, for converting a best depth saved then. */
+export const OLD_YOJANAS_PER_POINT = 100;
 
 export interface Zone {
   sa: string;
@@ -96,6 +102,26 @@ export const ZONES: readonly Zone[] = [
 export function tierOf(id: TierId): Tier {
   return TIERS[id] as Tier;
 }
+
+/** The game's own store key of the best depth, one per level (`best:2`). */
+export const BEST_KEY = 'best';
+/** The depth unit the saved bests are in (absent: the old 100). */
+export const UNIT_KEY = 'depth-unit';
+
+/** Once per player: bests saved before depth doubled (2.7.2) are converted, so an old dive keeps its place. Idempotent. */
+export function convertBests(store: { get<T>(key: string, fallback: T): T; set<T>(key: string, value: T): void }, levels: readonly number[]): void {
+  const unit = store.get<number>(UNIT_KEY, OLD_YOJANAS_PER_POINT);
+  if (unit === YOJANAS_PER_POINT) return;
+  for (const level of levels) {
+    const key = `${BEST_KEY}:${level}`;
+    const v = store.get<number>(key, 0);
+    if (v > 0 && unit > 0) store.set(key, Math.round((v / unit) * YOJANAS_PER_POINT));
+  }
+  store.set(UNIT_KEY, YOJANAS_PER_POINT);
+}
+
+/** The top of the seventh world: the bottom of the gauge and the sea floor of the scene (a dive can go deeper; it stays there). */
+export const FLOOR_DEPTH = (ZONES[ZONES.length - 1] as Zone).from;
 
 export function zoneFor(depth: number): Zone {
   let zone = ZONES[0] as Zone;

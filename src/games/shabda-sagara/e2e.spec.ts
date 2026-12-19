@@ -165,8 +165,9 @@ gameSuite('shabda-sagara', ({ open: openGame, openRoute }) => {
       assert.equal(after.tiers[i], 5);
       assert.equal(await g.page.locator('[data-testid="reveal"]').getAttribute('data-tier'), '5');
       assert.equal((await g.page.locator('[data-testid="reveal-points"]').innerText()).trim(), '+100');
-      // every jewel is a whole world: the reveal says which one was reached, and the gauge is at the new depth
-      assert.equal(await g.page.locator('[data-testid="crossed"]').count(), 1, 'the new world is announced');
+      // every jewel is two worlds (2.7.2): the reveal says which one was reached until the fourth reaches पातालम्, and the
+      // gauge is at the new depth
+      assert.equal(await g.page.locator('[data-testid="crossed"]').count(), i < 4 ? 1 : 0, `jewel ${i + 1}: the new world is announced only when there is one`);
       assert.equal(await g.page.locator('[data-testid="gauge"]').getAttribute('data-depth'), String(after.depth));
       assert.equal((await g.page.locator('[data-testid="continue"]').textContent())?.trim(), i < 6 ? 'अग्रिमम्' : 'फलम्');
       await cont(g);
@@ -174,8 +175,8 @@ gameSuite('shabda-sagara', ({ open: openGame, openRoute }) => {
     first = await snap(g);
     assert.equal(first.phase, 'log');
     assert.equal(first.points, 700);
-    assert.equal(first.depth, 70000);
-    assert.match(await g.page.locator('[data-testid="final-depth"]').innerText(), /70,000 योजनानि/);
+    assert.equal(first.depth, 140000);
+    assert.match(await g.page.locator('[data-testid="final-depth"]').innerText(), /140,000 योजनानि/);
     assert.equal((await g.page.locator('[data-testid="finish"]').textContent())?.trim(), 'समापय');
     // the dive log opens at its top: the depth is on screen, not scrolled away
     const depthBox = await g.page.locator('[data-testid="final-depth"]').boundingBox();

@@ -48,6 +48,7 @@ import {
   type Sense,
   TIERS,
   TITLE_SA,
+  FLOOR_DEPTH,
   YOJANAS_PER_POINT,
   ZONES,
   bankOverlap,
@@ -73,7 +74,7 @@ import {
   tierOf,
   zoneFor,
 } from './content';
-import { WORDS, WORKS } from './light';
+import { BEST_KEY, UNIT_KEY, WORDS, WORKS, convertBests } from './light';
 import { keySequence } from './glide';
 import { KOSHA_KINDS, type KoshaKind, type KoshaPrompt, MAX_RARITY, type MemberRow, TAIL_RARITY, type WordRow, installKosha, kosha, loadKosha } from './kosha';
 import { check } from './match';
@@ -1059,6 +1060,24 @@ test('the Karṇa card (PRD 15g, round 15): built, dealt, सूतपुत्�
   for (const [id, name] of [['syn:indra', 'इन्द्र'], ['syn:yama', 'यम'], ['syn:arjuna', 'अर्जुन'], ['syn:buddha', 'बुद्ध']] as const) assert.equal(getPrompt(id)!.title, `Name ${name} by any of his names`);
 });
 
+test('depth doubled (PRD 25d, 2.7.2): a best saved in the old unit is converted once; a new player and a converted one are left alone', () => {
+  const mem = (init: Record<string, unknown>) => {
+    const m = new Map(Object.entries(init));
+    return { m, get: <T>(k: string, f: T): T => (m.has(k) ? (m.get(k) as T) : f), set: <T>(k: string, v: T): void => void m.set(k, v) };
+  };
+  const old = mem({ [`${BEST_KEY}:2`]: 27000, [`${BEST_KEY}:5`]: 4500 });
+  convertBests(old, [1, 2, 3, 4, 5]);
+  assert.deepEqual([old.m.get(`${BEST_KEY}:1`), old.m.get(`${BEST_KEY}:2`), old.m.get(`${BEST_KEY}:5`), old.m.get(UNIT_KEY)], [undefined, 54000, 9000, YOJANAS_PER_POINT]);
+  convertBests(old, [1, 2, 3, 4, 5]);
+  assert.equal(old.m.get(`${BEST_KEY}:2`), 54000, 'converted twice');
+  const fresh = mem({});
+  convertBests(fresh, [1, 2, 3, 4, 5]);
+  assert.deepEqual([...fresh.m.keys()], [UNIT_KEY], 'a new player gets only the unit mark');
+  const done = mem({ [UNIT_KEY]: YOJANAS_PER_POINT, [`${BEST_KEY}:3`]: 60000 });
+  convertBests(done, [1, 2, 3, 4, 5]);
+  assert.equal(done.m.get(`${BEST_KEY}:3`), 60000);
+});
+
 // ── Curated regression (rules R5, R6: kosha/build/curated/, written by the data build) ───────
 
 /** One curated entry: a word for a prompt, and the evidence (must-accept) or the reason (must-reject). */
@@ -2018,7 +2037,7 @@ test('tiers: the six tiers and the eight zones are the PRD tables', () => {
   for (const t of TIERS) assert.equal(tierOf(t.id), t);
   assert.equal(MAX_TIER_POINTS, 100);
   assert.equal(MISS_EMOJI, '⬛');
-  assert.equal(YOJANAS_PER_POINT, 100);
+  assert.equal(YOJANAS_PER_POINT, 200, 'depth doubled in 2.7.2 (PRD 25d)');
   assert.deepEqual(
     ZONES.map((z) => [z.sa, z.from]),
     [
@@ -2032,8 +2051,9 @@ test('tiers: the six tiers and the eight zones are the PRD tables', () => {
       ['पातालम्', 70000],
     ],
   );
-  // each jewel sinks the diver exactly one world
-  for (let jewels = 0; jewels <= 7; jewels++) assert.equal(zoneFor(jewels * MAX_TIER_POINTS * YOJANAS_PER_POINT), ZONES[jewels]);
+  // each jewel sinks the diver exactly two worlds (2.7.2); four reach पातालम्, and deeper stays there
+  for (let jewels = 0; jewels <= 7; jewels++) assert.equal(zoneFor(jewels * MAX_TIER_POINTS * YOJANAS_PER_POINT), ZONES[Math.min(7, 2 * jewels)]);
+  assert.equal(FLOOR_DEPTH, 70000);
   assert.equal(zoneFor(9900).sa, 'समुद्रः');
   assert.equal(zoneFor(10000).sa, 'अतलम्');
   assert.equal(zoneFor(69900).sa, 'रसातलम्');

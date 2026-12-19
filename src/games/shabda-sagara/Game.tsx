@@ -11,9 +11,10 @@ import { Diver, Medal } from './emblems';
 import { Home, type Load } from './Home';
 import { koshaReady, loadKosha } from './kosha';
 import { hasRareVowel, isDevanagari, isRomanKey, mapDevanagari, typeAny, typeDevanagari, typeRoman, typedLength } from './input';
-import { MAX_POINTS, MAX_TYPED_AKSHARAS, MISS_EMOJI, PREVIEW_MS, ROUNDS, TIME_WARN_MS, WORDS, WORKS, ZONES, accepted, currentRound, depth, depthOf, formatDepth, idle, points, roundMs, tierLine, tierOf, zoneFor } from './light';
+import { BEST_KEY, FLOOR_DEPTH, MAX_TYPED_AKSHARAS, MISS_EMOJI, PREVIEW_MS, ROUNDS, TIME_WARN_MS, WORDS, WORKS, ZONES, accepted, convertBests, currentRound, depth, depthOf, formatDepth, idle, points, roundMs, tierLine, tierOf, zoneFor } from './light';
 import type { GameEvent, HintView, LogRow, LoggedEvent, State } from './logic';
 import { Drift, Scene } from './Scene';
+import { manifest } from './manifest';
 
 /**
  * The rules and the word banks (`engine.ts`), loaded with the word lists after the title screen is up. Every
@@ -86,7 +87,7 @@ function begunDailyLevel(ctx: GameProps['ctx']): number | null {
   return typeof raw.level === 'number' && Number.isInteger(raw.level) && raw.level >= 1 && raw.level <= 5 ? raw.level : null;
 }
 const PACK_KEY = 'pack';
-const BEST_KEY = 'best';
+
 /** Ids of the prompts whose jewel the player has found, ever. */
 const JEWELS_KEY = 'jewels';
 /** Set once the player has started a first prompt: until then the first preview waits for a tap. */
@@ -382,7 +383,7 @@ const Top = memo(function Top({ state, animate, delayMs }: { state: State; anima
 
 /** The slim depth gauge on the right edge: the sea and the seven lower worlds, and the diver. */
 const Gauge = memo(function Gauge({ d, label }: { d: number; label: string }): ReactElement {
-  const max = depthOf(MAX_POINTS);
+  const max = FLOOR_DEPTH;
   const zi = ZONES.indexOf(zoneFor(d));
   const at = Math.max(0, Math.min(100, (d / max) * 100));
   return (
@@ -775,7 +776,10 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
   /** Dive was pressed before the word lists arrived: go in as soon as they do. */
   const wantsIn = useRef(false);
   const bestKey = `${BEST_KEY}:${state.level}`;
-  const best = useMemo(() => ctx.store.get<number>(bestKey, 0), [ctx, bestKey]);
+  const best = useMemo(() => {
+    convertBests(ctx.store, manifest.levels);
+    return ctx.store.get<number>(bestKey, 0);
+  }, [ctx, bestKey]);
   const [jewelsFound, setJewelsFound] = useState<number>(() => ctx.store.get<string[]>(JEWELS_KEY, []).length);
   /** A player's very first prompt does not start by itself. */
   const firstEver = useMemo(() => !ctx.store.get<boolean>(SEEN_KEY, false), [ctx]);
@@ -1471,7 +1475,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
 
   // ── views ────────────────────────────────────────────────────────────────────────────────
   const d = depth(state);
-  const max = depthOf(MAX_POINTS);
+  const max = FLOOR_DEPTH;
   const deep = Math.min(1, d / max);
   const zoneNow = zoneFor(d);
   const zi = ZONES.indexOf(zoneNow);
