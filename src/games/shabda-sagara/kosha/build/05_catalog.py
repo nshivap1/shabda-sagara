@@ -69,7 +69,7 @@ def pretty_ref(r):
     if r.startswith('AK'): return ('Amarakośa ' + r[2:].strip()).strip()
     if r.startswith('list:') or r == 'ramayana-yatra': return 'curated list'
     return {'ŚKD': 'Śabdakalpadruma', 'SKD': 'Śabdakalpadruma', 'VCP': 'Vācaspatyam', 'MW': 'dictionary', 'DCS': 'corpus (DCS)', 'DP': 'Dhātupāṭha', 'pack:vocab': 'course vocabulary', 'pack:dhatu': 'course verbs',
-            'DCS Rāmāyaṇa': 'Rāmāyaṇa (corpus)', 'DCS Mahābhārata': 'Mahābhārata (corpus)', 'DCS epics': 'epics (corpus)'}.get(r) or (r if r.startswith('Amarakośa') else 'dictionary')
+            'DCS Rāmāyaṇa': 'Rāmāyaṇa (corpus)', 'DCS Mahābhārata': 'Mahābhārata (corpus)', 'DCS epics': 'epics (corpus)'}.get(r) or (r if r.startswith('Amarakośa') or re.match(r'(Mahābhārata \d+\.\d+|Brahmāṇḍapurāṇa)$', r) else 'dictionary')      # round 14: the hymns' loci
 def REF(r):
     r = pretty_ref(r)
     if r not in ridx: ridx[r] = len(refs); refs.append(r)
@@ -385,7 +385,7 @@ for pid_, lst_ in sorted(PR.DE_EXTRA.items()): MUSTACC[pid_] += lst_      # the 
 # the build refused, each with its source. Every entry becomes a member of its card (its row is added to the pack if needed), is exempt
 # from the round-6 rules like a must-accept answer, and has its rarity computed as for any member. gates.mts fails an entry whose card
 # does not exist, whose word cannot be typed, or which is sensitive, refused by must-reject.json or missing from the final card.
-RECALLJ = [x for f_ in ('recall-accept.json', 'kin-names.json', 'epic-names.json') if os.path.exists(HERE + '/curated/' + f_) for x in json.load(open(HERE + '/curated/' + f_, encoding='utf-8'))]      # round 9: + kin-names.json (stream A, same contract); round 11: + epic-names.json (son / daughter names read in the epic and purāṇa texts, DCS)
+RECALLJ = [x for f_ in ('recall-accept.json', 'kin-names.json', 'epic-names.json', 'sahasra-names.json') if os.path.exists(HERE + '/curated/' + f_) for x in json.load(open(HERE + '/curated/' + f_, encoding='utf-8'))]      # round 9: + kin-names.json (stream A, same contract); round 11: + epic-names.json (son / daughter names read in the epic and purāṇa texts, DCS)
 RECALL_REF = {'AK': 'AK', 'MW': 'MW', 'Apte': 'MW', 'SKD': 'ŚKD', 'VCP': 'VCP', 'DCS': 'DCS', 'course': 'pack:vocab'}
 for x_ in RECALLJ:
     src_ = x_.get('source') or {}
@@ -427,10 +427,12 @@ def must_accept(p, mem):
             r_ = x['recall']; g_ = r_.get('gender') or 'm'; g_ = g_ if set(g_) <= set('mfnx') and g_ else 'm'
             kg_ = sorted(kg for kg in nomIdx.get(k, []) if kg[1] in g_) or sorted(nomIdx.get(k, []))
             ref_ = RECALL_REF.get((r_.get('source') or {}).get('dict'), 'MW')
+            rt_ = {'recall', 'curated'}
+            if r_.get('hymn'): ref_ = r_['source']['ref']; rt_ = rt_ | {'hymn'}      # round 14: a sahasranāma's name, its locus the hymn's (Mahābhārata 13.135, 13.17; Brahmāṇḍapurāṇa)
             v_ = next((v for v in P['vocab'] if v['sa'] == sa and ' ' not in sa), None)
-            if kg_: e_ = OK[kg_[0]]; add_lex(mem, e_, lex_tail_rar(e_), ref_, True, {'recall', 'curated'}, None, False, x['evidence'], sprim=False)
-            elif v_ is not None: w_ = word(sa, sa if vocab_gender(v_) == 'x' else (v_['stem'] or sa), vocab_gender(v_), 0, True); mem[w_] = new_member(w_, 299, 'pack:vocab', k, fam=True, famorder=10 ** 5, routes={'recall', 'curated'}, ev=x['evidence'])
-            else: w_ = word(sa, r_.get('stem') or sa, g_, 0, True); mem[w_] = new_member(w_, 650, ref_, k, routes={'recall', 'curated'}, ev=x['evidence'], sprim=False)
+            if kg_: e_ = OK[kg_[0]]; add_lex(mem, e_, lex_tail_rar(e_), ref_, True, rt_, None, False, x['evidence'], sprim=False)
+            elif v_ is not None and not r_.get('hymn'): w_ = word(sa, sa if vocab_gender(v_) == 'x' else (v_['stem'] or sa), vocab_gender(v_), 0, True); mem[w_] = new_member(w_, 299, 'pack:vocab', k, fam=True, famorder=10 ** 5, routes=set(rt_), ev=x['evidence'])      # a hymn's name is never a familiar answer of its card
+            else: w_ = word(sa, r_.get('stem') or sa, g_, 0, True); mem[w_] = new_member(w_, 650, ref_, k, routes=set(rt_), ev=x['evidence'], sprim=False)
             have.add(k); ACC_ADDED.append(p['id'] + ' ' + sa + ' (recall-accept)'); continue
         kgs = sorted(nomIdx.get(k, []), key=lambda kg: (-len(OK[kg]['att']), -OK[kg]['n'], kg))      # round 9: one nominative, two genders: the better-attested row (अध्वर्युः m. the priest, not f. his wife)
         v = next((v for v in P['vocab'] if v['sa'] == sa and ' ' not in sa), None)
@@ -577,7 +579,8 @@ def finish(p, mem, cat, rep):
         for i, m in enumerate(hb): m['rar'] = spread(lo, hi, i, len(hb))
     rev = sorted([m for m in mem.values() if not m['hid'] and not m.get('fixed') and (m['fam'] or m['cur'] is not None)], key=lambda m: (m['cur'] if m['cur'] is not None else 10 ** 6, m.get('famorder', 10 ** 6), words[m['w']][0]))
     first, rest = (rev[:12], rev[12:]) if p['kind'] == 'lore' else (rev, [])
-    for i, m in enumerate(first): m['rar'] = spread(140, 199, i, len(first))
+    flo_, fhi_ = p.get('famrange', (140, 199))      # round 14: Lalitā's familiar names (Pārvatī's too) rank after Pārvatī's own, so "Filed under" keeps pointing to पार्वती
+    for i, m in enumerate(first): m['rar'] = spread(flo_, fhi_, i, len(first))
     for i, m in enumerate(rest): m['rar'] = spread(240, 299, i, len(rest))
     # ---- one spelling once; order
     bykey = {}
@@ -763,7 +766,7 @@ def nameonly(k, e):
     if not nl or not gls or nl.get('n', 0) < 0.8 * max(1, e['n']): return False
     segs = [x.strip().lower() for x in nl['en'].split(';') if x.strip()]
     return all(x.startswith('name of') and not re.search(r'class|kind|species|sort|tribe|caste|people', x) for x in segs) and all(g.startswith('N. of') for g in gls)
-ONE_BEING = ('vishnu', 'shiva', 'parvati', 'lakshmi', 'sarasvati', 'brahma', 'indra', 'kartikeya', 'ganesha', 'kama', 'yama', 'kubera', 'varuna', 'garuda', 'krishna', 'balarama', 'rama', 'arjuna', 'ganga', 'buddha', 'epic-hero')
+ONE_BEING = ('vishnu', 'shiva', 'parvati', 'lalita', 'lakshmi', 'sarasvati', 'brahma', 'indra', 'kartikeya', 'ganesha', 'kama', 'yama', 'kubera', 'varuna', 'garuda', 'krishna', 'balarama', 'rama', 'arjuna', 'ganga', 'buddha', 'epic-hero')
 BEING_HEADS = {h for p in PR.SYN if p['id'].split(':')[1] in ONE_BEING for h in p.get('heads', [])}      # a name of Kubera is an answer of syn:yama-kubera-varuna, not a kind of celestial being
 def head_proper(h): return 'nAma' in h or 'diggaj' in h or h in PROPER_HEADS or h in BEING_HEADS or any(nameonly(kg[0], OK[kg]) for kg in nomIdx.get(lk2(h), []))
 def proper_only(kg, e, rec):
@@ -957,7 +960,7 @@ if 'lore:deity' in BUILT_LORE:
     for sid in PR.DEITY_SYN:
         for m in BUILTMS.get(sid, []):
             w = m['w']
-            if w in tmem: continue
+            if w in tmem or 'hymn' in m['routes']: continue      # round 14: a hymn's name (विश्वम्, अन्नम्) is a name of its god, not "a deity"
             if m['rar'] < 300: tmem[w] = new_member(w, 299, m['ref'], m['nk'], cur=order, routes={'inherit'}, lex=m['lex'], gl=m['gl']); order += 1
             else: tmem[w] = new_member(w, m['rar'], m['ref'], m['nk'], prim=m['prim'], sprim=m['sprim'], routes={'inherit'}, lex=m['lex'], gl=m['gl'], ev='from ' + sid)
             inherited.append(f"lore:deity <- {sid}: {words[w][0]}")
@@ -1451,6 +1454,7 @@ def gcode(w): return 'x' if wmeta[w]['g'] == {'x'} else ''.join(c for c in 'mfn'
 def shape_rar(f, nf, a):
     fam = 0.65 * min(1.0, math.log10(1 + f) / 3.3) + 0.25 * min(1.0, max(0, nf - 2) / 4) + 0.10 * (1.0 if a <= 3 else 0.6 if a == 4 else 0.2)
     return max(300, min(999, 300 + round(699 * (1 - fam))))
+HYMN_LOCI = {'Mahābhārata 13.135', 'Mahābhārata 13.17', 'Brahmāṇḍapurāṇa'}
 SHAPEBUILT = []; VOCALL = [v for v in P['vocab'] if v['pos'] != 'verb' and v.get('sa') and ' ' not in v['sa']]
 for p in PR.SHAPE:
     rep = {'id': p['id'], 'fam_missing': []}; mem = {}
@@ -1462,7 +1466,9 @@ for p in PR.SHAPE:
         else:
             e = OK.get(info['lex']) if info['lex'] else None
             rar = shape_rar(e['n'], len(e['att']), aksharas(e['nom'])) if e else shape_rar(words[w][3], 2, aksharas(deva2slp(nom) or ''))
-            mem[w] = new_member(w, rar, info['ref'], nk, routes={'shape'}, lex=info['lex'], ev=p['test'])
+            ref_ = info['ref']
+            if e and ref_ in HYMN_LOCI: ref_ = 'AK' if 'amara' in e['att'] else 'MW' if 'mw' in e['att'] else 'ŚKD'      # round 14 (review P2-7): a dictionary word cites its dictionary on a spelling card, not the hymn that also has it
+            mem[w] = new_member(w, rar, ref_, nk, routes={'shape'}, lex=info['lex'], ev=p['test'])
     for kg, e in SHAPE_POOL:               # round 13: adjectives too (cited in the masculine)
         nom = disp(e['nom']); g = 'mfn' if e.get('adj') else e['g']
         if not T(p['test'], nom, g): continue
@@ -1508,7 +1514,7 @@ for c in catalog:
 # own glosses are written in Devanagari ("Name हनुमान् by any of his names", "a name of हनुमान्"). English plurals take the stem ("Rāgas" -> "राग"). Dictionary glosses are left as quoted.
 DEVA_NAMES = {'Balarāma': 'बलराम', 'Bhīṣma': 'भीष्म', 'Brahmā': 'ब्रह्मा', 'Bṛhaspati': 'बृहस्पति', 'Dhṛtarāṣṭra': 'धृतराष्ट्र', 'Draupadī': 'द्रौपदी',
               'Garuḍa': 'गरुड', 'Gaṅgā': 'गङ्गा', 'Gaṇeśa': 'गणेश', 'Hanumān': 'हनुमान्', 'Karṇa': 'कर्ण', 'Kāma': 'काम', 'Kārttikeya': 'कार्त्तिकेय',
-              'Kṛṣṇa': 'कृष्ण', 'Lakṣmī': 'लक्ष्मी', 'Mahābhārata': 'महाभारत', 'Nakṣatra': 'नक्षत्र', 'Nāga': 'नाग', 'Purāṇa': 'पुराण', 'Pārvatī': 'पार्वती',
+              'Kṛṣṇa': 'कृष्ण', 'Lakṣmī': 'लक्ष्मी', 'Lalitā': 'ललिता', 'Mahābhārata': 'महाभारत', 'Nakṣatra': 'नक्षत्र', 'Nāga': 'नाग', 'Purāṇa': 'पुराण', 'Pārvatī': 'पार्वती',
               'Pāṇḍava': 'पाण्डव', 'Kaurava': 'कौरव', 'Rāga': 'राग', 'Rāhu': 'राहु', 'Rākṣasa': 'राक्षस', 'Rāma': 'राम', 'Rāmāyaṇa': 'रामायण', 'Rāvaṇa': 'रावण',
               'Sarasvatī': 'सरस्वती', 'Sītā': 'सीता', 'Tīrtha': 'तीर्थ', 'Varuṇa': 'वरुण', 'Kubera': 'कुबेर', 'Viṣṇu': 'विष्णु', 'Vyāsa': 'व्यास', 'Vānara': 'वानर',
               'Yudhiṣṭhira': 'युधिष्ठिर', 'Rāginī': 'रागिणी', 'Rāśi': 'राशि', 'Āditya': 'आदित्य', 'Vasu': 'वसु', 'Rudra': 'रुद्र', 'Śiva': 'शिव',

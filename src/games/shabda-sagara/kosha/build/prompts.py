@@ -92,6 +92,7 @@ SYN = [
  S('vishnu', 'Name a name for Viṣṇu', 'vizRuH', 'a name of Viṣṇu', ['vizRuH'], ep=['vizRuH'], skd=['विष्णुः'], vcp=['विष्णौ'], fam='vizRuH nArAyaRaH hariH keSavaH mADavaH govindaH acyutaH janArdanaH vAsudevaH dAmodaraH mukundaH padmanABaH hfzIkeSaH upendraH cakrapARiH', famkw=r'Viṣṇu|Kṛṣṇa'),
  S('shiva', 'Name a name for Śiva', 'SivaH', 'a name of Śiva', ['SivaH'], ep=['SivaH'], skd=['शिवः', 'महादेवः'], vcp=['शिवे', 'महादेवे'], fam='SivaH SaNkaraH SamBuH maheSvaraH mahAdevaH rudraH ISvaraH haraH paSupatiH nIlakaRWaH tryambakaH ISAnaH BavaH SUlI giriSaH', famkw=r'Śiva|Rudra'),
  S('parvati', 'Name a name for Pārvatī or Durgā', 'pArvatI', 'a name of Pārvatī', ['pArvatI'], ep=['pArvatI'], skd=['दुर्गा', 'पार्व्वती', 'पार्वती'], vcp=['दुर्गायाम्', 'पार्वत्याम्'], fam='pArvatI umA gOrI durgA BavAnI SivA aparRA kAlI caRqI ambikA girijA', famkw=r'Durgā|Pārvatī|Umā|Śiva'),
+ S('lalita', 'Name Lalitā by any of her names', 'lalitA', 'a name of Lalitā', [], fam='lalitA BavAnI ambikA umA gOrI durgA SivA aparRA', famkw=r'Durg|Lalit|Pārvatī|Umā|wife of Śiva'),      # round 14: the Lalitāsahasranāma's names (curated/sahasra-names.json)
  S('lakshmi-or-sarasvati', 'Name a name for Lakṣmī or Sarasvatī', 'lakzmIH', 'a name of Lakṣmī or Sarasvatī', ['lakzmI', 'sarasvatI'], ep=['lakzmI', 'sarasvatI'], skd=['लक्ष्मीः', 'सरस्वती'], vcp=['लक्ष्म्याम्', 'सरस्वत्याम्'], fam='lakzmIH SrIH kamalA padmA ramA indirA sarasvatI BAratI vARI SAradA vAk gIH', famkw=r'Lakṣmī|Sarasvatī|goddess of (fortune|speech|eloquence)|speech'),
  S('brahma', 'Name a name for Brahmā', 'brahmA', 'a name of Brahmā', ['brahmA'], ep=['brahmA'], skd=['ब्रह्मा'], vcp=['चतुर्मुखे'], fam='brahmA pitAmahaH prajApatiH viDAtA svayamBUH caturAnanaH viriYciH DAtA hiraRyagarBaH vizwaraSravAH kamalAsanaH', famkw=r'Brahmā|creator'),
  S('indra', 'Name a name for Indra', 'indraH', 'a name of Indra', ['indraH'], ep=['indraH'], skd=['इन्द्रः'], vcp=['इन्द्रे'], fam='indraH SakraH vAsavaH purandaraH maGavA devarAjaH sureSaH SacIpatiH vajrI AKaRqalaH sahasrAkzaH pAkaSAsanaH', famkw=r'Indra'),
@@ -134,6 +135,7 @@ KIND = [
  K('ornament', 'Name an ornament', 'BUzaRam', 'an ornament', ['ornaments'], ['ornament'], ['jewelry'], skdg=['हार'], vt=[('clothing', JEWEL), ('*', JEWEL)], topics=['clothing'], fam='BUzaRam ABaraRam alaNkAraH', famkw=r'ornament|decoration'),
  K('clothing', 'Name a garment or a kind of cloth', 'vastram', 'a garment', ['clothing'], ['garment'], ['garment'], skdg=['वस्त्र'], vt=[('clothing', '!' + JEWEL)], topics=['clothing']),
  K('building', 'Name a building, a road or a built place', 'gfham', 'a building, road or built place', ['buildings'], vt=[('house', BUILD), ('places', BUILD), ('places', r'\b(hermitage|prison|market|library|school|college|hospital|station|park|garden|museum|office|shop|bank|court|factory|airport|city|town|village)\b'), ('school', r'^(a |the )?(school|library|classroom|hostel|college|university)\b')], topics=['house', 'places', 'school']),
+ K('school-thing', 'Name a person, thing or subject at school', 'pustakam', 'a school word', vt=[('school', None)], topics=['school']),      # round 14: the course's school words (people, things, subjects)
  K('household', 'Name a household object or a tool', 'pAtram', 'a household object', ['household'], vt=[('house', '!' + BUILD), ('kitchen', r'!\b(kitchen)\b')], topics=['house', 'kitchen']),
  K('vehicle', 'Name a vehicle or a boat', 'yAnam', 'a vehicle', ['vehicles'], vt=[('transport', r'!\b(road|path|station|ticket|journey|travel|driver|bridge|way|street|traveller|passenger)\b')], topics=['transport']),
  K('food-or-drink', 'Name a food or a drink', 'annam', 'a food or a drink', ['food', 'drinks'], skdg=['व्यञ्जन', 'पिष्टक', 'मांसव्यञ्जन', 'मद्य'], vt=[('food', None)], topics=['food', 'kitchen']),
@@ -257,7 +259,9 @@ def label_of(p):
     g = ' '.join(w for w in p['gloss'].split() if w not in ('a', 'an', 'the'))
     return (g.capitalize() + ' words') if len(g.split()) == 1 else ' '.join(g.split()[:3]).capitalize()
 
-LABELS.update({'syn:person': 'Men and people', 'syn:town': 'Towns and villages'})
+LABELS.update({'syn:person': 'Men and people', 'syn:town': 'Towns and villages', 'syn:lalita': 'Names of Lalitā', 'kind:school-thing': 'School words'})
+for _p in SYN:
+    if _p['id'] == 'syn:lalita': _p['famrange'] = (192, 199)      # round 14 (UX review P1-4): above Pārvatī's 140-199 band, so पार्वती keeps भवानी, अम्बिका …
 
 # ==================================================================== round 3 (16 Dec, data engineer 2)
 # D5: a union stays only where one half alone is under the floor or the pair is natural; the others are split into two
@@ -478,7 +482,7 @@ for _p in KIND:
     if _p['id'] == 'kind:body-part': _p['chip'] = 'hastaH'
     if _p['id'] == 'kind:sky-thing': _p['chip'] = 'candraH'
 # a deity prompt is the union of the deity-epithet prompts (review P0-3: avatāras count)
-DEITY_SYN = ['syn:vishnu', 'syn:shiva', 'syn:parvati', 'syn:lakshmi', 'syn:sarasvati', 'syn:brahma', 'syn:indra', 'syn:kartikeya', 'syn:ganesha', 'syn:kama', 'syn:yama', 'syn:kubera-or-varuna', 'syn:krishna', 'syn:balarama', 'syn:rama', 'syn:ganga']
+DEITY_SYN = ['syn:vishnu', 'syn:shiva', 'syn:parvati', 'syn:lalita', 'syn:lakshmi', 'syn:sarasvati', 'syn:brahma', 'syn:indra', 'syn:kartikeya', 'syn:ganesha', 'syn:kama', 'syn:yama', 'syn:kubera-or-varuna', 'syn:krishna', 'syn:balarama', 'syn:rama', 'syn:ganga']
 
 # ==================================================================== round 3, R1: multi-membership by hierarchy
 # A class prompt takes every primary-sense member (rarity < 800) of the synonym and lore prompts below it: every word for an
@@ -806,7 +810,7 @@ _G = {
  'pandavas': 'lore:pandava lore:kaurava lore:pandava-or-kaurava syn:arjuna',
  'rakshasas': 'lore:rakshasa lore:vanara-or-rakshasa syn:ravana',
  'sacred-texts': 'lore:epic-book lore:sacred-text lore:purana',
- 'goddesses': 'lore:goddess syn:parvati syn:lakshmi syn:sarasvati syn:ganga',
+ 'goddesses': 'lore:goddess syn:parvati syn:lalita syn:lakshmi syn:sarasvati syn:ganga',
  'epic-places': 'lore:epic-place lore:epic-city lore:ramayana-place lore:mahabharata-place lore:tirtha',
  'vedic-gods': 'lore:vedic-deity lore:aditya-vasu-rudra',
  'lotus': 'syn:lotus kind:flower kind:flower-or-creeper syn:leaf-or-flower',
@@ -866,7 +870,7 @@ _PA = {
  'kind:tree': 'kind:fruit-tree syn:tree', 'kind:water-creature-or-plant': 'syn:lotus kind:fish syn:fish-or-frog',
  'kind:bird': 'syn:bird syn:crow-or-owl syn:peacock syn:cuckoo syn:swan kind:water-bird kind:bird-of-prey', 'kind:reptile-or-insect': 'syn:bee kind:insect syn:snake',
  'lore:deity': ' '.join(DEITY_SYN) + ' lore:graha lore:goddess lore:vedic-deity lore:aditya-vasu-rudra lore:dikpala lore:krishna-story',
- 'lore:goddess': 'syn:parvati syn:lakshmi syn:sarasvati syn:ganga', 'syn:parvati': 'syn:mother',
+ 'lore:goddess': 'syn:parvati syn:lalita syn:lakshmi syn:sarasvati syn:ganga', 'syn:parvati': 'syn:mother',
 }
 PARENT6 = {}
 for _b, _ns in _PA.items():
@@ -935,18 +939,18 @@ R8_SYN = [
  S8('spy', 'Name a word for a spy', 'caraH', 'a spy', heads=['cArapuruzaH'], skd=['caraH', 'gUQapuruzaH', 'praRiDiH'], vcp=['care', 'gUQapuruze'], kw='\\b(spy|secret agent|emissary)\\b', fam='caraH gUQapuruzaH praRiDiH cAraH', famkw='(spy|secret agent|emissary)', group=None),
  S8('ghee', 'Name a word for ghee or butter', 'Gftam', 'ghee or butter', heads=['Gftam'], skd=['Gftam', 'AjyaH', 'navanItam'], vcp=['Gfte', 'Ajye', 'navanIte'], kw='\\b(ghee|clarified butter|butter)\\b', fam='Gftam Ajyam navanItam sarpiH', famkw='(ghee|clarified butter|butter)', group='drink'),
  S8('intellect', 'Name a word for the intellect', 'budDiH', 'the intellect', heads=['budDiH'], skd=['budDiH', 'matiH', 'DIH', 'prajYA'], vcp=['prajYAyAm'], kw='\\b(intellect|understanding|intelligence)\\b', fam='budDiH matiH DIH prajYA', famkw='(intellect|understanding|intelligence)', group='mind'),
- S8('knowledge', 'Name a word for knowledge', 'jYAnam', 'knowledge', heads=[], skd=['jYAnam', 'vidyA'], vcp=['jYAne', 'vidyAyAm'], kw='\\bknowledge\\b', fam='jYAnam vidyA', famkw='knowledge', group='mind'),
+ S8('knowledge', 'Name a word for knowledge', 'jYAnam', 'knowledge', heads=[], skd=['jYAnam', 'vidyA'], vcp=['jYAne', 'vidyAyAm'], kw='\\bknowledge\\b', fam='jYAnam vidyA boDaH pratItiH', famkw='knowledge', group='mind'),
  S8('truth', 'Name a word for truth', 'satyam', 'truth', heads=['satyavacanam'], skd=['satyam', 'tatTam', 'ftam'], vcp=['satye', 'tatTe', 'fte'], kw='\\btruth\\b', fam='satyam tatTam ftam', famkw='truth', group=None),
  S8('patience', 'Name a word for patience', 'kzamA', 'patience', heads=['kzamA'], skd=['kzamA', 'DftiH', 'titikzA', 'kzAntiH'], vcp=['kzamAyAm', 'titikzAyAm'], kw='\\b(patience|forbearance|endurance)\\b', fam='kzamA DftiH titikzA kzAntiH', famkw='(patience|forbearance|endurance)', group=None),
  S8('heat', 'Name a word for heat', 'tApaH', 'heat', heads=[], skd=['tApaH', 'UzmA', 'dAhaH'], vcp=['tApe', 'UzmAyAm', 'dAhe'], kw='\\b(heat|warmth)\\b', fam='tApaH UzmA dAhaH GarmaH', famkw='(heat|warmth)', group=None),
  S8('crown', 'Name a word for a crown', 'kirIwam', 'a crown', heads=['kirIwam'], skd=['kirIwam', 'mukuwam'], vcp=['kirIwe', 'mukuwe'], kw='\\b(crown|diadem|tiara)\\b', fam='kirIwam mukuwam', famkw='(crown|diadem|tiara)', group=None),
  S8('garland', 'Name a word for a garland', 'mAlA', 'a garland', heads=['mUrDniDftakusumAvaliH'], skd=['mAlA', 'sraj', 'mAlyam'], vcp=['mAlAyAm', 'mAlye'], kw='\\b(garland|wreath|chaplet)\\b', fam='mAlA sraj mAlyam', famkw='(garland|wreath|chaplet)', group=None),
  S8('lake', 'Name a word for a lake or a pond', 'sarovaraH', 'a lake or a pond', heads=[], skd=['sarovaraH', 'taqAgaH', 'hradaH', 'kAsAraH'], vcp=['sarovare', 'taqAge', 'hrade', 'kAsAre'], kw='\\b(lake|pond|pool|tank)\\b', fam='sarovaraH taqAgaH hradaH kAsAraH', famkw='(lake|pond|pool|tank)', group=None),
- S8('tooth', 'Name a word for a tooth', 'dantaH', 'a tooth', heads=['dantaH'], skd=['dantaH', 'radaH', 'daSanaH'], vcp=['dante', 'rade', 'daSane'], kw='\\btooth\\b', fam='dantaH radaH daSanaH', famkw='tooth', group='face'),
+ S8('tooth', 'Name a word for a tooth', 'dantaH', 'a tooth', heads=['dantaH'], skd=['dantaH', 'radaH', 'daSanaH'], vcp=['dante', 'rade', 'daSane'], kw='\\btooth\\b', fam='dantaH radaH daSanaH radanaH', famkw='tooth', group='face'),
  S8('victory', 'Name a word for victory', 'jayaH', 'victory', heads=['vijayaH'], skd=['jayaH', 'vijayaH'], vcp=['jaye', 'vijaye'], kw='\\b(victory|triumph|conquest)\\b', fam='jayaH vijayaH', famkw='(victory|triumph|conquest)', group=None),
  S8('queen', 'Name a word for a queen', 'rAjYI', 'a queen', heads=[], skd=['rAjYI', 'mahizI', 'devI'], vcp=[], kw='\\bqueen\\b', fam='rAjYI mahizI devI', famkw='queen', group=None),
  S8('palace', 'Name a word for a palace', 'prAsAdaH', 'a palace', heads=[], skd=['prAsAdaH', 'saODam', 'harmyam'], vcp=['prAsAde', 'saODe', 'harmye'], kw='\\b(palace|mansion)\\b', fam='prAsAdaH saODam harmyam', famkw='(palace|mansion)', group=None),
- S8('temple', 'Name a word for a temple', 'devAlayaH', 'a temple', heads=[], skd=['devAlayaH', 'mandiram', 'devAgAram'], vcp=['devAlaye', 'mandire', 'devAgAre'], kw='\\btemple\\b', fam='devAlayaH mandiram devAgAram', famkw='temple', group=None),
+ S8('temple', 'Name a word for a temple', 'devAlayaH', 'a temple', heads=[], skd=['devAlayaH', 'mandiram', 'devAgAram'], vcp=['devAlaye', 'mandire', 'devAgAre'], kw='\\btemple\\b', fam='devAlayaH mandiram devAgAram devakulam devAyatanam', famkw='temple', group=None),
  S8('guest', 'Name a word for a guest', 'atiTiH', 'a guest', heads=['atiTiH'], skd=['atiTiH', 'AgantukaH'], vcp=['Agantuke'], kw='\\bguest\\b', fam='atiTiH AgantukaH', famkw='guest', group=None),
  S8('old-man', 'Name a word for an old man', 'vfdDaH', 'an old man', heads=['vfdDaH'], skd=['vfdDaH', 'sTaviraH', 'jaraWaH'], vcp=['vfdDe', 'sTavire', 'jaraWe'], kw='\\bold man\\b', fam='vfdDaH sTaviraH jaraWaH', famkw='old man', group=None),
  S8('girl', 'Name a word for a girl', 'kanyA', 'a girl', heads=['kanyA', 'kumArI'], skd=['kanyA', 'kumArI', 'bAlA'], vcp=['kanyAyAm', 'bAlAyAm'], kw='\\b(girl|maiden|virgin)\\b', fam='kanyA kumArI bAlA', famkw='(girl|maiden|virgin)', group=None),

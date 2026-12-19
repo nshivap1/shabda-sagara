@@ -39,7 +39,7 @@ for (const c of cat) {
 }
 res.order = { violations: order.length, list: order.slice(0, 20) };
 // 4b. gates added on 16 Dec after the game engineer's play-through
-const REFOK = /^(Amarakośa( \d+(\.\d+)*)?|Śabdakalpadruma|Vācaspatyam|dictionary|corpus \(DCS\)|Dhātupāṭha|course vocabulary|course verbs|curated list|Rāmāyaṇa \(corpus\)|Mahābhārata \(corpus\)|epics \(corpus\))$/;
+const REFOK = /^(Amarakośa( \d+(\.\d+)*)?|Śabdakalpadruma|Vācaspatyam|dictionary|corpus \(DCS\)|Dhātupāṭha|course vocabulary|course verbs|curated list|Rāmāyaṇa \(corpus\)|Mahābhārata \(corpus\)|epics \(corpus\)|Mahābhārata \d+\.\d+|Brahmāṇḍapurāṇa)$/;      // round 14: the hymns' loci
 const badRefs = pack.refs.filter((r: string) => !REFOK.test(r));
 const untyp = pack.words.map((w: any) => w[0]).filter((s: string) => /.[\u0905-\u0914\u0960\u0961\u090c]/.test(s));
 const ties: string[] = []; const jewLow: string[] = []; let jewLiteral = 0; const jewCount = new Map<number, string[]>();
@@ -141,7 +141,7 @@ try {
 // R9 (v4): curated/recall-accept.json -- every entry names a card, is typable, is neither sensitive nor refused, and is a member of that card
 {
   const bad9: string[] = []; let ra: any[] = [];
-  for (const f9 of ['recall-accept.json', 'kin-names.json', 'epic-names.json']) {      // round 9: kin-names.json (stream A) has the same contract
+  for (const f9 of ['recall-accept.json', 'kin-names.json', 'epic-names.json', 'sahasra-names.json']) {      // round 9: kin-names.json (stream A) has the same contract
     try { const x9 = JSON.parse(readFileSync(HERE + 'curated/' + f9, 'utf8')); if (Array.isArray(x9)) ra.push(...x9); else bad9.push('curated/' + f9 + ' is not a list'); } catch (err) { bad9.push('curated/' + f9 + ': ' + String(err).slice(0, 120)); }
   }
   const byId = new Map(cat.map((c: any) => [c.id, c]));

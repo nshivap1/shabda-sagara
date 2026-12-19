@@ -33,7 +33,8 @@ Devanagari literal may appear in the game's source (code round 3 added none).
 | ☐ | सं | the keyboard switch's Sanskrit half (the other half reads "En") | "Sanskrit" (the akṣara keyboard) | short for संस्कृतम्, the abbreviation the platform's icon uses; a label, not a word (owner's request, 17 Dec) |
 | ☐ | अमरकोशः | source name on the reveal ("अमरकोशः 2.5.1") | the Amarakośa | title, nominative |
 | ☐ | रामायणम् | source name on the reveal | the Rāmāyaṇa | title, nominative |
-| ☐ | महाभारतम् | source name on the reveal | the Mahābhārata | title, nominative |
+| ☐ | महाभारतम् | source name on the reveal (also "महाभारतम् 13.135", the Viṣṇusahasranāma; "13.17", the Śivasahasranāma) | the Mahābhārata | title, nominative |
+| ☐ | ब्रह्माण्डपुराणम् | source name on the reveal for a name of the Lalitāsahasranāma (round 14) | the Brahmāṇḍapurāṇa | title, nominative; MW *brahmāṇḍa-purāṇa* n.; a word of the pack (lore:sacred-text) |
 
 ### Site copy (the standalone site's share image and link preview; not shown in the game)
 

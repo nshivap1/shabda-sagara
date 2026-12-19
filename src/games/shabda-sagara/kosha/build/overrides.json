@@ -2919,6 +2919,30 @@
    "word": "pramItaH",
    "action": "drop",
    "reason": "round 12 Sanskrit review (notes/review-sa-round12.md): \"dead; an immolated animal\""
+  },
+  {
+   "prompt": "syn:knowledge",
+   "word": "विदथः",
+   "action": "drop",
+   "reason": "MW vidatha m. \"a sage\", not knowledge (the neuter विदथम् stays; review r14 P2-9)"
+  },
+  {
+   "prompt": "syn:knowledge",
+   "word": "हृल्लेखः",
+   "action": "drop",
+   "reason": "MW's first sense \"anxiety\", not knowledge (review r14 P2-9)"
+  },
+  {
+   "prompt": "syn:temple",
+   "word": "यागमण्डपः",
+   "action": "drop",
+   "reason": "a sacrificial hall, not a temple (review r14 P2-9)"
+  },
+  {
+   "prompt": "syn:temple",
+   "word": "यागमण्डपम्",
+   "action": "drop",
+   "reason": "a sacrificial hall, not a temple (review r14 P2-9)"
   }
  ]
 }

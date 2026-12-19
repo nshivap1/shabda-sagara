@@ -22,6 +22,11 @@ for x in P['prefixed']: out.add(x['lat3s'])
 for sp in P['shabda']: out.update(sp.get('nom') or [])
 for fn in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'ramayana-yatra', 'content', 'names*.json'))):
     for x in json.load(open(fn, encoding='utf-8'))['names']: out.add(x['sa'])
+# round 14: the curated answer files (recall-accept contract), whose words may not be lexicon rows (the hymns' names)
+for f_ in ('recall-accept.json', 'kin-names.json', 'epic-names.json', 'sahasra-names.json'):
+    p_ = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'curated', f_)
+    if os.path.exists(p_):
+        for x in json.load(open(p_, encoding='utf-8')): out.update(y for y in (x.get('word'), x.get('stem')) if y)
 out = {x for x in out if x and ' ' not in x}
 json.dump(sorted(out), open(W + '/tmp/words_for_aksharas.json', 'w'), ensure_ascii=False)
 print(json.dumps({'words': len(out)}))

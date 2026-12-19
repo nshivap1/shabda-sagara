@@ -319,7 +319,12 @@
   "syn:small",
   "syn:unsteady",
   "verb:shining",
-  "verb:staying"
+  "verb:staying",
+  "syn:lalita",
+  "kind:school-thing",
+  "syn:knowledge",
+  "syn:temple",
+  "syn:tooth"
  ],
  "retired": {
   "shape:five-plus": "dropped at the coordinator's request (16 Dec): not a crisp prompt",
@@ -693,7 +698,10 @@
   "syn:quick": 15,
   "syn:skilled": 15,
   "syn:small": 15,
-  "syn:unsteady": 15
+  "syn:unsteady": 15,
+  "syn:knowledge": 15,
+  "syn:temple": 15,
+  "syn:tooth": 15
  },
  "round11": {
   "date": "2026-12-17",
@@ -724,6 +732,17 @@
   "retired": [
    "shape:ends-ta",
    "shape:ends-tvam"
+  ]
+ },
+ "round14": {
+  "date": "2026-12-18",
+  "note": "owner, 18 Dec (\"the sahasra naama of common gods\"; \"every name\"; class floor kept at 20; mid-sized Amarakośa groups included): the names of the Viṣṇusahasranāma (Mahābhārata 13.135), the Śivasahasranāma of the Mahābhārata (13.17, from the DCS) and the Lalitāsahasranāma (Brahmāṇḍapurāṇa) answer their god's card (curated/sahasra-names.json, build/sahasra/); a new card for Lalitā; a class card for the course's school words; three Amarakośa synonym cards that the round-8 floors had held back (knowledge, temple, tooth) ship with a familiar list of four words as common as the ones round 8 accepted; five more (umbrella, fame, rat, medicine, near) stay back after the Sanskrit review (their fourth word is rare, or they fall under 15 without off-sense members).",
+  "added": [
+   "syn:lalita",
+   "kind:school-thing",
+   "syn:knowledge",
+   "syn:temple",
+   "syn:tooth"
   ]
  }
 }

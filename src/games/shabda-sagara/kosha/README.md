@@ -130,7 +130,8 @@ python3 -I build/02_parse.py                            # dictionaries and kosha
 # from the repository root:
 node --import tsx src/games/shabda-sagara/kosha/build/dump_platform.mts      # platform packs -> tmp/platform2.json
 python3 -I build/03_lexicon.py                          # verified lexicon + senses -> tmp/lex.json
-python3 -I build/03b_wordlist.py                        #                           -> tmp/words_for_aksharas.json
+python3 -I build/sahasra/make.py                        # the three sahasranāmas    -> build/curated/sahasra-names.json (round 14; build/sahasra/README.md)
+python3 -I build/03b_wordlist.py                        # + the curated answer files -> tmp/words_for_aksharas.json
 node --import tsx src/games/shabda-sagara/kosha/build/04_aksharas.mts        # platform akṣaras -> tmp/aksharas.json
 python3 -I build/05_catalog.py                          # pack.json, catalog.json, build/lore/evidence.json
 python3 -I build/05c_columns.py                         # pack.columns.json, catalog.columns.json: what the game downloads (v2.6)

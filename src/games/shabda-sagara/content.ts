@@ -69,7 +69,7 @@ const HOME_SA: readonly string[] = ['शब्दसागरः', 'फेनः
  * The words on the game's own buttons and marks, and the source works the reveal names (owner, 17 Dec: no transliterated
  * copy; Sanskrit review in notes/review-sa-epic-names.md), typed here once; `light.ts` spells them as escapes.
  */
-const UI_SA: readonly string[] = ['योजनानि', 'कोशात्', 'निमज्ज', 'आरभस्व', 'अग्रिमम्', 'फलम्', 'समापय', 'प्रतिगच्छ', 'सं', 'अमरकोशः', 'रामायणम्', 'महाभारतम्'];
+const UI_SA: readonly string[] = ['योजनानि', 'कोशात्', 'निमज्ज', 'आरभस्व', 'अग्रिमम्', 'फलम्', 'समापय', 'प्रतिगच्छ', 'सं', 'अमरकोशः', 'रामायणम्', 'महाभारतम्', 'ब्रह्माण्डपुराणम्'];
 {
   const mirrored = [...Object.values(WORDS).map((w) => w.sa), ...WORKS.map(([, sa]) => sa)];
   if (mirrored.length !== UI_SA.length || mirrored.some((s, i) => s !== UI_SA[i])) throw new Error('shabda-sagara: light.ts and content.ts disagree on the button words');
@@ -954,12 +954,13 @@ export interface PromptInfo {
 
 /**
  * Where a reader can look a kośa word up, from a member's source: a numbered locus ("Amarakośa 2.5.1"; an old
- * "AK 2.5.1" is spelt out) or the epic it is attested in. Generic sources ("dictionary", "corpus (DCS)", "curated
- * list", "course vocabulary") say nothing to a player: null, and the reveal shows only the kośa mark.
+ * "AK 2.5.1" is spelt out; a sahasranāma's chapter, "Mahābhārata 13.135") or the work it is attested in (an epic; the
+ * Brahmāṇḍapurāṇa, for the Lalitāsahasranāma's names). Generic sources ("dictionary", "corpus (DCS)", "curated list",
+ * "course vocabulary") say nothing to a player: null, and the reveal shows only the kośa mark.
  */
 export function locusOf(ref: string): string | null {
   if (/\d+\.\d+/.test(ref)) return ref.replace(/^AK(?= )/, 'Amarakośa');
-  const epic = /^(Rāmāyaṇa|Mahābhārata)(?![\p{L}\p{M}])/u.exec(ref);
+  const epic = /^(Rāmāyaṇa|Mahābhārata|Brahmāṇḍapurāṇa)(?![\p{L}\p{M}])/u.exec(ref);
   return epic ? (epic[1] ?? null) : null;
 }
 
@@ -1411,6 +1412,12 @@ function koshaLabel(entry: KoshaPrompt): string {
  * Where the kośa files a word: the label of the open prompt (not a word-shape one, and not `notId`) in which it
  * is best known, e.g. "Trees". Undefined for a word no such prompt has.
  */
+/** The loci of the sahasranāmas' names (round 14): the Viṣṇu, Śiva and Lalitā hymns. */
+export const HYMN_LOCI: ReadonlySet<string> = new Set(['Mahābhārata 13.135', 'Mahābhārata 13.17', 'Brahmāṇḍapurāṇa']);
+/** The cards of gods and goddesses (prompts.py DEITY_SYN, and the two lore cards): where a hymn's name may be pointed to. */
+export const DEITY_CARDS: ReadonlySet<string> = new Set(['lore:deity', 'lore:goddess', 'syn:vishnu', 'syn:shiva', 'syn:parvati', 'syn:lalita', 'syn:lakshmi', 'syn:sarasvati', 'syn:brahma', 'syn:indra',
+  'syn:kartikeya', 'syn:ganesha', 'syn:kama', 'syn:yama', 'syn:kubera-or-varuna', 'syn:krishna', 'syn:balarama', 'syn:rama', 'syn:ganga']);
+
 export function filedUnder(typed: string, notId?: string): string | undefined {
   if (!koshaReady()) return undefined;
   const { pack, catalog } = kosha();
@@ -1422,12 +1429,17 @@ export function filedUnder(typed: string, notId?: string): string | undefined {
   if (mine.size === 0) return undefined;
   // on a filter card its base is no answer either: the miss is the letter or the ending (see `filterMiss`)
   const notBase = notId === undefined ? undefined : kosha().byId.get(notId)?.base;
+  // a hymn's name (जगत् is a name of Śiva in the Mahābhārata's hymn) is that card's home only for a word typed on a card of gods:
+  // elsewhere it would read as "जगत् means Śiva" (UX review r14 P1-4)
+  const godly = (notId !== undefined && DEITY_CARDS.has(notId)) || (notBase !== undefined && DEITY_CARDS.has(notBase));
+  const hymnRef = new Set<number>();
+  if (!godly) pack.refs.forEach((r, i) => { if (HYMN_LOCI.has(r)) hymnRef.add(i); });
   let best: KoshaPrompt | undefined;
   let bestRarity = Infinity;
   for (const entry of catalog) {
     if (entry.kind === 'shape' || entry.id === notId || entry.id === notBase) continue;
     for (const m of entry.members) {
-      if (mine.has(m[0]) && m[1] < bestRarity) {
+      if (mine.has(m[0]) && m[1] < bestRarity && !hymnRef.has(m[2])) {
         best = entry;
         bestRarity = m[1];
       }

@@ -515,6 +515,135 @@
    "stem": "सैन्य"
   },
   {
+   "gender": "f",
+   "headword_in": [
+    "mw",
+    "skd",
+    "ap90",
+    "dcs"
+   ],
+   "list": "familiar:syn:lalita",
+   "mw_gloss_keyword": "Durg",
+   "nominative": "ललिता",
+   "nominative_by": "ap90+dcs+rule+skd",
+   "stem": "ललिता"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:lalita",
+   "mw_gloss_keyword": "Pārvatī",
+   "nominative": "भवानी",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "भवानी"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:lalita",
+   "mw_gloss_keyword": "Pārvatī",
+   "nominative": "अम्बिका",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "अम्बिका"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:lalita",
+   "mw_gloss_keyword": "Pārvatī",
+   "nominative": "उमा",
+   "nominative_by": "ap90+dcs+rule+shabda",
+   "stem": "उमा"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:lalita",
+   "mw_gloss_keyword": "Pārvatī",
+   "nominative": "गौरी",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "गौरी"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "dcs"
+   ],
+   "list": "familiar:syn:lalita",
+   "mw_gloss_keyword": "wife of Śiva",
+   "nominative": "दुर्गा",
+   "nominative_by": "dcs+rule+shabda+skd",
+   "stem": "दुर्गा"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "ap90",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:lalita",
+   "mw_gloss_keyword": "Durg",
+   "nominative": "शिवा",
+   "nominative_by": "ap90+dcs+rule+shabda+skd",
+   "stem": "शिवा"
+  },
+  {
+   "gender": "f",
+   "headword_in": [
+    "amara",
+    "mw",
+    "hal",
+    "skd",
+    "vcp",
+    "dcs"
+   ],
+   "list": "familiar:syn:lalita",
+   "mw_gloss_keyword": "Durg",
+   "nominative": "अपर्णा",
+   "nominative_by": "dcs+rule+shabda+skd",
+   "stem": "अपर्णा"
+  },
+  {
    "gender": "m",
    "headword_in": [
     "mw",

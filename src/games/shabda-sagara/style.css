@@ -248,6 +248,9 @@
 .g-shabda-sagara .g-shabda-sagara__entry .sk-sa { line-height: 1.4; }
 .g-shabda-sagara .g-shabda-sagara__entry.is-bad { border-color: var(--bad); animation: sk-shake var(--t-slow) var(--ease); }
 .g-shabda-sagara .g-shabda-sagara__entry.is-stale .sk-sa { color: var(--ink-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+.g-shabda-sagara .g-shabda-sagara__entry:has(.g-shabda-sagara__clear) { padding: 0 44px 0 8px; direction: rtl; justify-content: safe center; }      /* UX review r14 P1-3: room for ✕, and a word too wide for the box shows its end, the part being typed */
+.g-shabda-sagara .g-shabda-sagara__entry > .sk-sa { direction: ltr; unicode-bidi: isolate; }
+.g-shabda-sagara .g-shabda-sagara__entry.is-long { font-size: var(--fs-lg); }
 .g-shabda-sagara .g-shabda-sagara__clear { position: absolute; right: 0; top: 0; width: 44px; height: 100%; padding: 0; border: 0; background: none; color: var(--ink-3); font-size: var(--fs-md); cursor: pointer; }
 .g-shabda-sagara .g-shabda-sagara__placeholder { color: var(--ink-3); font-size: var(--fs-md); font-weight: 600; }
 /* the once-only swipe tip, in the status slot of the first prompt */
@@ -269,6 +272,7 @@
 .g-shabda-sagara .g-shabda-sagara__reveal-sa { font-size: var(--fs-2xl); font-weight: 800; line-height: 1.3; color: var(--accent-ink); }
 .g-shabda-sagara .g-shabda-sagara__reveal-en { font-size: var(--fs-sm); font-weight: 700; color: var(--ink-3); }
 .g-shabda-sagara .g-shabda-sagara__reveal-word { font-size: var(--fs-lg); color: var(--ink); }
+.g-shabda-sagara .g-shabda-sagara__reveal-word.is-long .g-shabda-sagara__sa { font-size: var(--fs-md); }      /* UX review r14 P2-1: the widest names, IAST in landscape */
 .g-shabda-sagara .g-shabda-sagara__reveal-gain { font-size: var(--fs-md); font-weight: 700; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .g-shabda-sagara .g-shabda-sagara__reveal-gain b { font-size: var(--fs-xl); font-weight: 800; color: var(--accent-ink); }
 .g-shabda-sagara .g-shabda-sagara__reveal-line { margin: 0; font-size: var(--fs-sm); color: var(--ink-2); }
@@ -296,7 +300,8 @@
 .g-shabda-sagara .g-shabda-sagara__worlds li.is-passed { background: var(--g-on-sea-2); }
 .g-shabda-sagara .g-shabda-sagara__worlds li.is-here { width: 13px; height: 13px; border-color: var(--g-gold); background: var(--g-gold); }
 .g-shabda-sagara .g-shabda-sagara__summary-line { font-size: var(--fs-lg); letter-spacing: 2px; line-height: 1.3; }
-.g-shabda-sagara .g-shabda-sagara__rows { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.g-shabda-sagara .g-shabda-sagara__rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin: 0; padding: 0; list-style: none; }      /* UX review r14 P1-2: one long name no longer widens every row */
+.g-shabda-sagara .g-shabda-sagara__row-main > .g-shabda-sagara__sa { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 .g-shabda-sagara .g-shabda-sagara__row { padding: 0 2px 0 10px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r-md); animation: g-shabda-sagara-rise 300ms var(--ease) calc(420ms + var(--g-i, 0) * 60ms) both; }
 .g-shabda-sagara .g-shabda-sagara__row.is-miss { border-style: dashed; }
 .g-shabda-sagara .g-shabda-sagara__row.is-t5 { border-color: var(--gold); }
@@ -393,6 +398,10 @@
   .g-shabda-sagara .g-shabda-sagara__status.is-ask, .g-shabda-sagara .g-shabda-sagara__status.is-bad, .g-shabda-sagara .g-shabda-sagara__status:has(.g-shabda-sagara__tip), .g-shabda-sagara .g-shabda-sagara__status:has(.g-shabda-sagara__hint--bar) { flex-basis: 100%; }
   .g-shabda-sagara .g-shabda-sagara__kbd { margin-left: auto; }
 }
+/* a question ("Did you mean …? Yes") takes a row of its own in every orientation: a long name would run under Yes (UX review r14 P1-1) */
+.g-shabda-sagara .g-shabda-sagara__bar:has(.g-shabda-sagara__status.is-ask) { flex-wrap: wrap; row-gap: 4px; }
+.g-shabda-sagara .g-shabda-sagara__status.is-ask { flex-basis: 100%; }
+.g-shabda-sagara .g-shabda-sagara__bar:has(.g-shabda-sagara__status.is-ask) .g-shabda-sagara__kbd { margin-left: auto; }
 
 /* ── the swipe helper over the akṣara keys, the first time they are up: a see-through fingertip and its dotted path
    (opacity and transform only, run by GlideKeyboard.tsx; still under reduced motion) ── */

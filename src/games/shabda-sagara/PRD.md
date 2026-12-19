@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Id** | `shabda-sagara` (permanent; folder name) |
-| **Status** | built v2.6.1 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
+| **Status** | built v2.7.0 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
 | **Kind / inspired by** | daily — after *Krillion* (krillion.io): seven open prompts, one typed answer each, the rarer the answer the deeper you sink |
 | **Skills / levels** | shabdakosha (primary), kriyapada, vibhakti, krdanta, samasa · L1–L5 |
 | **Modes** | daily · endless · practice |
@@ -29,6 +29,9 @@ a shape card takes every verified word of its shape, adjectives too, and the one
 check; the -त्वम् and -ता cards are retired, because Pāṇini 5.1.119 makes those abstract nouns of any noun or adjective
 and no list can hold them. Version 2.6.1 (18 Dec, evening) downloads the word lists stored by column ("Pack files"
 below): 150 KB less on a first visit and no ~190 ms code-cache task on a return visit (performance review r13 P1).
+Version 2.7 (18 Dec, night; owner: "the sahasra naama of common gods", every name to count) puts the names of three
+sahasranāmas on their god's card ("Names from the hymns" below), adds a card for Lalitā and a card of the course's
+school words, and ships three Amarakośa synonym cards that the round-8 floors had held back.
 
 ## Learning objective
 
@@ -289,6 +292,46 @@ Pāṇḍava's card; Bhīma's "son of the wind" names stand on the Pāṇḍava 
 (`notes/review-sa-epic-names.md`). The same source brought the Vyāsa card over its floor; Karṇa's stays out, since
 without सूतपुत्रः (a caste taunt, dropped under the no-caste rule) it has three familiar answers, not four.
 
+### Names from the hymns (round 14, owner decision 18 Dec: "every name" of a sahasranāma counts)
+
+A god's card also takes the names its sahasranāma gives it, every name, everyday words too (अनिलः, अन्नम् on Viṣṇu's):
+`kosha/build/curated/sahasra-names.json`, written by `kosha/build/sahasra/make.py` from three sources, each name with its
+locus (the reveal shows it: महाभारतम् 13.135).
+
+- **Viṣṇusahasranāma** (Mahābhārata 13.135) and **Lalitāsahasranāma** (Brahmāṇḍapurāṇa): two documents of
+  sanskritdocuments.org for each, typed apart, the stotra and the nāmāvalī. A name is kept only where the nāmāvalī's dative,
+  made a nominative by rule, stands in the stotra at its place (`sahasra/extract.js`; the lists with their SHA-256 are in
+  `sahasra/`). The Viṣṇu names agree with the DCS text of the chapter, where the DCS has it, 306 of 319.
+- **Śivasahasranāma** of the Mahābhārata (13.17, Taṇḍin's hymn): every nominative singular of the name list in the DCS
+  text, its form rebuilt from the DCS analysis; the head of a phrase ("brahmavidāṃ varaḥ") is not a name by itself.
+- Left out, with the reason in `$KOSHA_WORK/tmp/sahasra_report.json`: names over 14 akṣaras, one-akṣara words, the
+  sensitive list and the hymns' own erotic, genital, intoxication and varṇa words (रतिप्रिया, विश्वयोनिः, ऊर्ध्वरेताः,
+  मदघूर्णिता…, ब्राह्मणप्रियः), the reviewer's probes (शिवः, ब्रह्मा on Viṣṇu's card; विष्णुः, नन्दी on Śiva's), another god's familiar
+  name (हरिः, शक्रः on Śiva's card; रुद्रः, स्कन्दः on Viṣṇu's: a player who types them has most likely mixed up the cards;
+  कालः, ईश्वरः, प्रद्युम्नः stay), and the three wrong-gender forms round 13 refuses as misspellings (अक्षरः, महाभूतः, रक्षणः).
+- A hymn's name is a tail answer of its card (its lexicon rarity, or 650 when it is no dictionary headword), never a
+  familiar answer, a jewel of its own rule or an answer of "Name a deity" (lore:deity does not inherit it).
+- **Lalitā** gets a card of her own, "Name ललिता by any of her names", in the goddesses' group (one of them in a
+  week), with the familiar answers ललिता भवानी अम्बिका उमा गौरी दुर्गा शिवा अपर्णा.
+- The Sanskrit review of the round (`/home/claude/reviews/review-r14-sanskrit.md`) read all 2,446 names: no wrong
+  nominative; its two P0s (भगाराध्या, लिङ्गाध्यक्षः slipped past the filter's patterns) and three P1s are fixed.
+- "Filed under …" names a hymn's card only for a word typed on a card of gods (`content.ts` `DEITY_CARDS`): हरिः on
+  Śiva's card points to Viṣṇu's, but जगत् on the earth card does not point to Śiva's. Lalitā's familiar answers rank after
+  Pārvatī's (192–199), so भवानी still points to पार्वती (UX review r14 P1-4).
+- Long names (UX review r14): a word of more than eight akṣaras is set a size smaller in the entry and the reveal; the
+  entry keeps room for ✕ and, when a word is wider than the box, shows its end; "Did you mean …?" takes a row of its own;
+  the dive log's rows no longer widen with a long word (the word ends in "…").
+- Performance review r14 (`/home/claude/reviews/review-r14-perf.md`): no P0 or P1. The first visit is 22 KB larger
+  (+1.4 %); word lists are ready 0.15 s later on a cold fast-3G visit; no decode step or title slice reaches 50 ms; the
+  hymn cards cost under 3 ms to build. The filter cards now install in two steps (bases, then cards). Left as P2: cutting
+  each column file into two modules would take the return visit's code-cache task from about 40 to 24 ms.
+
+Also in round 14: **kind:school-thing** ("Name a person, thing or subject at school"), the course's 56 school words;
+and three Amarakośa synonym cards of round 8 (knowledge, temple, tooth) ship with a familiar list of four words
+(बोधः प्रतीतिः; देवकुलम् देवायतनम्; रदनः), each as common in the corpus as the familiar words round 8 accepted (रदः 17,
+देवागारम् 12). Five more were tried and stay back: umbrella, fame and rat have no fourth familiar word that common, and
+medicine and near fall under 15 once their off-sense members (उपायान्तरम्, नाहुषः …) are dropped.
+
 ### Adjectives and more verbs (round 12, owner request 17 Dec: "a really deep bench of words")
 
 The Amarakośa's adjective rows (gender *vi.*, 1,565 rows, mostly the viśeṣyanighna-varga) used to be skipped, so
@@ -391,7 +434,7 @@ tier that can have an answer has one, the easy tiers first. Grammar prompts keep
 | निमज्ज, आरभस्व, अग्रिमम्, फलम्, समापय, प्रतिगच्छ | the big buttons: Dive, Start, Next, Dive log, Finish, Back (`light.ts` WORDS; a screen reader hears the English) | imperatives of ni-√majj, ā-√rabh (ātmanepada), sam-ā-√āp (causative), prati-√gam; अग्रिमम् "the next one", फलम् "the result" (Sanskrit review, 17 Dec) |
 | योजनानि, कोशात् | the depth unit ("3,000 योजनानि"; the count-up runs in hundreds, so it is always plural); the mark of a kośa-only answer ("from the kośa") | MW *yojana*; *kośa* |
 | सं | the keyboard switch in the play screen's bar: सं (the akṣara keyboard) or En (English letters); a screen reader hears "Sanskrit keyboard" | short for संस्कृतम्, as on the platform's icon; a label, not a word (owner, 17 Dec, asked for it) |
-| अमरकोशः, रामायणम्, महाभारतम् | the source works the reveal names for a kośa-only answer ("अमरकोशः 2.5.1"; `light.ts` WORKS) | the works' titles, nominative |
+| अमरकोशः, रामायणम्, महाभारतम्, ब्रह्माण्डपुराणम् | the source works the reveal names for a kośa-only answer ("अमरकोशः 2.5.1", "महाभारतम् 13.135"; `light.ts` WORKS) | the works' titles, nominative (ब्रह्माण्डपुराणम्: MW *brahmāṇḍa-purāṇa* n., round 14) |
 
 Titles, chips and labels of the open prompts are catalogue data. Every other Sanskrit string on screen is read
 from the packs or `@sdk`.
@@ -403,7 +446,7 @@ setting, through `<SaText>`):
   stem (राम, विष्णु, ग्रह), a consonant stem in its nominative (हनुमान्, ब्रह्मा, अप्सराः). An English plural takes the stem
   ("वानर and राक्षस"). The build does this (`05_catalog.py` DEVA_NAMES); "akṣara" became "syllable" in the one-syllable
   card. Dictionary glosses of answers are left as the dictionary words them.
-- The reveal's locus is in Devanagari (अमरकोशः 2.5.1, रामायणम्, महाभारतम्); the pack keeps the Roman source names.
+- The reveal's locus is in Devanagari (अमरकोशः 2.5.1, रामायणम्, महाभारतम्; a sahasranāma's name: महाभारतम् 13.135, महाभारतम् 13.17, ब्रह्माण्डपुराणम्); the pack keeps the Roman source names.
 - The result screen (shell): the summary is "<depth> योजनानि · <world>" and the review notes keep their Devanagari.
 - Roman typing stays Roman: its line ("Roman keys work: gacchati, rAmaH.") shows only with a physical keyboard.
 
@@ -738,7 +781,8 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 14. `swipeWords()` yields every kośa nominative and every platform spelling, weights within 0–250, and never depends on a prompt.
 15. Sanskrit accuracy: every pack word, chip and title run passes `validateDeva`; no answer of an open prompt comes from anywhere but a pack row.
 15a. **(2.1)** An open prompt's `gloss` is the catalogue's prompt gloss; grammar prompts have none. A member without a gloss of its own has `gloss === prompt.gloss`.
-15b. **(2.1)** `locusOf`: "Amarakośa 2.5.1" → itself; "AK 2.6.56" → "Amarakośa 2.6.56"; "Rāmāyaṇa (corpus)" → "Rāmāyaṇa"; "Mahābhārata (corpus)" → "Mahābhārata"; "dictionary", "corpus (DCS)", "curated list", "course vocabulary", "Amarakośa" (no verse), "Śabdakalpadruma" → null.
+15b. **(2.1)** `locusOf`: "Amarakośa 2.5.1" → itself; "AK 2.6.56" → "Amarakośa 2.6.56"; "Rāmāyaṇa (corpus)" → "Rāmāyaṇa"; "Mahābhārata (corpus)" → "Mahābhārata"; "Mahābhārata 13.135" → itself; "Brahmāṇḍapurāṇa" → itself; "dictionary", "corpus (DCS)", "curated list", "course vocabulary", "Amarakośa" (no verse), "Śabdakalpadruma" → null.
+15f. **(2.7)** Names from the hymns: every entry of `kosha/build/curated/sahasra-names.json` is an answer of its card; an answer the hymn brought (its source the hymn's locus, "Mahābhārata 13.135", "Mahābhārata 13.17", "Brahmāṇḍapurāṇa") has a rarity of 300 or more and `locusOf` gives that locus; over 600 such answers on each card; lore:deity takes none of विश्वम्, अन्नम्, भूतकृत्; the words left out (रतिप्रिया, मदशालिनी, विप्रप्रिया, विश्वयोनिः, ब्राह्मणप्रियः, रुद्रः and शिवः on Viṣṇu's card; ऊर्ध्वरेताः, हरिः, विष्णुः, शक्रः on Śiva's) answer nothing there; ललिता भवानी अम्बिका उमा गौरी दुर्गा are familiar answers (under 200) of syn:lalita; भगाराध्या, लिङ्गाध्यक्षः answer nothing; `filedUnder` gives हरिः on syn:shiva and विश्वम् on lore:deity Viṣṇu's label, never a hymn card's for जगत्, वसुः, कान्ता on syn:earth, syn:wealth, syn:water, and भवानी on syn:lakshmi Pārvatī's; kind:school-thing has पुस्तकम्, लेखनी, विद्यालयः, शिक्षकः, परीक्षा.
 
 **`match.test.ts`**
 16. Version 1's verdict tests, on banks taken from the catalogue: exact, stem, visarga-h, malformed, elsewhere, ending, near, unknown; the slip table and budgets.

@@ -231,6 +231,11 @@ function failFilters(what: string): never {
  * base card) is refused as a whole with an error that says so: its indices would point at the wrong words.
  */
 function expandFilters(raw: unknown, pack: KoshaPack, byId: ReadonlyMap<string, KoshaPrompt>): KoshaPrompt[] {
+  return expandFilterRecords(raw, pack, byId, checkFilterBases(raw, pack, byId));
+}
+
+/** The filter file's header and its bases' fingerprints (the first half of `expandFilters`; the loader runs the halves in two tasks, performance review r14 P2-3). */
+function checkFilterBases(raw: unknown, pack: KoshaPack, byId: ReadonlyMap<string, KoshaPrompt>): Record<string, unknown> {
   if (typeof raw !== 'object' || raw === null) failFilters('filters.json is not an object');
   const f = raw as Partial<Record<keyof FilterFile, unknown>>;
   if (f.version !== 1) failFilters(`filters.json has version ${String(f.version)}; this game reads version 1`);
@@ -244,6 +249,12 @@ function expandFilters(raw: unknown, pack: KoshaPack, byId: ReadonlyMap<string, 
     const have = baseFingerprint(base, pack);
     if (!Array.isArray(want) || want[0] !== have[0] || want[1] !== have[1]) failFilters(`filters.json is stale: the base ${id} has changed since it was made (re-run kosha/build/05b_filters.py)`);
   }
+  return bases;
+}
+
+/** The filter cards themselves, once `checkFilterBases` has passed (the second half of `expandFilters`). */
+function expandFilterRecords(raw: unknown, pack: KoshaPack, byId: ReadonlyMap<string, KoshaPrompt>, bases: Record<string, unknown>): KoshaPrompt[] {
+  const f = raw as Partial<Record<keyof FilterFile, unknown>>;
   const seen = new Set<string>();
   return (f.filters as unknown[]).map((entry, at): KoshaPrompt => {
     if (typeof entry !== 'object' || entry === null) failFilters(`filters[${at}] is not an object`);
@@ -399,7 +410,7 @@ export function installKosha(pack: unknown, catalog: unknown, filters?: unknown,
   }
 }
 
-/** `installKosha` in three steps (the pack's check, the catalogue's, the filter cards' expansion), for the loader to run in separate tasks. */
+/** `installKosha` in four steps (the pack's check, the catalogue's, the filter file's bases, the filter cards' expansion), for the loader to run in separate tasks. */
 function* installSteps(pack: unknown, catalog: unknown, filters: unknown, strict: boolean): Generator<void, void, void> {
   const p = checkPack(pack);
   yield;
@@ -409,7 +420,9 @@ function* installSteps(pack: unknown, catalog: unknown, filters: unknown, strict
   let fl: KoshaPrompt[] = [];
   if (filters !== undefined) {
     try {
-      fl = expandFilters(filters, p, byId);
+      const bases = checkFilterBases(filters, p, byId);
+      yield;
+      fl = expandFilterRecords(filters, p, byId, bases);
     } catch (err) {
       if (strict) throw err;
       console.error('[shabda-sagara]', err instanceof Error ? err.message : err);

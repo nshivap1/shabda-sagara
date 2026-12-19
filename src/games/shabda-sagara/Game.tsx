@@ -1,6 +1,6 @@
 import { type CSSProperties, type ReactElement, type ReactNode, memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { type GameProps, dailyNumber, daysBetween } from '@sdk';
-import { type RomanIndex, createRomanIndex, romanSpelling } from '@sanskrit';
+import { type RomanIndex, createRomanIndex, romanSpelling, splitAksharas } from '@sanskrit';
 import { AVAGRAHA, BACKSPACE, Button, RomanInput, SaMixed, SaText, applyKey, cx, renderSa, useCountdown, useKeydown, usePaused } from '@ui';
 import type { Answer, PackId, Prompt } from './content';
 import type * as EngineModule from './engine';
@@ -261,6 +261,9 @@ function* warmDive(state: State, pack: PackId): Generator<void, void, void> {
   yield;
   yield* eng().warmSteps(ids);
 }
+
+/** A word of more than eight akṣaras (a hymn's name, सर्वप्रहरणायुधः): the entry and the reveal set it a size smaller (UX review r14 P1-3, P2-1). */
+const isLong = (sa: string): boolean => sa !== '' && splitAksharas(sa).length > 8;
 
 /** The on-screen keyboard can type this word (the browser bot taps keys; a word with a sign that has no key is passed over). */
 const typable = (sa: string): boolean => typeDevanagari('', sa) === sa;
@@ -1611,7 +1614,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
                       <SaText className="g-shabda-sagara__reveal-sa">{tier.sa}</SaText>
                       <span className="g-shabda-sagara__reveal-en">{tier.en}</span>
                     </div>
-                    <div className="g-shabda-sagara__reveal-word" data-testid="reveal-word">
+                    <div className={cx('g-shabda-sagara__reveal-word', isLong(answer.sa) && 'is-long')} data-testid="reveal-word">
                       <SaText className="g-shabda-sagara__sa">{answer.sa}</SaText>
                       {answer.emoji ? <span aria-hidden="true"> {answer.emoji}</span> : null}
                       <Gloss answer={answer} prompt={prompt} />
@@ -1696,7 +1699,7 @@ const Dive = memo(function Dive({ ctx, load }: GameProps & { load: Load }): Reac
             {romanOn ? null : <p className="g-shabda-sagara__roman">Roman keys work: gacchati, rAmaH.</p>}
             <div className="g-shabda-sagara__entry-row">
               {timed ? <Clock key={state.index} startMs={clockStart} totalMs={totalMs} leftRef={leftRef} onExpire={onTimeUp} onSecond={onSecond} /> : null}
-              <div key={nudge} className={cx('g-shabda-sagara__entry', nudge > 0 && stale && 'is-bad', stale && 'is-stale')} data-testid="entry" aria-live="polite" aria-label={`Your word: ${text ? renderSa(text, script) : 'empty'}`} onPointerDown={romanOn ? keepFocus : undefined} onClick={romanOn ? focusRoman : undefined}>
+              <div key={nudge} className={cx('g-shabda-sagara__entry', nudge > 0 && stale && 'is-bad', stale && 'is-stale', isLong(text) && 'is-long')} data-testid="entry" aria-live="polite" aria-label={`Your word: ${text ? renderSa(text, script) : 'empty'}`} onPointerDown={romanOn ? keepFocus : undefined} onClick={romanOn ? focusRoman : undefined}>
                 {text ? <SaText>{text}</SaText> : <span className="g-shabda-sagara__placeholder">one word</span>}
                 {text ? (
                   <button type="button" className="g-shabda-sagara__clear" onPointerDown={keepFocus} onClick={onClear} data-testid="clear" aria-label="Clear the word">

@@ -52,6 +52,8 @@ import {
   ZONES,
   bankOverlap,
   filedUnder,
+  HYMN_LOCI,
+  DEITY_CARDS,
   filterMiss,
   getPrompt,
   grammarInfos,
@@ -90,9 +92,9 @@ const PINNED = {
   kindFloor: { syn: 115, kind: 58, lore: 38, shape: 14, verb: 5 } as Record<KoshaKind, number>,
   /** kosha/README.md → Rarity: 300–799 tail in the word's primary sense, 800–999 a secondary sense (D1 counts only primary senses) */
   secondarySense: 800,
-  /** word rows in pack.json: at least, at most (07:19: 20,971; round 5: 22,096; round 8: 22,037; round 13, the dictionary standard on the spelling cards: 31,499) */
+  /** word rows in pack.json: at least, at most (07:19: 20,971; round 5: 22,096; round 8: 22,037; round 13, the dictionary standard on the spelling cards: 31,499; round 14, the sahasranāmas: 33,047) */
   words: [15000, 36000],
-  /** memberships (member rows of all prompts): at least, at most (07:19: 36,234; round 5: 40,461; round 8: 39,632; round 13: 51,131) */
+  /** memberships (member rows of all prompts): at least, at most (07:19: 36,234; round 5: 40,461; round 8: 39,632; round 13: 51,131; round 14: 53,797) */
   memberships: [33000, 58000],
   /** v2-spec §2: "bank ≥ 20 answers"; D3 lowers the floor of verb cards to 15 (verb:eating); round 8 (v4): a card of one person's names 12, an Amarakośa synonym card 15 (kosha/build/ids.lock.json "floors", checked card by card in gates.mts and validate.py; smallest now syn:draupadi, 13) */
   smallestBank: 12,
@@ -101,13 +103,14 @@ const PINNED = {
   dailyShare: 0.9,
   /**
    * bytes on disk of the files every first visit downloads. Since v2.6 the game loads pack.json and catalog.json stored by column
-   * (kosha/build/05c_columns.py; round 13: 1.11 MB and 0.69 MB, against 1.95 MB and 1.22 MB as rows). Budgets: the v2.6 size + 5 %.
+   * (kosha/build/05c_columns.py; round 13: 1.11 MB and 0.69 MB, against 1.95 MB and 1.22 MB as rows; round 14, the three
+   * sahasranāmas and ten cards: 1.17 MB and 0.73 MB). Budgets: the size of the latest round + 5 %.
    */
-  maxBytes: { 'pack.columns.json': 1_170_000, 'catalog.columns.json': 730_000, 'filters.json': 103_000 } as Record<string, number>,
-  /** gzipped bytes, what a phone downloads (v2.6: 215 KB, 224 KB and 21 KB; v2.5 as rows: 240 + 234 KB) */
-  maxGzip: { 'pack.columns.json': 226_000, 'catalog.columns.json': 236_000, 'filters.json': 22_000 } as Record<string, number>,
-  /** the three together, gzipped (v2.6: 459 KB; v2.5: 495 KB): the kośa's share of a first visit */
-  maxGzipTotal: 482_000,
+  maxBytes: { 'pack.columns.json': 1_230_000, 'catalog.columns.json': 762_000, 'filters.json': 108_000 } as Record<string, number>,
+  /** gzipped bytes, what a phone downloads (v2.6: 215 KB, 224 KB and 21 KB; v2.7: 227 KB, 235 KB and 23 KB; v2.5 as rows: 240 + 234 KB) */
+  maxGzip: { 'pack.columns.json': 239_000, 'catalog.columns.json': 247_000, 'filters.json': 24_000 } as Record<string, number>,
+  /** the three together, gzipped as this test does (v2.6: 462 KB; v2.7: 484 KB; v2.5: 495 KB): the kośa's share of a first visit. A fixed budget: only a performance review raises it (review r14 P2-2) */
+  maxGzipTotal: 509_000,
 } as const;
 
 /** The grammar pack is built from the platform packs, which do not move with the kośa build: exact counts. */
@@ -959,6 +962,9 @@ test('locusOf (PRD 15b): a verse number or an epic is a locus; boilerplate sourc
     ['AK 2.6.56', 'Amarakośa 2.6.56'],
     ['Rāmāyaṇa (corpus)', 'Rāmāyaṇa'],
     ['Mahābhārata (corpus)', 'Mahābhārata'],
+    ['Mahābhārata 13.135', 'Mahābhārata 13.135'],
+    ['Mahābhārata 13.17', 'Mahābhārata 13.17'],
+    ['Brahmāṇḍapurāṇa', 'Brahmāṇḍapurāṇa'],
     ['dictionary', null],
     ['corpus (DCS)', null],
     ['curated list', null],
@@ -973,6 +979,60 @@ test('locusOf (PRD 15b): a verse number or an epic is a locus; boilerplate sourc
     const l = locusOf(ref);
     assert.ok(l === null || (!/dictionary|corpus|curated|course/i.test(l) && l.length > 3), `${ref} → ${l}`);
   }
+});
+
+test('names from the hymns (PRD 15f, round 14): every sahasranāma name answers its card with the hymn as its locus; what was left out stays out', () => {
+  type Hymn = { card: string; word: string; source: { ref: string }; hymn: boolean };
+  const H = JSON.parse(readFileSync(join(HERE, 'kosha/build/curated/sahasra-names.json'), 'utf8')) as Hymn[];
+  const LOCUS: Record<string, string> = { 'syn:vishnu': 'Mahābhārata 13.135', 'syn:shiva': 'Mahābhārata 13.17', 'syn:lalita': 'Brahmāṇḍapurāṇa' };
+  const bad: string[] = [];
+  const counts: Record<string, number> = {};
+  const hymnOnly: Record<string, number> = {};
+  for (const [card, locus] of Object.entries(LOCUS)) {
+    const p = getPrompt(card);
+    assert.ok(p, `${card} is not built`);
+    const byKey = new Map(p.answers.map((a) => [a.key, a]));
+    const mine = H.filter((h) => h.card === card);
+    counts[card] = mine.length;
+    for (const h of mine) {
+      const a = byKey.get(spellingKey(h.word));
+      if (!a) { bad.push(`${card}: ${h.word} is not an answer`); continue; }
+      if (h.source.ref !== locus) bad.push(`${card}: ${h.word} cites ${h.source.ref}`);
+      if (a.ref !== locus) continue;      // an answer before the hymn (हरिः on Viṣṇu's card) keeps its own source and familiarity
+      hymnOnly[card] = (hymnOnly[card] ?? 0) + 1;
+      if (a.rarity < 300) bad.push(`${card}: ${h.word} is a familiar answer (${a.rarity})`);
+      if (locusOf(a.ref) !== locus) bad.push(`${card}: ${h.word} shows no locus`);
+    }
+  }
+  none(bad, 'hymn names');
+  assert.ok(hymnOnly['syn:vishnu']! > 600 && hymnOnly['syn:shiva']! > 600 && hymnOnly['syn:lalita']! > 800, JSON.stringify(hymnOnly));
+  assert.ok(counts['syn:vishnu']! > 700 && counts['syn:shiva']! > 700 && counts['syn:lalita']! > 700, JSON.stringify(counts));
+  // a hymn's name is its god's: "Name a deity" does not take विश्वम् or अन्नम्
+  const deity = getPrompt('lore:deity');
+  assert.ok(deity);
+  const deityKeys = new Set(deity.answers.map((a) => a.key));
+  for (const sa of ['विश्वम्', 'अन्नम्', 'भूतकृत्']) assert.ok(!deityKeys.has(spellingKey(sa)), `lore:deity takes ${sa}`);
+  // left out (sahasra/make.py): the hymns' erotic, genital, drink and varṇa words, the probes, other gods' familiar names
+  const out: [string, string][] = [['syn:lalita', 'रतिप्रिया'], ['syn:lalita', 'मदशालिनी'], ['syn:lalita', 'विप्रप्रिया'], ['syn:vishnu', 'विश्वयोनिः'],
+    ['syn:vishnu', 'ब्राह्मणप्रियः'], ['syn:vishnu', 'रुद्रः'], ['syn:vishnu', 'शिवः'], ['syn:shiva', 'ऊर्ध्वरेताः'], ['syn:shiva', 'हरिः'], ['syn:shiva', 'विष्णुः'], ['syn:shiva', 'शक्रः'],
+    ['syn:lalita', 'भगाराध्या'], ['syn:lalita', 'लोलाक्षीकामरूपिणी'], ['syn:shiva', 'लिङ्गाध्यक्षः'], ['syn:shiva', 'सुबीजः']];
+  for (const [card, sa] of out) assert.ok(!getPrompt(card)!.answers.some((a) => a.key === spellingKey(sa)), `${card} takes ${sa}`);
+  // the Lalitā card: its familiar answers, and the goddesses' group
+  const lalita = getPrompt('syn:lalita')!;
+  for (const sa of ['ललिता', 'भवानी', 'अम्बिका', 'उमा', 'गौरी', 'दुर्गा']) assert.ok(lalita.answers.some((a) => a.key === spellingKey(sa) && a.rarity < 200), `${sa} is not a familiar answer of ललिता`);
+  // "Filed under" points to a hymn's card only from a card of gods (UX review r14 P1-4); Pārvatī keeps her names
+  const label = (id: string): string => getPrompt(id)!.label;
+  assert.equal(filedUnder('हरिः', 'syn:shiva'), label('syn:vishnu'));
+  assert.equal(filedUnder('विश्वम्', 'lore:deity'), label('syn:vishnu'));
+  for (const [sa, on] of [['जगत्', 'syn:earth'], ['वसुः', 'syn:wealth'], ['कान्ता', 'syn:water']] as const) {
+    const f = filedUnder(sa, on);
+    assert.ok(f === undefined || ![label('syn:vishnu'), label('syn:shiva'), label('syn:lalita')].includes(f), `${sa} on ${on}: Filed under ${f}`);
+  }
+  assert.equal(filedUnder('भवानी', 'syn:lakshmi'), label('syn:parvati'));
+  // the school card: the course's school words
+  const school = getPrompt('kind:school-thing');
+  assert.ok(school);
+  for (const sa of ['पुस्तकम्', 'लेखनी', 'विद्यालयः', 'शिक्षकः', 'परीक्षा']) assert.ok(school.answers.some((a) => a.key === spellingKey(sa)), `kind:school-thing has no ${sa}`);
 });
 
 // ── Curated regression (rules R5, R6: kosha/build/curated/, written by the data build) ───────
@@ -1477,14 +1537,17 @@ test('lexicon: every kośa nominative and every stem of a declined row, every ac
 test('filedUnder: a word of one open prompt typed on another is told where it belongs — never a shape card, never the card it was typed on, nothing for a platform-only word', () => {
   const shapeLabels = new Set(ofKind('shape').map((e) => built(e).label));
   // every open, non-shape prompt that lists a spelling (by nominative or by stem), and how familiar it is there — gathered without content.ts
-  const HOMES = new Map<string, { x: KoshaPrompt; rarity: number }[]>();
+  const HOMES = new Map<string, { x: KoshaPrompt; rarity: number; hymn: boolean }[]>();
   for (const x of CATALOG) {
     if (x.kind === 'shape') continue;
     for (const y of x.members) {
       const row = word(y[0]);
-      for (const k of new Set([spellingKey(row[0]), ...(row[2] === 'x' ? [] : [spellingKey(row[1])])])) HOMES.set(k, [...(HOMES.get(k) ?? []), { x, rarity: y[1] }]);
+      const hymn = HYMN_LOCI.has(PACK.refs[y[2]] ?? '');
+      for (const k of new Set([spellingKey(row[0]), ...(row[2] === 'x' ? [] : [spellingKey(row[1])])])) HOMES.set(k, [...(HOMES.get(k) ?? []), { x, rarity: y[1], hymn }]);
     }
   }
+  // round 14 (UX review P1-4): a hymn's name is a home only for a word typed on a card of gods
+  const eligible = (hs: { x: KoshaPrompt; rarity: number; hymn: boolean }[], on?: string) => hs.filter((h) => !h.hymn || (on !== undefined && DEITY_CARDS.has(on)));
   let told = 0;
   let onlyShape = 0;
   for (const e of CATALOG) {
@@ -1492,11 +1555,12 @@ test('filedUnder: a word of one open prompt typed on another is told where it be
     for (let i = 0; i < e.members.length; i += step) {
       const m = e.members[i] as MemberRow;
       const w = word(m[0]);
-      const homes = HOMES.get(spellingKey(w[0])) ?? [];
+      const all = HOMES.get(spellingKey(w[0])) ?? [];
+      const homes = eligible(all);
       const label = filedUnder(w[0]);
       if (homes.length === 0) {
         onlyShape++;
-        assert.equal(label, undefined, `${w[0]} is on shape cards only, yet filed under ${label}`);
+        assert.equal(label, undefined, `${w[0]} is on shape cards (or, from this card, a hymn's card) only, yet filed under ${label}`);
         continue;
       }
       told++;
@@ -1504,7 +1568,7 @@ test('filedUnder: a word of one open prompt typed on another is told where it be
       assert.ok(label !== undefined && homes.some((h) => h.rarity === best && built(h.x).label === label), `${w[0]}: filed under ${label}; it is best known on ${homes.filter((h) => h.rarity === best).map((h) => h.x.id).join(', ')}`);
       assert.ok(!shapeLabels.has(label), `${w[0]}: filed under the shape card ${label}`);
       // typed on its own card it is an answer; asked "where else?", the card itself is never named
-      const others = homes.filter((h) => h.x.id !== e.id);
+      const others = eligible(all, e.id).filter((h) => h.x.id !== e.id);
       const elsewhere = filedUnder(w[0], e.id);
       if (others.length === 0) assert.equal(elsewhere, undefined, `${w[0]} is on ${e.id} only, yet filed under ${elsewhere}`);
       else assert.ok(elsewhere !== undefined && others.some((h) => built(h.x).label === elsewhere), `${w[0]} typed on ${e.id}: filed under ${elsewhere}`);
@@ -2182,7 +2246,7 @@ test('the source scanner sees code and ignores comments (self-test)', () => {
 });
 
 test('game-local Sanskrit: LOCAL_SANSKRIT is exactly the PRD table, pinned, and each string is valid NFC Devanagari', () => {
-  const pinned = ['शब्दसागरः', 'फेनः', 'शुक्तिः', 'मत्स्यः', 'प्रवालः', 'मुक्ता', 'रत्नम्', 'समुद्रः', 'अतलम्', 'वितलम्', 'सुतलम्', 'तलातलम्', 'महातलम्', 'रसातलम्', 'पातालम्', 'क्त्वा', 'तुमुन्', 'क्त', 'योजनानि', 'कोशात्', 'निमज्ज', 'आरभस्व', 'अग्रिमम्', 'फलम्', 'समापय', 'प्रतिगच्छ', 'सं', 'अमरकोशः', 'रामायणम्', 'महाभारतम्'];
+  const pinned = ['शब्दसागरः', 'फेनः', 'शुक्तिः', 'मत्स्यः', 'प्रवालः', 'मुक्ता', 'रत्नम्', 'समुद्रः', 'अतलम्', 'वितलम्', 'सुतलम्', 'तलातलम्', 'महातलम्', 'रसातलम्', 'पातालम्', 'क्त्वा', 'तुमुन्', 'क्त', 'योजनानि', 'कोशात्', 'निमज्ज', 'आरभस्व', 'अग्रिमम्', 'फलम्', 'समापय', 'प्रतिगच्छ', 'सं', 'अमरकोशः', 'रामायणम्', 'महाभारतम्', 'ब्रह्माण्डपुराणम्'];
   assert.deepEqual([...LOCAL_SANSKRIT], pinned, 'a change here needs PRD.md, REVIEW.md and a human reviewer');
   assert.equal(new Set(LOCAL_SANSKRIT).size, LOCAL_SANSKRIT.length, 'no string twice');
   for (const s of LOCAL_SANSKRIT) {
@@ -2191,7 +2255,7 @@ test('game-local Sanskrit: LOCAL_SANSKRIT is exactly the PRD table, pinned, and 
     assert.match(s, /^[ऀ-ॿ]+$/, `${s} holds something that is not Devanagari`);
   }
   const fromPrd = tableStrings(PRD, /^### Game-local Sanskrit/m, 0);
-  assert.equal(fromPrd.length, 30, `the PRD table lists ${fromPrd.length} strings`);
+  assert.equal(fromPrd.length, 31, `the PRD table lists ${fromPrd.length} strings`);
   assert.deepEqual(sorted(fromPrd), sorted(LOCAL_SANSKRIT), 'PRD.md → Game-local Sanskrit and content.ts disagree');
   // the list is assembled from the constants the game actually shows
   assert.equal(TITLE_SA, 'शब्दसागरः');

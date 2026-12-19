@@ -67,6 +67,8 @@ export const WORKS: readonly (readonly [string, string])[] = [
   ['Amarakośa', '\u0905\u092E\u0930\u0915\u094B\u0936\u0903' /* अमरकोशः */],
   ['Rāmāyaṇa', '\u0930\u093E\u092E\u093E\u092F\u0923\u092E\u094D' /* रामायणम् */],
   ['Mahābhārata', '\u092E\u0939\u093E\u092D\u093E\u0930\u0924\u092E\u094D' /* महाभारतम् */],
+  // round 14: the Lalitāsahasranāma's locus (MW brahmāṇḍa-purāṇa n. "N. of one of the 18 Purāṇas")
+  ['Brahmāṇḍapurāṇa', '\u092C\u094D\u0930\u0939\u094D\u092E\u093E\u0923\u094D\u0921\u092A\u0941\u0930\u093E\u0923\u092E\u094D' /* ब्रह्माण्डपुराणम् */],
 ];
 
 /** One point is this many yojanas of depth (Krillion: 10 m). */

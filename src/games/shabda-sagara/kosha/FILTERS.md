@@ -11,17 +11,17 @@ A filter card is a meaning card crossed with one condition on how the answer is 
 
 | | cards | daily |
 |---|---|---|
-| starts | 297 | 127 |
+| starts | 302 | 127 |
 | ends | 16 | 6 |
-| **total** | **313** | **133** |
+| **total** | **318** | **133** |
 
-By base kind: syn 83 (19 daily) · kind 177 (74 daily) · lore 53 (40 daily). Jewels: jewel_tiers.json (05_catalog.py export). File: 97700 bytes, 20585 gzip.
+By base kind: syn 88 (19 daily) · kind 177 (74 daily) · lore 53 (40 daily). Jewels: jewel_tiers.json (05_catalog.py export). File: 102051 bytes, 22200 gzip.
 
-Letters used: क 35 · प 33 · स 31 · व 29 · म 24 · अ 22 · श 20 · न 16 · द 11 · ग 11 · त 7 · र 7 · ह 7 · भ 7 · आ 7 · उ 7 · ज 6 · च 5 · ब 3 · क्ष 1 · श्र 1 · इ 1 · घ 1 · छ 1 · फ 1 · ख 1 · ध 1 · य 1
+Letters used: क 35 · प 34 · स 31 · व 29 · म 24 · अ 22 · श 20 · न 17 · द 11 · ग 11 · त 7 · र 7 · ह 7 · भ 7 · आ 7 · उ 7 · च 6 · ज 6 · ब 3 · ध 2 · क्ष 1 · ल 1 · श्र 1 · इ 1 · घ 1 · छ 1 · फ 1 · ख 1 · य 1
 
 Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 · -भृत् 1 · -जम् 1 · -पालः 1 · -जः 1 · -प्रियः 1 · -कारः 1 · -वती 1 · -गिरिः 1
 
-## Filter cards on synonym cards (`syn`) — 83
+## Filter cards on synonym cards (`syn`) — 88
 
 | id | title | bank | easy (< 200) | daily | five easiest answers | jewel |
 |---|---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:sun:starts-t` | Name a word for the sun starting with त | 24 | 0 | no | तपनः · तरणिः · तमोनुदः · त्विषाम्पतिः · तापनः | तमिस्रहा |
 | `flt:sun:starts-d` | Name a word for the sun starting with द | 25 | 2 | no | दिवाकरः · दिनकरः · द्युमणिः · द्वादशात्मा · दिनमणिः | दिनमणिः |
 | `flt:sun:starts-v` | Name a word for the sun starting with व | 15 | 0 | no | विवस्वान् · विरोचनः · विभावसुः · विकर्तनः · वारितस्करः | विभाकरः |
-| `flt:sun:ends-karaH` | Name a word for the sun ending in -करः | 13 | 4 | yes | भास्करः · दिवाकरः · दिनकरः · प्रभाकरः · दिवसकरः | अरुणकरः |
+| `flt:sun:ends-karaH` | Name a word for the sun ending in -करः | 14 | 4 | yes | भास्करः · दिवाकरः · दिनकरः · प्रभाकरः · अहस्करः | अरुणकरः |
 | `flt:moon:starts-a` | Name a word for the moon starting with अ | 13 | 0 | no | अब्जः · अमृतांशुः · अशत्रुः · अत्रिदृग्जः · अत्रिजातः | अमृतकरः |
 | `flt:moon:starts-m` | Name a word for the moon starting with म | 15 | 0 | no | मासम् · मृगाङ्कः · मृगलाञ्छनः · मन्दकान्तिः · महिकांशुः | मृगाङ्कः |
 | `flt:moon:starts-r` | Name a word for the moon starting with र | 16 | 0 | no | रजनीशः · राकेशः · रजनीकरः · रजनिकरः · रोहिणीपतिः | रजनीपतिः |
@@ -73,23 +73,28 @@ Endings used: -पतिः 4 · -ईशः 2 · -करः 1 · -धरः 1 ·
 | `flt:joy-or-sorrow:starts-A` | Name a word for joy or sorrow starting with आ | 12 | 1 | no | आनन्दः · आर्तिः · आधिः · आमोदः · आभीलम् | आमनस्यम् |
 | `flt:servant-or-thief:starts-p` | Name a word for a servant or a thief starting with प | 18 | 0 | no | प्रेष्यः · परिचारकः · पाटच्चरः · प्रैष्यः · परिमोषी | परिचारिकः |
 | `flt:wife-or-husband:starts-p` | Name a word for a wife or a husband starting with प | 17 | 2 | no | पत्नी · पतिः · पुरन्ध्रिः · प्राणेशः · प्राणनाथः | प्राणदयितः |
-| `flt:vishnu:starts-k` | Name विष्णु by a name starting with क | 23 | 1 | no | केशवः · कुन्दः · कामपालः · कपीन्द्रः · कुन्दरः | कैटभजित् |
-| `flt:vishnu:starts-n` | Name विष्णु by a name starting with न | 16 | 1 | no | नारायणः · नन्दः · नरसिंहः · नन्दिः · नरहरिः | नरकान्तकः |
-| `flt:vishnu:starts-p` | Name विष्णु by a name starting with प | 32 | 1 | no | पद्मनाभः · पुरुषोत्तमः · पुण्डरीकाक्षः · पीताम्बरः · पुराणपुरुषः | पुराणपुरुषः |
-| `flt:vishnu:starts-m` | Name विष्णु by a name starting with म | 24 | 2 | no | माधवः · मुकुन्दः · मुरारिः · मधुसूदनः · मधुरिपुः | मुरमर्दनः |
-| `flt:vishnu:starts-v` | Name विष्णु by a name starting with व | 37 | 2 | no | विष्णुः · वासुदेवः · वैकुण्ठः · विधुः · वृषाकपिः | विष्टरश्रवाः |
-| `flt:vishnu:starts-Sr` | Name विष्णु by a name starting with श्र | 14 | 0 | no | श्रीधरः · श्रीपतिः · श्रीशः · श्रीगर्भः · श्रीकान्तः | श्रीवत्सलाञ्छनः |
-| `flt:shiva:starts-a` | Name शिव by a name starting with अ | 31 | 0 | no | अष्टमूर्तिः · अथर्वणः · अहिर्बुध्न्यः · अदम्भः · अन्धकरिपुः | अन्धकरिपुः |
-| `flt:shiva:starts-n` | Name शिव by a name starting with न | 21 | 1 | no | नीलकण्ठः · नीललोहितः · नन्दीश्वरः · नन्दीशः · नीलग्रीवः | नीललोहितः |
-| `flt:shiva:starts-m` | Name शिव by a name starting with म | 33 | 2 | no | महेश्वरः · महादेवः · मन्थानः · महाकालः · मृत्युञ्जयः | महानटः |
-| `flt:shiva:starts-v` | Name शिव by a name starting with व | 54 | 0 | no | वामदेवः · विरूपाक्षः · वृषाकपिः · वृषध्वजः · वृषाङ्कः | व्योमकेशः |
-| `flt:shiva:starts-S` | Name शिव by a name starting with श | 29 | 4 | yes | शिवः · शङ्करः · शम्भुः · शूली · शर्वः | शितिकण्ठः |
-| `flt:shiva:starts-s` | Name शिव by a name starting with स | 73 | 0 | no | स्थाणुः · सर्वः · सुप्रतीकः · सर्वज्ञः · सदाशिवः | स्मरहरः |
+| `flt:vishnu:starts-k` | Name विष्णु by a name starting with क | 53 | 1 | no | केशवः · कालः · कारणम् · क्रमः · क्रतुः | कैटभजित् |
+| `flt:vishnu:starts-c` | Name विष्णु by a name starting with च | 23 | 1 | no | चक्रपाणिः · चक्री · चतुर्भुजः · चलः · चक्रगदाधरः | चतुर्भुजः |
+| `flt:vishnu:starts-n` | Name विष्णु by a name starting with न | 37 | 1 | no | नारायणः · नरः · निग्रहः · न्यग्रोधः · नन्दः | नरकान्तकः |
+| `flt:vishnu:starts-p` | Name विष्णु by a name starting with प | 81 | 1 | no | पद्मनाभः · पुरुषः · प्राणः · प्रत्ययः · पर्जन्यः | पुराणपुरुषः |
+| `flt:vishnu:starts-m` | Name विष्णु by a name starting with म | 71 | 2 | no | माधवः · मुकुन्दः · मार्गः · मन्त्रः · मरीचिः | मुरमर्दनः |
+| `flt:vishnu:starts-l` | Name विष्णु by a name starting with ल | 13 | 0 | no | लक्ष्मीवान् · लोकनाथः · लोहिताक्षः · लक्ष्मीपतिः · लोकत्रयाश्रयः | लक्ष्मीपतिः |
+| `flt:vishnu:starts-v` | Name विष्णु by a name starting with व | 110 | 2 | no | विष्णुः · वासुदेवः · वायुः · वृक्षः · वह्निः | विष्टरश्रवाः |
+| `flt:vishnu:starts-Sr` | Name विष्णु by a name starting with श्र | 24 | 0 | no | श्रेयः · श्रीमान् · श्रमणः · श्रीधरः · श्रीपतिः | श्रीवत्सलाञ्छनः |
+| `flt:shiva:starts-a` | Name शिव by a name starting with अ | 86 | 0 | no | अर्थः · अश्वः · अनिलः · अक्षरम् · अजः | अन्धकरिपुः |
+| `flt:shiva:starts-D` | Name शिव by a name starting with ध | 21 | 0 | no | धातुः · धन्वन्तरिः · धूर्जटिः · धूमकेतुः · धरः | धूर्जटिः |
+| `flt:shiva:starts-n` | Name शिव by a name starting with न | 59 | 1 | no | नीलकण्ठः · नरः · नियमः · नित्यः · निधिः | नीललोहितः |
+| `flt:shiva:starts-p` | Name शिव by a name starting with प | 71 | 1 | no | पशुपतिः · पिता · पतिः · पादः · पक्षः | पितृवनेचरः |
+| `flt:shiva:starts-m` | Name शिव by a name starting with म | 114 | 2 | no | महेश्वरः · महादेवः · मुनिः · मासः · मित्रः | महानटः |
+| `flt:shiva:starts-v` | Name शिव by a name starting with व | 118 | 0 | no | वायुः · वज्रः · वृक्षः · वंशः · वपुः | व्योमकेशः |
+| `flt:shiva:starts-S` | Name शिव by a name starting with श | 45 | 4 | yes | शिवः · शङ्करः · शम्भुः · शूली · शूरः | शितिकण्ठः |
+| `flt:shiva:starts-s` | Name शिव by a name starting with स | 162 | 0 | no | सोमः · सुरः · समुद्रः · सन्धिः · सविता | स्मरहरः |
 | `flt:parvati:starts-k` | Name पार्वती by a name starting with क | 15 | 1 | no | काली · केशिनी · कात्यायनी · कौटीर्या · काण्डवारिणी | कात्यायनी |
 | `flt:parvati:starts-m` | Name पार्वती by a name starting with म | 22 | 0 | no | महेश्वरी · मृडानी · मङ्गला · महाकाली · माहेशी | मेनकात्मजा |
 | `flt:parvati:starts-S` | Name पार्वती by a name starting with श | 31 | 1 | no | शिवा · शुद्धिः · शर्वाणी · शैलसुता · शूलिनी | शर्वाणी |
 | `flt:parvati:starts-s` | Name पार्वती by a name starting with स | 18 | 0 | no | सत्या · सौम्या · सुरेश्वरी · सर्वमङ्गला · सर्वाणी | सर्वमङ्गला |
 | `flt:parvati:starts-h` | Name पार्वती by a name starting with ह | 13 | 0 | no | हैमवती · हिमाद्रिजा · हिण्डी · हिमवत्पुत्री · हिमशैलपुत्री | हैमवती |
+| `flt:lalita:starts-n` | Name ललिता by a name starting with न | 64 | 0 | no | नलिनी · नन्दिनी · नारायणी · नित्या · निष्कला | नित्ययौवना |
 | `flt:brahma:starts-p` | Name ब्रह्मा by a name starting with प | 14 | 2 | no | पितामहः · प्रजापतिः · परमेष्ठी · पद्मयोनिः · पद्मगर्भः | प्रजानाथः |
 | `flt:brahma:starts-v` | Name ब्रह्मा by a name starting with व | 16 | 2 | yes | विधाता · विरिञ्चिः · वेधाः · विधिः · विरिञ्चः | विखनाः |
 | `flt:brahma:starts-s` | Name ब्रह्मा by a name starting with स | 18 | 1 | no | स्वयम्भूः · स्रष्टा · स्वभूः · सदानन्दः · सुरज्येष्ठः | सुरज्येष्ठः |
