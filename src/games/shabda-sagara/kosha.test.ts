@@ -24,6 +24,8 @@ import {
   MAX_RARITY,
   TAIL_RARITY,
   baseFingerprint,
+  decodeCatalog,
+  decodePack,
   firstLetter,
   installKosha,
   kosha,
@@ -194,6 +196,15 @@ test('installKosha does not accept a frequency that is not a count (NaN, negativ
     installKosha(real.pack, real.catalog, real.filterFile);
   }
   assert.deepEqual(accepted, []);
+});
+
+test('the column files the game downloads (v2.6, kosha/build/05c_columns.py) decode to exactly pack.json and catalog.json', () => {
+  const read = (f: string): unknown => JSON.parse(readFileSync(join(HERE, 'kosha', f), 'utf8'));
+  assert.deepStrictEqual(decodePack(read('pack.columns.json')), read('pack.json'), 'pack.columns.json is stale or wrong: re-run kosha/build/05c_columns.py');
+  assert.deepStrictEqual(decodeCatalog(read('catalog.columns.json')), read('catalog.json'), 'catalog.columns.json is stale or wrong: re-run kosha/build/05c_columns.py');
+  // a column file that is not one is passed through, so that the loader's checks name the fault
+  assert.equal(decodePack('x'), 'x');
+  assert.throws(() => decodePack({ version: 1, built: '2026-01-01', nom: 'a\nb', stem: [0], gender: 'mm', freq: [0, 0], refs: [], glosses: [] }), /differ in length/);
 });
 
 test('the shipped files pass the loader, and the data build\'s own validator agrees on the counts', async () => {

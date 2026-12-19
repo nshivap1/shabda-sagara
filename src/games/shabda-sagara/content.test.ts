@@ -99,10 +99,15 @@ const PINNED = {
   smallestVerbBank: 15,
   /** at least this share of the prompts is marked for the daily */
   dailyShare: 0.9,
-  /** bytes on disk: the two chunks are loaded on every first visit (06:29: 1.21 MB and 0.81 MB; round 13: 1.95 MB and 1.22 MB) */
-  maxBytes: { 'pack.json': 2_200_000, 'catalog.json': 1_350_000 } as Record<string, number>,
-  /** gzipped bytes, what a phone downloads (07:19: about 220 KB and 200 KB; round 13: 317 KB and 268 KB) */
-  maxGzip: { 'pack.json': 350_000, 'catalog.json': 290_000 } as Record<string, number>,
+  /**
+   * bytes on disk of the files every first visit downloads. Since v2.6 the game loads pack.json and catalog.json stored by column
+   * (kosha/build/05c_columns.py; round 13: 1.11 MB and 0.69 MB, against 1.95 MB and 1.22 MB as rows). Budgets: the v2.6 size + 5 %.
+   */
+  maxBytes: { 'pack.columns.json': 1_170_000, 'catalog.columns.json': 730_000, 'filters.json': 103_000 } as Record<string, number>,
+  /** gzipped bytes, what a phone downloads (v2.6: 215 KB, 224 KB and 21 KB; v2.5 as rows: 240 + 234 KB) */
+  maxGzip: { 'pack.columns.json': 226_000, 'catalog.columns.json': 236_000, 'filters.json': 22_000 } as Record<string, number>,
+  /** the three together, gzipped (v2.6: 459 KB; v2.5: 495 KB): the kośa's share of a first visit */
+  maxGzipTotal: 482_000,
 } as const;
 
 /** The grammar pack is built from the platform packs, which do not move with the kośa build: exact counts. */
@@ -152,12 +157,15 @@ test('pinned data sanity: the size of the catalogue and of the pack are in the e
   none(CATALOG.filter((e) => e.members.length < (e.kind === 'verb' ? PINNED.smallestVerbBank : PINNED.smallestBank)).map((e) => `${e.id} (${e.members.length})`), `banks under ${PINNED.smallestBank} (verb cards ${PINNED.smallestVerbBank})`);
   const daily = CATALOG.filter((e) => e.daily).length;
   assert.ok(daily >= CATALOG.length * PINNED.dailyShare, `only ${daily} of ${CATALOG.length} prompts are marked for the daily`);
+  let total = 0;
   for (const [file, max] of Object.entries(PINNED.maxBytes)) {
     const size = statSync(join(HERE, 'kosha', file)).size;
     assert.ok(size <= max, `${file} is ${size} bytes (budget ${max})`);
     const gz = gzipSync(readFileSync(join(HERE, 'kosha', file))).length;
     assert.ok(gz <= (PINNED.maxGzip[file] ?? 0), `${file} is ${gz} bytes gzipped (budget ${PINNED.maxGzip[file]})`);
+    total += gz;
   }
+  assert.ok(total <= PINNED.maxGzipTotal, `the kośa files are ${total} bytes gzipped together (budget ${PINNED.maxGzipTotal})`);
 });
 
 // ── Pack integrity: the word rows ───────────────────────────────────────────────────────────

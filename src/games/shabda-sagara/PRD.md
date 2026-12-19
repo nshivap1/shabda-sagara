@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Id** | `shabda-sagara` (permanent; folder name) |
-| **Status** | built v2.6.0 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
+| **Status** | built v2.6.1 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
 | **Kind / inspired by** | daily — after *Krillion* (krillion.io): seven open prompts, one typed answer each, the rarer the answer the deeper you sink |
 | **Skills / levels** | shabdakosha (primary), kriyapada, vibhakti, krdanta, samasa · L1–L5 |
 | **Modes** | daily · endless · practice |
@@ -27,7 +27,8 @@ top edge), turns swipe typing on for good, and adds a drawn swipe helper. Versio
 -त्वम् card refusing real words) gives the spelling cards the dictionary standard (`kosha/README.md` → The spelling cards):
 a shape card takes every verified word of its shape, adjectives too, and the one-dictionary words that pass a second
 check; the -त्वम् and -ता cards are retired, because Pāṇini 5.1.119 makes those abstract nouns of any noun or adjective
-and no list can hold them.
+and no list can hold them. Version 2.6.1 (18 Dec, evening) downloads the word lists stored by column ("Pack files"
+below): 150 KB less on a first visit and no ~190 ms code-cache task on a return visit (performance review r13 P1).
 
 ## Learning objective
 
@@ -355,6 +356,7 @@ draws only the filter cards marked for the daily (review v3 P1-51).
 
 `kosha/pack.json`: `{ version: 1, built, words: [[nominative, stem, gender, frequency]], refs: [string], glosses: [string] }`.
 `kosha/catalog.json`: `[{ id, kind, title, chip|null, label?, gloss, daily, members: [[word, rarity, ref, gloss|-1, headId|null]], jewels: [word] }]`.
+The game downloads the first two stored by column (v2.6, performance review r13: a return visit no longer spends ~190 ms writing V8's code cache for 31,000 small arrays, and the files are 150 KB smaller gzipped): `kosha/pack.columns.json` `{ version, built, nom: nominatives joined by newlines, stem: [n | stem] (n: cut n code units from the nominative), gender: one letter a row (m f n x, a = mf, b = mn, c = fn, d = mfn), freq, refs, glosses }` and `kosha/catalog.columns.json` (each prompt without `members`, plus `w`, `r` (rarity, each after the first as a change), `ref`, and sparse `g` / `h` maps for glosses and headIds), written by `kosha/build/05c_columns.py` and decoded by `kosha.ts` into the rows above; `kosha.test.ts` checks the two decode to exactly `pack.json` and `catalog.json`.
 `kosha/filters.json` (`kosha/build/05b_filters.py`, run after `05_catalog.py`): `{ version: 1, built, words, bases: { baseId: [memberCount, hash] }, filters: [{ id: 'flt:…', base, filter: { type: 'starts'|'ends', value, tails? }, title, label, daily, pick: [index into the base's members], jewels: [word] }] }`. `hash` is FNV-1a (`hashString`) of the base's member nominatives joined by newlines.
 `kosha.ts` imports the three as lazy chunks, checks every row for shape, and keeps them as they are; each filter record is
 expanded into a prompt of kind `filter` whose members are the base's own rows. A filter file made from another build

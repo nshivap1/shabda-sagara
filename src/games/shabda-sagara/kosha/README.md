@@ -10,7 +10,7 @@ Two data files that the game imports, and the scripts that build them.
 | `build/` | the build scripts, the prompt definitions, the override table, the measured precisions, the id lock |
 
 The file formats are fixed in `/home/claude/notes/v2-spec.md` §3 (with the data engineer's dated clarifications there).
-Only `pack.json` and `catalog.json` are imported by the game. Nothing in `build/` is a `.ts` file, a test, or bundled.
+The game imports `pack.columns.json`, `catalog.columns.json` (the same two files stored by column, `build/05c_columns.py`; `kosha.ts` decodes them into the same rows, and `kosha.test.ts` checks that they match) and `filters.json`. Tools and tests read `pack.json` and `catalog.json`. Nothing in `build/` is a `.ts` file, a test, or bundled.
 
 ## The build of 2026-12-16
 
@@ -133,6 +133,7 @@ python3 -I build/03_lexicon.py                          # verified lexicon + sen
 python3 -I build/03b_wordlist.py                        #                           -> tmp/words_for_aksharas.json
 node --import tsx src/games/shabda-sagara/kosha/build/04_aksharas.mts        # platform akṣaras -> tmp/aksharas.json
 python3 -I build/05_catalog.py                          # pack.json, catalog.json, build/lore/evidence.json
+python3 -I build/05c_columns.py                         # pack.columns.json, catalog.columns.json: what the game downloads (v2.6)
 python3 -I build/validate.py && node --import tsx src/games/shabda-sagara/kosha/build/gates.mts
 python3 -I build/05b_filters.py                         # filters.json, FILTERS.md, build/filters.lock.json (filter cards; ~1 s)
 node --import tsx src/games/shabda-sagara/kosha/build/gates_filters.mts      # the filter cards' gates

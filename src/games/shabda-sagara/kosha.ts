@@ -1,5 +1,7 @@
 /**
  * Śabdasāgaraḥ — loader for the game-local kośa pack (`kosha/pack.json`, `kosha/catalog.json`, `kosha/filters.json`).
+ * The game downloads the first two stored by column (`pack.columns.json`, `catalog.columns.json`, written by
+ * `kosha/build/05c_columns.py`) and decodes them here into the very same rows (v2.6, performance review r13).
  *
  * The two files are the deep word lists behind the open prompts: attested words with a verified
  * nominative, and the prompts they answer (see `kosha/README.md` and PRD.md → Sanskrit rules).
@@ -272,6 +274,105 @@ function expandFilters(raw: unknown, pack: KoshaPack, byId: ReadonlyMap<string, 
   });
 }
 
+// ── The column files (v2.6) ──────────────────────────────────────────────────────────────────
+
+/** `pack.columns.json`: `pack.json` by column. `stem[i]` is a number n when the stem is the nominative less its last n code units. */
+export interface PackColumns {
+  version: 1;
+  built: string;
+  /** The nominatives, joined by newlines. */
+  nom: string;
+  stem: readonly (number | string)[];
+  /** One letter per row: m f n x, and a = mf, b = mn, c = fn, d = mfn. */
+  gender: string;
+  freq: readonly number[];
+  refs: readonly string[];
+  glosses: readonly string[];
+}
+
+/** One prompt of `catalog.columns.json`: the prompt without `members`, and its members by column. */
+export interface PromptColumns extends Omit<KoshaPrompt, 'members'> {
+  w: readonly number[];
+  /** Rarity: the first member's, then each member's change from the one before. */
+  r: readonly number[];
+  ref: readonly number[];
+  /** Position → gloss index, for the members whose gloss is not -1. */
+  g: Readonly<Record<string, number>>;
+  /** Position → headId, for the members that have one. */
+  h: Readonly<Record<string, string>>;
+}
+
+const GENDER_CODE: Readonly<Record<string, string>> = { m: 'm', f: 'f', n: 'n', x: 'x', a: 'mf', b: 'mn', c: 'fn', d: 'mfn' };
+
+/** Rows (pack) or members (catalogue) decoded between two pauses: no decode task over 50 ms at 4× CPU (performance review r13, verification). */
+const DECODE_STEP = 8000;
+
+/** `decodePack` in steps, for the loader to run between pauses. */
+export function* decodePackSteps(raw: unknown): Generator<void, unknown, void> {
+  const c = raw as Partial<PackColumns> | null;
+  if (typeof c !== 'object' || c === null || typeof c.nom !== 'string' || !Array.isArray(c.stem) || typeof c.gender !== 'string' || !Array.isArray(c.freq)) return raw;
+  const noms = c.nom.split('\n');
+  if (noms.length !== c.stem.length || noms.length !== c.gender.length || noms.length !== c.freq.length) fail('pack.columns.json: its columns differ in length');
+  const words: WordRow[] = new Array<WordRow>(noms.length);
+  for (let i = 0; i < noms.length; i++) {
+    const n = noms[i] as string;
+    const st = c.stem[i];
+    words[i] = [n, typeof st === 'number' ? n.slice(0, n.length - st) : (st as string), GENDER_CODE[c.gender.charAt(i)] ?? '?', c.freq[i] as number];
+    if (i % DECODE_STEP === DECODE_STEP - 1) yield;
+  }
+  return { version: c.version, built: c.built, words, refs: c.refs, glosses: c.glosses };
+}
+
+/** `decodeCatalog` in steps, for the loader to run between pauses. */
+export function* decodeCatalogSteps(raw: unknown): Generator<void, unknown, void> {
+  if (!Array.isArray(raw)) return raw;
+  const out: unknown[] = [];
+  let since = 0;
+  for (const q of raw as PromptColumns[]) {
+    if (typeof q !== 'object' || q === null || !Array.isArray(q.w) || !Array.isArray(q.r) || !Array.isArray(q.ref)) {
+      out.push(q);
+      continue;
+    }
+    if (q.r.length !== q.w.length || q.ref.length !== q.w.length) fail(`catalog.columns.json: ${String(q.id)}: its member columns differ in length`);
+    const { w, r, ref, g, h, ...rest } = q;
+    let rar = 0;
+    const members: MemberRow[] = w.map((word, i) => {
+      rar = i === 0 ? (r[0] as number) : rar + (r[i] as number);
+      return [word, rar, ref[i] as number, g?.[String(i)] ?? -1, h?.[String(i)] ?? null];
+    });
+    const p: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(rest)) {
+      p[k] = v;
+      if (k === 'daily') p['members'] = members; // catalog.json's key order: … daily, members, jewels …
+    }
+    if (!('members' in p)) p['members'] = members;
+    out.push(p);
+    since += w.length;
+    if (since >= DECODE_STEP) {
+      since = 0;
+      yield;
+    }
+  }
+  return out;
+}
+
+function runSteps(steps: Generator<void, unknown, void>): unknown {
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+  }
+}
+
+/** The column pack back into `pack.json`'s rows. A file that is not what the schema says becomes a pack the checks refuse. */
+export function decodePack(raw: unknown): unknown {
+  return runSteps(decodePackSteps(raw));
+}
+
+/** The column catalogue back into `catalog.json`'s prompts (keys in the same order). */
+export function decodeCatalog(raw: unknown): unknown {
+  return runSteps(decodeCatalogSteps(raw));
+}
+
 let KOSHA: Kosha | null = null;
 let LOADING: Promise<void> | null = null;
 
@@ -325,6 +426,15 @@ const STRICT_FILTERS: boolean = process.env.NODE_ENV !== 'production';
 
 const pause = (): Promise<void> => new Promise((done) => setTimeout(done, 0));
 
+/** Runs a decode between pauses (a pause first, then one after each step) and returns what it gives. */
+async function stepped(steps: Generator<void, unknown, void>): Promise<unknown> {
+  for (;;) {
+    await pause();
+    const r = steps.next();
+    if (r.done) return r.value;
+  }
+}
+
 /**
  * Loads the three files (once; later calls return the same promise). They arrive as separate chunks and are
  * unpacked in separate tasks, and checked in three more (pack, catalogue, filter cards), so no single step holds the
@@ -334,16 +444,14 @@ const pause = (): Promise<void> => new Promise((done) => setTimeout(done, 0));
 export function loadKosha(): Promise<void> {
   if (KOSHA !== null) return Promise.resolve();
   if (LOADING === null) {
-    const packFile = import('./kosha/pack.json');
-    const catalogFile = import('./kosha/catalog.json');
+    const packFile = import('./kosha/pack.columns.json');
+    const catalogFile = import('./kosha/catalog.columns.json');
     const filterFile = import('./kosha/filters.json');
     catalogFile.catch(() => undefined); // reported through the await below, not as a stray rejection
     filterFile.catch(() => undefined);
     LOADING = (async () => {
-      const pack: unknown = (await packFile).default;
-      await pause();
-      const catalog: unknown = (await catalogFile).default;
-      await pause();
+      const pack = await stepped(decodePackSteps((await packFile).default));
+      const catalog = await stepped(decodeCatalogSteps((await catalogFile).default));
       const filters: unknown = (await filterFile).default;
       const steps = installSteps(pack, catalog, filters, STRICT_FILTERS);
       do await pause();

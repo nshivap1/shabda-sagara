@@ -982,7 +982,7 @@ gameSuite('shabda-sagara', ({ open: openGame, openRoute }) => {
     await answer(g, s.foam as string);
     await cont(g);
     // a pack chunk that cannot be had (the same path as a pack that fails the loader's checks: loadKosha rejects)
-    await g.page.route(/\/chunks\/(pack|catalog)-[^/]+\.js$/, (r) => r.abort());
+    await g.page.route(/\/chunks\/(pack|catalog)(\.columns)?-[^/]+\.js$/, (r) => r.abort());
     await g.page.reload();
     await g.page.waitForSelector('[data-testid="load-failed"]', { timeout: 15000 });
     assert.ok(await g.page.locator('[data-testid="home"]').isVisible(), 'the title screen, not an empty sea');
@@ -990,7 +990,7 @@ gameSuite('shabda-sagara', ({ open: openGame, openRoute }) => {
     assert.ok(await g.page.locator('[data-testid="begin"]').isDisabled(), 'Dive is off');
     assert.equal(await g.page.locator('[data-testid="game-error"]').count(), 0, 'no crash screen');
     // once the lists can be had again, Reload resumes the stored dive where it was
-    await g.page.unroute(/\/chunks\/(pack|catalog)-[^/]+\.js$/);
+    await g.page.unroute(/\/chunks\/(pack|catalog)(\.columns)?-[^/]+\.js$/);
     await g.tap('reload');
     await g.waitForState("s => s.phase === 'preview' || s.phase === 'answer'");
     assert.equal((await snap(g)).index, 1, 'the daily resumes at its second prompt');
