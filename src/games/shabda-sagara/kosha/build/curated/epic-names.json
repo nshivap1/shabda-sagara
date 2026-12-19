@@ -1937,6 +1937,19 @@
   "iast": "sūryaputraḥ"
  },
  {
+  "card": "syn:karna",
+  "word": "सूर्यपुत्रः",
+  "stem": "सूर्यपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 18, 4 (sent 326761)",
+   "quote": "sūryaputro 'grajaḥ śreṣṭho rādheya iti viśrutaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (10x: Garuḍapurāṇa, Mahābhārata, Matsyapurāṇa, Rāmāyaṇa); owner decision 17 Dec: names may come from the epics and purāṇas; owner decision 19 Dec: the Karṇa card ships (with सूतपुत्रः)",
+  "iast": "sūryaputraḥ"
+ },
+ {
   "card": "lore:graha",
   "word": "सूर्यात्मजः",
   "stem": "सूर्यात्मज",
@@ -2052,6 +2065,97 @@
   },
   "note": "round 11: son / daughter of the parent, in the text itself (1x: Agnipurāṇa); owner decision 17 Dec: names may come from the epics and purāṇas",
   "iast": "śuddhodanasutaḥ"
+ },
+ {
+  "card": "syn:karna",
+  "word": "सूर्यजः",
+  "stem": "सूर्यज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 12, 1 (sent 275798)",
+   "quote": "toyakarmaṇi yaṃ kuntī kathayāmāsa sūryajam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (4x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas; owner decision 19 Dec: the Karṇa card ships (with सूतपुत्रः)",
+  "iast": "sūryajaḥ"
+ },
+ {
+  "card": "syn:karna",
+  "word": "तपनसम्भवः",
+  "stem": "तपनसम्भव",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 7 (sent 580511)",
+   "quote": "na sehire pare draṣṭuṃ raṇe tapanasaṃbhavam"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (3x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas; owner decision 19 Dec: the Karṇa card ships (with सूतपुत्रः)",
+  "iast": "tapanasambhavaḥ"
+ },
+ {
+  "card": "syn:karna",
+  "word": "आदित्यतनयः",
+  "stem": "आदित्यतनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 18, 3 (sent 326686)",
+   "quote": "taṃ paśya puruṣavyāghram ādityatanayaṃ vibho"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas; owner decision 19 Dec: the Karṇa card ships (with सूतपुत्रः)",
+  "iast": "ādityatanayaḥ"
+ },
+ {
+  "card": "syn:karna",
+  "word": "आदित्यनन्दनः",
+  "stem": "आदित्यनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 117 (sent 240386)",
+   "quote": "mayā bhavatu nirvṛttaṃ vairam ādityanandana"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas; owner decision 19 Dec: the Karṇa card ships (with सूतपुत्रः)",
+  "iast": "ādityanandanaḥ"
+ },
+ {
+  "card": "syn:karna",
+  "word": "रवितनयः",
+  "stem": "रवितनय",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 8, 21 (sent 259570)",
+   "quote": "dinakarakiraṇaprabhaiḥ pṛṣatkai ravitanayo 'bhyahanacchinipravīram"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas; owner decision 19 Dec: the Karṇa card ships (with सूतपुत्रः)",
+  "iast": "ravitanayaḥ"
+ },
+ {
+  "card": "syn:karna",
+  "word": "तपनात्मजः",
+  "stem": "तपनात्मज",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 8 (sent 581257)",
+   "quote": "iti tejovadhāyoktaḥ śalyena tapanātmajaḥ"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (1x: Bhāratamañjarī); owner decision 17 Dec: names may come from the epics and purāṇas; owner decision 19 Dec: the Karṇa card ships (with सूतपुत्रः)",
+  "iast": "tapanātmajaḥ"
+ },
+ {
+  "card": "syn:karna",
+  "word": "राधासुतः",
+  "stem": "राधासुत",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 181 (sent 178302)",
+   "quote": "ko hi rādhāsutaṃ karṇaṃ śakto yodhayituṃ raṇe"
+  },
+  "note": "round 11: son / daughter of the parent, in the text itself (2x: Mahābhārata); owner decision 17 Dec: names may come from the epics and purāṇas; owner decision 19 Dec: the Karṇa card ships (with सूतपुत्रः)",
+  "iast": "rādhāsutaḥ"
  },
  {
   "card": "syn:vyasa",

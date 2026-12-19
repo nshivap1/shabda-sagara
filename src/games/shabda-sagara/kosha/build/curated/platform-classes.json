@@ -1205,8 +1205,7 @@
    "id": "vocab:karna",
    "prompts": [
     "kind:body-part",
-    "syn:ear",
-    "syn:karna"
+    "syn:ear"
    ]
   },
   "कर्तरी": {

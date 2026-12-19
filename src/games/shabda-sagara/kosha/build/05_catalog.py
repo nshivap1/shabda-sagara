@@ -1518,12 +1518,14 @@ DEVA_NAMES = {'Balarāma': 'बलराम', 'Bhīṣma': 'भीष्म', 'B
               'Pāṇḍava': 'पाण्डव', 'Kaurava': 'कौरव', 'Rāga': 'राग', 'Rāhu': 'राहु', 'Rākṣasa': 'राक्षस', 'Rāma': 'राम', 'Rāmāyaṇa': 'रामायण', 'Rāvaṇa': 'रावण',
               'Sarasvatī': 'सरस्वती', 'Sītā': 'सीता', 'Tīrtha': 'तीर्थ', 'Varuṇa': 'वरुण', 'Kubera': 'कुबेर', 'Viṣṇu': 'विष्णु', 'Vyāsa': 'व्यास', 'Vānara': 'वानर',
               'Yudhiṣṭhira': 'युधिष्ठिर', 'Rāginī': 'रागिणी', 'Rāśi': 'राशि', 'Āditya': 'आदित्य', 'Vasu': 'वसु', 'Rudra': 'रुद्र', 'Śiva': 'शिव',
-              'Apsaras': 'अप्सराः', 'Graha': 'ग्रह'}
+              'Apsaras': 'अप्सराः', 'Graha': 'ग्रह',
+              # round 15: names with no diacritic had slipped through ("Name Arjuna by any of his names")
+              'Indra': 'इन्द्र', 'Yama': 'यम', 'Arjuna': 'अर्जुन', 'Buddha': 'बुद्ध'}
 DEVA_RE = re.compile(r"(?<![\w])(" + '|'.join(sorted((re.escape(k[0]) if False else '[' + k[0] + k[0].lower() + ']' + re.escape(k[1:])) for k in DEVA_NAMES)) + r")(?:e?s)?(?![\w])")
 # rewordings first (the Sanskrit review of round 11): an akṣara is one written syllable; "the Purāṇas" keeps its plural as
 # "the पुराण texts"; गङ्गा without "the", like the other name cards; no Latin 's on a Devanagari name
 DEVA_PRE = [('of one akṣara', 'of one syllable'), ('One-akṣara', 'One-syllable'), ('one-akṣara', 'one-syllable'), ('of the Purāṇas', 'of the Purāṇa texts'),
-            ('the Gaṅgā', 'Gaṅgā'), ("of Kṛṣṇa's story", 'in the story of Kṛṣṇa'), ("Kṛṣṇa's story", 'Story of Kṛṣṇa')]
+            ('the Gaṅgā', 'Gaṅgā'), ('the Buddha', 'Buddha'), ("of Kṛṣṇa's story", 'in the story of Kṛṣṇa'), ("Kṛṣṇa's story", 'Story of Kṛṣṇa')]
 # the shape cards' own glosses, as their titles spell them (and one gloss that the rewording above would take over six words)
 SHAPE_GLOSS = {'a word ending in -tvam': 'a word ending in -त्वम्', 'a feminine word ending in -tā': 'a feminine word ending in -ता',
                'a word starting with mahā-': 'a word starting with महा-', 'a word ending in -patiḥ': 'a word ending in -पतिः',

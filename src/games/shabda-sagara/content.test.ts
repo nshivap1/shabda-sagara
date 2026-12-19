@@ -1035,6 +1035,30 @@ test('names from the hymns (PRD 15f, round 14): every sahasranāma name answers 
   for (const sa of ['पुस्तकम्', 'लेखनी', 'विद्यालयः', 'शिक्षकः', 'परीक्षा']) assert.ok(school.answers.some((a) => a.key === spellingKey(sa)), `kind:school-thing has no ${sa}`);
 });
 
+test('the Karṇa card (PRD 15g, round 15): built, dealt, सूतपुत्रः by the owner decision; कर्णः is the person, not the ear; card titles name people in Devanagari', () => {
+  const karna = getPrompt('syn:karna');
+  assert.ok(karna, 'syn:karna is not built');
+  assert.equal(karna.title, 'Name कर्ण by any of his names');
+  assert.ok(karna.daily, 'syn:karna is not a daily card');
+  const of = (sa: string): Answer | undefined => karna.answers.find((a) => a.key === spellingKey(sa));
+  for (const sa of ['कर्णः', 'राधेयः', 'सूतपुत्रः', 'वसुषेणः']) assert.ok((of(sa)?.rarity ?? 999) < 200, `${sa} is not a familiar answer of syn:karna`);
+  for (const sa of ['सूर्यपुत्रः', 'राधासुतः', 'आदित्यतनयः', 'वैकर्तनः', 'अङ्गराजः', 'अङ्गेश्वरः', 'अङ्गपतिः', 'अर्कपुत्रः']) assert.ok(of(sa), `syn:karna refuses ${sa}`);
+  // the prize names Karṇa alone: रवितनयः is also Saturn and Yama in MW (Sanskrit review r15 P2-1)
+  assert.notEqual(of('रवितनयः')?.tier, 5, 'रवितनयः is the jewel of syn:karna');
+  for (const sa of ['सौतिः', 'वृषसेनः']) assert.ok(!of(sa), `syn:karna takes ${sa}`);
+  assert.equal(of('कर्णः')!.gloss, karna.answers.find((a) => a.key === spellingKey('राधेयः'))!.gloss, 'कर्णः on the Karṇa card shows a gloss of its own (the ear?)');
+  assert.ok(!/\bear\b/.test(of('कर्णः')!.gloss), `कर्णः on syn:karna: ${of('कर्णः')!.gloss}`);
+  assert.ok(getPrompt('syn:epic-hero')!.answers.some((a) => a.key === spellingKey('सूतपुत्रः')), 'syn:epic-hero refuses सूतपुत्रः');
+  // the course's कर्णः is still the ear
+  for (const id of ['syn:eye-or-ear', 'kind:body-part']) assert.ok(getPrompt(id)!.answers.some((a) => a.key === spellingKey('कर्णः')), `${id} refuses कर्णः`);
+  // no name card left with a Roman name (they had no diacritic for the converter to see)
+  const cat = JSON.parse(readFileSync(join(HERE, 'kosha/catalog.json'), 'utf8')) as { id: string; title: string; label: string }[];
+  assert.ok(cat.length > 250);
+  const roman = cat.filter((c) => /\b(Indra|Yama|Arjuna|Buddha|Karṇa)\b/.test(`${c.title} ${c.label}`)).map((c) => `${c.id}: ${c.title}`);
+  none(roman, 'card titles with a Roman name');
+  for (const [id, name] of [['syn:indra', 'इन्द्र'], ['syn:yama', 'यम'], ['syn:arjuna', 'अर्जुन'], ['syn:buddha', 'बुद्ध']] as const) assert.equal(getPrompt(id)!.title, `Name ${name} by any of his names`);
+});
+
 // ── Curated regression (rules R5, R6: kosha/build/curated/, written by the data build) ───────
 
 /** One curated entry: a word for a prompt, and the evidence (must-accept) or the reason (must-reject). */

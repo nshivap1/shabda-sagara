@@ -6519,5 +6519,101 @@
    "quote": "minute, diminutive, tiny, very small, little"
   },
   "note": "round 12 Sanskrit review: MW's first sense, behind a \"(compar. …)\" note the first-sense route skips"
+ },
+ {
+  "card": "syn:karna",
+  "word": "कर्णः",
+  "stem": "कर्ण",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L44787 karRa",
+   "quote": "N. of a king of Aṅga (and elder brother by the mother's side of the Pāṇḍu princes, being the son of the god Sūrya"
+  },
+  "note": "round 15 (owner, 19 Dec: the Karṇa card ships): the bearer's own name, from MW; the course word कर्णः is the ear, so it no longer heads this card (curated/platform-classes.json, rule R2)"
+ },
+ {
+  "card": "syn:karna",
+  "word": "अङ्गराजः",
+  "stem": "अङ्गराज",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L1570 aNgarAj",
+   "quote": "N. of Karṇa, king of Aṅga"
+  },
+  "note": "round 15 (Sanskrit review r15 P1-1): the card's own familiar list has it; MW keeps the gloss under aṅga-rāj (L1570), and L1571 aṅga-rāja is a pointer to it; DCS MBh 1.126 (sent 172875) names Karṇa so"
+ },
+ {
+  "card": "syn:karna",
+  "word": "अङ्गाधिपः",
+  "stem": "अङ्गाधिप",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L1602 aNgADipa",
+   "quote": "Karṇa, the king of Aṅga"
+  },
+  "note": "round 15 (Sanskrit review r15): a name of Karṇa that the sources on disk print for him"
+ },
+ {
+  "card": "syn:karna",
+  "word": "राधातनयः",
+  "stem": "राधातनय",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L177203 rADAtanaya",
+   "quote": "‘Rādhā's son’, N. of Karṇa"
+  },
+  "note": "round 15 (Sanskrit review r15): a name of Karṇa that the sources on disk print for him"
+ },
+ {
+  "card": "syn:karna",
+  "word": "अर्कपुत्रः",
+  "stem": "अर्कपुत्र",
+  "gender": "m",
+  "source": {
+   "dict": "MW",
+   "ref": "MW L15619 arkaputra",
+   "quote": "N. of Karṇa"
+  },
+  "note": "round 15 (Sanskrit review r15): a name of Karṇa that the sources on disk print for him; DCS MBh 1.178 (sent 177949), the svayaṃvara"
+ },
+ {
+  "card": "syn:karna",
+  "word": "अङ्गेश्वरः",
+  "stem": "अङ्गेश्वर",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 1, 127 (sent 172928)",
+   "quote": "putram aṅgeśvaraṃ snehācchannā prītir avardhata"
+  },
+  "note": "round 15 (Sanskrit review r15): a name of Karṇa that the sources on disk print for him (Kuntī knows her son)"
+ },
+ {
+  "card": "syn:karna",
+  "word": "अङ्गपतिः",
+  "stem": "अङ्गपति",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS BhāMañj, 8 (sent 581253)",
+   "quote": "visṛṣṭe bhujage tasminśalyo 'ṅgapatimabhyadhāt"
+  },
+  "note": "round 15 (Sanskrit review r15): a name of Karṇa that the sources on disk print for him (Śalya to Karṇa)"
+ },
+ {
+  "card": "syn:karna",
+  "word": "सूर्यनन्दनः",
+  "stem": "सूर्यनन्दन",
+  "gender": "m",
+  "source": {
+   "dict": "DCS",
+   "ref": "DCS MBh, 6, 117 (sent 240369)",
+   "quote": "yenāsi bahuśo rūkṣaṃ coditaḥ sūryanandana"
+  },
+  "note": "round 15 (Sanskrit review r15): a name of Karṇa that the sources on disk print for him (Bhīṣma to Karṇa)"
  }
 ]
