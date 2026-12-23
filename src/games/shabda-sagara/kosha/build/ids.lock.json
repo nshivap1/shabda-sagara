@@ -750,5 +750,9 @@
  "round15": {
   "date": "2026-12-19",
   "note": "owner, 19 Dec (\"It’s ok to do karna\"): the Karṇa card ships. सूतपुत्रः, which round 11 dropped under the no-caste rule, is accepted on syn:karna and syn:epic-hero by the owner’s decision (the epic’s own name for Karṇa; सौतिः stays dropped, also the narrator Ugraśravas). The eight son-of names the round-11 review passed for Karṇa (सूर्यपुत्रः, राधासुतः, आदित्यतनयः …) are restored to curated/epic-names.json."
+ },
+ "round16": {
+  "date": "2026-12-23",
+  "note": "owner, 23 Dec (अजा refused on the goat card; \"Yes do that\": fix it and scan every card): the synonym MW route also reads a later headword of the same word, a she-/he-/female/male/young head noun, and an \"id.\" entry read as the entry before it. Only cards already in ids ship more answers; no id added or removed. 165 answers on 65 synonym cards after the round-16 Sanskrit review dropped 22 (overrides.json)."
  }
 }

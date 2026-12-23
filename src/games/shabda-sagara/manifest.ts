@@ -2,7 +2,7 @@ import type { GameManifest } from '@sdk';
 
 export const manifest: GameManifest = {
   id: 'shabda-sagara',
-  version: '2.7.2',
+  version: '2.7.3',
   title: { sa: 'शब्दसागरः', iast: 'Śabdasāgaraḥ', en: 'Ocean of Words' },
   tagline: 'Seven prompts. The rarer your word, the deeper you dive',
   description: 'Seven prompts a day. Any real word that fits scores.',

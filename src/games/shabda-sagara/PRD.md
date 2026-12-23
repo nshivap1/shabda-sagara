@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Id** | `shabda-sagara` (permanent; folder name) |
-| **Status** | built v2.7.2 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
+| **Status** | built v2.7.3 (beta: the kośa pack and the game-local Sanskrit are not signed by a human reviewer) |
 | **Kind / inspired by** | daily — after *Krillion* (krillion.io): seven open prompts, one typed answer each, the rarer the answer the deeper you sink |
 | **Skills / levels** | shabdakosha (primary), kriyapada, vibhakti, krdanta, samasa · L1–L5 |
 | **Modes** | daily · endless · practice |
@@ -34,7 +34,9 @@ sahasranāmas on their god's card ("Names from the hymns" below), adds a card fo
 school words, and ships three Amarakośa synonym cards that the round-8 floors had held back. Version 2.7.2 (19 Dec; owner: "switch to x2") doubles depth: 200 yojanas a point, so the lower worlds are reached
 ("Core loop" below). Version 2.7.1 (19 Dec;
 owner: "It's ok to do karna") ships the Karṇa card ("Names from the texts" below) and writes इन्द्र, यम, अर्जुन and
-बुद्ध in Devanagari on their cards' titles, as every other name card already was.
+बुद्ध in Devanagari on their cards' titles, as every other name card already was. Version 2.7.3 (23 Dec; the owner's
+अजा, refused on the goat card) reads Monier-Williams senses the first-sense route missed: a later headword of the same
+word, a she-/he-/female/male/young head noun, and an entry that is only "id." ("Senses from later Monier-Williams entries" below).
 
 ## Learning objective
 
@@ -305,6 +307,29 @@ the eight son-of names the round-11 review passed (सूर्यपुत्�
 Sanskrit review found for him on disk (अङ्गराजः, अङ्गाधिपः, राधातनयः, अर्कपुत्रः from MW; अङ्गेश्वरः, अङ्गपतिः, सूर्यनन्दनः from the DCS
 text). Its jewel is राधातनयः: रवितनयः, the build's first choice, is Saturn and Yama in MW. कर्णः answers it from MW's
 "N. of a king of Aṅga" (curated/recall-accept.json), not as the course word, which is the ear.
+
+### Senses from later Monier-Williams entries (round 16, 23 Dec)
+
+The owner typed अजा on "Name a word for a goat or a sheep" and it was refused ("filed under Mammals"). The synonym cards'
+MW route read only a word's first MW row and wanted it to be just "a <noun>". अजा's first row is "N. of Prakṛti"; the
+she-goat is a separate headword (L2101). Since 2.7.3 the build (`05_catalog.py`, round 16) also reads three more things, on
+the synonym cards that already ship (a card the floors hold back stays held):
+
+- **A later headword of the same word**, with its own gender (MW H1–H4 entries, not a further sense or a gender form of the
+  entry above): अजा "f. a she-goat", महिषी "a female buffalo", वडबा "a mare".
+- **A head noun with a sex or age word**: she-/he-, female, male, young (छागा "a she-goat", हंसी, भुजगी, गजी). "A small
+  river" is not a river, so कुल्या stays off syn:river.
+- **An entry that is only "id."**, read as the entry printed just before it when that is the same word in another gender
+  (छागी "id." after छागा "a she-goat").
+
+A sense given only by lexicographers (L.) or only by the Nighaṇṭu does not count. A word only these readings bring is an
+answer, never the card's jewel. A later headword's sense is a deep answer (rarity 650 or more), because the corpus count
+belongs to the word's first headword. These readings add 165 answers to 65 synonym cards, and through the feeds 71 more on
+15 class cards and 11 on 6 spelling cards. A dedicated Sanskrit review read every one of the 187 the rule first found against MW on disk; it dropped 22
+(`kosha/build/overrides.json`, "Sanskrit review r16"): unattested nominatives (भियाः, व्युषितम्, गन्तुः), the wrong gender
+(व्योमा; the sky is the neuter व्योम), another word's case form (रामम्, अम्बया, रायः), senses only one doubtful text or
+Wilson gives, and the teen rule (नवकालिका, मध्या, दूती, कीटयोनिः, स्त्रीबुद्धिः). The review is
+`/home/claude/reviews/review-r16-sanskrit.json`.
 
 ### Names from the hymns (round 14, owner decision 18 Dec: "every name" of a sahasranāma counts)
 
@@ -797,6 +822,7 @@ marked **(2.1)** are new in code round 3 and not yet covered by a unit test (the
 15a. **(2.1)** An open prompt's `gloss` is the catalogue's prompt gloss; grammar prompts have none. A member without a gloss of its own has `gloss === prompt.gloss`.
 15b. **(2.1)** `locusOf`: "Amarakośa 2.5.1" → itself; "AK 2.6.56" → "Amarakośa 2.6.56"; "Rāmāyaṇa (corpus)" → "Rāmāyaṇa"; "Mahābhārata (corpus)" → "Mahābhārata"; "Mahābhārata 13.135" → itself; "Brahmāṇḍapurāṇa" → itself; "dictionary", "corpus (DCS)", "curated list", "course vocabulary", "Amarakośa" (no verse), "Śabdakalpadruma" → null.
 15f. **(2.7)** Names from the hymns: every entry of `kosha/build/curated/sahasra-names.json` is an answer of its card; an answer the hymn brought (its source the hymn's locus, "Mahābhārata 13.135", "Mahābhārata 13.17", "Brahmāṇḍapurāṇa") has a rarity of 300 or more and `locusOf` gives that locus; over 600 such answers on each card; lore:deity takes none of विश्वम्, अन्नम्, भूतकृत्; the words left out (रतिप्रिया, मदशालिनी, विप्रप्रिया, विश्वयोनिः, ब्राह्मणप्रियः, रुद्रः and शिवः on Viṣṇu's card; ऊर्ध्वरेताः, हरिः, विष्णुः, शक्रः on Śiva's) answer nothing there; ललिता भवानी अम्बिका उमा गौरी दुर्गा are familiar answers (under 200) of syn:lalita; भगाराध्या, लिङ्गाध्यक्षः answer nothing; `filedUnder` gives हरिः on syn:shiva and विश्वम् on lore:deity Viṣṇu's label, never a hymn card's for जगत्, वसुः, कान्ता on syn:earth, syn:wealth, syn:water, and भवानी on syn:lakshmi Pārvatī's; kind:school-thing has पुस्तकम्, लेखनी, विद्यालयः, शिक्षकः, परीक्षा.
+15h. **(2.7.3)** MW entry senses: अजा, छागी, छागा answer syn:goat-or-sheep and none is its jewel; अजा there has a rarity of 650 or more and is still an answer of kind:animal; हंसी answers syn:swan, भुजगी syn:snake, क्ष्मापतिः syn:king; कुल्या answers nothing on syn:river; the round-16 review's drops (भियाः, व्योमा, अम्बया, रायः, नवकालिका, मध्या, दूती on their cards) answer nothing there, and a dropped word reaches no class card through the feed.
 15g. **(2.7.1)** The Karṇa card: syn:karna is built and dealt, its title is "Name कर्ण by any of his names"; कर्णः राधेयः सूतपुत्रः वसुषेणः are its familiar answers (under 200) and कर्णः carries the card's gloss, not the ear's; सूर्यपुत्रः, राधासुतः, आदित्यतनयः, अङ्गराजः, अङ्गेश्वरः, अङ्गपतिः, अर्कपुत्रः answer it and रवितनयः is not its jewel; सौतिः and वृषसेनः answer nothing there; सूतपुत्रः answers syn:epic-hero; no card title or label names इन्द्र, यम, अर्जुन or बुद्ध in Roman letters.
 
 **`match.test.ts`**

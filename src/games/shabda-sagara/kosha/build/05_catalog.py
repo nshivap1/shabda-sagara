@@ -27,7 +27,7 @@ def dkey(dv):
     return lk2(s) if s else None
 LJ = json.load(open(W + '/tmp/lex.json')); P = json.load(open(W + '/tmp/platform2.json')); AKS = json.load(open(W + '/tmp/aksharas.json'))
 ROUTES = json.load(open(HERE + '/routes.json')); OVR = json.load(open(HERE + '/overrides.json'))
-ALLOW = {r for r, v in ROUTES['routes'].items() if v.get('use')} | {'mw:first', 'mw:bearer'}      # round 8: + the names of a person (MW)
+ALLOW = {r for r, v in ROUTES['routes'].items() if v.get('use')} | {'mw:first', 'mw:bearer', 'mw:entry'}      # round 8: + the names of a person (MW); round 16: + an MW entry sense
 NL = LJ['NL']; HINFO = LJ['headinfo']
 LX = {(e['k'], e['g']): e for e in LJ['lex']}
 def aks(dv): return AKS.get(dv, {}).get('ak') or []          # the platform's akṣara split (04_aksharas.mts)
@@ -185,6 +185,7 @@ def tail_rarity(e, rec, grp, kindprompt=False):
     fam = 0.60 * min(1.0, math.log10(1 + f) / 3.3) + 0.25 * min(1.0, (nf - 2) / 4) + 0.15 * ls
     r = (300 + round(499 * (1 - fam))) if prim else (800 + round(199 * (1 - fam)))
     if rec['L'] and len(rec['routes']) == 1 and kind_of(next(iter(rec['routes']))) == 'mw': r = max(r, 700)
+    if rec['routes'] == {'mw:entry'} and rec['ev'].get('mw:entry', '').startswith('MW entry sense (entry)'): r = max(r, 650)      # round 16: the corpus count is the first headword's (सवनम् the soma pressing, not fire), so a later headword's sense is a deep answer
     return max(300, min(999, r)), prim
 def best_ref(rec):
     for pref in ('ak', 'skd:s', 'skd:g', 'vcp:s', 'vcp:g'):
@@ -205,6 +206,44 @@ def headnoun_index():
             if mm and not re.match(r'(?:a|an|the) ', clause): BARE1.add((k, mm.group(1)))      # round 12: a first sense with no article ("skilful, clever"), as an adjective's is
     return HEADN
 BARE1 = set()
+HEADN16 = None; R16_ADDED = []; R16_OKNEW = set(); R16_NK = dd(set); R16_ROW = {}
+LOCK16 = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ids.lock.json'), encoding='utf-8'))['ids'])
+MOD16 = re.compile(r'^(?:(?:she|he)-|(?:female|male|young) )(?=[a-z])')      # sex and age only: a she-goat is a goat, a small river is not a river
+ID16 = re.compile(r'^(?:\([^)]*\)[,;]?\s*)*id\.?(?:\s*,?\s*L\.?)?$', re.I)
+def headnoun_index16():
+    """round 16 (अजा, छागी on the goat card): MW senses the first-row index above misses. (a) a later entry of the same key, with its
+    own gender (अजा: first "N. of Prakṛti", then the entry "f. a she-goat"); (b) a head noun with a sex or age word (छागा "a she-goat",
+    भेकी "a female frog"); (c) an entry that is only "id", read as the entry printed just before it, when that is the same word
+    in another gender (छागी "id" after छागा "a she-goat"). Each is (key, its genders, L.-only); the first row of a key keeps its
+    own index above, so (a) never re-reads it."""
+    global HEADN16
+    if HEADN16 is None:
+        HEADN16 = dd(set)
+        SRC_ = json.load(open(W + '/tmp/sources.json'))['mw']
+        prev = None; seen_k = set()
+        for r in SRC_:
+            lx = str(r.get('lex') or '')
+            if lx == 'inh': continue
+            k = lk2(r['k1']); first_row = k not in seen_k; seen_k.add(k)
+            parts = frozenset(x.split('#')[0] for x in lx.split(':') if x) & {'m', 'f', 'n'}
+            gl = clean_gl(r['gl']); ls_ = ' '.join(r.get('ls') or [])
+            L = bool(r.get('L_only')) or (bool(re.search(r'Naigh|Nigh|Uṇ\.|Sāy\.', ls_)) and not re.search(r'RV|AV|VS|MBh|\bR\.|Kāv|Ragh|Pur|Hariv|\bMn\.|Śak|Kum|Bhaṭṭ|Kathās|Rājat', ls_))      # as the index above: a Nighaṇṭu-only sense is lexicographers' only
+            if ID16.match(gl) and prev and prev[0] != r['k1'] and len(os.path.commonprefix([prev[0], r['k1']])) >= max(2, len(r['k1']) - 2):
+                gl, how = prev[1], 'id'      # (c) छागी after छागा
+            else:
+                how = 'entry'
+            prev = (r['k1'], clean_gl(r['gl']) if how == 'entry' else gl)
+            if not parts or len(parts) == 3: continue      # an adjective (m:f:n) or no gender: not a noun entry
+            clause = re.split(r'[,;(]|\.\s', gl)[0].strip().lower().rstrip('.')
+            mm = re.fullmatch(r'(?:a |an |the )?([a-z][a-z-]*(?: [a-z][a-z-]*)?)', clause)
+            if not mm: continue
+            noun = mm.group(1); bare = MOD16.sub('', noun)
+            if bare != noun: HEADN16[bare].add((k, parts, L, 'mod'))      # (b)
+            if how == 'id': HEADN16[bare].add((k, parts, L, 'id'))         # (c)
+            elif not first_row and re.fullmatch(r'\d', str(r.get('e') or '')): HEADN16[bare].add((k, parts, L, 'entry'))   # (a) a headword of its own (MW H1-H4), not a sense or a gender of the entry above
+            R16_ROW.setdefault(k, []).append((r['L'], r['k1'], r.get('e'), lx, r['gl'][:120], ls_[:60], how, gl[:80]))
+        del SRC_
+    return HEADN16
 def kw_alts(kw):
     inner = re.sub(r'\\b|\^|\(a \)\?|\(the \)\?', '', kw or '')
     return sorted({a for a in re.split(r'[|()]', inner) if re.fullmatch(r'[a-z][a-z ]*[a-z]', a)})
@@ -245,6 +284,16 @@ def collect(bank, p):
                         if rn and not UNTYPABLE.search(disp(rn) or '') and slp2deva(rn): OK[(k, g)] = dict(e_, nom=undouble(rn), ok=True, ns=['mw', 'rule']); FIRST_ADDED.append(disp(rn))
                         if p['id'] in R5SET and (k, g) in OK and (k, g) not in R5_FIRST_SEEN: R5_FIRST.add((k, g))      # round 5: kept out of the name routes below
                     if (k, g) in OK: bank.hit(k, g, 'mw:first', 'MW', L=L, rank=0, ev='first MW sense: ' + alt)
+        if not p.get('adjcard') and p['id'] in LOCK16 and os.environ.get('R16', '1') == '1':      # a held card (snow, sleep) stays held: it ships only after its own review
+            for alt in kw_alts(p['kw']):
+                for k, parts, L, how in sorted(headnoun_index16().get(alt, []), key=lambda t: (t[0], sorted(t[1]), t[2], t[3])):
+                    for g in sorted(parts):      # round 16: only the gender that entry itself gives (अजा f.)
+                        if (k, g) not in OK and (k, g) in LX and 'mw' in LX[(k, g)]['att'] and not L:
+                            e_ = LX[(k, g)]; rn = rule_nom(e_['stem'], g)
+                            if rn and not UNTYPABLE.search(disp(rn) or '') and slp2deva(rn): OK[(k, g)] = dict(e_, nom=undouble(rn), ok=True, ns=['mw', 'rule']); FIRST_ADDED.append(disp(rn)); R16_OKNEW.add(lk2(OK[(k, g)]['nom']))
+                        if (k, g) in OK:
+                            bank.hit(k, g, 'mw:entry', 'MW', L=L, rank=0, ev='MW entry sense (%s): %s' % (how, alt))
+                            R16_ADDED.append((p['id'], k, g, how)); R16_NK[p['id']].add(lk2(OK[(k, g)]['nom']))
     for h in p.get('heads', []):
         got = byCls.get(('syn:' + h, 'ak'), [])
         if not got: missing_keys.append((p['id'], 'head', h))
@@ -645,22 +694,24 @@ def finish(p, mem, cat, rep):
     JEWEL_RULE[p['id']] = (base_ok, clean)
     # jewels are tail words: at or above the 80th percentile of the prompt (of its primary-sense members where more than a fifth of the bank is secondary senses)
     # D1: a primary-sense tail member in the rarer half of the prompt's primary-sense tail (rarity 300-799); in a class prompt one with a gloss of its own first
+    R16M = {m['w'] for m in ms if m.get('r16') or m['routes'] == {'mw:entry'}}      # round 16: a word only an MW entry sense brings is an answer, never the prize (D1's median still counts it)
+    ms_ = [m for m in ms if m['w'] not in R16M]
     tailp = sorted(m['rar'] for m in ms if 300 <= m['rar'] < 800); thr = tailp[len(tailp) // 2] if tailp else 10 ** 6
     if p['id'] in R5SET and tailp:      # round 5: D1 as content.test.ts reads it: at least half of the other primary-sense members strictly more familiar (a tie at the median is not)
         prim5 = sorted(m['rar'] for m in ms if m['rar'] < 800); need5 = (len(prim5) - 1) // 2
         thr = max(thr, next((r for r in sorted(set(prim5)) if sum(1 for x in prim5 if x < r) >= need5), thr))
     gfirst = p['kind'] == 'kind'
     jkey = lambda m: (0 if (m['gl'] or not gfirst) else 1, -m['rar'], words[m['w']][0])
-    cands = sorted([m for m in ms if base_ok(m) and m['rar'] >= thr], key=jkey)
+    cands = sorted([m for m in ms_ if base_ok(m) and m['rar'] >= thr], key=jkey)
     tA = [m['w'] for m in cands if clean(m) and wmeta[m['w']]['ext2']]; tB = [m['w'] for m in cands if clean(m) and m['w'] not in tA]; tC = [m['w'] for m in cands if m['w'] not in tA and m['w'] not in tB]
     lo = 1 if all(nak(words[m['w']][0]) == 1 for m in ms) else 2      # a one-akṣara card has one-akṣara jewels
-    tE = [m['w'] for m in sorted(ms, key=lambda m: (0 if m['sprim'] else 1,) + jkey(m)) if thr <= m['rar'] < 800 and m['nk'] not in NOJ and not m['hid'] and not m['fam'] and m['cur'] is None and lo <= nak(words[m['w']][0]) <= 6]
-    tD = [m['w'] for m in sorted(ms, key=lambda m: (0 if m['sprim'] else 1,) + jkey(m)) if thr <= m['rar'] < 800 and sense_ok(m) and m['nk'] not in NOJ and not m['hid'] and not m['fam'] and m['cur'] is None and lo <= nak(words[m['w']][0]) <= 6 and m['w'] not in tA + tB + tC]
-    last = ms[int(0.8 * (n - 1)):]                                 # closed lists where every member is head: the least familiar fifth, the rarest word in the corpus first
+    tE = [m['w'] for m in sorted(ms_, key=lambda m: (0 if m['sprim'] else 1,) + jkey(m)) if thr <= m['rar'] < 800 and m['nk'] not in NOJ and not m['hid'] and not m['fam'] and m['cur'] is None and lo <= nak(words[m['w']][0]) <= 6]
+    tD = [m['w'] for m in sorted(ms_, key=lambda m: (0 if m['sprim'] else 1,) + jkey(m)) if thr <= m['rar'] < 800 and sense_ok(m) and m['nk'] not in NOJ and not m['hid'] and not m['fam'] and m['cur'] is None and lo <= nak(words[m['w']][0]) <= 6 and m['w'] not in tA + tB + tC]
+    last = ms_[int(0.8 * (len(ms_) - 1)):]                                 # closed lists where every member is head: the least familiar fifth, the rarest word in the corpus first
     tF = [] if tailp else [m['w'] for m in sorted(last, key=lambda m: (0 if 3 <= nak(words[m['w']][0]) <= 6 or p['kind'] == 'verb' else 1, words[m['w']][3], -m['rar'], words[m['w']][0])) if m['nk'] not in NOJ]
     u100 = sum(1 for m in ms if m['rar'] < 100)
     cat.append({'id': p['id'], 'kind': p['kind'], 'title': p['title'], 'label': PR.label_of(p), 'group': getattr(PR, 'GROUPS', {}).get(p['id'], p['id']), 'chip': chip, 'gloss': prompt_gloss(p['gloss']), 'daily': bool(p.get('daily', True)) and not (u100 < 3 and easy < 4),
-                'members': [[m['w'], int(m['rar']), REF(m['ref']), GL(m['gl']), m['hid']] for m in ms], 'jewels': [], '_jc': (tA, tB, tC, tD, tF, tE)})
+                'members': [[m['w'], int(m['rar']), REF(m['ref']), GL(m['gl']), m['hid']] for m in ms], 'jewels': [], '_jc': (tA, tB, tC, tD, tF, tE), '_r16': R16M})
     return ms, cat[-1]
 # ------------------------------------------------------------------ lore helpers
 RY = []
@@ -923,7 +974,7 @@ def feed(tmem, sid, src_members):
             if m['rar'] < 300: tmem[w]['routes'].add('feed')
             continue
         if m['rar'] >= 800 or sensitive(words[w][0]): continue
-        nm = new_member(w, m['rar'], m['ref'], m['nk'], prim=m['prim'], sprim=m['sprim'], routes={'feed'}, lex=m['lex'], gl=m['gl'] or PR_GLOSS.get(sid), ev='from ' + sid)
+        nm = new_member(w, m['rar'], m['ref'], m['nk'], prim=m['prim'], sprim=m['sprim'], routes={'feed'}, lex=m['lex'], gl=m['gl'] or PR_GLOSS.get(sid), ev='from ' + sid, r16=bool(m.get('r16') or m['routes'] == {'mw:entry'}))
         if m['rar'] < 300: nm['rar'] = 299 if not m['hid'] else m['rar']; nm['fam'] = bool(m.get('fam')) or m['cur'] is not None or bool(m['hid'])
         tmem[w] = nm; fed.append(f"{sid} -> {words[w][0]}")
 PR_GLOSS = {p['id']: p['gloss'] for p in PR.SYN + PR.LOREP}
@@ -1494,8 +1545,8 @@ for i, wm in enumerate(wmeta): words[i][2] = 'x' if wm['g'] == {'x'} else ''.joi
 built = os.environ.get('KOSHA_BUILT') or time.strftime('%Y-%m-%d')
 # jewels: one word is the jewel of one prompt wherever another candidate exists; the smaller bank chooses first
 taken = set(); repById = {r['id']: r for r in reports}
-for c in sorted(catalog, key=lambda c: (c['id'] in R5SET, len(c['members']), c['id'])):      # round 5: the older cards choose first, so their jewels stay
-    tA, tB, tC, tD, tF, tE = c.pop('_jc'); pick = [w for w in tA + tB if w not in taken][:3]
+for c in sorted(catalog, key=lambda c: (c['id'] in R5SET, sum(1 for m_ in c['members'] if m_[0] not in c.get('_r16', ())), c['id'])):      # round 5: the older cards choose first, so their jewels stay (round 16: counted without the MW entry senses)
+    tA, tB, tC, tD, tF, tE = c.pop('_jc'); c.pop('_r16', None); pick = [w for w in tA + tB if w not in taken][:3]
     if not pick: pick = [w for w in tC if w not in taken][:1] or [w for w in tD if w not in taken][:1] or [w for w in tF if w not in taken][:1]
     if not pick: pick = [w for w in tE if w not in taken][:1]; repById[c['id']]['jewel_note'] = 'no candidate passes the first-sense rule: rarest primary member'
     if not pick: pick = (tA + tB + tC + tD + tF + tE)[:1]; repById[c['id']]['jewel_note'] = 'no unused candidate: this jewel is shared with another prompt'
@@ -1555,6 +1606,7 @@ for pid_, v_ in sorted(MUSTJ['prompts'].items()):
 json.dump({'note': 'must-accept entries the FINAL catalogue refuses, with the reason (R6, DATA-5). The gate accepts exactly these as refused.', 'unresolved': REFUSED_FINAL}, open(HERE + '/must-accept-unresolved.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
 os.makedirs(HERE + '/lore', exist_ok=True)
 json.dump({'note': 'Machine confirmation of every hand-keyed or copied item (lore lists, reviewed-familiar lists). No dictionary text is stored: only where the headword was found, how the nominative was confirmed, DCS counts per epic (R, M, H) and the single keyword that matched a Monier-Williams gloss.', 'confirmed': evidence, 'not_confirmed': unconfirmed}, open(HERE + '/lore/evidence.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1, sort_keys=True)
+json.dump({'note': 'round 16: MW entry senses the first-row index misses (a later entry, a sex/age head noun, an id entry)', 'added': sorted({(c, k, g, h) for c, k, g, h in R16_ADDED}), 'rows': {k: R16_ROW.get(k, []) for k in sorted({k for c, k, g, h in R16_ADDED})}}, open(W + '/tmp/r16_added.json', 'w'), ensure_ascii=False, indent=0)
 json.dump({'reports': reports, 'missing_keys': missing_keys, 'sizes': {'pack_raw': len(bp), 'pack_gz': len(gzip.compress(bp, 9, mtime=0)), 'catalog_raw': len(bc), 'catalog_gz': len(gzip.compress(bc, 9, mtime=0))}, 'reads': dict(reads), 'words': len(used), 'untypable': untypable, 'names_removed_from_kind_prompts': removed_names, 'inherited': inherited, 'gloss_cut': GLOSS_CUT, 'junk_refused': dict(JUNK), 'fed': fed, 'bare_removed': BARE_REMOVED, 'compounds_added': COMPOUNDS_ADDED, 'first_sense_added': FIRST_ADDED, 'prefixed_added': PREFIXED_ADDED, 'placement': dict(PLACE_LOG), 'curated_conflicts': CONFLICTS, 'longer_than_14': LONG_REMOVED, 'must_accept_added': ACC_ADDED, 'sensitive_removed': SENS_REMOVED, 'round13_one_dictionary': R13_LOG}, open(W + '/tmp/catalog_report.json', 'w'), ensure_ascii=False)
 print(json.dumps({'prompts': len(catalog), 'by_kind': dict(C(c['kind'] for c in catalog)), 'words': len(used), 'memberships': sum(len(c['members']) for c in catalog), 'pack_gz': len(gzip.compress(bp, 9, mtime=0)), 'catalog_gz': len(gzip.compress(bc, 9, mtime=0)), 'dropped': [r['id'] for r in reports if r.get('dropped')], 'lore_confirmed': len(evidence), 'lore_unconfirmed': len(unconfirmed)}, ensure_ascii=False))
 # ------------------------------------------------------------------ export for 05b_filters.py (filter cards; added 16 Dec, filters engineer)

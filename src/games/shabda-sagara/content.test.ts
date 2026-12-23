@@ -1060,6 +1060,26 @@ test('the Karṇa card (PRD 15g, round 15): built, dealt, सूतपुत्�
   for (const [id, name] of [['syn:indra', 'इन्द्र'], ['syn:yama', 'यम'], ['syn:arjuna', 'अर्जुन'], ['syn:buddha', 'बुद्ध']] as const) assert.equal(getPrompt(id)!.title, `Name ${name} by any of his names`);
 });
 
+test('MW entry senses (PRD 15h, round 16): अजा and छागी answer the goat card; a she-/female/young head noun counts, a small river does not; the review drops stay out', () => {
+  const on = (id: string, sa: string): Answer | undefined => getPrompt(id)!.answers.find((a) => a.key === spellingKey(sa));
+  // the owner's report (23 Dec): अजा refused on "Name a word for a goat or a sheep", filed under Mammals
+  for (const sa of ['अजा', 'छागी', 'छागा']) {
+    const a = on('syn:goat-or-sheep', sa);
+    assert.ok(a, `syn:goat-or-sheep refuses ${sa}`);
+    assert.notEqual(a.tier, 5, `${sa} is the jewel of syn:goat-or-sheep: a word this round finds is never the prize`);
+  }
+  // अजा is a later MW headword (L2101) of a word whose first row is another sense: a deep answer
+  assert.ok(on('syn:goat-or-sheep', 'अजा')!.rarity >= 650, 'अजा on the goat card takes the corpus count of its first headword');
+  assert.ok(on('kind:animal', 'अजा'), 'kind:animal lost अजा');
+  // (b) a sex or age word before the card's noun; (c) "id." read as the entry before it
+  for (const [id, sa] of [['syn:swan', 'हंसी'], ['syn:snake', 'भुजगी'], ['syn:king', 'क्ष्मापतिः']] as const) assert.ok(on(id, sa), `${id} refuses ${sa}`);
+  assert.ok(!on('syn:river', 'कुल्या'), 'syn:river takes कुल्या ("a small river", a canal)');
+  // the round-16 Sanskrit review's drops: unattested nominatives, another word's case form, the teen rule
+  for (const [id, sa] of [['syn:anger-or-fear', 'भियाः'], ['syn:heaven-or-hell', 'व्योमा'], ['syn:mother', 'अम्बया'], ['syn:king', 'रायः'], ['syn:woman', 'नवकालिका'], ['syn:woman', 'मध्या'], ['syn:minister-or-envoy', 'दूती']] as const)
+    assert.ok(!on(id, sa), `${id} takes ${sa}`);
+  assert.ok(!on('kind:feeling', 'भियाः'), 'a dropped word reached a class card through the feed');
+});
+
 test('depth doubled (PRD 25d, 2.7.2): a best saved in the old unit is converted once; a new player and a converted one are left alone', () => {
   const mem = (init: Record<string, unknown>) => {
     const m = new Map(Object.entries(init));

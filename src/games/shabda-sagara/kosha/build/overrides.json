@@ -2937,6 +2937,138 @@
    "word": "ravitanayaH",
    "action": "nojewel",
    "reason": "Sanskrit review r15 P2-1: correct for Karṇa (DCS MBh 8.21, its only use), but MW gives रवितनयः as Saturn and Yama; the prize answer should name Karṇa alone"
+  },
+  {
+   "prompt": "syn:anger-or-fear",
+   "word": "BiyAH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L150970 Biyas m. 'fear' is attested 'only acc. and instr.' (RV), so the nominative भियाः is an unattested construct (the usual stem is BiyA f., L150972)."
+  },
+  {
+   "prompt": "syn:bee",
+   "word": "kIwayoniH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L50728 kIwayoni 'a female bee' is cited only from Gal., while in texts कीटयोनि means 'birth as an insect' (DCS: kīṭayoniṃ vrajet, kīṭayoninā), and the योनि element is unsuitable for a teen card."
+  },
+  {
+   "prompt": "syn:cloth",
+   "word": "potrI",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L129321 potrI f. 'a garment (?)' is marked doubtful by MW itself and has a single Divyāv. citation, and the other headword, L129302, is a name of Durgā."
+  },
+  {
+   "prompt": "syn:darkness-or-day",
+   "word": "rAmam",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L177289 rAma n. 'id.' (= rAmI f. 'darkness, night', L177288, RV) is a Vedic oddity under an adjective whose ordinary senses are 'pleasing' and the name Rāma, and रामम् reads as the accusative of राम."
+  },
+  {
+   "prompt": "syn:dawn",
+   "word": "vyuzitam",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L210277 1. vy-uzita n. 'daybreak' is attested 'only in loc.' (vyuṣite), so the nominative व्युषितम् is an unattested construct; the ordinary word is the participle (L210293)."
+  },
+  {
+   "prompt": "syn:elephant",
+   "word": "kArajaH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L48527 kAraja m. 'a young elephant' is a W.-only form that MW marks as standing 'for kAruja' (L48677, itself L.), and the word's ordinary sense is 'relating to the finger-nail' (L48526)."
+  },
+  {
+   "prompt": "syn:eye-or-ear",
+   "word": "akzam",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L660 4. akza n. 'the eye' is 'only ifc.' (standing for akzi), so standalone अक्षम् is not a word for the eye; the other neuter senses are axle, salt and 'organ of sense' (L424, L462, L517)."
+  },
+  {
+   "prompt": "syn:heaven-or-hell",
+   "word": "vyomA",
+   "action": "drop",
+   "reason": "Sanskrit review r16: The heaven/sky sense is vyoman NEUTER (MW L210350, nominative व्योम); masculine vyoman (L210360) is only a particular Ekāha rite and names, so व्योमा is the wrong nominative and should be व्योम."
+  },
+  {
+   "prompt": "syn:insult",
+   "word": "vimAnaH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L198637 2. vi-mAna m. 'disrespect, dishonour' has no citation, while विमान ordinarily means an aerial car or palace (L198731)."
+  },
+  {
+   "prompt": "syn:intellect",
+   "word": "strIbudDiH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L255038 strIbudDi f. 'the female understanding' (MW. only) means 'a woman's way of thinking', not a word for the intellect; the 'mod' reading changes the meaning, and the phrase is often pejorative."
+  },
+  {
+   "prompt": "syn:king",
+   "word": "rAyaH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L177700 2. rAya m. is an uncited vernacular title used only at the start or end of proper names, and रायः is ordinarily a case form of रै 'wealth'."
+  },
+  {
+   "prompt": "syn:king",
+   "word": "sTapatiH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: The 'king' sense of sthapati (MW L255324) is a Vedic 'chief/governor' that MW defines through caste rules (Vaiśya, Āyogava, Niṣāda-sthapati), and the word's ordinary meaning is 'architect' (L255325)."
+  },
+  {
+   "prompt": "syn:leaf-or-flower",
+   "word": "pattrikA",
+   "action": "drop",
+   "reason": "Sanskrit review r16: No MW rows were supplied; MW L114980 pattrikA f. is 'a leaf for writing upon, a letter, document' (Śak., Kād.), not a plant leaf."
+  },
+  {
+   "prompt": "syn:minister-or-envoy",
+   "word": "dUtI",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L94867 dUtI f. is defined 'female messenger, esp. procuress, go-between', a sexual-trade gloss unsuitable for a teen audience (judgement call)."
+  },
+  {
+   "prompt": "syn:mother",
+   "word": "ambayA",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L14454 ambayA 'mother (a N. of rivers)' is an epithet of rivers from one KauṣUp. passage, and अम्बया is identical to the instrumental of अम्बा."
+  },
+  {
+   "prompt": "syn:path",
+   "word": "gantuH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L63593 1. gantu m. 'a way, course' is a Vedic 'course (of life)' known from oblique forms (gantoḥ, RV i 89 9), not an ordinary word for a road."
+  },
+  {
+   "prompt": "syn:person",
+   "word": "mAtaripuruzaH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L162350 mAtaripuruza m. 'a man (only when opposed) to his mother, a cowardly bully' is an insult, not a word for a person."
+  },
+  {
+   "prompt": "syn:stone-or-gem",
+   "word": "pASI",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L123392 2. pASI 'a stone' rests on Kauś. 83/85 with variant readings (pasI, cf. pAzI), while पाशी is ordinarily 'rope, fetter' (L123326) or the nominative of पाशिन्."
+  },
+  {
+   "prompt": "syn:temple",
+   "word": "parizkandaH",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L118901 2. pari-zkanda 'a temple' rests on one Gautama passage with a variant reading (˚zkanDa), while the word ordinarily means a servant or footman (L118900; AV, VS, MBh.)."
+  },
+  {
+   "prompt": "syn:wife-or-husband",
+   "word": "dArI",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L91690 2. dArin m. 'a husband' is W.-only, while dArin ordinarily means 'tearing, splitting' (L91658, MBh.)."
+  },
+  {
+   "prompt": "syn:woman",
+   "word": "navakAlikA",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L104488 navakAlikA defines a young woman as 'recently married or one in whom menstruation has recently commenced', so the teen rule applies."
+  },
+  {
+   "prompt": "syn:woman",
+   "word": "maDyA",
+   "action": "drop",
+   "reason": "Sanskrit review r16: MW L156352 maDyA f. is 'a young woman, a girl arrived at puberty' (Sāh., a heroine type defined by sexual maturity), so the teen rule applies; ordinary मध्या is the f. of madhya 'middle'."
   }
  ]
 }

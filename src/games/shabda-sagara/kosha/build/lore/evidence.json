@@ -288,22 +288,6 @@
    "stem": "घोष"
   },
   {
-   "gender": "m",
-   "headword_in": [
-    "mw",
-    "hal",
-    "skd",
-    "ap90",
-    "vcp",
-    "dcs"
-   ],
-   "list": "familiar:syn:sound",
-   "mw_gloss_keyword": "sound",
-   "nominative": "स्वरः",
-   "nominative_by": "ap90+dcs+rule+skd",
-   "stem": "स्वर"
-  },
-  {
    "gender": "f",
    "headword_in": [
     "amara",
@@ -915,22 +899,6 @@
    "nominative": "धर्मराजः",
    "nominative_by": "dcs+rule+shabda+skd",
    "stem": "धर्मराज"
-  },
-  {
-   "gender": "n",
-   "headword_in": [
-    "amara",
-    "mw",
-    "skd",
-    "ap90",
-    "vcp",
-    "dcs"
-   ],
-   "list": "familiar:syn:speech",
-   "mw_gloss_keyword": "speech",
-   "nominative": "वाक्यम्",
-   "nominative_by": "ap90+dcs+rule+shabda+skd",
-   "stem": "वाक्य"
   },
   {
    "gender": "f",
