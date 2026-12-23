@@ -3069,6 +3069,30 @@
    "word": "maDyA",
    "action": "drop",
    "reason": "Sanskrit review r16: MW L156352 maDyA f. is 'a young woman, a girl arrived at puberty' (Sāh., a heroine type defined by sexual maturity), so the teen rule applies; ordinary मध्या is the f. of madhya 'middle'."
+  },
+  {
+   "prompt": "syn:horse",
+   "word": "kulInaH",
+   "action": "drop",
+   "reason": "Sanskrit review r17: MW L53075 kulīna m. 'a horse of good breed' is lexicon-only (L.). The word ordinarily means 'well-born, of a noble family' (L53073, Mn., Yājñ.), and its other masculine noun sense is a caste term, a Kulīn Brāhman of Bengal (L53076), so it fails the ordinary-meaning and caste rules. In Amarakośa 2.8.44 kulīna is the gloss that explains ājāneya."
+  },
+  {
+   "prompt": "syn:horse",
+   "word": "javADikaH",
+   "action": "drop",
+   "reason": "Sanskrit review r17: MW L78323 and L78324 give javādhika only as an adjective (mfn.), 'swifter' and 'extremely swift (a courser)', with no masculine noun sense 'a horse'. In Amarakośa 2.8.45 (javanas tu javādhikaḥ) it is the gloss that explains javana, and DCS has it only as an adjective (sukumārā javādhikāḥ)."
+  },
+  {
+   "prompt": "syn:horse",
+   "word": "sitaH",
+   "action": "drop",
+   "reason": "Sanskrit review r17: MW gives 3. sita only as the adjective 'white' (L244059) and as masculine 'white (the colour), the light half of the month, Venus, sugar, Bauhinia' (L244061 to L244066), with no 'white horse' sense, and Apte has none either. In Amarakośa 2.8.46 (sitaḥ karkaḥ) sita is the gloss 'white' that explains karka."
+  },
+  {
+   "prompt": "syn:cow-or-bull",
+   "word": "vanDyA",
+   "action": "drop",
+   "reason": "Sanskrit review r17: Judgement call: MW L186258 vandhyā f. 'a barren or childless woman' (Mn., Yājñ.) is the primary sense, while 'a barren cow' (L186259) is lexicon-only. All of DCS's roughly 113 uses are about barren women (mostly fertility remedies) or a plant, and none is about a cow. The adjective vandhya (L186251) is said of women, female animals and plants alike, so the word does not name a cow, and the card already has वशा for a barren cow."
   }
  ]
 }

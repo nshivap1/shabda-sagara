@@ -206,7 +206,7 @@ def headnoun_index():
             if mm and not re.match(r'(?:a|an|the) ', clause): BARE1.add((k, mm.group(1)))      # round 12: a first sense with no article ("skilful, clever"), as an adjective's is
     return HEADN
 BARE1 = set()
-HEADN16 = None; R16_ADDED = []; R16_OKNEW = set(); R16_NK = dd(set); R16_ROW = {}
+HEADN16 = None; R16_ADDED = []; R16_OKNEW = set(); R16_NK = dd(set); R16_ROW = {}; R17_NK = dd(set)
 LOCK16 = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ids.lock.json'), encoding='utf-8'))['ids'])
 MOD16 = re.compile(r'^(?:(?:she|he)-|(?:female|male|young) )(?=[a-z])')      # sex and age only: a she-goat is a goat, a small river is not a river
 ID16 = re.compile(r'^(?:\([^)]*\)[,;]?\s*)*id\.?(?:\s*,?\s*L\.?)?$', re.I)
@@ -694,7 +694,7 @@ def finish(p, mem, cat, rep):
     JEWEL_RULE[p['id']] = (base_ok, clean)
     # jewels are tail words: at or above the 80th percentile of the prompt (of its primary-sense members where more than a fifth of the bank is secondary senses)
     # D1: a primary-sense tail member in the rarer half of the prompt's primary-sense tail (rarity 300-799); in a class prompt one with a gloss of its own first
-    R16M = {m['w'] for m in ms if m.get('r16') or m['routes'] == {'mw:entry'}}      # round 16: a word only an MW entry sense brings is an answer, never the prize (D1's median still counts it)
+    R16M = {m['w'] for m in ms if m.get('r16') or m['routes'] == {'mw:entry'} or m['nk'] in R17_NK[p['id']]}      # round 16: a word only an MW entry sense brings is an answer, never the prize (D1's median still counts it)
     ms_ = [m for m in ms if m['w'] not in R16M]
     tailp = sorted(m['rar'] for m in ms if 300 <= m['rar'] < 800); thr = tailp[len(tailp) // 2] if tailp else 10 ** 6
     if p['id'] in R5SET and tailp:      # round 5: D1 as content.test.ts reads it: at least half of the other primary-sense members strictly more familiar (a tie at the median is not)
@@ -865,6 +865,7 @@ def semantic_members(p, grp, river_like=False):
         if p['id'] in ANIMATE and ((kg[0] in NAMEK.get(p['id'], ()) and (not rec['akprim'] or (bool(rec['heads']) and all(head_proper(h) for h in rec['heads'])))) or proper_only(kg, OK[kg], rec)): removed_names.append(p['id'].split(':')[1] + ' ' + disp(OK[kg]['nom'])); continue      # खरः the donkey stays: its own Amarakośa row is a common noun
         if aksharas(OK[kg]['nom']) < 2 and not rec['akprim']: continue                         # one-letter words of the ekākṣara lexicons (च = moon) are not answers     # a word FOR river is not a river
         e = OK[kg]; rar, prim = tail_rarity(e, rec, grp, p['kind'] == 'kind'); gl = None
+        if 'ak' in rec['routes'] and rec['routes'] <= {'ak', 'mw:entry'} and rec['heads'] <= set(getattr(PR, 'R17_HEADS', {}).get(p['id'], ())): R17_NK[p['id']].add(lk2(e['nom']))      # round 17: a word only a newly linked Amarakośa set brings
         if rec.get('_deep') or skdonly: rar = max(rar, 800 + min(199, max(0, rar - 300) * 199 // 699)); prim = False      # round 4: ≥ 800 (first MW sense is not the class; or a dictionary synonym alone)
         if p['kind'] == 'kind':
             for h in sorted(amPrimaryHeads.get(kg, ())):
@@ -974,7 +975,7 @@ def feed(tmem, sid, src_members):
             if m['rar'] < 300: tmem[w]['routes'].add('feed')
             continue
         if m['rar'] >= 800 or sensitive(words[w][0]): continue
-        nm = new_member(w, m['rar'], m['ref'], m['nk'], prim=m['prim'], sprim=m['sprim'], routes={'feed'}, lex=m['lex'], gl=m['gl'] or PR_GLOSS.get(sid), ev='from ' + sid, r16=bool(m.get('r16') or m['routes'] == {'mw:entry'}))
+        nm = new_member(w, m['rar'], m['ref'], m['nk'], prim=m['prim'], sprim=m['sprim'], routes={'feed'}, lex=m['lex'], gl=m['gl'] or PR_GLOSS.get(sid), ev='from ' + sid, r16=bool(m.get('r16') or m['routes'] == {'mw:entry'} or m['nk'] in R17_NK[sid]))
         if m['rar'] < 300: nm['rar'] = 299 if not m['hid'] else m['rar']; nm['fam'] = bool(m.get('fam')) or m['cur'] is not None or bool(m['hid'])
         tmem[w] = nm; fed.append(f"{sid} -> {words[w][0]}")
 PR_GLOSS = {p['id']: p['gloss'] for p in PR.SYN + PR.LOREP}

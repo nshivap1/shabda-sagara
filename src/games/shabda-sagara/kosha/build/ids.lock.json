@@ -754,5 +754,9 @@
  "round16": {
   "date": "2026-12-23",
   "note": "owner, 23 Dec (अजा refused on the goat card; \"Yes do that\": fix it and scan every card): the synonym MW route also reads a later headword of the same word, a she-/he-/female/male/young head noun, and an \"id.\" entry read as the entry before it. Only cards already in ids ship more answers; no id added or removed. 165 answers on 65 synonym cards after the round-16 Sanskrit review dropped 22 (overrides.json)."
+ },
+ "round17": {
+  "date": "2026-12-23",
+  "note": "owner, 23 Dec (\"Yes\" to linking the Amarakośa sets of a young, old, female or other kind of an animal): prompts.py R17_HEADS links 19 sets to syn:elephant, syn:horse, syn:cow-or-bull, syn:goat-or-sheep, syn:fish-or-frog. No id added or removed. 24 answers after the round-17 Sanskrit review dropped 4 (overrides.json); none is a jewel."
  }
 }

@@ -15,7 +15,7 @@ A filter card is a meaning card crossed with one condition on how the answer is 
 | ends | 16 | 6 |
 | **total** | **319** | **133** |
 
-By base kind: syn 89 (19 daily) · kind 177 (74 daily) · lore 53 (40 daily). Jewels: jewel_tiers.json (05_catalog.py export). File: 102634 bytes, 22334 gzip.
+By base kind: syn 89 (19 daily) · kind 177 (74 daily) · lore 53 (40 daily). Jewels: jewel_tiers.json (05_catalog.py export). File: 102631 bytes, 22330 gzip.
 
 Letters used: क 35 · प 34 · स 31 · व 30 · म 24 · अ 22 · श 20 · न 17 · द 11 · ग 11 · त 7 · र 7 · ह 7 · भ 7 · आ 7 · उ 7 · च 6 · ज 6 · ब 3 · ध 2 · क्ष 1 · ल 1 · श्र 1 · इ 1 · घ 1 · छ 1 · फ 1 · ख 1 · य 1
 

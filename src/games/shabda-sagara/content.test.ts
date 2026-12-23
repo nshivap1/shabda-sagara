@@ -1068,8 +1068,9 @@ test('MW entry senses (PRD 15h, round 16): अजा and छागी answer the
     assert.ok(a, `syn:goat-or-sheep refuses ${sa}`);
     assert.notEqual(a.tier, 5, `${sa} is the jewel of syn:goat-or-sheep: a word this round finds is never the prize`);
   }
-  // अजा is a later MW headword (L2101) of a word whose first row is another sense: a deep answer
-  assert.ok(on('syn:goat-or-sheep', 'अजा')!.rarity >= 650, 'अजा on the goat card takes the corpus count of its first headword');
+  // a sense from a later MW headword is a deep answer: the corpus count is the first headword's (सवनम् is the soma pressing)
+  for (const [id, sa] of [['syn:boar-or-buffalo', 'महिषी'], ['syn:horse', 'वडबा'], ['syn:fire', 'सवनम्']] as const)
+    assert.ok(on(id, sa)!.rarity >= 650, `${sa} on ${id} scores as a common answer`);
   assert.ok(on('kind:animal', 'अजा'), 'kind:animal lost अजा');
   // (b) a sex or age word before the card's noun; (c) "id." read as the entry before it
   for (const [id, sa] of [['syn:swan', 'हंसी'], ['syn:snake', 'भुजगी'], ['syn:king', 'क्ष्मापतिः']] as const) assert.ok(on(id, sa), `${id} refuses ${sa}`);
@@ -1078,6 +1079,22 @@ test('MW entry senses (PRD 15h, round 16): अजा and छागी answer the
   for (const [id, sa] of [['syn:anger-or-fear', 'भियाः'], ['syn:heaven-or-hell', 'व्योमा'], ['syn:mother', 'अम्बया'], ['syn:king', 'रायः'], ['syn:woman', 'नवकालिका'], ['syn:woman', 'मध्या'], ['syn:minister-or-envoy', 'दूती']] as const)
     assert.ok(!on(id, sa), `${id} takes ${sa}`);
   assert.ok(!on('kind:feeling', 'भियाः'), 'a dropped word reached a class card through the feed');
+});
+
+test('Amarakośa sets of a young, old, female or other kind of an animal (PRD 15i, round 17)', () => {
+  const on = (id: string, sa: string): Answer | undefined => getPrompt(id)!.answers.find((a) => a.key === spellingKey(sa));
+  const cases = [['syn:cow-or-bull', 'जरद्गवः', '2.9.61'], ['syn:cow-or-bull', 'महोक्षः', '2.9.61'], ['syn:cow-or-bull', 'नैचिकी', '2.9.67'],
+    ['syn:fish-or-frog', 'भेकी', '1.10.24'], ['syn:elephant', 'करिशावकः', '2.8.35'], ['syn:horse', 'आजानेयः', '2.8.44'], ['syn:goat-or-sheep', 'अजा', '2.9.76']] as const;
+  for (const [id, sa, ref] of cases) {
+    const a = on(id, sa);
+    assert.ok(a, `${id} refuses ${sa}`);
+    assert.match(a.ref ?? '', new RegExp(ref.replace(/\./g, '\\.')), `${sa} on ${id} is not sourced to its Amarakośa set ${ref}`);
+  }
+  // no word only a newly linked set brings is a card's prize
+  for (const [id, sa] of cases.slice(0, 6)) assert.notEqual(on(id, sa)!.tier, 5, `${sa} is the jewel of ${id}`);
+  // the round-17 review's drops: adjectives the Amarakośa line uses to explain the horse word, a caste sense, a woman's word
+  for (const [id, sa] of [['syn:horse', 'सितः'], ['syn:horse', 'जवाधिकः'], ['syn:horse', 'कुलीनः'], ['syn:cow-or-bull', 'वन्ध्या']] as const)
+    assert.ok(!on(id, sa), `${id} takes ${sa}`);
 });
 
 test('depth doubled (PRD 25d, 2.7.2): a best saved in the old unit is converted once; a new player and a converted one are left alone', () => {

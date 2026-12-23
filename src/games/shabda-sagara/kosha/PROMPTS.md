@@ -80,8 +80,8 @@ These are not in the kosha pack. They are listed here from the titles in the gam
 | `syn:tree` | Name a word that means tree | Tree words | 33 | 1 | 9 | yes | वृक्षः · तरुः · पादपः · द्रुमः · महीरुहः | धरणीरुहः |
 | `syn:gold` | Name a word for gold | Gold words | 64 | 1 | 8 | yes | सुवर्णम् · स्वर्णम् · कनकम् · हेम · काञ्चनम् | पुरटम् |
 | `syn:king` | Name a word for a king | King words | 137 | 2 | 11 | yes | राजा · नृपः · भूपः · भूपतिः · नरपतिः | अवनिपः |
-| `syn:elephant` | Name a word for an elephant | Elephant words | 105 | 2 | 10 | yes | गजः · हस्ती · करी · कुञ्जरः · द्विपः | रदनी |
-| `syn:horse` | Name a word for a horse | Horse words | 49 | 1 | 8 | yes | अश्वः · हयः · तुरगः · वाजी · घोटकः | श्रीभ्राता |
+| `syn:elephant` | Name a word for an elephant | Elephant words | 106 | 2 | 10 | yes | गजः · हस्ती · करी · कुञ्जरः · द्विपः | रदनी |
+| `syn:horse` | Name a word for a horse | Horse words | 58 | 1 | 8 | yes | अश्वः · हयः · तुरगः · वाजी · घोटकः | श्रीभ्राता |
 | `syn:snake` | Name a word for a snake | Snake words | 101 | 1 | 11 | yes | सर्पः · भुजङ्गः · अहिः · नागः · पन्नगः | फणधरः |
 | `syn:bird` | Name a word that means bird | Bird words | 80 | 3 | 10 | yes | पक्षी · खगः · विहङ्गः · द्विजः · शकुन्तः | नभसङ्गमः |
 | `syn:lion` | Name a word for a lion | Lion words | 63 | 1 | 7 | yes | सिंहः · केसरी · मृगेन्द्रः · मृगराजः · पञ्चाननः | मृगप्रभुः |
@@ -108,11 +108,11 @@ These are not in the kosha pack. They are listed here from the titles in the gam
 | `syn:lightning-or-thunderbolt` | Name a word for lightning or the thunderbolt | Lightning words | 67 | 1 | 10 | yes | विद्युत् · चपला · चञ्चला · शम्पा · सौदामिनी | वियत्पताका |
 | `syn:crow-or-owl` | Name a word for a crow or an owl | Crow, owl words | 78 | 2 | 7 | yes | काकः · उलूकः · वायसः · ध्वाङ्क्षः · पेचकः | वायसारातिः |
 | `syn:dog-or-jackal` | Name a word for a dog or a jackal | Dog, jackal words | 89 | 4 | 7 | yes | शुनकः · शृगालः · कुक्कुरः · सारमेयः · जम्बुकः | मृगदंशकः |
-| `syn:cow-or-bull` | Name a word for a cow or a bull | Cow, bull words | 63 | 3 | 7 | yes | धेनुः · वृषभः · गौः · वृषः · बलीवर्दः | शक्वरः |
+| `syn:cow-or-bull` | Name a word for a cow or a bull | Cow, bull words | 75 | 3 | 7 | yes | धेनुः · वृषभः · गौः · वृषः · बलीवर्दः | शक्वरः |
 | `syn:boar-or-buffalo` | Name a word for a boar, pig or buffalo | Boar, buffalo words | 65 | 3 | 5 | yes | महिषः · वराहः · सूकरः · शूकरः · कोलः | वराहुः |
 | `syn:peacock` | Name a word for a peacock | Peacock words | 52 | 1 | 5 | yes | मयूरः · बर्ही · शिखी · केकी · नीलकण्ठः | भुजगारिः |
 | `syn:cuckoo` | Name a word for a cuckoo | Cuckoo words | 34 | 1 | 4 | yes | कोकिलः · पिकः · परपुष्टः · कलकण्ठः · गातुः | मधुस्वरः |
-| `syn:fish-or-frog` | Name a word for a fish or a frog | Fish, frog words | 55 | 2 | 6 | yes | मत्स्यः · मण्डूकः · मीनः · झषः · भेकः | गाढवचाः |
+| `syn:fish-or-frog` | Name a word for a fish or a frog | Fish, frog words | 57 | 2 | 6 | yes | मत्स्यः · मण्डूकः · मीनः · झषः · भेकः | गाढवचाः |
 | `syn:sword` | Name a word for a sword | Sword words | 26 | 0 | 5 | yes | खड्गः · असिः · कृपाणः · करवालः · निस्त्रिंशः | तीक्ष्णमार्गः |
 | `syn:bow` | Name a word for a bow | Bow words | 32 | 1 | 5 | yes | धनुः · चापः · कार्मुकम् · शरासनम् · कोदण्डम् | चापयष्टिः |
 | `syn:darkness-or-day` | Name a word for darkness or day | Darkness, day words | 42 | 5 | 7 | yes | दिनम् · वासरः · दिवसः · अन्धकारः · तमः | वास्रः |
@@ -430,7 +430,7 @@ These are not in the kosha pack. They are listed here from the titles in the gam
 - `syn:lightning-or-thunderbolt` — विद्युत् 100* · चपला 140 · चञ्चला 147 · शम्पा 155 · सौदामिनी 162 · तडित् 170 · वज्रम् 177 · कुलिशम् 184 · अशनिः 192 · पविः 199
 - `syn:crow-or-owl` — काकः 0* · उलूकः 100* · वायसः 140 · ध्वाङ्क्षः 155 · पेचकः 170 · करटः 184 · बलिपुष्टः 199 · कौशिकः 376 · अरिष्टः 396 · वायसी 502
 - `syn:dog-or-jackal` — शुनकः 0* · शृगालः 50* · कुक्कुरः 99* · सारमेयः 140 · जम्बुकः 160 · क्रोष्टा 179 · गोमायुः 199 · श्वा 200* · शिवा 385 · शुनी 493
-- `syn:cow-or-bull` — धेनुः 0* · वृषभः 99* · गौः 100* · वृषः 140 · बलीवर्दः 160 · उक्षा 179 · अनड्वान् 199 · ऋषभः 300 · रोहिणी 371 · पुङ्गवः 403
+- `syn:cow-or-bull` — धेनुः 0* · वृषभः 99* · गौः 100* · वृषः 140 · बलीवर्दः 160 · उक्षा 179 · अनड्वान् 199 · ऋषभः 300 · वशा 367 · रोहिणी 371
 - `syn:boar-or-buffalo` — महिषः 0* · वराहः 100* · सूकरः 139* · शूकरः 140 · कोलः 199 · क्रोडः 431 · दंष्ट्री 509 · किरिः 517 · सैरिभः 523 · कासरः 529
 - `syn:peacock` — मयूरः 0* · बर्ही 140 · शिखी 160 · केकी 179 · नीलकण्ठः 199 · बर्हिणः 439 · शिखावलः 575 · भुजङ्गभुक् 606 · पत्त्राढ्यम् 630 · मयूरम् 661
 - `syn:cuckoo` — कोकिलः 0* · पिकः 140 · परपुष्टः 170 · कलकण्ठः 199 · गातुः 430 · परभृतः 539 · कोकिला 556 · वनप्रियः 606 · अन्यपुष्टः 621 · पिकी 650
@@ -494,7 +494,7 @@ These are not in the kosha pack. They are listed here from the titles in the gam
 - `syn:mother` — माता 0* · जननी 66* · अम्बा 99* · प्रसूः 140 · जनयित्री 199 · जनित्री 497 · गुर्वी 517 · अम्बिः 584 · सवित्री 587 · जनिका 634
 - `syn:charioteer` — सारथिः 140 · सूतः 160 · यन्ता 179 · नियन्ता 199 · प्राजकः 567 · सादिः 568 · प्राजिता 603 · सव्येष्ठः 604 · दक्षिणस्थः 664 · चातुरिकः 692
 - `syn:fisherman` — धीवरः 100* · कैवर्तः 140 · दाशः 170 · जालिकः 199 · दाशेरकः 637 · मत्स्यबन्धः 650 · केवर्तः 662 · शाफरिकः 723 · मात्स्यिकः 724 · मैनालः 725
-- `syn:goat-or-sheep` — अजः 0* · मेषः 99* · छागः 140 · उरभ्रः 199 · वृष्णिः 348 · मेषी 460 · बस्तः 512 · एडकः 513 · उरणः 523 · ऊर्णायुः 533
+- `syn:goat-or-sheep` — अजः 0* · मेषः 99* · छागः 140 · उरभ्रः 199 · वृष्णिः 348 · अजा 408 · मेषी 460 · बस्तः 512 · एडकः 513 · उरणः 523
 - `syn:cloth` — वस्त्रम् 0* · वसनम् 140 · अम्बरम् 160 · चैलम् 179 · अंशुकम् 199 · वासः 309 · दुकूलम् 427 · पटम् 435 · आच्छादनम् 445 · चेलम् 453
 - `syn:ascetic` — तपस्वी 140 · यतिः 155 · मुनिः 170 · तापसः 184 · भिक्षुः 199 · योगी 200* · साधुः 435 · वानप्रस्थः 440 · परिव्राट् 477 · मस्करी 490
 - `syn:ravana` — रावणः 140 · दशाननः 155 · लङ्केशः 170 · दशग्रीवः 184 · दशकन्धरः 199 · राक्षसेश्वरः 625 · रक्षोनाथः 650 · दशकण्ठः 652 · दशमुखः 659 · लङ्काधिपतिः 686

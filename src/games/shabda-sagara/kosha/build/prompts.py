@@ -1101,3 +1101,18 @@ R13_RETIRED = {
 }
 SHAPE = [p for p in SHAPE if p['id'] not in R13_RETIRED]
 RETIRED.update(R13_RETIRED)
+
+# Round 17 (owner, 23 Dec, "Yes" to linking the Amarakośa groups of a she-, young, old or other kind of an animal to its card): each
+# group below is one Amarakośa synonym set whose words all name the card's animal itself (a young elephant, an old bull, a
+# female frog, a well-bred horse). Sets about an animal's parts, cries, herds, keepers or named individuals stay off.
+R17_HEADS = {
+    'syn:elephant': ['karipotaH'],                                                        # 2.8.35 a young elephant
+    'syn:horse': ['kulInASvaH', 'samyaggatimAn_vAjiH', 'aSvameDIyavAjiH', 'aDikavegavAjiH', 'SuklASvaH', 'BAravAhyaSvaH'],      # 2.8.44-46
+    'syn:cow-or-bull': ['mahAvfzaBaH', 'vfdDavfzaBaH', 'ArabDayOvanavfzaBaH', 'spazwatAruRyavfzaBaH', 'SrezWA_gOH', 'ekavarzA_gOH',
+                        'vanDyA_gOH', 'dIrGakAlena_prasUtA_gOH', 'nUtanaprasUtA_gOH', 'banDanasTitA_gOH'],                   # 2.9.61-72
+    'syn:goat-or-sheep': ['ajA'],                                                         # 2.9.76 a she-goat
+    'syn:fish-or-frog': ['maRqUkI'],                                                      # 1.10.24 a female frog
+}
+for _p in SYN:
+    for _h in R17_HEADS.get(_p['id'], []):
+        if _h not in _p['heads']: _p['heads'].append(_h)
